@@ -3,6 +3,16 @@ import { assertSafePlaywrightSupabaseConfig } from "./tests/db-safety-guard";
 
 assertSafePlaywrightSupabaseConfig();
 
+const baseURL = process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:3000";
+const productionBuild = process.env.PLAYWRIGHT_TEST_PRODUCTION_BUILD === "1";
+const serverUrl = new URL(baseURL);
+if (serverUrl.protocol !== "http:" || !["localhost","127.0.0.1"].includes(serverUrl.hostname) ||
+    serverUrl.username || serverUrl.password || serverUrl.pathname !== "/" || serverUrl.search || serverUrl.hash ||
+    !serverUrl.port) {
+  throw new Error("Playwright server must use an explicit loopback HTTP port.");
+}
+const serverCommand = `npm run ${productionBuild?"start":"dev"} -- --port ${serverUrl.port} --hostname 127.0.0.1`;
+
 /**
  * See https://playwright.dev/docs/test-configuration.
  * Cấu hình Playwright tuân thủ Milestone M12 & Breakpoints D-05 (360px mobile / 1280px desktop)
@@ -15,7 +25,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "list",
   use: {
-    baseURL: process.env.PLAYWRIGHT_TEST_BASE_URL || "http://localhost:3000",
+    baseURL,
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -40,9 +50,9 @@ export default defineConfig({
 
   /* Chạy server dev tự động nếu chưa có server */
   webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    command: serverCommand,
+    url: baseURL,
+    reuseExistingServer: false,
     timeout: 120 * 1000,
   },
 });

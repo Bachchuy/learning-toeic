@@ -288,7 +288,7 @@ export function ProfileView({ initialProfile }: ProfileViewProps) {
             Dữ liệu học tập cá nhân
           </CardTitle>
           <CardDescription className="text-xs text-[#475569]">
-            Bạn hoàn toàn làm chủ dữ liệu của mình. Tải về bản sao lưu đầy đủ gồm sổ từ vựng, thẻ FSRS và lịch sử làm bài dưới dạng tệp tin JSON.
+            Xuất bản sao JSON gồm hồ sơ, sổ từ, FSRS, phiên luyện, lịch sử thi, báo lỗi, góp ý và danh mục sự kiện của bạn. Bản xuất không chứa token, kho đáp án hay dữ liệu chỉ lưu trên thiết bị; giới hạn 100.000 bản ghi hoặc 20 MiB.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -350,7 +350,7 @@ export function ProfileView({ initialProfile }: ProfileViewProps) {
             Vùng nguy hiểm
           </CardTitle>
           <CardDescription className="text-xs text-[#475569]">
-            Thao tác này sẽ xóa vĩnh viễn tài khoản và toàn bộ dữ liệu học tập liên quan. Sau khi thực hiện, hành động này không thể hoàn tác.
+            Xóa tài khoản và bản ghi học tập liên kết trong cơ sở dữ liệu đang hoạt động. Không thể hoàn tác trong ứng dụng; bản sao lưu hoặc dữ liệu trên thiết bị có thể còn tồn tại.
           </CardDescription>
         </CardHeader>
         <CardContent>

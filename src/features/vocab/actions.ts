@@ -382,9 +382,10 @@ export async function getVocabListAction(
 
     const remainingResults = await Promise.all(remainingPromises);
     for (const res of remainingResults) {
-      if (res.data) {
-        rawRows = rawRows.concat(res.data as unknown as RawVocabRow[]);
+      if (res.error || !res.data) {
+        return { entries: [], dueCount: 0, error: "Không thể tải đầy đủ sổ từ." };
       }
+      rawRows = rawRows.concat(res.data as unknown as RawVocabRow[]);
     }
   }
 

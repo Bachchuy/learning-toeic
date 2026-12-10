@@ -290,6 +290,38 @@ Môi trường / local / staging / production / .env.example
 ## Cây 6 — PLAN (lộ trình, phục hồi & kiểm thử)
 
 ```
+Kiểm toán WP-00 ngày 10/12/2026 (baseline mới, QA-01 và đề xuất cải tiến)
+  └─► WP00_BASELINE_2026-12-10.md
+
+WP-05 — Grammar Learning UX, design gate và bằng chứng kiểm thử
+  └─► WP05_GRAMMAR_UX.md
+
+WP-06 — Reading & Exam UX, design gate và bằng chứng kiểm thử
+  └─► WP06_READING_EXAM_UX.md
+
+WP-07 — Adaptive Learning Intelligence, chính sách đề xuất và kiểm thử
+  └─► WP07_ADAPTIVE_LEARNING.md
+
+WP-08 — Learning Analytics, định nghĩa chỉ số và bằng chứng kiểm thử
+  └─► WP08_LEARNING_ANALYTICS.md
+
+WP-09 — Listening Studio, kho bài mẫu và bằng chứng kiểm thử
+  └─► WP09_LISTENING_STUDIO.md
+
+WP-10 — Guided Tutor, gợi mở và đối chiếu lời giải
+  └─► WP10_GUIDED_TUTOR.md
+
+WP-11 — Release & Compliance: tổng nghiệm thu, release gates và quyền học liệu
+  └─► WP11_RELEASE_COMPLIANCE.md
+  └─► CONTENT_RIGHTS_REGISTER.md
+
+RC-02 / RC-03 — vòng đời dữ liệu, kiểm thử phát hành local và benchmark
+  └─► RC02_PRIVACY_LIFECYCLE.md
+  └─► RC03_LOCAL_RELEASE_GATE.md
+
+RC1 — Colorful Learning Studio · Figma reference + visual refinement
+  └─► RC_UI_COLOR_MOTION.md
+
 Kế hoạch phục hồi sau kiểm toán (APPROVED — Batch 0 → Batch 8 & chỉ mục bằng chứng)
   └─► RECOVERY_PLAN.md
 

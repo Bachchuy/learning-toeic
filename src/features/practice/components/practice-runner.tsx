@@ -17,6 +17,7 @@ import {
 import { FocusedHeader } from "./focused-header";
 import { AnswerOption, type OptionState } from "./answer-option";
 import { AdaptiveExplanation } from "./adaptive-explanation";
+import { TutorHints, TutorReflection } from "./guided-tutor";
 import { QuestionReportModal } from "./question-report-modal";
 import { VocabSaveModal } from "@/features/vocab/components/vocab-save-modal";
 import { Button } from "@/components/ui/button";
@@ -429,6 +430,8 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
           })}
         </div>
 
+        {(state.status === "answering" || state.status === "error") && <TutorHints key={currentQuestion.id} topicName={currentQuestion.tag_name_vi}/>}
+
         {/* Lỗi mạng (nếu có) */}
         {state.status === "error" && (
           <div
@@ -473,6 +476,8 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
                 });
               }}
             />
+
+            <TutorReflection key={`tutor-${currentQuestion.id}`} topicName={currentQuestion.tag_name_vi} explanation={state.currentResult.explanation}/>
 
             {/* Word Chips gợi ý từ câu hỏi để lưu nhanh (PD-01 & §5.5) */}
             {state.currentResult.explanation.vocab_hints &&

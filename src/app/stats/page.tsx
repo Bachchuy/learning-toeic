@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import {
   getSkillMasteryStatsAction,
   getDailyActivityStatsAction,
-  getUserStreakAction,
+  getUserStreakSummaryAction,
+  getExamAnalyticsAction,
+  getReviewAnalyticsAction,
 } from "@/features/stats/actions";
 import { StatsView } from "@/features/stats/components/stats-view";
 
@@ -13,17 +15,21 @@ export const metadata: Metadata = {
 };
 
 export default async function StatsPage() {
-  const [stats, dailyActivity, streakDays] = await Promise.all([
+  const [stats, dailyActivity, streak, examAnalytics, reviewAnalytics] = await Promise.all([
     getSkillMasteryStatsAction(),
     getDailyActivityStatsAction(),
-    getUserStreakAction(),
+    getUserStreakSummaryAction(),
+    getExamAnalyticsAction(),
+    getReviewAnalyticsAction(),
   ]);
 
   return (
     <StatsView
       stats={stats}
       dailyActivity={dailyActivity}
-      streakDays={streakDays}
+      streak={streak}
+      examAnalytics={examAnalytics}
+      reviewAnalytics={reviewAnalytics}
     />
   );
 }

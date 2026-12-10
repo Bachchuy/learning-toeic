@@ -73,10 +73,14 @@ describe("Milestone A1: Reading Passages Grading & RLS Compliance Audit", () => 
         "src/features/reading/components/part7-view.tsx",
       ]) {
         const uiContent = fs.readFileSync(path.resolve(process.cwd(), relPath), "utf-8");
-        expect(uiContent).toContain("if (!res.success)");
-        expect(uiContent).toContain('role="alert"');
-        expect(uiContent).toContain("submitResult.total > 0 && submitResult.score === submitResult.total");
+        expect(uiContent).toContain("<ReadingWorkspace passage={passage}");
       }
+      const workspace = fs.readFileSync(path.resolve(process.cwd(), "src/features/reading/components/reading-workspace.tsx"), "utf-8");
+      expect(workspace).toMatch(/if\s*\(\s*!response\.success\s*\)\s*\{[^}]*return;/);
+      expect(workspace).toContain('role="alert"');
+      expect(workspace).toContain("setResult(response)");
+      expect(workspace).toContain("result.score}/{result.total");
+      expect(workspace).toContain("locked.current");
     });
   });
 });

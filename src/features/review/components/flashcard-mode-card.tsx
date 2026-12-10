@@ -89,11 +89,16 @@ export function FlashcardModeCard({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLButtonElement ||
+        e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLAnchorElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable)
       ) {
         return;
       }
 
+      if (e.repeat || document.querySelector('[role="dialog"]')) return;
       if (e.code === "Space") {
         e.preventDefault();
         if (!isFlipped) {
@@ -138,7 +143,7 @@ export function FlashcardModeCard({
 
 
   return (
-    <div className="w-full bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col min-h-[330px] sm:min-h-[360px] justify-between p-4 sm:p-6 relative transition-all">
+    <div className="w-full bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col min-h-[360px] sm:min-h-[400px] justify-between p-4 sm:p-6 relative transition-all">
       {/* 1. Header của thẻ: Huy hiệu từ loại bên trái, Lượt ôn bên phải */}
       <div className="flex items-center justify-between w-full">
         <span
@@ -150,7 +155,7 @@ export function FlashcardModeCard({
         >
           {dualDetails.isDual ? "DANH TỪ · ĐỘNG TỪ" : posInfo.shortBadge}
         </span>
-        <span className="text-xs font-medium text-slate-400">
+        <span className="text-xs font-medium text-[#475569]">
           Lượt ôn: {card.reps ?? 0}
         </span>
       </div>
@@ -215,7 +220,7 @@ export function FlashcardModeCard({
               )}
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-400 max-w-sm leading-relaxed">
+            <p className="text-sm text-[#475569] max-w-sm leading-relaxed">
               Nhớ lại nghĩa và cách dùng trước khi lật thẻ.
             </p>
 
@@ -226,7 +231,7 @@ export function FlashcardModeCard({
                   <button
                     type="button"
                     onClick={() => setShowHint(true)}
-                    className="inline-flex items-center gap-1.5 text-xs text-blue-600 hover:text-blue-800 font-medium cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1.5 text-sm text-[#2563EB] underline underline-offset-2 font-medium cursor-pointer"
                   >
                     <HelpCircle className="w-3.5 h-3.5" />
                     <span>Xem gợi ý câu ví dụ</span>
@@ -425,7 +430,7 @@ export function FlashcardModeCard({
           </button>
         ) : (
           <div className="space-y-2">
-            <div className="text-[11px] font-mono text-center text-slate-400">
+            <div className="text-xs text-center text-[#475569]">
               Đánh giá mức độ nhớ của bạn (Phím 1 - 4):
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -441,7 +446,7 @@ export function FlashcardModeCard({
                     type="button"
                     disabled={isPending}
                     onClick={() => onRateCard(p.rating)}
-                    className="group flex flex-col items-center justify-center min-h-[60px] p-2.5 rounded-xl bg-white border border-slate-200/80 hover:border-slate-300 hover:bg-slate-50/80 transition-all shadow-2xs cursor-pointer active:scale-[0.98] disabled:opacity-50"
+                    className="group flex flex-col items-center justify-center min-h-[60px] p-2.5 rounded-lg bg-white border border-[#8190A6] hover:border-slate-300 hover:bg-slate-50/80 transition-all shadow-2xs cursor-pointer active:scale-[0.98] disabled:opacity-50"
                   >
                     <div className="flex items-center gap-1.5">
                       <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 text-slate-500 rounded">
@@ -452,7 +457,7 @@ export function FlashcardModeCard({
                         {p.ratingLabel}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-slate-400 mt-1">
+                    <div className="text-xs font-mono text-[#475569] mt-1">
                       {p.intervalText}
                     </div>
                   </button>

@@ -22,7 +22,8 @@ export function Card({
 
   return (
     <div
-      className={`${variantClasses} ${className}`}
+      data-card-variant={variant}
+      className={`learning-card ${variantClasses} ${className}`}
       {...props}
     >
       {children}

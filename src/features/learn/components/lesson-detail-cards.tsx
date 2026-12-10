@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { GrammarFormula } from "./grammar-formula";
 import type {
   DetailedTopicSection,
   GrammarLesson,
@@ -64,7 +65,7 @@ export function DetailedSectionCard({
 
             {r.formula && (
               <div className="p-3 rounded-lg bg-[#F1F5F9] border-l-4 border-l-[#2563EB] font-mono text-[13px] font-bold text-[#0F172A] break-words">
-                {r.formula}
+                <GrammarFormula formula={r.formula}/>
               </div>
             )}
 
@@ -289,7 +290,7 @@ export function PracticeBridgeSection({
   return (
     <section
       aria-labelledby="practice-cta-heading"
-      className="p-5 sm:p-7 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-center space-y-4"
+      className="studio-feature p-5 sm:p-7 rounded-2xl border border-[#E0E4EF] text-center space-y-4"
     >
       <div className="max-w-md mx-auto space-y-1.5">
         {solvedCount > 0 && (
@@ -301,17 +302,17 @@ export function PracticeBridgeSection({
           id="practice-cta-heading"
           className="text-[18px] sm:text-[21px] font-bold text-[#0F172A]"
         >
-          Đã hoàn thành lý thuyết chủ điểm này?
+          Vận dụng vào phiên luyện Part 5
         </h2>
         <p className="text-[13px] sm:text-[14px] text-[#475569] leading-relaxed">
           Chuyển sang làm phiên luyện Part 5 chính thức về &ldquo;
-          {lesson.titleVi}&rdquo; để ghi nhận điểm thành thạo vào lộ trình.
+          {lesson.titleVi}&rdquo; để bổ sung dữ liệu đánh giá độ vững. Bài tự luyện ở trên chỉ lưu trên thiết bị.
         </p>
       </div>
 
       <div className="pt-1 space-y-3">
         <Link
-          href={`/practice/new?topic=${lesson.tagCode}`}
+          href={`/practice/new?topic=${lesson.tagCode}&count=5`}
           className="inline-flex items-center justify-center gap-2 px-7 h-12 rounded-lg text-[15px] font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 w-full sm:w-auto"
         >
           <span>Luyện tập ngay 5 câu về chủ điểm này</span>
@@ -378,7 +379,7 @@ export function TenseCard({
             (+) Khẳng định
           </span>
           <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            {tense.formula.affirmative}
+            <GrammarFormula formula={tense.formula.affirmative}/>
           </span>
         </div>
         <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
@@ -386,7 +387,7 @@ export function TenseCard({
             (-) Phủ định
           </span>
           <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            {tense.formula.negative}
+            <GrammarFormula formula={tense.formula.negative}/>
           </span>
         </div>
         <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
@@ -394,7 +395,7 @@ export function TenseCard({
             (?) Nghi vấn
           </span>
           <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            {tense.formula.question}
+            <GrammarFormula formula={tense.formula.question}/>
           </span>
         </div>
       </div>

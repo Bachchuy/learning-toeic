@@ -7,7 +7,7 @@ import { buttonVariants } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Chính sách bảo mật",
   description:
-    "Chính sách bảo vệ dữ liệu học tập, kiểm soát truy cập Row Level Security (RLS), quyền xuất JSON và xóa tài khoản vĩnh viễn trên Tôi Yêu Em Íc.",
+    "Chính sách bảo vệ dữ liệu học tập, kiểm soát truy cập Row Level Security (RLS), xuất bản sao dữ liệu JSON có giới hạn và yêu cầu xóa tài khoản trên Tôi Yêu Em Íc.",
 };
 
 export default function PrivacyPage() {
@@ -42,7 +42,7 @@ export default function PrivacyPage() {
               Chính sách bảo mật — Tôi Yêu Em Íc
             </h1>
             <p className="text-xs font-mono text-[#475569]">
-              Cập nhật lần cuối: 19/11/2026
+              Cập nhật nội dung kỹ thuật: 11/12/2026
             </p>
           </header>
 
@@ -75,9 +75,9 @@ export default function PrivacyPage() {
               Mọi bảng dữ liệu người dùng trên PostgreSQL đều bật Row Level
               Security (RLS) bảo đảm mỗi tài khoản chỉ đọc và thao tác được dữ
               liệu thuộc <code className="font-mono text-xs bg-[#F1F5F9] px-1.5 py-0.5 rounded">auth.uid()</code>{" "}
-              của chính mình. Phiên đăng nhập được quản lý qua cookie HTTP-only
-              của Supabase SSR, và đáp án bài thi luôn được chấm hoàn toàn phía
-              máy chủ.
+              theo chính sách phân quyền. Phiên đăng nhập sử dụng cookie của
+              Supabase SSR. Các bài luyện và bài thi chính thức được chấm phía
+              máy chủ; bài mẫu tự luyện có thể chấm ngay trên thiết bị.
             </p>
           </section>
 
@@ -87,13 +87,24 @@ export default function PrivacyPage() {
             </h2>
             <p className="text-[#475569]">
               Trong trang{" "}
-              <Link href="/profile" className="text-[#2563EB] hover:underline">
+              <Link href="/profile" className="text-[#2563EB] underline underline-offset-2">
                 Hồ sơ (/profile)
               </Link>
-              , bạn luôn có thể tải về toàn bộ dữ liệu học tập dưới dạng tệp
-              JSON chuẩn hoặc yêu cầu xóa tài khoản vĩnh viễn (xóa sạch hồ sơ,
-              từ vựng, lịch sử làm bài và tài khoản xác thực ngay lập tức).
+              , bạn có thể tải bản sao JSON gồm hồ sơ, sổ từ, lịch ôn FSRS,
+              phiên luyện, lượt trả lời, kết quả thi, góp ý, báo lỗi và danh mục
+              sự kiện cá nhân. Giới hạn 100.000 bản ghi và 20 MiB; nếu vượt giới hạn
+              hoặc không đọc đủ dữ liệu, hệ thống báo lỗi thay vì trả bản xuất
+              thiếu. Bản xuất không gồm token, kho đáp án, metadata chưa được
+              thẩm định, dữ liệu chỉ có trên thiết bị hoặc bản sao lưu. Bạn cũng
+              có thể yêu cầu xóa tài khoản và dữ liệu liên kết đang hoạt động;
+              chính sách lưu giữ bản sao lưu và nhà cung cấp vẫn cần xác định.
             </p>
+          </section>
+
+          <section className="space-y-2 text-sm leading-relaxed text-[#475569]">
+            <h2 className="text-base font-bold text-[#0F172A]">4. Dịch vụ bên ngoài và xử lý tại thiết bị</h2>
+            <p>Đăng nhập và lưu dữ liệu dùng Supabase. Khi tra từ hoặc yêu cầu phát âm qua dịch vụ từ xa, từ/cụm từ hoặc văn bản cần đọc có thể được gửi tới dịch vụ từ điển và tổng hợp giọng nói. Tính năng nhận dạng giọng nói của trình duyệt có thể sử dụng dịch vụ của nhà cung cấp trình duyệt; không nên đọc thông tin riêng tư vào tính năng này.</p>
+            <p>Listening Studio dùng giọng tiếng Anh cục bộ nếu có, không gửi bài chép chính tả lên máy chủ. Nội dung tự giải thích trong gia sư theo quy tắc chỉ tồn tại trong phiên giao diện. Tùy chọn học và tiến độ tự luyện có thể lưu trong cookie hoặc bộ nhớ trình duyệt.</p>
           </section>
 
           <footer className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">

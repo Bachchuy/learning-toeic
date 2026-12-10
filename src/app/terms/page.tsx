@@ -42,7 +42,7 @@ export default function TermsPage() {
               Điều khoản sử dụng — Tôi Yêu Em Íc
             </h1>
             <p className="text-xs font-mono text-[#475569]">
-              Cập nhật lần cuối: 19/11/2026
+              Cập nhật nội dung kỹ thuật: 11/12/2026
             </p>
           </header>
 
@@ -53,9 +53,10 @@ export default function TermsPage() {
             <p className="text-[#475569]">
               <strong className="text-[#0F172A]">Tôi Yêu Em Íc</strong> là nền
               tảng tự học và luyện thi TOEIC thích ứng cá nhân hóa (ngữ pháp
-              Part 5, đọc hiểu Part 6/7, thi thử Reading 100 câu và ghi nhớ từ
-              vựng ngắt quãng FSRS). Toàn bộ nội dung và bài tập được thiết kế cho
-              mục đích học tập cá nhân, phi thương mại hóa đề thi thật.
+              Part 5, đọc hiểu Part 6/7, thi thử Reading/Listening và ghi nhớ từ
+              vựng ngắt quãng FSRS). Listening Studio và gia sư theo quy tắc là
+              tính năng thử nghiệm. Nội dung cần được xác minh quyền sử dụng
+              trước khi phân phối; mục đích học tập không thay thế giấy phép.
             </p>
           </section>
 
@@ -67,7 +68,7 @@ export default function TermsPage() {
               TOEIC® là nhãn hiệu đã đăng ký của Educational Testing Service
               (ETS). <strong className="text-[#0F172A]">Tôi Yêu Em Íc</strong> là
               nền tảng luyện thi độc lập, không liên kết, tài trợ hoặc đại diện
-              chính thức cho ETS. Thang điểm Reading 5–495 trên phòng thi thử chỉ
+              chính thức cho ETS. Thang điểm mỗi kỹ năng Reading/Listening 5–495 trên phòng thi thử chỉ
               mang tính <strong className="text-[#0F172A]">ước lượng tham chiếu</strong>{" "}
               để theo dõi tiến bộ học tập, không phải bảng điểm chứng chỉ chính
               thức.
@@ -85,10 +86,9 @@ export default function TermsPage() {
                 án hoặc gây quá tải API hệ thống.
               </li>
               <li>
-                Bạn giữ toàn quyền sở hữu dữ liệu học tập cá nhân: có thể xuất
-                toàn bộ sang định dạng JSON hoặc xóa vĩnh viễn tài khoản bất kỳ
-                lúc nào trong trang{" "}
-                <Link href="/profile" className="text-[#2563EB] hover:underline">
+                Bạn có thể xuất bản sao JSON có giới hạn và yêu cầu xóa tài
+                khoản trong trang{" "}
+                <Link href="/profile" className="text-[#2563EB] underline underline-offset-2">
                   Hồ sơ (/profile)
                 </Link>
                 .

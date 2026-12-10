@@ -16,6 +16,12 @@ const mockGetReviewTopicsAction = vi.fn();
 const mockSubmitCardRatingAction = vi.fn();
 const mockGetNotebooksAction = vi.fn();
 
+// Existing navigation cases model a learner who has opted in to IT vocabulary.
+// Real E2E covers the default-off cookie and the toggle.
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => ({ value: "true" }) }),
+}));
+
 vi.mock("@/shared/auth", () => ({
   requireUser: (opts: unknown) => mockRequireUser(opts),
 }));
@@ -385,9 +391,9 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
     try {
       const { page } = session;
       await page
-        .getByText("Bạn đã hoàn thành toàn bộ thẻ đến hạn hôm nay")
+        .getByText("Không có thẻ đến hạn lúc này")
         .waitFor({ state: "visible" });
-      await page.getByText("THẺ 0 / 0").waitFor({ state: "visible" });
+      await page.getByText("Lượt 0/0").waitFor({ state: "visible" });
 
       await page.locator("header").getByRole("button", { name: /Tùy chỉnh/ }).click();
       const modal = page.locator("div.fixed");
@@ -399,7 +405,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
 
       await modal.getByRole("button", { name: /Bắt đầu ôn tập/ }).click();
 
-      await page.getByText("THẺ 1 / 2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/2").waitFor({ state: "visible" });
       await page.getByText("Nghĩa revenue").waitFor({ state: "visible" });
       expect(session.getCurrentUrl()).toBe("/review?limit=15&studyAll=true");
       expect(new URL(page.url()).search).toBe("?limit=15&studyAll=true");
@@ -412,7 +418,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
     try {
       const { page } = directSession;
       await page.getByRole("button", { name: /Ôn lại trước hạn/ }).click();
-      await page.getByText("THẺ 1 / 2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/2").waitFor({ state: "visible" });
       await page.getByText("Nghĩa revenue").waitFor({ state: "visible" });
       expect(directSession.getCurrentUrl()).toBe("/review?limit=15&studyAll=true");
     } finally {
@@ -456,8 +462,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
 
       // Rate card 1 -> advances to card 2, then trigger rating error on card 2
       await session.rateCardViaDom("contract", 3);
-      await page.getByText("THẺ 2 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 1/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 2/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 1/2").waitFor({ state: "visible" });
 
       mockSubmitCardRatingAction.mockResolvedValueOnce({
         success: false,
@@ -476,8 +482,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       await modal.getByRole("button", { name: /Bắt đầu ôn tập/ }).click();
 
       await page.getByText("Nghĩa warranty").waitFor({ state: "visible" });
-      await page.getByText("THẺ 1 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 0/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 0/2").waitFor({ state: "visible" });
       expect(await page.getByText("Lỗi tạm thời khi chấm thẻ").count()).toBe(0);
       expect(session.getCurrentUrl()).toBe(
         "/review?notebookId=nb-1&topic=Contracts&limit=25&studyAll=true"
@@ -504,8 +510,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       await modal.getByRole("button", { name: /Bắt đầu ôn tập/ }).click();
 
       await page.getByText("Nghĩa warranty").waitFor({ state: "visible" });
-      await page.getByText("THẺ 1 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 0/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 0/2").waitFor({ state: "visible" });
       expect(await page.getByText("Hoàn thành phiên ôn tập!").count()).toBe(0);
     } finally {
       await completeSession.close();
@@ -529,7 +535,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       });
       await page.getByText("Nghĩa alpha").waitFor({ state: "visible" });
       await inPlaceSession.rateCardViaDom("alpha", 3);
-      await page.getByText("THẺ 2 / 2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 2/2").waitFor({ state: "visible" });
 
       mockSubmitCardRatingAction.mockResolvedValueOnce({
         success: false,
@@ -554,8 +560,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       });
 
       await page.getByText("Nghĩa gamma").waitFor({ state: "visible" });
-      await page.getByText("THẺ 1 / 1").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 0/1").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/1").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 0/1").waitFor({ state: "visible" });
       expect(await page.getByText("Lỗi đánh giá cũ").count()).toBe(0);
     } finally {
       await inPlaceSession.close();
@@ -587,8 +593,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
 
       await page.getByText("Nghĩa agenda").waitFor({ state: "visible" });
       await session.rateCardViaDom("agenda", 3);
-      await page.getByText("THẺ 2 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 1/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 2/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 1/2").waitFor({ state: "visible" });
       await page.getByText("Nghĩa budget").waitFor({ state: "visible" });
 
       // Re-render real React 19 root with same reactKey & filterKey and fresh card array reference
@@ -602,8 +608,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
         },
       });
 
-      await page.getByText("THẺ 2 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 1/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 2/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 1/2").waitFor({ state: "visible" });
       await page.getByText("Nghĩa budget").waitFor({ state: "visible" });
     } finally {
       await session.close();
@@ -642,7 +648,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
 
       // Advance 1 card in Marketing and trigger an error to verify full reset on return
       await session.rateCardViaDom("campaign", 3);
-      await page.getByText("THẺ 2 / 2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 2/2").waitFor({ state: "visible" });
       mockSubmitCardRatingAction.mockResolvedValueOnce({
         success: false,
         error: "Lỗi trong phiên Marketing",
@@ -661,8 +667,8 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
 
       // Target URL differs from /review?topic=Marketing&limit=15, so ReviewPage reloads /review?limit=15
       await page.getByText("Nghĩa dispatch").waitFor({ state: "visible" });
-      await page.getByText("THẺ 1 / 2").waitFor({ state: "visible" });
-      await page.getByText("Đã thuộc: 0/2").waitFor({ state: "visible" });
+      await page.getByText("Lượt 1/2").waitFor({ state: "visible" });
+      await page.getByText("Hoàn tất phiên 0/2").waitFor({ state: "visible" });
       expect(await page.getByText("Nghĩa campaign").count()).toBe(0);
       expect(await page.getByText("Lỗi trong phiên Marketing").count()).toBe(0);
       expect(session.getCurrentUrl()).toBe("/review?limit=15");

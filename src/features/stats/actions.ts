@@ -1,13 +1,17 @@
 "use server";
 
 import { getOptionalUser } from "@/shared/auth";
+import { cookies } from "next/headers";
+import { IT_REVIEW_COOKIE, IT_NOTEBOOK_NAME, includesItVocab, excludeNotebookFilter, reviewScopeSuffix } from "@/core/review-scope";
 import { formatGrammarTagName } from "@/core/grammarTags";
+import { calculateLearningStreak, type LearningStreak } from "@/core/streak";
+import { buildDailyLearningPlan, type DailyLearningPlan } from "@/core/daily-learning";
+import { getPracticeTopicsAction } from "@/features/practice/actions";
+import { buildActivityDays, calendarWindow, classifyExamScores, parseExamParts, type ActivityDay, type ActivityAttempt, type ActivityReview, type ExamAnalyticsItem } from "@/core/learning-analytics";
 import {
-  getMasteryBadgeInfo,
   calculateAdaptiveMastery,
   type MasteryLabel,
   type MasteryBadgeInfo,
-  type AttemptRecord,
 } from "@/core/wilson";
 import {
   buildLearningRoadmap,
@@ -20,6 +24,8 @@ export interface TopicMasteryItem {
   nameVi: string;
   totalAttempts: number;
   correctAttempts: number;
+  windowTotal: number;
+  windowCorrect: number;
   masteryPercentage: number;
   masteryLabel: MasteryLabel;
   badgeInfo: MasteryBadgeInfo;
@@ -35,16 +41,34 @@ export interface SkillMasteryStatsResult {
   error?: string;
 }
 
-export interface DailyActivityItem {
-  date: string; // YYYY-MM-DD
-  dayLabel: string; // "T2", "T3", ..., hoặc "Hôm nay"
-  fullDateFormatted: string; // "26/10"
-  count: number;
-  isToday: boolean;
+export type DailyActivityItem = ActivityDay;
+export interface DailyActivityResult {
+  days: ActivityDay[];
+  error?: string;
+}
+export interface StreakSummaryResult extends LearningStreak {
+  error?: string;
+}
+export interface ReviewAnalyticsResult {
+  total: number | null;
+  dueNow: number | null;
+  nextSevenDays: number | null;
+  error?: string;
+}
+export interface ExamAnalyticsResult {
+  exams: ExamAnalyticsItem[];
+  error?: string;
 }
 
 export interface DashboardSummaryResult {
   streakDays: number;
+  hasStudiedToday: boolean;
+  dailyPlan: DailyLearningPlan;
+  includeItVocab: boolean;
+  reviewedToday: number | null;
+  reviewQueueAvailable: boolean;
+  masteryAvailable: boolean;
+  practiceAvailability: Record<string, number> | null;
   dueCardsCount: number;
   totalReviewCardsCount?: number;
   recommendedTopic: TopicMasteryItem | null;
@@ -52,6 +76,8 @@ export interface DashboardSummaryResult {
   totalQuestionsAnswered: number;
   averageMasteryScore: number;
   recentActivity: DailyActivityItem[];
+  activityAvailable: boolean;
+  streakAvailable: boolean;
   roadmap: LearningRoadmapState;
 }
 
@@ -62,105 +88,51 @@ export interface DashboardSummaryResult {
 export async function getSkillMasteryStatsAction(): Promise<SkillMasteryStatsResult> {
   const { user, supabase } = await getOptionalUser();
 
-  // 1 & 2. Tối ưu: Lấy song song 16 chủ điểm ngữ pháp và attempts của user (tiết kiệm 1 round-trip mạng)
-  const [tagsRes, attemptsRes] = await Promise.all([
-    supabase
-      .from("grammar_tags")
-      .select("id, tag_code, name_vi")
-      .order("id"),
-    user
-      ? supabase
-          .from("attempts")
-          .select("tag_id, is_correct, answered_at")
-          .eq("user_id", user.id)
-          .not("tag_id", "is", null)
-          .order("answered_at", { ascending: false })
-          .limit(2000)
-      : Promise.resolve({ data: null, error: null }),
-  ]);
+  const { data: allTags, error: tagsError } = await supabase
+    .from("grammar_tags").select("id, tag_code, name_vi").order("id");
+  const unavailable = (error: string): SkillMasteryStatsResult => ({
+    group1Sufficient: [], group2Insufficient: [], weakestTopic: null,
+    totalAttempts: 0, totalCorrect: 0, overallAccuracy: 0, error,
+  });
+  if (tagsError || !allTags?.length) return unavailable("Không thể tải danh sách chủ điểm ngữ pháp.");
 
-  const allTags = tagsRes.data;
-  const tagsError = tagsRes.error;
-
-  if (tagsError || !allTags) {
-    return {
-      group1Sufficient: [],
-      group2Insufficient: [],
-      weakestTopic: null,
-      totalAttempts: 0,
-      totalCorrect: 0,
-      overallAccuracy: 0,
-      error: tagsError?.message || "Không thể tải danh sách chủ điểm ngữ pháp.",
-    };
-  }
-
-  if (!user) {
-    // Khách chưa đăng nhập: Trả về trạng thái trắng với 16 chủ điểm chưa đủ dữ liệu
-    const group2 = allTags.map((t) => ({
-      tagId: t.id,
-      tagCode: t.tag_code,
-      nameVi: formatGrammarTagName(t.tag_code, t.name_vi),
-      totalAttempts: 0,
-      correctAttempts: 0,
-      masteryPercentage: 0,
-      masteryLabel: "insufficient" as MasteryLabel,
-      badgeInfo: getMasteryBadgeInfo(0, 0),
-    }));
-
-    return {
-      group1Sufficient: [],
-      group2Insufficient: group2,
-      weakestTopic: group2[0] || null,
-      totalAttempts: 0,
-      totalCorrect: 0,
-      overallAccuracy: 0,
-    };
-  }
-
-  // Đảo ngược về thứ tự thời gian tăng dần (cũ -> mới) để calculateAdaptiveMastery(.slice(-20)) lấy đúng 20 lượt gần nhất (MD-03)
-  const attempts = attemptsRes.data ? [...attemptsRes.data].reverse() : null;
-
-  // Nhóm attempts theo từng tag_id để áp dụng chuẩn cửa sổ trượt (D-25)
-  const attemptsByTag: Record<number, AttemptRecord[]> = {};
-  let totalAttempts = 0;
-  let totalCorrect = 0;
-
-  for (const a of attempts || []) {
-    if (a.tag_id) {
-      totalAttempts++;
-      if (a.is_correct) totalCorrect++;
-
-      if (!attemptsByTag[a.tag_id]) {
-        attemptsByTag[a.tag_id] = [];
-      }
-      attemptsByTag[a.tag_id].push({ is_correct: a.is_correct });
-    }
-  }
-
-  // 3. Phân bổ vào 16 chủ điểm với thuật toán Adaptive Rolling Mastery
+  // D-25 uses a separate recent window for each tag, never a globally capped sample.
+  // Exact counts preserve lifetime statistics; at most 20 attempt rows per tag are transferred.
   const group1: TopicMasteryItem[] = [];
   const group2: TopicMasteryItem[] = [];
-
-  for (const tag of allTags) {
-    const tagAttempts = attemptsByTag[tag.id] || [];
-    const adaptive = calculateAdaptiveMastery(tagAttempts, 20);
-    const correctCount = tagAttempts.filter((a) => a.is_correct).length;
-
-    const item: TopicMasteryItem = {
-      tagId: tag.id,
-      tagCode: tag.tag_code,
-      nameVi: formatGrammarTagName(tag.tag_code, tag.name_vi),
-      totalAttempts: tagAttempts.length,
-      correctAttempts: correctCount,
-      masteryPercentage: adaptive.score,
-      masteryLabel: adaptive.label,
-      badgeInfo: adaptive.badgeInfo,
-    };
-
-    if (tagAttempts.length >= 5) {
-      group1.push(item);
-    } else {
-      group2.push(item);
+  let totalAttempts = 0;
+  let totalCorrect = 0;
+  const concurrency = 4;
+  for (let offset = 0; offset < allTags.length; offset += concurrency) {
+    const batch = await Promise.all(allTags.slice(offset, offset + concurrency).map(async tag => {
+      const [recent, correct] = user ? await Promise.all([
+        supabase.from("attempts").select("is_correct", { count: "exact" })
+          .eq("user_id", user.id).eq("tag_id", tag.id)
+          .order("answered_at", { ascending: false }).order("id", { ascending: false }).limit(20),
+        supabase.from("attempts").select("id", { count: "exact", head: true })
+          .eq("user_id", user.id).eq("tag_id", tag.id).eq("is_correct", true),
+      ]) : [{ data: [], count: 0, error: null }, { count: 0, error: null }];
+      if (recent.error || correct.error || !recent.data || recent.count === null || correct.count === null || correct.count > recent.count) return null;
+      const adaptive = calculateAdaptiveMastery([...recent.data].reverse(), 20);
+      return {
+        tagId: tag.id,
+        tagCode: tag.tag_code,
+        nameVi: formatGrammarTagName(tag.tag_code, tag.name_vi),
+        totalAttempts: recent.count,
+        correctAttempts: correct.count,
+        windowTotal: adaptive.windowTotal,
+        windowCorrect: adaptive.windowCorrect,
+        masteryPercentage: adaptive.score,
+        masteryLabel: adaptive.label,
+        badgeInfo: adaptive.badgeInfo,
+      } satisfies TopicMasteryItem;
+    }));
+    if (batch.some(item => item === null)) return unavailable("Không thể tải đầy đủ lịch sử luyện tập.");
+    for (const item of batch) {
+      if (!item) continue;
+      totalAttempts += item.totalAttempts;
+      totalCorrect += item.correctAttempts;
+      (item.windowTotal >= 5 ? group1 : group2).push(item);
     }
   }
 
@@ -172,8 +144,8 @@ export async function getSkillMasteryStatsAction(): Promise<SkillMasteryStatsRes
 
   // Xác định chủ điểm yếu nhất cần ưu tiên luyện tập
   let weakestTopic: TopicMasteryItem | null = null;
-  if (group1.length > 0) {
-    weakestTopic = group1[0];
+  if (group1.some(t => t.masteryLabel !== "mastered")) {
+    weakestTopic = group1.find(t => t.masteryLabel !== "mastered") ?? null;
   } else if (group2.length > 0) {
     // Nếu chưa có chủ điểm nào đủ 5 câu, chọn chủ điểm nền tảng ("Từ loại")
     weakestTopic = group2.find((t) => t.tagCode === "word_form") || group2[0];
@@ -196,149 +168,86 @@ export async function getSkillMasteryStatsAction(): Promise<SkillMasteryStatsRes
  * Server Action: Lấy dữ liệu hoạt động làm bài trong 14 ngày gần nhất
  * Dành cho biểu đồ SVG thuần túy theo tiêu chuẩn docs/05-design/screens.md §5.6 M8
  */
-export async function getDailyActivityStatsAction(): Promise<DailyActivityItem[]> {
-  const { user, supabase } = await getOptionalUser();
-
-  const days: DailyActivityItem[] = [];
-  const now = new Date();
-
-  // Tạo mốc 14 ngày liên tục từ quá khứ đến hôm nay theo múi giờ Asia/Ho_Chi_Minh (Bất biến D-16)
-  const dateCounts: Record<string, number> = {};
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
-    const dateStr = d.toLocaleDateString("en-CA", {
-      timeZone: "Asia/Ho_Chi_Minh",
-    });
-    dateCounts[dateStr] = 0;
+async function readPages<T>(fetchPage:(from:number,to:number)=>PromiseLike<{data:T[]|null;error:unknown}>):Promise<T[]|null> {
+  const rows:T[]=[];
+  const size=1000;
+  for(let from=0;;from+=size){
+    const page=await fetchPage(from,from+size-1);
+    if(page.error||!page.data)return null;
+    rows.push(...page.data);
+    if(page.data.length<size)return rows;
   }
-
-  if (user) {
-    // Lấy dư 15 ngày theo UTC để bao trọn 14 ngày lịch Việt Nam
-    const fifteenDaysAgo = new Date(now.getTime() - 15 * 24 * 60 * 60 * 1000).toISOString();
-
-    const { data: attempts } = await supabase
-      .from("attempts")
-      .select("answered_at")
-      .eq("user_id", user.id)
-      .gte("answered_at", fifteenDaysAgo);
-
-    for (const a of attempts || []) {
-      // Chuyển sang múi giờ Asia/Ho_Chi_Minh
-      const attemptDate = new Date(a.answered_at);
-      const localDateStr = attemptDate.toLocaleDateString("en-CA", {
-        timeZone: "Asia/Ho_Chi_Minh",
-      });
-      if (dateCounts[localDateStr] !== undefined) {
-        dateCounts[localDateStr]++;
-      }
-    }
-  }
-
-  const dayNames = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
-  const todayStr = now.toLocaleDateString("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh",
-  });
-
-  for (let i = 13; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
-    const dateStr = d.toLocaleDateString("en-CA", {
-      timeZone: "Asia/Ho_Chi_Minh",
-    });
-    const isToday = dateStr === todayStr;
-    const dayIndex = new Date(dateStr + "T12:00:00+07:00").getDay();
-    const dayLabel = isToday ? "Hôm nay" : dayNames[dayIndex];
-    const parts = dateStr.split("-");
-    const fullDateFormatted = `${parseInt(parts[2], 10)}/${parseInt(parts[1], 10)}`;
-
-    days.push({
-      date: dateStr,
-      dayLabel,
-      fullDateFormatted,
-      count: dateCounts[dateStr] || 0,
-      isToday,
-    });
-  }
-
-  return days;
 }
 
-/**
- * Server Action: Lấy số ngày học liên tục (Streak) của người dùng hiện tại
- * BẤT BIẾN OQ-6: Tính theo Asia/Ho_Chi_Minh, hợp nhất cả câu luyện và thẻ ôn
- */
-export async function getUserStreakAction(): Promise<number> {
-  const { user, supabase } = await getOptionalUser();
-  if (!user) return 0;
-
-  const oneYearAgoIso = new Date(
-    Date.now() - 365 * 24 * 60 * 60 * 1000
-  ).toISOString();
-
-  const [attemptsRes, reviewsRes] = await Promise.all([
-    supabase
-      .from("attempts")
-      .select("answered_at")
-      .eq("user_id", user.id)
-      .gte("answered_at", oneYearAgoIso)
-      .order("answered_at", { ascending: false })
-      .limit(5000),
-    supabase
-      .from("card_reviews")
-      .select("reviewed_at")
-      .eq("user_id", user.id)
-      .gte("reviewed_at", oneYearAgoIso)
-      .order("reviewed_at", { ascending: false })
-      .limit(5000),
+export async function getDailyActivityStatsAction(): Promise<DailyActivityResult> {
+  const {user,supabase}=await getOptionalUser();
+  const now=new Date();
+  const {start,end}=calendarWindow(now,14);
+  if(!user)return {days:buildActivityDays([],[],now)};
+  const [attempts,reviews]=await Promise.all([
+    readPages<ActivityAttempt>((from,to)=>supabase.from("attempts")
+      .select("answered_at,is_correct").eq("user_id",user.id).gte("answered_at",start).lte("answered_at",end)
+      .order("answered_at").order("id").range(from,to)),
+    readPages<ActivityReview>((from,to)=>supabase.from("card_reviews")
+      .select("reviewed_at").eq("user_id",user.id).gte("reviewed_at",start).lte("reviewed_at",end)
+      .order("reviewed_at").order("id").range(from,to)),
   ]);
+  if(!attempts||!reviews)return {days:[],error:"Không thể tải đầy đủ hoạt động 14 ngày."};
+  return {days:buildActivityDays(attempts,reviews,now)};
+}
 
-  const activeDates = new Set<string>();
-  for (const a of attemptsRes.data || []) {
-    const d = new Date(a.answered_at).toLocaleDateString("en-CA", {
-      timeZone: "Asia/Ho_Chi_Minh",
-    });
-    activeDates.add(d);
-  }
-  for (const r of reviewsRes.data || []) {
-    const d = new Date(r.reviewed_at).toLocaleDateString("en-CA", {
-      timeZone: "Asia/Ho_Chi_Minh",
-    });
-    activeDates.add(d);
-  }
+/** Complete rows within the existing one-year observation window, not a global row cap. */
+export async function getUserStreakSummaryAction():Promise<StreakSummaryResult>{
+  const {user,supabase}=await getOptionalUser();
+  if(!user)return {streakDays:0,hasStudiedToday:false};
+  const now=new Date();
+  const {start,end}=calendarWindow(now,366);
+  const [attempts,reviews]=await Promise.all([
+    readPages<{answered_at:string}>((from,to)=>supabase.from("attempts")
+      .select("answered_at").eq("user_id",user.id).gte("answered_at",start).lte("answered_at",end)
+      .order("answered_at").order("id").range(from,to)),
+    readPages<ActivityReview>((from,to)=>supabase.from("card_reviews")
+      .select("reviewed_at").eq("user_id",user.id).gte("reviewed_at",start).lte("reviewed_at",end)
+      .order("reviewed_at").order("id").range(from,to)),
+  ]);
+  if(!attempts||!reviews)return {streakDays:0,hasStudiedToday:false,error:"Không thể xác định chuỗi ngày học."};
+  const streak=calculateLearningStreak(attempts.map(a=>a.answered_at),reviews.map(r=>r.reviewed_at),now);
+  return {...streak,streakDays:Math.min(365,streak.streakDays)};
+}
 
-  if (activeDates.size === 0) return 0;
+/** Current queue snapshot across all notebooks; does not predict rescheduling after review. */
+export async function getReviewAnalyticsAction():Promise<ReviewAnalyticsResult>{
+  const {user,supabase}=await getOptionalUser();
+  if(!user)return {total:0,dueNow:0,nextSevenDays:0};
+  const now=new Date();
+  const cutoff=new Date(now.getTime()+7*86400000).toISOString();
+  const base=()=>supabase.from("review_cards").select("id",{count:"exact",head:true}).eq("user_id",user.id);
+  const [total,due,upcoming]=await Promise.all([
+    base(),base().lte("due",now.toISOString()),base().gt("due",now.toISOString()).lte("due",cutoff),
+  ]);
+  if(total.error||due.error||upcoming.error||total.count===null||due.count===null||upcoming.count===null)
+    return {total:null,dueNow:null,nextSevenDays:null,error:"Không thể tải đầy đủ lịch ôn."};
+  return {total:total.count,dueNow:due.count,nextSevenDays:upcoming.count};
+}
 
-  const today = new Date().toLocaleDateString("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh",
-  });
-  const yesterdayDate = new Date(Date.now() - 24 * 60 * 60 * 1000);
-  const yesterday = yesterdayDate.toLocaleDateString("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh",
-  });
+/** Only completed, owned exam summaries. No answer keys or per-question content. */
+export async function getExamAnalyticsAction():Promise<ExamAnalyticsResult>{
+  const {user,supabase}=await getOptionalUser();
+  if(!user)return {exams:[]};
+  const {data,error}=await supabase.from("exam_attempts")
+    .select("id,submitted_at,created_at,score_reading,score_listening,mode:detailed_results->>mode,parts:detailed_results->parts,exam_sets(title)")
+    .eq("user_id",user.id).eq("status","completed")
+    .order("submitted_at",{ascending:false,nullsFirst:false}).order("id",{ascending:false}).limit(20);
+  if(error||!data)return {exams:[],error:"Không thể tải lịch sử thi thử."};
+  return {exams:data.map(row=>{
+    const linked=Array.isArray(row.exam_sets)?row.exam_sets[0]:row.exam_sets;
+    const scores=classifyExamScores(row.score_reading,row.score_listening,row.mode);
+    return {id:row.id,date:row.submitted_at||row.created_at,title:linked?.title||"Đề thi thử TOEIC",...scores,parts:parseExamParts(row.parts)};
+  })};
+}
 
-  const hasActivityToday = activeDates.has(today);
-  const hasActivityYesterday = activeDates.has(yesterday);
-
-  let streakDays = 0;
-  if (hasActivityToday || hasActivityYesterday) {
-    let checkDate = new Date();
-    if (!hasActivityToday) {
-      checkDate = yesterdayDate;
-    }
-
-    while (true) {
-      const dateStr = checkDate.toLocaleDateString("en-CA", {
-        timeZone: "Asia/Ho_Chi_Minh",
-      });
-      if (activeDates.has(dateStr)) {
-        streakDays++;
-        checkDate = new Date(checkDate.getTime() - 24 * 60 * 60 * 1000);
-      } else {
-        break;
-      }
-    }
-  }
-
-  return streakDays;
+export async function getUserStreakAction(): Promise<number> {
+  return (await getUserStreakSummaryAction()).streakDays;
 }
 
 async function fetchUserTargetScore(): Promise<number> {
@@ -375,34 +284,53 @@ export async function getLearningRoadmapAction(): Promise<LearningRoadmapState> 
  */
 export async function getDashboardSummaryAction(): Promise<DashboardSummaryResult> {
   const { user, supabase } = await getOptionalUser();
-  const nowIso = new Date().toISOString();
+  const now = new Date();
+  const nowIso = now.toISOString();
+  const vietnamToday = now.toLocaleDateString("en-CA", { timeZone: "Asia/Ho_Chi_Minh" });
+  const todayStart = new Date(`${vietnamToday}T00:00:00+07:00`).toISOString();
+
+  const includeItVocab = includesItVocab((await cookies()).get(IT_REVIEW_COOKIE)?.value);
+  const itNotebook = !includeItVocab && user
+    ? await supabase.from("notebooks").select("id").eq("user_id", user.id).eq("name", IT_NOTEBOOK_NAME).maybeSingle()
+    : { data: null, error: null };
+  const scopedCardCount = () => {
+    let query = supabase.from("review_cards")
+      .select("id, vocab_entries!inner(notebook_id)", { count: "exact", head: true })
+      .eq("user_id", user?.id ?? "");
+    if (itNotebook.data?.id) query = query.or(excludeNotebookFilter(itNotebook.data.id), { referencedTable: "vocab_entries" });
+    return query;
+  };
 
   // Tối ưu hóa: Chạy song song các tác vụ độc lập
   const [
     masteryStats,
-    recentActivity,
+    activity,
     dueCardsRes,
     totalReviewCardsRes,
-    streakDays,
+    reviewedTodayRes,
+    streak,
     targetScore,
+    practiceInventory,
   ] = await Promise.all([
     getSkillMasteryStatsAction(),
     getDailyActivityStatsAction(),
     user
-      ? supabase
-          .from("review_cards")
-          .select("id", { count: "exact", head: true })
-          .eq("user_id", user.id)
-          .lte("due", nowIso)
-      : Promise.resolve({ count: 0 }),
+      ? scopedCardCount().lte("due", nowIso)
+      : Promise.resolve({ count: 0, error: null }),
+    user
+      ? scopedCardCount()
+      : Promise.resolve({ count: 0, error: null }),
     user
       ? supabase
-          .from("review_cards")
+          .from("card_reviews")
           .select("id", { count: "exact", head: true })
           .eq("user_id", user.id)
-      : Promise.resolve({ count: 0 }),
-    getUserStreakAction(),
+          .gte("reviewed_at", todayStart)
+          .lte("reviewed_at", nowIso)
+      : Promise.resolve({ count: 0, error: null }),
+    getUserStreakSummaryAction(),
     fetchUserTargetScore(),
+    getPracticeTopicsAction(),
   ]);
 
   const dueCardsCount = dueCardsRes.count || 0;
@@ -411,7 +339,7 @@ export async function getDashboardSummaryAction(): Promise<DashboardSummaryResul
   // Top 3 chủ điểm cần chú ý (PD-08: mobile chỉ hiện Top 3)
   const topAttentionTopics: TopicMasteryItem[] = [];
   if (masteryStats.group1Sufficient.length > 0) {
-    topAttentionTopics.push(...masteryStats.group1Sufficient.slice(0, 3));
+    topAttentionTopics.push(...masteryStats.group1Sufficient.filter(t => t.masteryLabel !== "mastered").slice(0, 3));
   }
   // Nếu chưa đủ 3 từ nhóm 1, lấy thêm từ nhóm 2
   if (topAttentionTopics.length < 3) {
@@ -436,15 +364,38 @@ export async function getDashboardSummaryAction(): Promise<DashboardSummaryResul
     targetScore
   );
 
+  const reviewedToday = reviewedTodayRes.error ? null : reviewedTodayRes.count;
+  const reviewQueueAvailable = !itNotebook.error && !dueCardsRes.error && !totalReviewCardsRes.error && dueCardsRes.count !== null;
+  const masteryAvailable = !masteryStats.error;
+  const practiceAvailability = practiceInventory.error ? null : Object.fromEntries(practiceInventory.topics.map(t => [t.tag_code, t.available_count]));
+  const dailyPlan = buildDailyLearningPlan({
+    roadmap,
+    dueCards: reviewQueueAvailable ? dueCardsCount : null,
+    reviewedToday,
+    masteryAvailable,
+    reviewScopeSuffix: reviewScopeSuffix(includeItVocab),
+    topicEvidence: Object.fromEntries([...masteryStats.group1Sufficient, ...masteryStats.group2Insufficient].map(t => [t.tagCode, { total: t.windowTotal, correct: t.windowCorrect }])),
+    availableQuestions: practiceAvailability,
+  });
+
   return {
-    streakDays,
+    streakDays: streak.streakDays,
+    hasStudiedToday: streak.hasStudiedToday,
+    includeItVocab,
+    dailyPlan,
+    reviewedToday,
+    reviewQueueAvailable,
+    masteryAvailable,
+    practiceAvailability,
     dueCardsCount,
     totalReviewCardsCount,
     recommendedTopic: masteryStats.weakestTopic,
     topAttentionTopics,
     totalQuestionsAnswered: masteryStats.totalAttempts,
     averageMasteryScore,
-    recentActivity,
+    recentActivity: activity.days,
+    activityAvailable: !activity.error,
+    streakAvailable: !streak.error,
     roadmap,
   };
 }

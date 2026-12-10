@@ -1,10 +1,18 @@
 import { describe, it, expect } from "vitest";
 import {
   tokenizePart6Content,
+  resolvePart6Blank,
   getPassageTypeLabel,
   getPassageTypeBadgeClass,
 } from "./passages";
 
+describe("Part 6 marker navigation", () => {
+  it("matches local order", () => expect(resolvePart6Blank(2,[1,2,3,4])).toBe(1));
+  it("matches original exam numbering in any four-question group", () => expect(resolvePart6Blank(140,[1,2,3,4])).toBe(1));
+  it("prefers explicit matching question order", () => expect(resolvePart6Blank(140,[139,140,141,142])).toBe(1));
+  it("does not jump to an unrelated question for unknown markers", () => expect(resolvePart6Blank(99,[1,2,3,4])).toBeNull());
+  it("does not guess when the required order is absent", () => expect(resolvePart6Blank(134,[1,2])).toBeNull());
+});
 describe("Passages Core Engine (Part 6 & Part 7)", () => {
   describe("1. Bóc tách chỗ đục lỗ Part 6 (tokenizePart6Content)", () => {
     it("tách chính xác văn bản và 4 chỗ đục lỗ chuẩn định dạng TOEIC [131] - [134]", () => {

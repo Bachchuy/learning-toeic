@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
+import { parseLessonPart, buildLessonPartUrl } from "@/core/lesson-navigation";
 import Link from "next/link";
 import type { GrammarLesson, LessonMicroModule } from "@/core/grammarLessons";
 import type { getRoadmapContextByTag } from "@/core/roadmap";
@@ -51,7 +52,7 @@ export function LessonDetailView({
     <LessonHighlightsContext.Provider value={highlightsBySentence}>
       <article className="space-y-6 pt-2 pb-20 animate-in fade-in duration-200">
       {/* 1. Header & Breadcrumb (luôn nằm ngoài Suspense để DOM luôn chỉ có đúng 1 thẻ <h1>) */}
-      <header className="space-y-2.5 border-b border-[#E2E8F0] pb-4">
+      <header className="studio-feature rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 space-y-2.5">
         <Link
           href="/learn"
           className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 -ml-1 px-1 rounded-lg text-[13px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors focus:outline-hidden focus:underline"
@@ -148,21 +149,7 @@ function LessonModulesWorkspace({
     getServerUrlSearchSnapshot
   );
 
-  const urlModuleIndex = useMemo(() => {
-    if (!searchRaw) return 0;
-    const partParam = new URLSearchParams(searchRaw).get("part");
-    if (!partParam) return 0;
-    const partNum = parseInt(partParam, 10);
-    if (Number.isFinite(partNum) && partNum >= 1 && partNum <= modules.length) {
-      return partNum - 1;
-    }
-    return 0;
-  }, [searchRaw, modules.length]);
-
-  const [selectedModuleIndex, setSelectedModuleIndex] = useState<number | null>(
-    null
-  );
-  const activeModuleIndex = selectedModuleIndex ?? urlModuleIndex;
+  const activeModuleIndex = parseLessonPart(searchRaw, modules.length);
   const [viewAll, setViewAll] = useState<boolean>(false);
   const [mobileCheatSheetOpen, setMobileCheatSheetOpen] =
     useState<boolean>(false);
@@ -200,14 +187,21 @@ function LessonModulesWorkspace({
   const exerciseProgressPct =
     totalExercises > 0
       ? Math.round((solvedCount / totalExercises) * 100)
-      : Math.round(((activeModuleIndex + 1) / Math.max(1, modules.length)) * 100);
+      : 0;
 
   const handleSelectModule = (idx: number) => {
-    setSelectedModuleIndex(idx);
+    if (idx < 0 || idx >= modules.length) return;
+    const nextUrl = buildLessonPartUrl(window.location.href, idx);
+    if (nextUrl !== window.location.pathname + window.location.search + window.location.hash) {
+      window.history.pushState(null, "", nextUrl);
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
     setViewAll(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    document.getElementById("lesson-module-start")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
+  const firstUnsolvedModule = modules.findIndex(mod => mod.exercises.some(ex => !(ex.id in solvedMap)));
   const getModuleStats = (mod: LessonMicroModule) => {
     const done = mod.exercises.filter((ex) => ex.id in solvedMap).length;
     const correct = mod.exercises.filter(
@@ -222,6 +216,7 @@ function LessonModulesWorkspace({
       {/* CỘT TRÁI: KHU VỰC HỌC TẬP CHÍNH (~65-72 ký tự/dòng trên Desktop) */}
       <div className="min-w-0 space-y-6">
         {/* Thanh điều hướng & công cụ gọn cho Mobile/Tablet (<1024px) */}
+        <div id="lesson-module-start" tabIndex={-1} className="sr-only">Nội dung học phần {activeModuleIndex + 1}</div>
         <section
           aria-label="Điều hướng các học phần nhỏ trên di động"
           className="lg:hidden p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-3"
@@ -243,7 +238,7 @@ function LessonModulesWorkspace({
             {solvedCount > 0 && (
               <button
                 type="button"
-                onClick={resetProgress}
+                onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
                 className="inline-flex items-center gap-1 min-h-[36px] px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
@@ -263,52 +258,19 @@ function LessonModulesWorkspace({
             <div
               className="h-full bg-[#2563EB] transition-all duration-300"
               style={{
-                width: `${Math.max(
-                  exerciseProgressPct,
-                  solvedCount > 0 ? 6 : 0
-                )}%`,
+                width: `${exerciseProgressPct}%`,
               }}
             />
           </div>
 
-          {/* Danh sách nút học phần nhỏ */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {modules.map((mod, idx) => {
-              const isActive = !viewAll && idx === activeModuleIndex;
-              const { completed } = getModuleStats(mod);
-
-              return (
-                <button
-                  key={mod.partNumber}
-                  type="button"
-                  onClick={() => handleSelectModule(idx)}
-                  className={`min-h-[44px] px-3 py-2 rounded-lg text-[12px] font-semibold inline-flex items-center gap-2 shrink-0 border transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#EFF6FF] border-[#2563EB] text-[#2563EB]"
-                      : completed
-                      ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]"
-                      : "bg-[#F8FAFC] border-[#E2E8F0] text-[#475569] hover:text-[#0F172A]"
-                  }`}
-                >
-                  <span
-                    className={`w-5 h-5 rounded font-mono text-[11px] font-bold flex items-center justify-center tabular-nums ${
-                      isActive
-                        ? "bg-[#2563EB] text-white"
-                        : completed
-                        ? "bg-[#047857] text-white"
-                        : "bg-white border border-[#E2E8F0] text-[#475569]"
-                    }`}
-                  >
-                    {completed ? (
-                      <Check className="w-3 h-3" aria-hidden="true" />
-                    ) : (
-                      mod.partNumber
-                    )}
-                  </span>
-                  <span>{mod.shortTitleVi}</span>
-                </button>
-              );
-            })}
+          <div className="space-y-2">
+            <label htmlFor="lesson-mobile-part" className="block text-xs font-semibold text-[#475569]">Chọn học phần</label>
+            <select id="lesson-mobile-part" value={viewAll ? "all" : String(activeModuleIndex)} onChange={e => e.target.value === "all" ? setViewAll(true) : handleSelectModule(Number(e.target.value))} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white px-3 text-base text-[#0F172A]">
+              {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.shortTitleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
+              <option value="all">Xem toàn bộ học phần</option>
+            </select>
+            {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa làm hết</button>}
+            <p className="text-xs text-[#475569]">Tiến độ tự luyện lưu trên thiết bị này.</p>
           </div>
 
           {/* Hàng công cụ học chủ động Mobile (touch target >= 44px) */}
@@ -428,6 +390,14 @@ function LessonModulesWorkspace({
         ) : (
           <div className="space-y-6">
             {/* Bản chất cốt lõi: Mở gọn ở Phần 1, thu gọn ở Phần 2+ để không phải cuộn lại */}
+            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 space-y-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Học phần {currentModule.partNumber}/{modules.length}</p>
+              <p className="text-xl font-bold tracking-tight text-[#0F172A]">{currentModule.titleVi}</p>
+              <div className="flex flex-wrap items-center gap-3 text-sm text-[#475569]">
+                <span>{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
+                {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="min-h-11 inline-flex items-center gap-2 font-semibold text-[#2563EB] underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
+              </div>
+            </div>
             <CoreRuleSection
               lesson={lesson}
               defaultExpanded={activeModuleIndex === 0}
@@ -442,7 +412,10 @@ function LessonModulesWorkspace({
             />
 
             {/* Bài tập thực hành ngay cho học phần hiện tại */}
+            <div id="lesson-practice" className="scroll-mt-6">
             <LessonExerciseList
+              key={currentModule.partNumber}
+              focused
               exercises={currentModule.exercises}
               solvedMap={solvedMap}
               onExerciseSolved={recordExerciseResult}
@@ -453,6 +426,7 @@ function LessonModulesWorkspace({
                   : `Thực hành nhanh Phần ${currentModule.partNumber}`
               }
             />
+            </div>
 
             {/* Thanh chuyển bước: 1 nút Primary duy nhất + nút Quay lại Secondary */}
             {activeModuleIndex < modules.length - 1 ? (
@@ -538,14 +512,15 @@ function LessonModulesWorkspace({
             <div
               className="h-full bg-[#2563EB] transition-all duration-300"
               style={{
-                width: `${Math.max(
-                  exerciseProgressPct,
-                  solvedCount > 0 ? 6 : 0
-                )}%`,
+                width: `${exerciseProgressPct}%`,
               }}
             />
           </div>
 
+          <p className="text-xs leading-relaxed text-[#475569]">Tiến độ tự luyện trên thiết bị này, không phải điểm thành thạo.</p>
+          {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && (
+            <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="w-full min-h-11 rounded-lg border border-[#8190A6] px-3 text-sm font-semibold text-[#2563EB] hover:bg-[#EFF6FF]">Tiếp tục phần chưa làm hết</button>
+          )}
           <nav aria-label="Danh sách các học phần nhỏ" className="space-y-1.5">
             {modules.map((mod, idx) => {
               const isActive = !viewAll && idx === activeModuleIndex;
@@ -667,7 +642,7 @@ function LessonModulesWorkspace({
             {solvedCount > 0 && (
               <button
                 type="button"
-                onClick={resetProgress}
+                onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
                 className="w-full min-h-[44px] px-3 py-2 rounded-lg text-[12px] font-medium text-[#475569] hover:text-[#BE123C] hover:bg-[#FFF1F2] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />

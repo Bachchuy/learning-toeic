@@ -105,7 +105,7 @@ describe("Remediation Verification & Regression Test Suite", () => {
         expect(data.success).toBe(false);
         expect(data.error).toBe("UNAUTHORIZED");
       } else {
-        expect(error).toBeDefined();
+        expect(error).not.toBeNull();
       }
     });
 
@@ -231,6 +231,11 @@ describe("Remediation Verification & Regression Test Suite", () => {
       lapses: number;
     };
     let testUserId = "";
+    const authenticatedClient = hasLiveDb
+      ? createClient(liveDb.supabaseUrl, liveDb.anonKey, {
+          auth: { autoRefreshToken: false, persistSession: false },
+        })
+      : null;
 
     beforeAll(async () => {
       const { data: created, error: userErr } = await adminClient.auth.admin.createUser({
@@ -242,6 +247,13 @@ describe("Remediation Verification & Regression Test Suite", () => {
         throw new Error(`Không thể tạo synthetic user cho P0.2: ${userErr?.message}`);
       }
       testUserId = created.user.id;
+      const { data: signedIn, error: signInError } = await authenticatedClient!.auth.signInWithPassword({
+        email: created.user.email!,
+        password: "TestPassword123!",
+      });
+      if (signInError || signedIn.user?.id !== testUserId || !signedIn.session) {
+        throw new Error(`Không thể xác thực synthetic user P0.2: ${signInError?.message}`);
+      }
 
       const syntheticWord = `synthetic_fsrs_${Date.now()}`;
       const { error: vocabErr } = await adminClient.from("vocab_entries").insert({
@@ -272,6 +284,7 @@ describe("Remediation Verification & Regression Test Suite", () => {
       await adminClient.from("card_reviews").delete().eq("user_id", testUserId);
       await adminClient.from("review_cards").delete().eq("user_id", testUserId);
       await adminClient.from("vocab_entries").delete().eq("user_id", testUserId);
+      await authenticatedClient?.auth.signOut();
       await adminClient.auth.admin.deleteUser(testUserId);
     });
 
@@ -281,7 +294,15 @@ describe("Remediation Verification & Regression Test Suite", () => {
     });
 
     it("1. Chặn REST API: Client authenticated KHÔNG THỂ UPDATE trực tiếp review_cards", async () => {
-      const { data: updatedRows } = await anonClient
+      const { data: ownCard, error: readError } = await authenticatedClient!
+        .from("review_cards")
+        .select("id")
+        .eq("id", testCard.id)
+        .single();
+      expect(readError).toBeNull();
+      expect(ownCard?.id).toBe(testCard.id);
+
+      const { data: updatedRows } = await authenticatedClient!
         .from("review_cards")
         .update({ state: 3, stability: 999 })
         .eq("id", testCard.id)
@@ -301,7 +322,7 @@ describe("Remediation Verification & Regression Test Suite", () => {
     });
 
     it("2. Chặn REST API: Client authenticated KHÔNG THỂ INSERT trực tiếp card_reviews", async () => {
-      const { error } = await anonClient.from("card_reviews").insert({
+      const { error } = await authenticatedClient!.from("card_reviews").insert({
         card_id: testCard.id,
         user_id: testUserId,
         rating: 4,
@@ -310,7 +331,7 @@ describe("Remediation Verification & Regression Test Suite", () => {
         difficulty_before: 0,
       });
 
-      expect(error).toBeDefined();
+      expect(error).not.toBeNull();
     });
 
     it("3. Chấm thẻ bằng rating không hợp lệ (rating = 5) bị từ chối ngay trong RPC", async () => {

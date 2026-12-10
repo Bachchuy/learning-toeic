@@ -143,3 +143,61 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Colorful Learning Studio — RC1, Figma design reference.
+   Brand and correctness semantics stay independent of section identity. */
+:root {
+  --color-bg-page: #F5F5FB;
+  --color-border-default: #E0E4EF;
+  --color-text-primary: #17233D;
+  --studio-accent: #2563EB;
+  --studio-tint: #EAF1FF;
+  --studio-shadow: 0 3px 14px rgb(23 35 61 / 6%);
+  --studio-ease: cubic-bezier(.2,.75,.25,1);
+}
+[data-learning-area="grammar"], .studio-grammar { --studio-accent: #6D28D9; --studio-tint: #F3ECFF; }
+[data-learning-area="vocabulary"], [data-learning-area="profile"], .studio-vocabulary { --studio-accent: #0F766E; --studio-tint: #E4F7F2; }
+[data-learning-area="listening"], .studio-listening { --studio-accent: #B45309; --studio-tint: #FFF1DB; }
+[data-learning-area="exam"], .studio-exam { --studio-accent: #4338CA; --studio-tint: #EEF0FF; }
+.learning-shell {
+  background-color: var(--color-bg-page);
+  background-image: radial-gradient(ellipse at 95% 0%, var(--studio-tint) 0%, transparent 48%);
+}
+.learning-sidebar { box-shadow: 3px 0 16px rgb(23 35 61 / 3%); }
+.learning-mobile-header, .learning-mobile-nav { box-shadow: 0 3px 16px rgb(23 35 61 / 6%); }
+.learning-nav-link[aria-current="page"] { background-color: var(--studio-tint); color: var(--studio-accent); }
+.learning-nav-link[aria-current="page"] svg { color: var(--studio-accent); }
+.learning-nav-link[aria-current="page"] > span[aria-hidden="true"] { background-color: var(--studio-accent); }
+.learning-card {
+  border-radius: 16px;
+  box-shadow: var(--studio-shadow);
+}
+.learning-card[data-card-variant="question"] { border-left-color: var(--studio-accent); }
+.learning-card[data-card-variant="stat"] { background-color: var(--studio-tint); }
+.learning-button { border-radius: 12px; }
+.learning-button-primary:not(:disabled) { box-shadow: 0 3px 9px rgb(37 99 235 / 20%); }
+.learning-button-primary:not(:disabled):active { box-shadow: 0 1px 4px rgb(37 99 235 / 14%); }
+.studio-feature {
+  background-image: linear-gradient(120deg, var(--studio-tint), #FFFFFF 94%);
+}
+.studio-metric {
+  background-image: linear-gradient(145deg, var(--studio-tint), #FFFFFF 100%);
+}
+.studio-accent { color: var(--studio-accent); }
+.studio-icon { color: var(--studio-accent); background-color: var(--studio-tint); }
+.learning-focus { background-color: #F8FAFC; }
+.learning-focus .learning-card { box-shadow: 0 2px 8px rgb(23 35 61 / 4%); }
+@media (hover: hover) and (pointer: fine) {
+  .learning-button-primary:not(:disabled):hover { box-shadow: 0 5px 14px rgb(37 99 235 / 24%); }
+  .learning-nav-link:not([aria-current="page"]):hover { background-color: var(--studio-tint); }
+}
+@keyframes studio-appear {
+  from { opacity: .65; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .learning-page > div > header,
+  .learning-page > article > header { animation: studio-appear 240ms var(--studio-ease) both; }
+  .learning-nav-link { transition: background-color 160ms var(--studio-ease), color 160ms var(--studio-ease); }
+  .learning-card [role="progressbar"] > div { transition: width 220ms var(--studio-ease); }
+}

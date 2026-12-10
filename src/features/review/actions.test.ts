@@ -49,12 +49,12 @@ interface ReviewCardFixture {
       audio_url?: string;
       phonetic?: string;
     };
-    notebook_id: string;
+    notebook_id: string | null;
   };
 }
 
 interface FilterOp {
-  op: "eq" | "neq" | "lte" | "gt";
+  op: "eq" | "neq" | "lte" | "gt" | "or";
   column: string;
   value: unknown;
 }
@@ -113,7 +113,12 @@ function createMockSupabase(fixtures: {
         state.filters.every((f) => {
           const val = getFieldValue(row, f.column);
           if (f.op === "eq") return val === f.value;
-          if (f.op === "neq") return val !== f.value;
+          if (f.op === "neq") return val !== null && val !== f.value;
+          if (f.op === "or") {
+            const match = String(f.value).match(/^notebook_id\.is\.null,notebook_id\.neq\.(.+)$/);
+            if (!match) throw new Error("Unsupported mock filter");
+            return val === null || val !== match[1];
+          }
           if (f.op === "lte") return String(val ?? "") <= String(f.value ?? "");
           if (f.op === "gt") return String(val ?? "") > String(f.value ?? "");
           return true;
@@ -165,6 +170,10 @@ function createMockSupabase(fixtures: {
         state.filters.push({ op: "neq", column, value });
         return builder;
       },
+      or: (filter: string, options?: { referencedTable?: string }) => {
+        state.filters.push({ op: "or", column: options?.referencedTable ? options.referencedTable + ".notebook_id" : "notebook_id", value: filter });
+        return builder;
+      },
       lte: (column: string, value: unknown) => {
         state.filters.push({ op: "lte", column, value });
         return builder;
@@ -210,7 +219,7 @@ function makeCardFixture(overrides: {
   id: string;
   word: string;
   meaning: string;
-  notebookId: string;
+  notebookId: string | null;
   topic: string;
   due: string;
 }): ReviewCardFixture {
@@ -289,9 +298,9 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     expect(reviewCardQueries).toHaveLength(3);
     for (const query of reviewCardQueries) {
       expect(query.filters).toContainEqual({
-        op: "neq",
+        op: "or",
         column: "vocab_entries.notebook_id",
-        value: "nb-it",
+        value: "notebook_id.is.null,notebook_id.neq.nb-it",
       });
     }
   });
@@ -424,6 +433,20 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     expect(res.nextDueFormatted).not.toBe(unexpectedItDue);
   });
 
+  it("keeps unassigned due cards when excluding IT", async () => {
+    const mock = createMockSupabase({
+      notebooks: DEFAULT_NOTEBOOKS,
+      reviewCards: [
+        makeCardFixture({id:"it",word:"server",meaning:"máy chủ",notebookId:"nb-it",topic:"IT",due:"2000-01-01T00:00:00Z"}),
+        makeCardFixture({id:"personal",word:"letter",meaning:"thư",notebookId:null,topic:"Chung",due:"2000-01-01T00:00:00Z"}),
+      ],
+    });
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const result = await getReviewCardsAction({excludeDeck:"it-vocab"});
+    expect(result.totalCardsCount).toBe(1);
+    expect(result.cards.map(c=>c.id)).toEqual(["personal"]);
+  });
+
   it("returns IT cards normally during topic cram fallback when excludeDeck is not set", async () => {
     const itCard = makeCardFixture({
       id: "card-it-opt-in",
@@ -452,7 +475,7 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     expect(res.cards.map((c) => c.id)).toEqual(["card-it-opt-in"]);
     expect(res.cards[0]?.previews?.map((p) => p.rating)).toEqual([1, 2, 3, 4]);
     const hasNeq = mock.recordedQueries.some((q) =>
-      q.filters.some((f) => f.op === "neq" && f.column === "vocab_entries.notebook_id")
+      q.filters.some((f) => f.op === "or" && f.column === "vocab_entries.notebook_id")
     );
     expect(hasNeq).toBe(false);
   });

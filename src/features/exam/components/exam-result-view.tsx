@@ -38,7 +38,7 @@ export function ExamResultView({
   }, [scaledScore]);
 
   // Bộ lọc xem lại chi tiết
-  const [reviewFilter, setReviewFilter] = useState<"all" | "incorrect" | "correct" | "p5" | "p6" | "p7">("all");
+  const [reviewFilter, setReviewFilter] = useState<"all" | "incorrect" | "unanswered" | "correct" | "p5" | "p6" | "p7">("all");
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
 
   const toggleExpand = (qId: string) => {
@@ -52,7 +52,8 @@ export function ExamResultView({
 
   const filteredResults = useMemo(() => {
     return results.filter((r) => {
-      if (reviewFilter === "incorrect") return !r.isCorrect;
+      if (reviewFilter === "incorrect") return r.userSelectedIndex !== null && !r.isCorrect;
+      if (reviewFilter === "unanswered") return r.userSelectedIndex === null;
       if (reviewFilter === "correct") return r.isCorrect;
       if (reviewFilter === "p5") return r.part === 5;
       if (reviewFilter === "p6") return r.part === 6;
@@ -103,7 +104,7 @@ export function ExamResultView({
               Thang điểm tham chiếu: 5 – 495
             </span>
             <div className="mt-3 pt-2 border-t border-[#E2E8F0] w-full text-[11px] text-[#475569] flex justify-between">
-              <span>Đúng: <strong>{rawScore}/100</strong></span>
+              <span>Đúng: <strong>{rawScore}/{evaluation.totalQuestions}</strong></span>
               <span>•</span>
               <span>Thời gian: <strong>{formatDuration(timeSpentSeconds)}</strong></span>
             </div>
@@ -213,7 +214,8 @@ export function ExamResultView({
           <div className="flex flex-wrap gap-1 text-xs">
             {[
               { id: "all", label: `Tất cả (${results.length})` },
-              { id: "incorrect", label: `Câu sai (${results.filter((r) => !r.isCorrect).length})` },
+              { id: "incorrect", label: `Câu sai (${results.filter(r => r.userSelectedIndex !== null && !r.isCorrect).length})` },
+              { id: "unanswered", label: `Chưa trả lời (${results.filter(r => r.userSelectedIndex === null).length})` },
               { id: "correct", label: `Câu đúng (${results.filter((r) => r.isCorrect).length})` },
               { id: "p5", label: "Part 5" },
               { id: "p6", label: "Part 6" },
@@ -221,7 +223,9 @@ export function ExamResultView({
             ].map((f) => (
               <button
                 key={f.id}
-                onClick={() => setReviewFilter(f.id as typeof reviewFilter)}
+                type="button"
+                 aria-pressed={reviewFilter === f.id}
+                 onClick={() => setReviewFilter(f.id as typeof reviewFilter)}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
                   reviewFilter === f.id
                     ? "bg-[#2563EB] text-white"

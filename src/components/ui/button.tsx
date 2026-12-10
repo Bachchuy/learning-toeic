@@ -29,7 +29,7 @@ export function buttonVariants({
       "bg-[#FFF1F2] hover:bg-[#FFE4E6] text-[#BE123C] border border-[#FECDD3]",
   }[variant];
 
-  return `inline-flex items-center justify-center gap-2 rounded-lg transition-all active:scale-[0.98] duration-150 ease-out cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed select-none focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 ${sizeClasses} ${variantClasses} ${className}`.trim();
+  return `learning-button learning-button-${variant} inline-flex items-center justify-center gap-2 rounded-xl transition-[background-color,border-color,box-shadow,transform] active:scale-[0.98] duration-150 ease-out cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed select-none focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2 ${sizeClasses} ${variantClasses} ${className}`.trim();
 }
 
 export interface ButtonProps

@@ -41,7 +41,7 @@ const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
-    name: "Luyện tập",
+    name: "Hôm nay",
     href: "/",
     icon: (active) => (
       <svg
@@ -145,6 +145,12 @@ const NAV_ITEMS: NavItem[] = [
 export function AppNav({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const area = pathname.startsWith("/learn") ? "grammar"
+    : pathname.startsWith("/vocab") || pathname === "/review" ? "vocabulary"
+    : pathname.startsWith("/listening") ? "listening"
+    : pathname.startsWith("/exam") ? "exam"
+    : pathname.startsWith("/profile") ? "profile"
+    : pathname.startsWith("/stats") ? "analytics" : "default";
 
   // Ẩn Navigation hoàn toàn ở màn hình Focus làm bài: /practice/[id] (trừ /practice/new), /exam/[slug] (trừ /exam), /review, /login, /reset-password và trang pháp lý công khai
   const isFocusScreen =
@@ -158,21 +164,21 @@ export function AppNav({ children }: { children: React.ReactNode }) {
 
   if (isFocusScreen) {
     return (
-      <main id="main-content" className="min-h-dvh w-full scrollbar-gutter-stable bg-[var(--color-bg-page)]">
+      <main id="main-content" data-learning-area={area} className="learning-focus min-h-dvh w-full scrollbar-gutter-stable bg-[var(--color-bg-page)]">
         {children}
       </main>
     );
   }
 
   return (
-    <div className="min-h-dvh w-full flex flex-col md:flex-row bg-[var(--color-bg-page)]">
+    <div data-learning-area={area} className="learning-shell min-h-dvh w-full flex flex-col md:flex-row">
       {/* ========================================================
           Desktop Left Sidebar (240px) - chỉ hiện trên màn hình md+ (≥768px/1024px)
           Sticky theo viewport h-dvh, không giật màn hình
           ======================================================== */}
       <aside
         aria-label="Điều hướng chính"
-        className="hidden md:flex flex-col w-60 border-r border-[#E2E8F0] bg-white p-5 sticky top-0 h-dvh shrink-0 select-none justify-between overflow-y-auto"
+        className="learning-sidebar hidden md:flex flex-col w-60 border-r border-[#E2E8F0] bg-white p-5 sticky top-0 h-dvh shrink-0 select-none justify-between overflow-y-auto"
       >
         <div>
           {/* Brand Header */}
@@ -194,7 +200,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   prefetch={true}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors relative ${
+                  className={`learning-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors relative ${
                     active
                       ? "bg-[var(--color-primary-subtle)] text-[var(--color-primary-default)] font-semibold"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-text-primary)]"
@@ -242,7 +248,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Mobile Top Header (h-13 / 52px) - chỉ hiện trên mobile (<768px) */}
-      <header className="md:hidden sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 h-13 flex items-center justify-between shrink-0">
+      <header className="learning-mobile-header md:hidden sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 h-13 flex items-center justify-between shrink-0">
         <BrandLogo variant="horizontal" size="xs" href="/" priority />
         <button
           type="button"
@@ -257,7 +263,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
 
       {/* Main Content Area */}
       <main id="main-content" className="flex-1 min-h-dvh scrollbar-gutter-stable w-full px-4 py-6 md:px-8 md:py-8 pb-28 md:pb-12">
-        <div className="max-w-5xl mx-auto w-full">
+        <div className="learning-page max-w-5xl mx-auto w-full">
           {children}
         </div>
       </main>
@@ -268,7 +274,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
           ======================================================== */}
       <nav
         aria-label="Điều hướng di động"
-        className="md:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-6 items-center z-40 px-1 shadow-sm"
+        className="learning-mobile-nav md:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-6 items-center z-40 px-1 shadow-sm"
       >
         {NAV_ITEMS.map((item) => {
           const active =
@@ -282,7 +288,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
               href={item.href}
               prefetch={true}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center justify-center min-w-0 w-full h-full py-1 text-[11px] font-medium transition-colors ${
+              className={`learning-nav-link flex flex-col items-center justify-center min-w-0 w-full h-full py-1 text-[11px] font-medium transition-colors ${
                 active ? "text-[#2563EB] font-semibold" : "text-[#475569]"
               }`}
             >

@@ -151,6 +151,7 @@ interface ListeningAudioPlayerProps {
   title: string;
   audioUrl?: string;
   segments: SpeechSegment[];
+  localOnly?: boolean;
 }
 
 const SPEED_OPTIONS = [0.85, 1, 1.15] as const;
@@ -168,6 +169,7 @@ export function ListeningAudioPlayer({
   title,
   audioUrl,
   segments,
+  localOnly = false,
 }: ListeningAudioPlayerProps) {
   const [status, setStatus] = useState<"idle" | "playing" | "paused">("idle");
   const [speed, setSpeed] = useState<(typeof SPEED_OPTIONS)[number]>(1);
@@ -268,6 +270,11 @@ export function ListeningAudioPlayer({
     if (typeof window === "undefined") return;
     speedRef.current = rate as (typeof SPEED_OPTIONS)[number];
 
+    if (localOnly && (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices().some(v=>v.localService && /^en(?:-|$)/i.test(v.lang)))) {
+      setStatus("idle");
+      setAudioNotice("Chưa có giọng tiếng Anh cục bộ. Hãy cài hoặc tải giọng đọc trong hệ điều hành rồi thử lại.");
+      return;
+    }
     if ("speechSynthesis" in window && segments.length > 0) {
       window.speechSynthesis.cancel();
       const runId = ++playbackRunIdRef.current;
@@ -287,12 +294,17 @@ export function ListeningAudioPlayer({
         utterance.rate = speedRef.current;
         utterance.pitch = resolveSpeakerPitch(seg.speaker);
 
-        const voices = window.speechSynthesis.getVoices();
-        const enUsVoice = voices.find((v) =>
-          v.lang.toLowerCase().startsWith("en-us")
-        );
+        const voices = window.speechSynthesis.getVoices().filter(v=>!localOnly||v.localService);
+        const enUsVoice = voices.find(v=>v.lang.toLowerCase().startsWith("en-us"))
+          ?? (localOnly ? voices.find(v=>/^en(?:-|$)/i.test(v.lang)) : undefined);
+        if(localOnly && !enUsVoice) {
+          setStatus("idle");
+          setAudioNotice("Giọng tiếng Anh cục bộ không còn khả dụng.");
+          return;
+        }
         if (enUsVoice) {
           utterance.voice = enUsVoice;
+          if (localOnly) utterance.lang = enUsVoice.lang;
         }
 
         utterance.onend = () => {
@@ -316,6 +328,7 @@ export function ListeningAudioPlayer({
       return;
     }
 
+    if (localOnly) return;
     // Fallback qua /api/audio/tts: phát tuần tự toàn bộ các đoạn <= 180 ký tự
     const firstChunkForSegment = Math.max(
       0,
@@ -454,7 +467,8 @@ export function ListeningAudioPlayer({
             </div>
             <div className="text-[11px] font-mono text-[#475569]">
               {audioUrl
-                ? "Audio chuẩn phòng thi"
+                ? "File âm thanh có sẵn"
+                : localOnly ? "Giọng đọc tổng hợp cục bộ · TTS"
                 : segments.length > 1
                   ? `Đoạn thoại ${Math.min(segmentIndex + 1, segments.length)}/${segments.length} · en-US TTS`
                   : "Giọng đọc en-US TTS"}
@@ -470,10 +484,10 @@ export function ListeningAudioPlayer({
               type="button"
               onClick={() => handleSpeedChange(opt)}
               aria-pressed={speed === opt}
-              className={`min-h-[36px] px-2.5 rounded-md font-mono text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`min-h-11 px-2.5 rounded-md font-mono text-xs font-semibold border transition-colors cursor-pointer ${
                 speed === opt
                   ? "bg-[#2563EB] text-white border-[#2563EB]"
-                  : "bg-white text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]"
+                  : "bg-white text-[#475569] border-[#8190A6] hover:text-[#0F172A]"
               }`}
             >
               {opt}x
@@ -519,7 +533,7 @@ export function ListeningAudioPlayer({
       </div>
 
       {audioNotice && (
-        <p className="text-xs text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
+        <p role="status" className="text-xs text-[#B45309] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2">
           {audioNotice}
         </p>
       )}

@@ -252,25 +252,26 @@ export async function getPracticeTopicsAction(): Promise<{
     .order("id");
 
   if (tagsError || !tags) {
-    return { topics: [], allAvailableCount: 0, error: tagsError?.message };
+    return { topics: [], allAvailableCount: 0, error: "Không thể tải chủ điểm." };
   }
 
   // 2. Lấy danh sách ID các câu hỏi mà người dùng đã làm đúng trong 7 ngày qua
   const excludedQuestionIds = new Set<string>();
   if (user) {
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const { data: recentAttempts } = await supabase
-      .from("attempts")
-      .select("question_id")
-      .eq("user_id", user.id)
-      .eq("is_correct", true)
-      .gte("answered_at", sevenDaysAgo)
-      .limit(5000);
-
-    if (recentAttempts) {
-      for (const a of recentAttempts) {
-        excludedQuestionIds.add(a.question_id);
-      }
+    const pageSize = 1000;
+    for (let offset = 0; ; offset += pageSize) {
+      const { data: recentAttempts, error } = await supabase
+        .from("attempts")
+        .select("question_id")
+        .eq("user_id", user.id)
+        .eq("is_correct", true)
+        .gte("answered_at", sevenDaysAgo)
+        .order("id")
+        .range(offset, offset + pageSize - 1);
+      if (error || !recentAttempts) return { topics: [], allAvailableCount: 0, error: "Không thể kiểm tra lịch sử câu đã làm đúng." };
+      for (const a of recentAttempts) excludedQuestionIds.add(a.question_id);
+      if (recentAttempts.length < pageSize) break;
     }
   }
 
@@ -290,7 +291,7 @@ export async function getPracticeTopicsAction(): Promise<{
       .range(from, from + PAGE_SIZE - 1);
 
     if (qError || !chunk) {
-      return { topics: [], allAvailableCount: 0, error: qError?.message };
+      return { topics: [], allAvailableCount: 0, error: "Không thể tải kho câu hỏi." };
     }
 
     questions.push(...chunk);

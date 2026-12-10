@@ -45,12 +45,13 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
   // Ref lưu đáp án mới nhất cho callback hết giờ
   const latestAnswersRef = useRef(userAnswers);
-  useEffect(() => {
-    latestAnswersRef.current = userAnswers;
-  }, [userAnswers]);
+  const submissionLock = useRef(false);
 
   // Tự động nộp khi hết 75 phút
   const handleAutoSubmit = useCallback(async () => {
+    if (submissionLock.current) return;
+    submissionLock.current = true;
+    setShowSubmitModal(false);
     setSubmitError(null);
     setIsSubmitting(true);
     try {
@@ -71,6 +72,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
         "Lỗi kết nối máy chủ khi tự động nộp bài. Đáp án của bạn vẫn được giữ nguyên, vui lòng bấm Nộp bài."
       );
     } finally {
+      submissionLock.current = false;
       setIsSubmitting(false);
     }
   }, [examSetId, durationMinutes]);
@@ -88,12 +90,12 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
   }, [userAnswers]);
 
   // Chọn phương án A/B/C/D
-  const handleSelectOption = (qId: string, optionIndex: number) => {
-    setUserAnswers((prev) => ({
-      ...prev,
-      [qId]: optionIndex,
-    }));
-  };
+  const handleSelectOption = useCallback((qId: string, optionIndex: number) => {
+    if (submissionLock.current || timeLeft === 0) return;
+    const next = { ...latestAnswersRef.current, [qId]: optionIndex };
+    latestAnswersRef.current = next;
+    setUserAnswers(next);
+  }, [timeLeft]);
 
   // Bật/tắt gắn cờ xem lại
   const handleToggleFlag = (qId: string) => {
@@ -107,6 +109,8 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
   // Nộp bài thi
   const handleSubmitExam = async () => {
+    if (submissionLock.current) return;
+    submissionLock.current = true;
     setSubmitError(null);
     setIsSubmitting(true);
     setShowSubmitModal(false);
@@ -116,7 +120,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     try {
       const res = await submitReadingExamAction({
         examSetId,
-        userAnswers,
+        userAnswers: latestAnswersRef.current,
         timeSpentSeconds: timeSpent,
       });
 
@@ -129,16 +133,17 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     } catch {
       setSubmitError("Lỗi kết nối máy chủ khi nộp bài thi. Đáp án của bạn vẫn được giữ nguyên.");
     } finally {
+      submissionLock.current = false;
       setIsSubmitting(false);
     }
   };
 
   // Phím tắt bàn phím: A/B/C/D chọn đáp án, Mũi tên chuyển câu, F gắn cờ
   useEffect(() => {
-    if (evaluation || showSubmitModal) return;
+    if (evaluation || showSubmitModal || isSubmitting || timeLeft === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLElement && (e.target.closest("input, textarea, select, button, a, [contenteditable=true]")))) {
         return;
       }
 
@@ -159,7 +164,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentQuestion, currentIdx, totalQuestions, evaluation, showSubmitModal]);
+  }, [currentQuestion, currentIdx, totalQuestions, evaluation, showSubmitModal, isSubmitting, timeLeft, handleSelectOption]);
 
   // Nếu đã có kết quả chấm điểm -> Chuyển sang màn hình Bảng Điểm & Giải Thích Chi Tiết
   if (evaluation) {
@@ -170,6 +175,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
         onRetake={() => {
           setSubmitError(null);
           setEvaluation(null);
+          latestAnswersRef.current = {};
           setUserAnswers({});
           setFlaggedIds(new Set());
           resetTimer();
@@ -180,15 +186,17 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
   }
 
   return (
-    <div className="w-full min-h-dvh flex flex-col bg-[#F8FAFC] pb-24 select-none">
+    <div className="w-full min-h-dvh flex flex-col bg-[#F8FAFC] pb-24">
       {/* 1. STICKY FOCUSED HEADER: Đồng hồ đếm ngược, Tiến độ, Nộp bài */}
       <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 py-3 shadow-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Nút thoát & Tên đề */}
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/exam"
-              className="h-9 px-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] inline-flex items-center text-xs font-medium cursor-pointer transition-colors"
+              aria-label="Rời khỏi phòng thi"
+              onClick={e=>{if(answeredCount>0&&!window.confirm("Rời phòng thi? Đáp án chưa nộp sẽ không được lưu."))e.preventDefault();}}
+              className="min-h-11 px-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] inline-flex items-center text-xs font-medium cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
               <span className="hidden sm:inline">Rời khỏi phòng thi</span>
@@ -197,7 +205,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
             <div className="min-w-0">
               <h1 className="text-sm font-bold text-[#0F172A] truncate">{title}</h1>
               <div className="text-[11px] text-[#475569] flex items-center gap-2">
-                <span>100 câu Đọc (Part 5–7)</span>
+                <span>{totalQuestions} câu Đọc (Part 5–7)</span>
                 <span>•</span>
                 <span>
                   Tiến độ: <strong className="text-[#2563EB]">{answeredCount}</strong>/{totalQuestions}
@@ -218,7 +226,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
             <Button
               onClick={() => setShowSubmitModal(true)}
               disabled={isSubmitting}
-              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold h-9 px-4 rounded-lg shadow-none cursor-pointer"
+              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold min-h-11 px-4 rounded-lg shadow-none cursor-pointer"
             >
               {isSubmitting ? (
                 <>
@@ -250,9 +258,9 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
       )}
 
       {/* 2. MAIN EXAM BODY: Question Palette + Workspace */}
-      <div className="max-w-7xl mx-auto w-full px-4 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1">
+      <div className="max-w-7xl mx-auto w-full px-4 pt-4 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_244px] gap-4 items-start flex-1">
         {/* Cột trái / Palette điều hướng nhanh 100 câu (Lg: 4 cột, Desktop: Sticky) */}
-        <aside className="lg:col-span-4 space-y-3 order-2 lg:order-1">
+        <aside className="min-w-0 space-y-3 order-2 xl:sticky xl:top-24">
           <ExamQuestionNavigator
             questions={questions}
             currentIdx={currentIdx}
@@ -264,11 +272,11 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
         </aside>
 
         {/* Cột phải / Khu vực làm bài (Lg: 8 cột) */}
-        <main className="lg:col-span-8 space-y-4 order-1 lg:order-2">
+        <section aria-label="Khu vực làm bài" className="min-w-0 space-y-4 order-1">
           {currentQuestion && (
             <div className="space-y-4">
               {/* Question Header Status */}
-              <div className="flex items-center justify-between bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-2xs">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded bg-[#2563EB] text-white text-xs font-bold font-mono">
                     Câu {currentQuestion.questionNumber}
@@ -276,17 +284,15 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                   <span className="text-xs font-semibold text-[#475569]">
                     Part {currentQuestion.part}
                   </span>
-                  {currentQuestion.grammarTag && (
-                    <span className="text-[11px] text-[#2563EB] bg-[#EFF6FF] px-2 py-0.5 rounded">
-                      {currentQuestion.grammarTag}
-                    </span>
-                  )}
+
                 </div>
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
+                    aria-pressed={flaggedIds.has(currentQuestion.id)}
                     onClick={() => handleToggleFlag(currentQuestion.id)}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
+                    className={`flex items-center gap-1.5 min-h-11 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors cursor-pointer ${
                       flaggedIds.has(currentQuestion.id)
                         ? "bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]"
                         : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#F8FAFC]"
@@ -298,6 +304,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                 </div>
               </div>
 
+              <div className={currentQuestion.passageContent&&currentQuestion.part!==5?"grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start":"min-w-0"}>
               {/* PART 6 & PART 7: HIỂN THỊ BÀI ĐỌC (PASSAGE) */}
               {(currentQuestion.part === 6 || currentQuestion.part === 7) &&
                 currentQuestion.passageContent && (
@@ -309,7 +316,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                 )}
 
               {/* Câu hỏi & 4 Phương án A/B/C/D */}
-              <Card className="p-6 bg-white border border-[#E2E8F0] shadow-2xs space-y-5">
+              <Card className="min-w-0 p-4 sm:p-6 bg-white border border-[#E2E8F0] shadow-2xs space-y-5">
                 <div className="text-base font-semibold text-[#0F172A] leading-relaxed">
                   {currentQuestion.stem}
                 </div>
@@ -322,11 +329,14 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                     return (
                       <button
                         key={optIdx}
+                        type="button"
+                        aria-pressed={isSelected}
+                        disabled={isSubmitting || timeLeft===0}
                         onClick={() => handleSelectOption(currentQuestion.id, optIdx)}
-                        className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-center gap-3.5 cursor-pointer ${
+                        className={`w-full min-h-[52px] text-left p-3.5 rounded-lg border transition-all flex items-center gap-3.5 cursor-pointer ${
                           isSelected
                             ? "bg-[#EFF6FF] border-[#2563EB] text-[#0F172A] shadow-xs"
-                            : "bg-white border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#CBD5E1]"
+                            : "bg-white border-[#8190A6] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#2563EB]"
                         }`}
                       >
                         <span
@@ -338,7 +348,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                         >
                           {OPTION_LETTERS[optIdx]}
                         </span>
-                        <span className="text-sm font-medium leading-snug flex-1">
+                        <span className="text-[15px] font-medium leading-snug min-w-0 flex-1 break-words">
                           {optionText}
                         </span>
                         {isSelected && (
@@ -350,13 +360,14 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                 </div>
               </Card>
 
+              </div>
               {/* Navigation Controls: Câu trước / Câu tiếp theo */}
               <div className="flex items-center justify-between pt-2">
                 <Button
                   variant="secondary"
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
                   disabled={currentIdx === 0}
-                  className="h-10 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+                  className="min-h-11 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4 mr-1" />
                   <span>Câu trước</span>
@@ -373,7 +384,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                   variant="secondary"
                   onClick={() => setCurrentIdx((i) => Math.min(totalQuestions - 1, i + 1))}
                   disabled={currentIdx === totalQuestions - 1}
-                  className="h-10 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+                  className="min-h-11 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
                 >
                   <span>Câu tiếp theo</span>
                   <ChevronRight className="w-4 h-4 ml-1" />
@@ -381,7 +392,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
               </div>
             </div>
           )}
-        </main>
+        </section>
       </div>
 
       {/* Modal xác nhận nộp bài thi */}

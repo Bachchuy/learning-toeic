@@ -12,6 +12,7 @@ import { trackEventAction } from "@/features/practice/actions";
 import { enrichVocabMetadata } from "@/core/vocabDictionary";
 import type { VocabMetadata } from "@/features/vocab/types";
 import type { ReviewCardItem, ReviewFilterOptions, ReviewTopicInfo } from "./types";
+import { IT_NOTEBOOK_NAME, excludeNotebookFilter } from "@/core/review-scope";
 
 /**
  * Server Action: Lấy danh sách thẻ từ vựng đến hạn ôn tập (FSRS Spaced Repetition)
@@ -68,12 +69,13 @@ export async function getReviewCardsAction(
 
   let excludedNotebookId: string | undefined;
   if (excludeDeck === "it-vocab") {
-    const { data: itNb } = await supabase
+    const { data: itNb, error: itError } = await supabase
       .from("notebooks")
       .select("id")
       .eq("user_id", user.id)
-      .eq("name", "Từ vựng Tiếng Anh IT & Công Nghệ")
+      .eq("name", IT_NOTEBOOK_NAME)
       .maybeSingle();
+    if (itError) return { cards: [], totalCardsCount: 0, error: "Không thể xác định phạm vi ôn tập." };
     excludedNotebookId = itNb?.id;
   }
 
@@ -90,10 +92,11 @@ export async function getReviewCardsAction(
     countQuery = countQuery.eq("vocab_entries.metadata->>topic", topic);
   }
   if (excludedNotebookId) {
-    countQuery = countQuery.neq("vocab_entries.notebook_id", excludedNotebookId);
+    countQuery = countQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
   }
 
-  const { count: totalCardsCount } = await countQuery;
+  const { count: totalCardsCount, error: countError } = await countQuery;
+  if (countError) return { cards: [], totalCardsCount: 0, error: "Không thể tải phạm vi ôn tập." };
 
   // 2. Lấy danh sách thẻ ôn tập
   let cardsQuery = supabase
@@ -131,7 +134,7 @@ export async function getReviewCardsAction(
     cardsQuery = cardsQuery.eq("vocab_entries.metadata->>topic", topic);
   }
   if (excludedNotebookId) {
-    cardsQuery = cardsQuery.neq("vocab_entries.notebook_id", excludedNotebookId);
+    cardsQuery = cardsQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
   }
 
   if (studyAll) {
@@ -201,10 +204,11 @@ export async function getReviewCardsAction(
       cramQuery = cramQuery.eq("vocab_entries.metadata->>topic", topic);
     }
     if (excludedNotebookId) {
-      cramQuery = cramQuery.neq("vocab_entries.notebook_id", excludedNotebookId);
+      cramQuery = cramQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
     }
 
-    const { data: cramData } = await cramQuery;
+    const { data: cramData, error: cramError } = await cramQuery;
+    if (cramError) return { cards: [], totalCardsCount: totalCardsCount ?? 0, error: "Không thể tải thẻ ôn tự do." };
 
     if (cramData && cramData.length > 0) {
       data = cramData;
@@ -229,7 +233,7 @@ export async function getReviewCardsAction(
       upcomingQuery = upcomingQuery.eq("vocab_entries.metadata->>topic", topic);
     }
     if (excludedNotebookId) {
-      upcomingQuery = upcomingQuery.neq("vocab_entries.notebook_id", excludedNotebookId);
+      upcomingQuery = upcomingQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
     }
 
     const { data: upcoming } = await upcomingQuery.single();
@@ -478,7 +482,7 @@ export async function submitCardRatingAction(
  * Server Action: Lấy danh sách các chủ điểm (Topics) từ vựng của người dùng kèm số lượng thẻ
  * Giúp người học chia nhỏ kho từ vựng lớn (1000+ từ) thành các chủ đề nhỏ 10-15 từ
  */
-export async function getReviewTopicsAction(notebookId?: string): Promise<{
+export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: string): Promise<{
   topics: ReviewTopicInfo[];
   error?: string;
 }> {
@@ -497,6 +501,13 @@ export async function getReviewTopicsAction(notebookId?: string): Promise<{
       | { id: string; due: string | null; state?: number; reps?: number };
   }
 
+  let excludedNotebookId: string | undefined;
+  if (excludeDeck === "it-vocab") {
+    const { data, error } = await supabase.from("notebooks").select("id")
+      .eq("user_id", user.id).eq("name", IT_NOTEBOOK_NAME).maybeSingle();
+    if (error) return { topics: [], error: "Không thể xác định phạm vi chủ điểm." };
+    excludedNotebookId = data?.id;
+  }
   const PAGE_SIZE = 1000;
   const allRows: QueryEntry[] = [];
   let from = 0;
@@ -523,10 +534,11 @@ export async function getReviewTopicsAction(notebookId?: string): Promise<{
       query = query.eq("notebook_id", notebookId);
     }
 
+    if (excludedNotebookId) query = query.or(excludeNotebookFilter(excludedNotebookId));
     const { data, error } = await query;
 
     if (error || !data) {
-      return { topics: [] };
+      return { topics: [], error: "Không thể tải danh sách chủ điểm." };
     }
 
     const chunk = data as unknown as QueryEntry[];

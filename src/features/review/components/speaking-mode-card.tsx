@@ -41,13 +41,15 @@ export function SpeakingModeCard({
 
   // Tự động phát âm khi vào thẻ
   useEffect(() => {
-    playPronunciation(card.word, card.audio_url || card.metadata?.audio_url);
-  }, [card.word, card.audio_url, card.metadata?.audio_url]);
+    void playPronunciation(card.word, card.audio_url || card.metadata?.audio_url, undefined, undefined, undefined, audioSpeed);
+  }, [card.word, card.audio_url, card.metadata?.audio_url, audioSpeed]);
 
-  const handlePlayAudio = () => {
+  const handlePlayAudio = async (rate = speed) => {
+    if (isPlaying) return;
     setIsPlaying(true);
-    playPronunciation(card.word, card.audio_url || card.metadata?.audio_url);
-    setTimeout(() => setIsPlaying(false), 1200);
+    try {
+      await playPronunciation(card.word, card.audio_url || card.metadata?.audio_url, undefined, undefined, undefined, rate);
+    } finally { setIsPlaying(false); }
   };
 
   // Khởi động nhận diện giọng nói
@@ -111,7 +113,7 @@ export function SpeakingModeCard({
           {posInfo.shortBadge}
         </span>
         <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
-          Phòng luyện phát âm & Shadowing
+          Nghe mẫu & tự luyện nói
         </span>
       </div>
 
@@ -119,7 +121,9 @@ export function SpeakingModeCard({
       <div className="flex flex-col items-center justify-center gap-4 py-2">
         <button
           type="button"
-          onClick={handlePlayAudio}
+          onClick={() => void handlePlayAudio()}
+          disabled={isPlaying}
+          aria-label="Nghe từ mẫu"
           className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-md ${
             isPlaying
               ? "bg-blue-600 text-white scale-105 shadow-blue-200 ring-8 ring-blue-100"
@@ -136,7 +140,7 @@ export function SpeakingModeCard({
             type="button"
             onClick={() => {
               setSpeed(1.0);
-              playPronunciation(card.word, card.audio_url || card.metadata?.audio_url);
+              void handlePlayAudio(1.0);
             }}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               speed === 1.0 ? "bg-white text-slate-900 shadow-xs font-bold" : "text-slate-600"
@@ -148,7 +152,7 @@ export function SpeakingModeCard({
             type="button"
             onClick={() => {
               setSpeed(0.8);
-              playPronunciation(card.word, card.audio_url || card.metadata?.audio_url);
+              void handlePlayAudio(0.8);
             }}
             className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
               speed === 0.8 ? "bg-white text-slate-900 shadow-xs font-bold" : "text-slate-600"
@@ -178,7 +182,7 @@ export function SpeakingModeCard({
       {card.context_sentence && (
         <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 text-xs sm:text-sm text-slate-800 space-y-1 max-w-lg mx-auto">
           <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400">
-            Luyện đọc nhại lại cả câu (Shadowing):
+            Câu ví dụ để tự luyện đọc:
           </div>
           <p className="font-medium italic leading-relaxed">
             &ldquo;{card.context_sentence}&rdquo;
@@ -226,7 +230,7 @@ export function SpeakingModeCard({
                   {matchResult === "exact" ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                      <span>Phát âm xuất sắc! 100% chuẩn xác.</span>
+                      <span>Máy nhận dạng đúng từ mục tiêu.</span>
                     </>
                   ) : matchResult === "close" ? (
                     <>
@@ -250,15 +254,17 @@ export function SpeakingModeCard({
           </div>
         )}
 
+        <p className="text-xs leading-relaxed text-[#475569]">Nhận dạng giọng nói chỉ kiểm tra từ nghe được, không đo độ chính xác âm vị hay trọng âm. Hãy tự đánh giá mức độ nhớ trước khi chấm FSRS.</p>
         {/* Nút Primary duy nhất: Tiếp tục */}
         <button
           type="button"
-          onClick={() => onCardCompleted(matchResult === "exact" ? 4 : 3)}
+          onClick={() => onCardCompleted(3)}
           className="w-full h-12 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
         >
-          <span>Thẻ tiếp theo</span>
+          <span>Đã nhớ · Tốt</span>
           <ArrowRight className="w-4 h-4" />
         </button>
+        <button type="button" onClick={() => onCardCompleted(1)} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white text-sm font-medium text-[#475569]">Chưa nhớ · Ôn lại</button>
       </div>
     </div>
   );

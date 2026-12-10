@@ -1,4 +1,6 @@
 import { requireUser } from "@/shared/auth";
+import { cookies } from "next/headers";
+import { IT_REVIEW_COOKIE, includesItVocab } from "@/core/review-scope";
 import {
   getReviewCardsAction,
   getReviewTopicsAction,
@@ -30,12 +32,14 @@ interface ReviewPageProps {
 export default async function ReviewPage({ searchParams }: ReviewPageProps) {
   await requireUser({ redirectTo: "/review" });
 
-  const { notebookId, topic, limit, studyAll, excludeDeck } = (await searchParams) || {};
+  const { notebookId, topic, limit, studyAll, excludeDeck: requestedExcludeDeck } = (await searchParams) || {};
+  const includeIt = includesItVocab((await cookies()).get(IT_REVIEW_COOKIE)?.value);
+  const excludeDeck = requestedExcludeDeck === "it-vocab" || (!notebookId && !includeIt) ? "it-vocab" : undefined;
   const parsedLimit = parseReviewLimit(limit); // Mặc định 15 từ mỗi phiên (Micro-learning), giới hạn 1..100
   const isStudyAll = studyAll === "true";
 
   const [
-    { cards, nextDueFormatted, totalCardsCount, notebookName, topicName },
+    { cards, nextDueFormatted, totalCardsCount, notebookName, topicName, error },
     notebooks,
     { topics },
   ] = await Promise.all([
@@ -47,7 +51,7 @@ export default async function ReviewPage({ searchParams }: ReviewPageProps) {
       excludeDeck,
     }),
     getNotebooksAction(),
-    getReviewTopicsAction(notebookId),
+    getReviewTopicsAction(notebookId, excludeDeck),
   ]);
 
   const filterKey = buildReviewFilterKey({
@@ -63,6 +67,7 @@ export default async function ReviewPage({ searchParams }: ReviewPageProps) {
       key={filterKey}
       filterKey={filterKey}
       initialCards={cards}
+      initialLoadError={error}
       nextDueFormatted={nextDueFormatted}
       totalCardsCount={totalCardsCount}
       notebookName={notebookName}

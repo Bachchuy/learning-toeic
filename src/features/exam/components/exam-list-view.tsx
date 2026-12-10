@@ -51,6 +51,14 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
         </div>
       </div>
 
+      <Card variant="question" className="studio-listening studio-feature flex flex-wrap items-center justify-between gap-4">
+        <div className="min-w-0 space-y-1">
+          <h2 className="flex items-center gap-2 text-base font-bold"><Headphones className="size-5 text-[#2563EB]" aria-hidden="true"/> Listening Studio</h2>
+          <p className="text-sm text-[#475569]">Tự luyện nghe, chép chính tả và nói nhại trước khi thi.</p>
+        </div>
+        <Link href="/listening" className={buttonVariants({variant:"secondary",size:"cta"})}>Mở khu luyện nghe <ArrowRight className="size-4" aria-hidden="true"/></Link>
+      </Card>
+
       {/* Format Quy chuẩn ETS Summary Box */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card className="p-4 bg-white border border-[#E2E8F0] shadow-2xs">

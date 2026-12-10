@@ -71,7 +71,7 @@ export function ReviewSetupModal({
       topic: selectedTopic,
       limit: selectedLimit > 0 ? selectedLimit : 100,
       studyAll,
-      excludeDeck: currentExcludeDeck,
+      excludeDeck: selectedNotebookId ? undefined : currentExcludeDeck,
     });
 
     onClose();

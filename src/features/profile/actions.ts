@@ -8,9 +8,8 @@ import {
   validateDisplayName,
   validateTargetScore,
   validateDeleteConfirmation,
-  buildUserExportJson,
-  type UserExportPayload,
 } from "@/core/profile";
+import { PERSONAL_EXPORT_TABLES, collectExportRows, buildPersonalExport, type PersonalDatasets, type ExportRow } from "@/core/profile-export";
 import type {
   UserProfileData,
   ProfileActionResult,
@@ -108,123 +107,46 @@ export async function updateProfileAction(
   };
 }
 
-/**
- * Server Action: Xuất toàn bộ dữ liệu cá nhân dạng JSON (Data Portability)
- * Bao gồm hồ sơ, sổ từ vựng, thẻ ôn tập FSRS và lịch sử làm bài.
- */
+/** Authenticated export of explicitly allowed personal fields. RLS remains active. */
 export async function exportUserDataAction(): Promise<ExportDataResult> {
   const { user, supabase } = await getOptionalUser();
-
-  if (!user) {
-    return { success: false, error: "Chưa đăng nhập." };
-  }
-
+  if (!user) return { success: false, error: "Chưa đăng nhập." };
+  const startedAt = new Date().toISOString();
   try {
-    // 1. Lấy thông tin hồ sơ
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("*")
-      .eq("id", user.id)
-      .single();
-
-    // 2. Lấy sổ từ vựng
-    const { data: vocabList, error: vocabError } = await supabase
-      .from("vocab_entries")
-      .select("word, part_of_speech, meaning, context_sentence, created_at")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false });
-
-    // 3. Lấy thẻ FSRS
-    const { data: reviewCards, error: cardsError } = await supabase
-      .from("review_cards")
-      .select("id, state, stability, difficulty, due, reps, lapses")
-      .eq("user_id", user.id);
-
-    // 4. Lấy lịch sử chấm thẻ FSRS (D-23)
-    const { data: cardReviews, error: cardReviewsError } = await supabase
-      .from("card_reviews")
-      .select("id, card_id, rating, state_before, stability_before, difficulty_before, reviewed_at")
-      .eq("user_id", user.id)
-      .order("reviewed_at", { ascending: false })
-      .limit(2000);
-
-    // 5. Lấy lịch sử attempts gần nhất
-    const { data: attempts, error: attemptsError } = await supabase
-      .from("attempts")
-      .select("question_id, tag_id, is_correct, answered_at")
-      .eq("user_id", user.id)
-      .order("answered_at", { ascending: false })
-      .limit(500);
-
-    if (profileError || vocabError || cardsError || cardReviewsError || attemptsError) {
-      return {
-        success: false,
-        error: "Không thể tải đầy đủ dữ liệu cá nhân để xuất.",
-      };
+    const datasets = {} as PersonalDatasets;
+    let remaining = 100000;
+    for (const [table, owner, order, columns] of PERSONAL_EXPORT_TABLES) {
+      if (table === "review_log" && !(datasets.profiles[0]?.role === "admin")) {
+        datasets[table] = [];
+        continue;
+      }
+      const rows = await collectExportRows(async (from,to) => {
+        if (table === "session_questions") {
+          const {data,count,error} = await supabase.from(table)
+            .select(columns+",practice_sessions!inner(user_id)",{count:"exact"})
+            .eq("practice_sessions.user_id",user.id)
+            .order("session_id").order("order_index").range(from,to);
+          return {data:data?.map(row => {
+            const {practice_sessions: _session,...rest} = row as unknown as ExportRow;
+            void _session;
+            return rest;
+          }) ?? null,count,error};
+        }
+        const {data,count,error} = await supabase.from(table).select(columns,{count:"exact"})
+          .eq(owner!,user.id).order(order).range(from,to);
+        return {data:data as unknown as ExportRow[]|null,count,error};
+      },500,remaining);
+      datasets[table] = rows;
+      remaining -= rows.length;
     }
-
-    const payload: UserExportPayload = {
-      exportedAt: new Date().toISOString(),
-      version: "1.0",
-      profile: {
-        id: user.id,
-        email: user.email || "",
-        displayName: profile?.display_name || "",
-        targetScore: profile?.target_score ?? 650,
-        role: profile?.role || "student",
-        createdAt: profile?.created_at || user.created_at,
-      },
-      summary: {
-        totalVocab: vocabList?.length || 0,
-        totalAttempts: attempts?.length || 0,
-        totalCards: reviewCards?.length || 0,
-        totalCardReviews: cardReviews?.length || 0,
-      },
-      vocabList: (vocabList || []).map((v) => ({
-        word: v.word,
-        pos: v.part_of_speech || undefined,
-        meaning: v.meaning,
-        contextSentence: v.context_sentence || undefined,
-        savedAt: v.created_at,
-      })),
-      reviewCards: (reviewCards || []).map((c) => ({
-        cardId: c.id,
-        state: c.state,
-        stability: c.stability,
-        difficulty: c.difficulty,
-        due: c.due,
-        reps: c.reps,
-        lapses: c.lapses,
-      })),
-      cardReviews: (cardReviews || []).map((r) => ({
-        id: r.id,
-        cardId: r.card_id,
-        rating: r.rating,
-        stateBefore: r.state_before,
-        stabilityBefore: r.stability_before,
-        difficultyBefore: r.difficulty_before,
-        reviewedAt: r.reviewed_at,
-      })),
-      recentAttempts: (attempts || []).map((a) => ({
-        questionId: a.question_id,
-        tagId: a.tag_id,
-        isCorrect: a.is_correct,
-        answeredAt: a.answered_at,
-      })),
-    };
-
-    const jsonData = buildUserExportJson(payload);
-    const dateFormatted = new Date().toISOString().split("T")[0];
-    const filename = `toeic-ai-data-${dateFormatted}.json`;
-
-    return {
-      success: true,
-      jsonData,
-      filename,
-    };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Lỗi không xác định khi xuất dữ liệu";
-    return { success: false, error: message };
+    if (datasets.profiles.length !== 1) throw new Error("Profile unavailable");
+    const jsonData = JSON.stringify(buildPersonalExport(user.email ?? "",user.id,startedAt,datasets),null,2);
+    if (Buffer.byteLength(jsonData,"utf8") > 20*1024*1024) {
+      return { success:false,error:"Bản xuất vượt giới hạn 20 MiB. Cần hỗ trợ xuất dữ liệu dung lượng lớn." };
+    }
+    return { success:true,jsonData,filename:`toeic-ai-data-${startedAt.slice(0,10)}.json` };
+  } catch {
+    return { success:false,error:"Không thể xuất đủ dữ liệu trong giới hạn hiện tại (100.000 bản ghi hoặc 20 MiB). Dữ liệu có thể đang thay đổi; hãy thử lại hoặc yêu cầu hỗ trợ." };
   }
 }
 
@@ -259,15 +181,15 @@ export async function deleteAccountAction(
     if (deleteError) {
       return {
         success: false,
-        error: "Không thể xóa tài khoản lúc này: " + deleteError.message,
+        error: "Không thể xóa tài khoản lúc này. Vui lòng thử lại.",
       };
     }
 
     // Đăng xuất phiên hiện tại
     await supabase.auth.signOut();
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Lỗi máy chủ khi xóa tài khoản";
-    return { success: false, error: msg };
+    void err;
+    return { success: false, error: "Không thể xác nhận kết quả xóa tài khoản. Vui lòng đăng nhập lại hoặc yêu cầu hỗ trợ." };
   }
 
   revalidatePath("/", "layout");

@@ -11,7 +11,7 @@ test.describe("M12 E2E: Xác thực & Điều hướng bảo vệ (Auth & Protec
     await expect(page).toHaveURL(/\/login\?next=%2F/);
 
     // 3. Kiểm tra tiêu đề và brand header
-    await expect(page.locator("h1")).toContainText("Tôi Em Íc");
+    await expect(page.locator("h1")).toContainText("Tôi Yêu Em Íc");
 
     // 4. Kiểm tra sự hiện diện của 2 tabs chuyển đổi Đăng nhập / Đăng ký
     const loginTab = page.getByRole("tab", { name: "Đăng nhập" });

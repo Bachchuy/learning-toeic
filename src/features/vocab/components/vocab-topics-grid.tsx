@@ -125,16 +125,8 @@ export function VocabTopicsGrid({
           const isCompletedToday =
             !isUnimported && top.reviewedCount > 0 && top.dueCount === 0;
 
-          const completionRate = isUnimported || isNotStarted
-            ? 0
-            : isCompletedToday
-              ? 100
-              : top.count > 0
-                ? Math.min(
-                    100,
-                    Math.max(8, Math.round(((top.count - top.dueCount) / top.count) * 100))
-                  )
-                : 0;
+          const completionRate = top.importedCount > 0 ? Math.round(top.reviewedCount / top.importedCount * 100) : 0;
+
           const isSameName = visual.titleVi.toLowerCase() === top.name.toLowerCase();
 
           return (
@@ -180,7 +172,7 @@ export function VocabTopicsGrid({
                     ) : isNotStarted ? (
                       <span className="font-bold text-[#2563EB] flex items-center gap-1 font-mono">
                         <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                        Mới nạp · {top.dueCount || top.count} thẻ chờ học
+                        Mới nạp · {top.dueCount} thẻ chờ học
                       </span>
                     ) : top.dueCount > 0 ? (
                       <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -190,11 +182,12 @@ export function VocabTopicsGrid({
                     ) : (
                       <span className="font-bold text-[#047857] flex items-center gap-1">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        Đã ôn xong hôm nay
+                        Không có thẻ đến hạn
                       </span>
                     )}
                   </div>
-                  <div className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
+                  <p className="text-xs text-[#475569]">Đã ôn ít nhất một lần: {top.reviewedCount}/{top.importedCount}</p>
+                  <div role="progressbar" aria-label="Tỷ lệ từ đã ôn ít nhất một lần" aria-valuemin={0} aria-valuemax={100} aria-valuenow={completionRate} className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-300"
                       style={{

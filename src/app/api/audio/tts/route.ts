@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getOptionalUser } from "@/shared/auth";
 import { cleanSpeechSegment } from "@/lib/audio";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { readBoundedAudio } from "@/lib/audio-upstream";
 import {
   normalizeTtsWord,
   selectBestAudioForPos,
@@ -33,7 +34,7 @@ function setBoundedAudioCache(key: string, value: string) {
  * - Ưu tiên hàng đầu: Tự động kéo file MP3 giọng người bản xứ thật từ Từ điển (Free Dictionary API / Cambridge / Wiktionary)
  * - Tự động bóc tách đúng file âm thanh của Danh từ vs Động từ cho các từ đa loại (contract, present, produce...)
  * - Dự phòng tự động bằng Google US English TTS (Giọng Nữ chuẩn)
- * - Cache audio stream tại client và CDN để đạt độ trễ 0ms
+ * - Không cache response xác thực chứa văn bản người dùng ở CDN/browser
  */
 export async function GET(request: NextRequest) {
   const { user } = await getOptionalUser();
@@ -74,14 +75,10 @@ export async function GET(request: NextRequest) {
 
     if (!nativeAudioUrl) {
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 2500);
-
         const dictRes = await fetch(
           `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(cleanBase)}`,
-          { signal: controller.signal }
+          { signal: AbortSignal.timeout(2500), redirect: "error", cache: "no-store" }
         );
-        clearTimeout(timeoutId);
 
         if (dictRes.ok) {
           const entries = (await dictRes.json()) as FreeDictApiResponseItem[];
@@ -102,20 +99,22 @@ export async function GET(request: NextRequest) {
       try {
         const audioRes = await fetch(nativeAudioUrl, {
           redirect: "error",
+          signal: AbortSignal.timeout(8000),
+          cache: "no-store",
           headers: {
             Accept: "audio/mpeg, audio/*;q=0.9",
           },
         });
 
         if (audioRes.ok) {
-          const audioBuffer = await audioRes.arrayBuffer();
-          if (audioBuffer.byteLength > 0) {
+          const audioBuffer = await readBoundedAudio(audioRes);
+          if (audioBuffer) {
             return new NextResponse(audioBuffer, {
               status: 200,
               headers: {
-                "Content-Type": "audio/mpeg",
-                "Cache-Control":
-                  "public, max-age=604800, s-maxage=604800, stale-while-revalidate=2592000",
+                "Content-Type": audioRes.headers.get("content-type") || "audio/mpeg",
+                "Cache-Control": "private, no-store",
+                "X-Content-Type-Options": "nosniff",
               },
             });
           }
@@ -146,6 +145,9 @@ export async function GET(request: NextRequest) {
     )}`;
 
     const response = await fetch(upstreamUrl, {
+      signal: AbortSignal.timeout(8000),
+      redirect: "error",
+      cache: "no-store",
       headers: {
         "User-Agent":
           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
@@ -159,17 +161,20 @@ export async function GET(request: NextRequest) {
       });
     }
 
-    const audioBuffer = await response.arrayBuffer();
+    const audioBuffer = await readBoundedAudio(response);
+    if (!audioBuffer) return new NextResponse("Invalid upstream audio", { status: 502 });
 
     return new NextResponse(audioBuffer, {
       status: 200,
       headers: {
-        "Content-Type": "audio/mpeg",
-        "Cache-Control": "public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800",
+        "Content-Type": response.headers.get("content-type") || "audio/mpeg",
+        "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff",
       },
     });
-  } catch (error) {
-    console.error("Lỗi proxy /api/audio/tts:", error);
+  } catch {
+    // Do not log user-supplied text or upstream query URLs.
+    console.error("Lỗi kết nối dịch vụ âm thanh.");
     return new NextResponse("Internal audio proxy error", { status: 500 });
   }
 }

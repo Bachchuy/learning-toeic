@@ -33,34 +33,40 @@ function NewPracticeContent() {
   const [isLoadingTopics, setIsLoadingTopics] = useState<boolean>(true);
   const [isLoadingPassages, setIsLoadingPassages] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const [inventoryError, setInventoryError] = useState<string | null>(null);
+  const [unresolvedTopic, setUnresolvedTopic] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     async function loadTopics() {
       setIsLoadingTopics(true);
-      const res = await getPracticeTopicsAction();
-      if (res.topics) {
+      setInventoryError(null);
+      setUnresolvedTopic(false);
+      setError(null);
+      try {
+        const res = await getPracticeTopicsAction();
+        if(cancelled) return;
+        if(res.error) {
+          setInventoryError(res.error);
+          setTopics([]);
+          setAllAvailableCount(0);
+          return;
+        }
         setTopics(res.topics);
         setAllAvailableCount(res.allAvailableCount);
-
-        // Tự động chọn chủ điểm nếu được truyền qua query params từ Góc Học Lý Thuyết hoặc Thống kê
-        if (topicParam) {
-          const match = res.topics.find((t) => t.tag_code === topicParam);
-          if (match && match.available_count > 0) {
-            setSelectedTagId(match.tag_id);
-          }
-        } else if (tagIdParam) {
-          const parsedTagId = Number(tagIdParam);
-          const match = Number.isInteger(parsedTagId)
-            ? res.topics.find((t) => t.tag_id === parsedTagId)
-            : undefined;
-          if (match && match.available_count > 0) {
-            setSelectedTagId(match.tag_id);
-          }
-        }
+        const requested = topicParam || tagIdParam;
+        const match = topicParam ? res.topics.find(t => t.tag_code === topicParam)
+          : tagIdParam ? res.topics.find(t => t.tag_id === Number(tagIdParam)) : undefined;
+        setSelectedTagId(match?.tag_id ?? null);
+        setUnresolvedTopic(!!requested && !match);
+      } catch {
+        if (!cancelled) setInventoryError("Không thể tải kho câu hỏi. Hãy tải lại trang.");
+      } finally {
+        if(!cancelled) setIsLoadingTopics(false);
       }
-      setIsLoadingTopics(false);
     }
-    loadTopics();
+    void loadTopics();
+    return () => { cancelled = true; };
   }, [topicParam, tagIdParam]);
 
   const handleSelectPart = (part: 5 | 6 | 7) => {
@@ -87,7 +93,7 @@ function NewPracticeContent() {
     !isOutOfQuestions && currentAvailable < totalQuestions;
 
   const handleStart = () => {
-    if (isOutOfQuestions) return;
+    if (isOutOfQuestions || inventoryError || unresolvedTopic || isLoadingTopics || isPending) return;
 
     setError(null);
     startTransition(async () => {
@@ -119,6 +125,8 @@ function NewPracticeContent() {
             : "Part 7 · Đọc hiểu"}
         </div>
       </div>
+
+      <Link href="/listening" className="flex min-h-11 items-center justify-between gap-3 rounded-lg border border-[#8190A6] bg-white px-4 py-3 text-sm font-semibold text-[#2563EB]">Luyện nghe & chép chính tả <span aria-hidden="true">→</span></Link>
 
       {/* Bộ chọn Phần thi TOEIC Reading: Part 5 / Part 6 / Part 7 */}
       <div className="grid grid-cols-3 gap-2 p-1 rounded-xl bg-slate-100 border border-slate-200 text-xs">
@@ -199,9 +207,10 @@ function NewPracticeContent() {
                 {/* Lựa chọn ngẫu nhiên toàn bộ */}
                 <button
                   type="button"
-                  onClick={() => setSelectedTagId(null)}
+                  aria-pressed={!unresolvedTopic && selectedTagId===null}
+                  onClick={() => { setSelectedTagId(null); setUnresolvedTopic(false); }}
                   className={`w-full flex items-center justify-between p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
-                    selectedTagId === null
+                    !unresolvedTopic && selectedTagId === null
                       ? "border-[#2563EB] bg-[#EFF6FF] text-[#0F172A]"
                       : "border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC]"
                   }`}
@@ -209,7 +218,7 @@ function NewPracticeContent() {
                   <div className="flex items-center gap-3">
                     <span
                       className={`p-2 rounded-md ${
-                        selectedTagId === null
+                        !unresolvedTopic && selectedTagId === null
                           ? "bg-[#2563EB] text-white"
                           : "bg-[#F1F5F9] text-[#475569]"
                       }`}
@@ -218,7 +227,7 @@ function NewPracticeContent() {
                     </span>
                     <div>
                       <div className="text-sm font-semibold">
-                        Tất cả chủ điểm (Ngẫu nhiên thích ứng)
+                        Tất cả chủ điểm (Luyện tổng hợp)
                       </div>
                       <div className="text-xs text-[#475569]">
                         Kết hợp ngẫu nhiên các dạng câu hỏi Part 5
@@ -227,7 +236,7 @@ function NewPracticeContent() {
                   </div>
                   <div className="text-right font-mono text-xs">
                     <span className="font-bold text-[#2563EB]">
-                      {allAvailableCount} câu mới
+                      {allAvailableCount} câu khả dụng
                     </span>
                   </div>
                 </button>
@@ -243,7 +252,8 @@ function NewPracticeContent() {
                         key={t.tag_id}
                         type="button"
                         disabled={isDisabled}
-                        onClick={() => setSelectedTagId(t.tag_id)}
+                        aria-pressed={isSelected}
+                        onClick={() => { setSelectedTagId(t.tag_id); setUnresolvedTopic(false); }}
                         className={`w-full flex items-center justify-between p-2.5 rounded-md text-left transition-all ${
                           isDisabled
                             ? "opacity-50 cursor-not-allowed bg-[#F1F5F9] text-[#94A3B8]"
@@ -274,24 +284,26 @@ function NewPracticeContent() {
           </div>
 
           {/* CẢNH BÁO D-10 BẮT BUỘC: Hết câu hoặc còn ít hơn quy mô chọn */}
-          {isOutOfQuestions && (
+          {inventoryError && <p role="alert" className="rounded-lg border border-[#FECDD3] bg-[#FFF1F2] p-3 text-sm text-[#BE123C]">{inventoryError}</p>}
+          {unresolvedTopic && <p role="alert" className="rounded-lg border border-[#FDE68A] bg-[#FFFBEB] p-3 text-sm text-[#92400E]">Chủ điểm trong đường dẫn không tồn tại. Hãy chủ động chọn một chủ điểm khác hoặc luyện tổng hợp.</p>}
+          {!isLoadingTopics && !inventoryError && !unresolvedTopic && isOutOfQuestions && (
             <div
               role="alert"
               className="p-3.5 rounded-lg bg-[#FFF1F2] border border-[#FECDD3] text-xs font-medium text-[#BE123C] flex items-center gap-2.5"
             >
               <AlertCircle className="w-4 h-4 shrink-0 text-[#BE123C]" />
-              <span>Bạn đã làm đúng hết câu của chủ điểm này trong 7 ngày qua.</span>
+              <span>Không còn câu khả dụng trong phạm vi đã chọn. Có thể kho chưa có câu xuất bản hoặc các câu đã được làm đúng trong 7 ngày qua.</span>
             </div>
           )}
 
-          {isFewerQuestions && (
+          {!inventoryError && !unresolvedTopic && isFewerQuestions && (
             <div
               role="status"
               className="p-3.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-xs font-medium text-[#B45309] flex items-center gap-2.5"
             >
               <AlertTriangle className="w-4 h-4 shrink-0 text-[#B45309]" />
               <span>
-                Chỉ còn <span className="font-bold">{currentAvailable} câu mới</span>. Phiên luyện tập sẽ được tạo với {currentAvailable} câu.
+                Chỉ còn <span className="font-bold">{currentAvailable} câu khả dụng</span>. Phiên luyện tập sẽ được tạo với {currentAvailable} câu.
               </span>
             </div>
           )}
@@ -322,11 +334,11 @@ function NewPracticeContent() {
               size="cta"
               className="w-full"
               isLoading={isPending}
-              disabled={isOutOfQuestions || isLoadingTopics}
+              disabled={isOutOfQuestions || isLoadingTopics || !!inventoryError || unresolvedTopic}
               onClick={handleStart}
             >
-              {isOutOfQuestions
-                ? "Không còn câu hỏi mới"
+              {inventoryError ? "Chưa tải được kho câu hỏi" : unresolvedTopic ? "Hãy chọn chủ điểm" : isOutOfQuestions
+                ? "Không còn câu hỏi khả dụng"
                 : `Bắt đầu luyện (${effectiveQuestionCount} câu) →`}
             </Button>
           </div>

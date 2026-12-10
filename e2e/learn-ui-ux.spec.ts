@@ -164,15 +164,16 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
     await revealViBtn.click();
 
     // Làm bài tập đầu tiên (Keycap A/B/C/D) và xác nhận lưu vào localStorage qua reload
-    const firstRadio = page.getByRole("radio").first();
-    await firstRadio.click();
+    const firstOptions = page.getByRole("group", { name: "Lựa chọn cho câu 1" });
+    await firstOptions.getByRole("button").first().click();
     await page.getByRole("button", { name: "Kiểm tra đáp án" }).first().click();
 
     await expect(page.getByText("Giải thích từng bước").first()).toBeVisible();
     await page.reload();
 
-    // Sau khi F5, tiến độ làm câu 1 và Chế độ Ẩn dịch vẫn được giữ nguyên
+    // Sau F5, chế độ tập trung có thể mở câu chưa làm; quay lại câu 1 để kiểm tra dữ liệu.
     await expect(page.locator("h1")).toHaveCount(1);
+    await page.getByRole("navigation", { name: "Chọn câu tự luyện" }).getByRole("button").first().click();
     await expect(page.getByText("Giải thích từng bước").first()).toBeVisible();
     await expect(
       page.getByText(/Chế độ Ẩn dịch đang bật/)
@@ -194,7 +195,8 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
       page.locator("mark", { hasText: "her outstanding performance" })
     ).toBeVisible();
 
-    // Mỗi học phần đều có >= 3 câu luyện tập thực hành (MCQ + Điền từ)
+    // Chế độ tập trung mặc định chỉ hiện một câu; mở danh sách đầy đủ để kiểm tra học liệu.
+    await page.getByRole("button", { name: "Xem tất cả", exact: true }).click();
     expect(await page.getByText(/Câu \d{2} ·/).count()).toBeGreaterThanOrEqual(
       3
     );
@@ -211,6 +213,7 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
     await page.reload();
 
     await expect(page.locator("h1")).toHaveCount(1);
+    await page.getByRole("button", { name: "Xem tất cả", exact: true }).click();
     await expect(page.getByText("[✓] Chính xác").first()).toBeVisible();
     await expect(page.getByText("Đáp án chuẩn: agreement.")).toBeVisible();
     await assertNoHorizontalOverflow(page, "/learn/word_form (after fill_blank reload)");

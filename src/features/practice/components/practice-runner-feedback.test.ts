@@ -553,6 +553,34 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
     });
   }
 
+  it.each([360,1280])("guided tutor: public prompts, graded comparison and local reflection at %dpx", async width=>{
+    const secret="Synthetic private grading rule.";
+    mockSubmitAnswer.mockResolvedValueOnce({result:{is_correct:false,selected_index:0,correct_index:2,explanation:parseExplanation({rule_vi:secret,why_correct_vi:"Synthetic grading rationale."})}});
+    const session=await openPracticeSession([Q1_WORD_FORM,Q2_TENSES],{width,height:800});
+    try{
+      const {page}=session;
+      await page.getByText("Gợi ý cách suy luận",{exact:true}).click();
+      await page.getByText("Các phương án thuộc những từ loại nào?",{exact:true}).waitFor();
+      expect(await page.content()).not.toContain(secret);
+      expect(await page.getByText("Tự giải thích cùng gia sư",{exact:true}).count()).toBe(0);
+      expect(mockSubmitAnswer).not.toHaveBeenCalled();
+      await page.locator('[data-option-label="A"] button[role="radio"]').click();
+      await page.getByRole("button",{name:"Nộp đáp án"}).click();
+      await page.getByText("Tự giải thích cùng gia sư",{exact:true}).click();
+      await page.getByLabel("Lập luận của bạn (tùy chọn)").fill("My own reflection");
+      await page.getByRole("button",{name:"Đối chiếu với lời giải đã lưu"}).click();
+      await page.getByText("Nguồn: lời giải đi kèm câu hỏi sau khi chấm",{exact:true}).waitFor();
+      await page.getByText(secret,{exact:false}).last().waitFor();
+      expect(await page.getByRole("link",{name:"Ôn chủ điểm trong giáo trình"}).getAttribute("href")).toBe("/learn/word_form");
+      expect(mockSubmitAnswer).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify(mockTrackEvent.mock.calls)).not.toContain("My own reflection");
+      await assertZeroOverflowAndA11y(page,"guided tutor expanded");
+      await page.getByLabel("Lập luận của bạn (tùy chọn)").press("Enter");
+      expect(await page.getByLabel("Lập luận của bạn (tùy chọn)").inputValue()).toContain("My own reflection");
+      expect(await page.getByText("Tự giải thích cùng gia sư",{exact:true}).count()).toBe(1);
+    }finally{await session.close();}
+  },20000);
+
   it("chỉ hiển thị phản hồi sau khi server chấm xong (ẩn hoàn toàn trước khi nộp, khi đang chờ và khi lỗi mạng)", async () => {
     let resolveServer!: (val: { result: SubmitAnswerResponse }) => void;
     const deferred = new Promise<{ result: SubmitAnswerResponse }>((resolve) => {
@@ -1202,6 +1230,10 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
           window as unknown as { __mountResult: (r: SessionReviewResponse) => void }
         ).__mountResult(review);
       }, reviewPayload);
+      const tutorSummary=page.getByRole("region",{name:"Gợi ý ôn tập sau phiên"});
+      await tutorSummary.getByText("1/1 lượt sai trong phiên",{exact:true}).waitFor();
+      expect(await tutorSummary.getByRole("link",{name:"Ôn lý thuyết"}).getAttribute("href")).toBe("/learn/word_form");
+      expect(await tutorSummary.getByRole("link",{name:/đề xuất cá nhân hóa/}).getAttribute("href")).toBe("/");
 
       await page
         .getByRole("button", {

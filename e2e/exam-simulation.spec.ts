@@ -9,7 +9,7 @@ test.describe("Full Reading Test Simulation (Part 5 + 6 + 7): 100 câu / 75 phú
 
     // 2. Middleware chuyển hướng an toàn sang /login?next=%2Fexam
     await expect(page).toHaveURL(/\/login\?next=%2Fexam/);
-    await expect(page.locator("h1")).toContainText("Tôi Em Íc");
+    await expect(page.locator("h1")).toContainText("Tôi Yêu Em Íc");
 
     // 3. Hiển thị form đăng nhập đầy đủ
     await expect(page.getByRole("tab", { name: "Đăng nhập" })).toBeVisible();
@@ -21,7 +21,7 @@ test.describe("Full Reading Test Simulation (Part 5 + 6 + 7): 100 câu / 75 phú
   }) => {
     await page.goto("/exam/ets-2024-full-test-1");
     await expect(page).toHaveURL(/\/login\?next=%2Fexam%2Fets-2024-full-test-1/);
-    await expect(page.locator("h1")).toContainText("Tôi Em Íc");
+    await expect(page.locator("h1")).toContainText("Tôi Yêu Em Íc");
   });
 });
 

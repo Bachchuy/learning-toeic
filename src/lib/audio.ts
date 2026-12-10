@@ -366,7 +366,7 @@ export function stopAllAudio(): void {
 /**
  * Phát âm một URL âm thanh qua HTMLAudioElement và đợi kết thúc an toàn
  */
-function playAudioSegment(url: string, sessionId: number): Promise<boolean> {
+function playAudioSegment(url: string, sessionId: number, rate = 1): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof window === "undefined") {
       resolve(false);
@@ -379,6 +379,7 @@ function playAudioSegment(url: string, sessionId: number): Promise<boolean> {
 
     try {
       const audio = new Audio(url);
+      audio.playbackRate = rate;
       activeAudio = audio;
 
       let settled = false;
@@ -422,7 +423,8 @@ function playAudioSegment(url: string, sessionId: number): Promise<boolean> {
 function speakSingleSegment(
   text: string,
   voice?: SpeechSynthesisVoice,
-  sessionId?: number
+  sessionId?: number,
+  rate = 1
 ): Promise<void> {
   return new Promise((resolve) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -437,7 +439,7 @@ function speakSingleSegment(
 
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = "en-US";
-    utterance.rate = 0.88; // Tốc độ vừa phải chuẩn giáo dục
+    utterance.rate = 0.88 * rate; // Tốc độ vừa phải chuẩn giáo dục
 
     const chosenVoice = voice || getPreferredVoice();
     if (chosenVoice) {
@@ -479,12 +481,13 @@ async function playPronunciationFlow(
   audioUrl: string | undefined,
   posHint: "noun" | "verb" | undefined,
   sessionId: number,
-  spokenText?: string
+  spokenText?: string,
+  rate = 1
 ): Promise<void> {
   // 1. Nếu caller truyền audioUrl cụ thể (như từ DUAL_PRONUNCIATION_MAP hoặc /api/audio/tts?word=...&pos=verb),
   // ưu tiên phát trực tiếp qua audio player
   if (audioUrl) {
-    const success = await playAudioSegment(audioUrl, sessionId);
+    const success = await playAudioSegment(audioUrl, sessionId, rate);
     if (success && sessionId === currentAudioSessionId) return;
   }
 
@@ -510,11 +513,11 @@ async function playPronunciationFlow(
       : `/api/audio/tts?word=${encodeURIComponent(cleanWord)}&text=${encodeURIComponent(segment)}`;
 
     // 1. Thử phát bằng endpoint TTS giọng Nữ chuẩn
-    const audioSuccess = await playAudioSegment(ttsUrl, sessionId);
+    const audioSuccess = await playAudioSegment(ttsUrl, sessionId, rate);
 
     // 2. Dự phòng bằng Web Speech API giọng Nữ nếu audio stream thất bại
     if (!audioSuccess && sessionId === currentAudioSessionId) {
-      await speakSingleSegment(segment, femaleVoice, sessionId);
+      await speakSingleSegment(segment, femaleVoice, sessionId, rate);
     }
 
     // 3. Tạm nghỉ 350ms giữa các phân đoạn (đối với cặp từ như historic / historical)
@@ -536,7 +539,8 @@ export async function playPronunciation(
   audioUrl?: string,
   posHint?: "noun" | "verb",
   spokenText?: string,
-  phonetic?: string
+  phonetic?: string,
+  rate = 1
 ): Promise<void> {
   void phonetic;
   if (!word && !audioUrl) return;
@@ -544,7 +548,8 @@ export async function playPronunciation(
   stopAllAudio();
   const sessionId = currentAudioSessionId;
 
-  await playPronunciationFlow(word, audioUrl, posHint, sessionId, spokenText);
+  const safeRate = Number.isFinite(rate) ? Math.min(2, Math.max(0.5, rate)) : 1;
+  await playPronunciationFlow(word, audioUrl, posHint, sessionId, spokenText, safeRate);
 }
 
 /**

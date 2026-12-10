@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useTransition } from "react";
+import { useState, useCallback, useTransition, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -41,6 +41,7 @@ import { SpeakingModeCard } from "./speaking-mode-card";
 interface ReviewViewProps {
   filterKey?: string;
   initialCards: ReviewCardItem[];
+  initialLoadError?: string;
   nextDueFormatted?: string;
   totalCardsCount?: number;
   notebookName?: string;
@@ -57,6 +58,7 @@ interface ReviewViewProps {
 export function ReviewView({
   filterKey,
   initialCards,
+  initialLoadError,
   nextDueFormatted,
   totalCardsCount = 0,
   notebookName,
@@ -92,6 +94,8 @@ export function ReviewView({
   const [isMobileTopicsOpen, setIsMobileTopicsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [ratingError, setRatingError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState(initialLoadError);
+  const ratingInFlight = useRef(false);
 
   // Phân biệt rạch ròi giữa THẺ DUY NHẤT (Unique Cards) và LƯỢT DUYỆT (Review Turns)
   // Tổng số thẻ duy nhất trong phiên ôn hiện tại (mẫu số cố định, không bị phình to khi bấm Lại)
@@ -167,6 +171,8 @@ export function ReviewView({
     startTransition(async () => {
       try {
         const res = await getReviewCardsAction(targetConfig);
+        if (res.error) { setLoadError(res.error); return; }
+        setLoadError(undefined);
         setQueue(res.cards);
         setTotalSessionCards(res.cards.length);
         setCompletedCardIds(new Set<string>());
@@ -218,7 +224,8 @@ export function ReviewView({
   // Xử lý gửi đánh giá thẻ (1=Again, 2=Hard, 3=Good, 4=Easy)
   const handleRate = useCallback(
     (rating: 1 | 2 | 3 | 4) => {
-      if (!currentCard || isPending) return;
+      if (!currentCard || isPending || ratingInFlight.current) return;
+      ratingInFlight.current = true;
 
       setRatingError(null);
 
@@ -241,7 +248,7 @@ export function ReviewView({
             return {
               totalReviewed: prev.totalReviewed + 1,
               ratingsDistribution: dist,
-              earliestNextDue: res.nextDue || prev.earliestNextDue,
+              earliestNextDue: res.nextDue && (!prev.earliestNextDue || res.nextDue < prev.earliestNextDue) ? res.nextDue : prev.earliestNextDue,
             };
           });
 
@@ -249,7 +256,7 @@ export function ReviewView({
           // Nếu đánh giá tốt (Good 3 / Easy 4) và không phải bước học ngắn hạn (< 15 phút),
           // thẻ được công nhận đã hoàn thành phiên. Nếu chọn Lại (1) hoặc học ngắn hạn,
           // loại bỏ khỏi completedCardIds để tiếp tục học củng cố.
-          if ((rating === 3 || rating === 4) && !res.isShortTermLearningStep) {
+          if (rating !== 1 && !res.isShortTermLearningStep) {
             setCompletedCardIds((prev) => new Set(prev).add(currentCard.id));
           } else {
             setCompletedCardIds((prev) => {
@@ -279,6 +286,8 @@ export function ReviewView({
         } catch (err) {
           console.error("Lỗi khi gửi đánh giá FSRS:", err);
           setRatingError("Lỗi kết nối khi lưu đánh giá. Vui lòng chấm lại.");
+        } finally {
+          ratingInFlight.current = false;
         }
       });
     },
@@ -287,7 +296,7 @@ export function ReviewView({
 
   // Format thời điểm kế tiếp
   const formatTimeDue = (isoString?: string) => {
-    if (!isoString) return nextDueFormatted || "Ngày mai";
+    if (!isoString) return nextDueFormatted || "Chưa xác định";
     const d = new Date(isoString);
     return d.toLocaleString("vi-VN", {
       timeZone: "Asia/Ho_Chi_Minh",
@@ -323,6 +332,7 @@ export function ReviewView({
       <ReviewHeader
         currentMode={currentMode}
         onSelectMode={setCurrentMode}
+        disabled={isPending || isNavigating || isLoadingTopic}
         currentIndex={currentIndex}
         totalCards={totalUniqueCards}
         completedCards={completedCardsCount}
@@ -358,7 +368,7 @@ export function ReviewView({
       {/* 2. BỐ CỤC 2 CỘT CHUẨN */}
       <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4 pb-6 w-full flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 items-start">
         {/* CỘT TRÁI: DANH SÁCH CHỦ ĐỀ (~30-50 THẺ MỖI CHỦ ĐỀ) */}
-        <aside className="hidden lg:flex w-80 shrink-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-4 flex-col max-h-[calc(100vh-100px)] sticky top-16">
+        <aside className="hidden lg:flex w-80 shrink-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-4 flex-col max-h-[calc(100vh-180px)] sticky top-40">
           <div className="flex items-center justify-between mb-3 px-1">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#475569]">
               DANH SÁCH CHỦ ĐỀ
@@ -431,7 +441,7 @@ export function ReviewView({
         </aside>
 
         {/* CỘT PHẢI: VÙNG HỌC TẬP CHÍNH CỦA CHỦ ĐỀ */}
-        <main className="flex-1 w-full flex flex-col items-center">
+        <section aria-label="Nội dung ôn tập" className="min-w-0 flex-1 w-full flex flex-col items-center">
           {ratingError && (
             <div className="w-full max-w-2xl mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between animate-in fade-in">
               <span>{ratingError}</span>
@@ -455,6 +465,12 @@ export function ReviewView({
                   : "Đang nạp từ vựng..."}
               </div>
             </div>
+          ) : loadError ? (
+            <div className="w-full max-w-2xl rounded-lg border border-[#E2E8F0] bg-white p-6 space-y-4">
+              <h1 className="text-xl font-bold text-[#0F172A]">Chưa tải được phiên ôn</h1>
+              <p role="alert" className="text-sm text-[#BE123C]">{loadError}</p>
+              <button type="button" onClick={() => handleReplayCurrentSession(currentStudyAll)} className="min-h-12 rounded-lg bg-[#2563EB] px-5 text-sm font-semibold text-white">Thử lại</button>
+            </div>
           ) : isSessionComplete ? (
             /* TRẠNG THÁI: Hoàn thành chủ đề */
             <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6 text-center animate-in zoom-in-95 duration-200">
@@ -467,7 +483,7 @@ export function ReviewView({
                   {activeTopic ? `Hoàn thành chủ đề "${activeTopic}"!` : "Hoàn thành phiên ôn tập!"}
                 </h1>
                 <p className="text-sm text-[#475569]">
-                  Bạn vừa hoàn tất {sessionSummary.totalReviewed} lượt ôn luyện theo thuật toán ghi nhớ FSRS. Đợt ôn kế tiếp: <span className="font-semibold text-slate-800">{formatTimeDue()}</span>.
+                  Bạn vừa hoàn tất {sessionSummary.totalReviewed} lượt ôn luyện theo thuật toán ghi nhớ FSRS. Đợt ôn kế tiếp: <span className="font-semibold text-slate-800">{formatTimeDue(sessionSummary.earliestNextDue)}</span>.
                 </p>
               </div>
 
@@ -540,8 +556,8 @@ export function ReviewView({
                   <div className="space-y-1.5">
                     <h3 className="text-lg font-bold text-[#0F172A]">
                       {activeTopic
-                        ? `Chủ đề "${activeTopic}" đã hoàn thành lịch ôn hôm nay`
-                        : "Bạn đã hoàn thành toàn bộ thẻ đến hạn hôm nay"}
+                        ? `Chủ đề "${activeTopic}" không có thẻ đến hạn lúc này`
+                        : "Không có thẻ đến hạn lúc này"}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
                       Hiện có{" "}
@@ -672,7 +688,7 @@ export function ReviewView({
               )}
             </div>
           ) : null}
-        </main>
+        </section>
       </div>
 
       {/* Sheet mở danh sách chủ đề trên thiết bị di động */}

@@ -1,0 +1,19 @@
+# WP-10 — Guided Tutor (deterministic pilot)
+
+Owner approved continuation. Scope: Part 5 practice and completed result. Existing server grading and explanation flow preserved. No LLM, chatbot, new API, database write, telemetry or external service. This is a rule-based tutor, not a generative AI.
+
+DESIGN_READ: focused learning; optional prompts before submission, reflective comparison after grading, session-level error summary. Primary remains submit/next/drill.
+TASTE_DIRECTION: existing Precision Swiss, docs workspace, variance 3/motion 1/density 4.
+UI_PLAN: native disclosure, accessible textarea, explicit compare, canonical lesson link and dashboard recommendation, 360/1280, no guessed parsing or diagnosis. Source labels distinguish existing stored explanation and generic coaching prompts. All reflection text is ephemeral and not assessed by machine.
+PRE_FLIGHT_LITE: brief, action, hierarchy, responsive, a11y, states, no fake AI, existing tokens, data boundary checked. PASS_TO_CODE.
+Verify: pure tests for topic mapping and error grouping; Chromium interaction with mocked graded response; typecheck/lint/offline regression and isolated build. Docker state checked separately.
+
+## Implementation and evidence
+- TutorHints accepts only public topic name, maps exact canonical aliases for 16 topics, two generic Socratic prompts per topic with generic fallback. No stem/choices/answer/explanation lookup, no new server action or disclosure of answer key. Only shown before grading or on retryable error.
+- TutorReflection mounted only after successful feedback; also for answered graded items in existing authorized review view. Optional local textarea (500 chars), explicit comparison against stored rule/reason, missing explanation state, curriculum link when canonical topic resolved. Existing immediate explanation preserved, not a new grading algorithm or AI-generated diagnosis. No automatic evaluation of free text; reflection disappears on unmount, is not sent or stored.
+- Completed session summary groups answered graded mistakes by canonical topic; sort wrong count then within-session proportion, top three. Unanswered excluded, unknown topics do not get invented links. Labels clarify observed errors are not inferred cognitive causes or ARM. Dashboard link reuses existing ARM/FSRS/availability recommendations rather than adding 32+ duplicate database queries.
+- Verification: 6 new pure tests and 2 new Chromium cases (360 and 1280) with project Tailwind CSS, mock server response, pre-submit absence of private rule, after-grade comparison, correct curriculum link, single submit, reflection excluded from event tracking, keyboard Enter in textarea, zero horizontal overflow and scoped Axe WCAG2A/AA/21A/AA pass. Existing result-view browser test extended to check summary and Dashboard links. Focused suite 16/16 PASS. Final Vitest 50/50 suites, 403 passed, 16 deliberate live skips; typecheck/lint/git diff check PASS. Isolated placeholder Supabase build PASS (31/31 prerender tasks). No fresh server DB E2E or manual visual acceptance.
+- Regression checklist: R2/R6 exercised by offline existing and new tests; R1/R3/R4/R5 full DB-backed paths not rerun this pass (Docker daemon unavailable). No schema, auth, RPC, scoring, FSRS, ARM, LLM call, new dependency, commit/push/deploy. Worktree cleaned after build.
+- Limitations: deterministic Part 5 pilot only; no free-form chatbot, LLM assessment, dynamic sentence parsing, validated diagnostic model, persistent tutor history, Part 6/7/Listening tutor, or automatic new content generation. Stored explanations have not undergone new factual audit. Full prompt-injection defenses for a future model gateway not implemented because no model receives input. Before production release, require full regression and legal/content sign-off.
+
+Status: READY FOR OWNER REVIEW (pilot, not production acceptance).

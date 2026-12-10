@@ -12,7 +12,6 @@ import {
   Sparkles,
   Folder,
   Loader2,
-  CheckCircle2,
   AlertCircle,
 } from "lucide-react";
 
@@ -51,6 +50,8 @@ function VocabCreateModalForm({
   // Tự động nhận diện cụm từ hoặc từ loại kép khi người dùng gõ phím
   const handleWordChange = (val: string) => {
     setWord(val);
+    setAudioUrl("");
+    setSearchFeedback(null);
     const clean = val.trim().toLowerCase();
     if (clean.includes(" ") || clean.includes("-")) {
       setPartOfSpeech("phrase");
@@ -63,71 +64,46 @@ function VocabCreateModalForm({
   // Tra cứu tự động bằng Smart Dictionary
   const handleAutoLookup = async () => {
     const trimmed = word.trim();
-    if (!trimmed || trimmed.length < 2) return;
-
-    const isPhrase = trimmed.includes(" ") || trimmed.includes("-");
-    const isDual = DUAL_NOUN_VERB_WORDS.has(trimmed.toLowerCase());
-
+    if (trimmed.length < 2 || isSearching || isPending) return;
     setIsSearching(true);
     setSearchFeedback(null);
     setErrorMessage(null);
-
     try {
-      const entry = await lookupWordAction(trimmed);
-      if (entry) {
-        if (entry.meaning_vi) {
-          setMeaning(entry.meaning_vi);
-        }
-        if (entry.phonetic) {
-          setPhonetic(entry.phonetic);
-        }
-        if (entry.part_of_speech) {
-          setPartOfSpeech(entry.part_of_speech);
-        } else if (isPhrase) {
-          setPartOfSpeech("phrase");
-        } else if (isDual) {
-          setPartOfSpeech("noun_verb");
-        }
-
-        // Với cụm từ: tuyệt đối không lưu audio của từ đơn lẻ bóc tách
-        if (isPhrase) {
-          setAudioUrl("");
-        } else if (entry.audio_url) {
-          setAudioUrl(entry.audio_url);
-        }
-
-        if (entry.examples && entry.examples.length > 0) {
-          setContextSentence(entry.examples[0].en);
-        } else if (isPhrase && !contextSentence) {
-          setContextSentence(`Example with "${trimmed}".`);
-        }
-
-        if (isPhrase) {
-          setSearchFeedback("Đã nhận diện Cụm từ: phát âm toàn bộ cụm bằng Web Speech API chuẩn US!");
-        } else if (entry.part_of_speech === "noun_verb" || isDual) {
-          setSearchFeedback("Đã nhận diện Từ loại kép (Danh từ & Động từ) kèm phiên âm và nghĩa đầy đủ!");
-        } else {
-          setSearchFeedback("Đã tìm thấy dữ liệu phát âm & định nghĩa chuẩn!");
-        }
+      const result = await lookupWordAction(trimmed);
+      if (result.status === "found") {
+        const entry = result.entry;
+        if (entry.meaning_vi) setMeaning(prev => prev || entry.meaning_vi);
+        if (entry.phonetic) setPhonetic(prev => prev || entry.phonetic);
+        if (entry.part_of_speech) setPartOfSpeech(entry.part_of_speech);
+        setAudioUrl(trimmed.includes(" ") || trimmed.includes("-") ? "" : entry.audio_url || "");
+        if (entry.examples?.[0]?.en) setContextSentence(prev => prev || entry.examples[0].en);
+        setSearchFeedback(entry.meaning_vi
+          ? "Đã tìm thấy nghĩa. Hãy kiểm tra trước khi lưu."
+          : entry.definition_en
+            ? `Định nghĩa tiếng Anh: ${entry.definition_en}. Hãy bổ sung nghĩa tiếng Việt.`
+            : "Dữ liệu tra cứu còn thiếu. Hãy kiểm tra và bổ sung nghĩa.");
       } else {
-        if (isPhrase) {
-          setPartOfSpeech("phrase");
-          setAudioUrl("");
-          setSearchFeedback("Đã nhận diện Cụm từ: bạn hãy bổ sung nghĩa tiếng Việt nhé.");
-        } else {
-          setSearchFeedback("Không tìm thấy từ này trong từ điển. Bạn hãy tự điền nghĩa nhé.");
-        }
+        const messages = {
+          invalid: "Nhập một từ hoặc cụm từ từ 2 đến 120 ký tự.",
+          unauthorized: "Phiên đăng nhập đã hết hạn.",
+          rate_limited: "Bạn đã tra cứu nhiều lần. Thử lại sau một phút.",
+          not_found: "Chưa có định nghĩa cho từ này. Bạn vẫn có thể tự nhập nghĩa.",
+          unavailable: "Dịch vụ từ điển tạm thời không khả dụng. Bạn vẫn có thể tự nhập.",
+        };
+        setSearchFeedback(messages[result.status]);
       }
     } catch {
-      setSearchFeedback("Lỗi tra từ điển tạm thời.");
+      setSearchFeedback("Lỗi tra cứu tạm thời. Bạn vẫn có thể tự nhập.");
     } finally {
       setIsSearching(false);
     }
   };
 
+
   // Lưu từ vựng mới
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSearching || isPending) return;
     if (!word.trim()) {
       setErrorMessage("Vui lòng nhập từ tiếng Anh.");
       return;
@@ -144,7 +120,7 @@ function VocabCreateModalForm({
         meaning: meaning.trim(),
         partOfSpeech: partOfSpeech.trim(),
         phonetic: phonetic.trim(),
-        contextSentence: contextSentence.trim() || `Example with ${word.trim()}.`,
+        contextSentence: contextSentence.trim(),
         notebookId: notebookId || null,
       });
 
@@ -180,7 +156,7 @@ function VocabCreateModalForm({
                 Thêm Từ Vựng Mới
               </h2>
               <p className="text-xs text-slate-500">
-                Tự động điền phiên âm, phát âm & nghĩa nhờ Smart Dictionary
+Tra cứu gợi ý hoặc tự nhập nghĩa, IPA và ví dụ.
               </p>
             </div>
           </div>
@@ -206,7 +182,7 @@ function VocabCreateModalForm({
 
           {/* 1. Ô nhập từ tiếng Anh + Nút tra cứu */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-slate-700 flex items-center justify-between">
+            <label htmlFor="new-vocab-word" className="font-semibold text-slate-700 flex items-center justify-between">
               <span>Từ vựng tiếng Anh (Word) *</span>
               {word.trim().length > 0 && (
                 <div className="flex items-center gap-1.5 text-blue-600 font-normal">
@@ -220,7 +196,9 @@ function VocabCreateModalForm({
                 type="text"
                 value={word}
                 onChange={(e) => handleWordChange(e.target.value)}
-                onBlur={handleAutoLookup}
+                id="new-vocab-word"
+                disabled={isSearching || isPending}
+                maxLength={120}
                 placeholder="Ví dụ: Nice to meet you, record, schedule..."
                 className="w-full h-10 px-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-sm font-medium text-slate-900 placeholder:text-slate-400"
                 autoFocus
@@ -228,7 +206,7 @@ function VocabCreateModalForm({
               <button
                 type="button"
                 onClick={handleAutoLookup}
-                disabled={isSearching || !word.trim()}
+                disabled={isSearching || isPending || word.trim().length < 2}
                 className="px-3 h-10 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 hover:text-blue-600 border border-slate-200 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                 title="Tra từ điển tự động"
               >
@@ -241,8 +219,7 @@ function VocabCreateModalForm({
               </button>
             </div>
             {searchFeedback && (
-              <p className="text-[11px] text-blue-600 font-medium flex items-center gap-1 mt-1">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500 shrink-0" />
+              <p role="status" className="text-sm leading-relaxed text-[#475569] mt-1">
                 <span>{searchFeedback}</span>
               </p>
             )}
@@ -251,9 +228,10 @@ function VocabCreateModalForm({
           {/* 2. Phiên âm IPA & Từ loại */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="font-semibold text-slate-700">Phiên âm IPA</label>
+              <label htmlFor="new-vocab-ipa" className="font-semibold text-slate-700">Phiên âm IPA</label>
               <input
                 type="text"
+                id="new-vocab-ipa"
                 value={phonetic}
                 onChange={(e) => setPhonetic(e.target.value)}
                 placeholder="Ví dụ: /naɪs tuː miːt juː/ hoặc [n] /ˈrekərd/ · [v] /rɪˈkɔːrd/"
@@ -261,8 +239,9 @@ function VocabCreateModalForm({
               />
             </div>
             <div className="space-y-1.5">
-              <label className="font-semibold text-slate-700">Từ loại (Part of Speech)</label>
+              <label htmlFor="new-vocab-pos" className="font-semibold text-slate-700">Từ loại</label>
               <select
+                id="new-vocab-pos"
                 value={partOfSpeech}
                 onChange={(e) => setPartOfSpeech(e.target.value)}
                 className="w-full h-9.5 px-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-xs font-medium text-slate-800 bg-white cursor-pointer"
@@ -281,9 +260,10 @@ function VocabCreateModalForm({
 
           {/* 3. Nghĩa tiếng Việt */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-slate-700">Nghĩa tiếng Việt *</label>
+            <label htmlFor="new-vocab-meaning" className="font-semibold text-slate-700">Nghĩa tiếng Việt *</label>
             <input
               type="text"
+              id="new-vocab-meaning"
               value={meaning}
               onChange={(e) => setMeaning(e.target.value)}
               placeholder="Ví dụ: Thi hành, triển khai (kế hoạch)"
@@ -293,11 +273,12 @@ function VocabCreateModalForm({
 
           {/* 4. Chọn Sổ từ vựng (Custom Notebook) */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-slate-700 flex items-center gap-1.5">
+            <label htmlFor="new-vocab-notebook" className="font-semibold text-slate-700 flex items-center gap-1.5">
               <Folder className="w-3.5 h-3.5 text-blue-600" />
               <span>Lưu vào Sổ (Notebook)</span>
             </label>
             <select
+              id="new-vocab-notebook"
               value={notebookId || ""}
               onChange={(e) => setNotebookId(e.target.value ? e.target.value : null)}
               className="w-full h-9.5 px-3 rounded-xl border border-slate-300 focus:border-blue-600 focus:ring-2 focus:ring-blue-100 outline-none text-xs font-medium text-slate-800 bg-white cursor-pointer"
@@ -313,7 +294,7 @@ function VocabCreateModalForm({
 
           {/* 5. Câu ví dụ ngữ cảnh */}
           <div className="space-y-1.5">
-            <label className="font-semibold text-slate-700">Câu ví dụ ngữ cảnh (Tùy chọn)</label>
+            <label htmlFor="new-vocab-context" className="font-semibold text-slate-700">Câu ví dụ ngữ cảnh (tùy chọn)</label>
             <textarea
               value={contextSentence}
               onChange={(e) => setContextSentence(e.target.value)}

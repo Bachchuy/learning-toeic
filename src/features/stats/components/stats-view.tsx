@@ -1,560 +1,197 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import type { SkillMasteryStatsResult, DailyActivityItem } from "../actions";
-import { buttonVariants } from "@/components/ui/button";
+import { ArrowRight, BookOpen, Calendar, ChartNoAxesColumn, Layers, Target } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
 import { StreakFlame } from "@/components/ui/streak-flame";
-import {
-  AlertTriangle,
-  ArrowRight,
-  TrendingUp,
-  Award,
-  HelpCircle,
-  Calendar,
-  BookOpen,
-} from "lucide-react";
+import { ROADMAP_STEPS } from "@/core/roadmap";
+import { CANONICAL_GRAMMAR_TAGS } from "@/core/grammarTags";
+import { summarizeActivity, type ActivityDay, type ExamAnalyticsItem } from "@/core/learning-analytics";
+import type { SkillMasteryStatsResult, DailyActivityResult, StreakSummaryResult, ExamAnalyticsResult, ReviewAnalyticsResult, TopicMasteryItem } from "../actions";
 
-interface StatsViewProps {
-  stats: SkillMasteryStatsResult;
-  dailyActivity: DailyActivityItem[];
-  streakDays?: number;
+const number=(n:number)=>n.toLocaleString("vi-VN");
+const pct=(n:number)=>n.toLocaleString("vi-VN",{maximumFractionDigits:1})+"%";
+const dateLabel=(value:string)=>new Date(value).toLocaleDateString("vi-VN",{timeZone:"Asia/Ho_Chi_Minh"});
+const statusClasses={
+  insufficient:"bg-[#F8FAFC] border-[#CBD5E1] text-[#475569]",
+  needs_review:"bg-[#FFF1F2] border-[#FECDD3] text-[#9F1239]",
+  proficient:"bg-[#FFFBEB] border-[#FDE68A] text-[#92400E]",
+  mastered:"bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]",
+};
+const shortStatus={insufficient:"Chưa đủ dữ liệu",needs_review:"Cần củng cố",proficient:"Khá chắc",mastered:"Thành thạo"};
+
+interface StatsViewProps{
+  stats:SkillMasteryStatsResult;
+  dailyActivity:DailyActivityResult;
+  streak:StreakSummaryResult;
+  examAnalytics:ExamAnalyticsResult;
+  reviewAnalytics:ReviewAnalyticsResult;
 }
-
-export function StatsView({
-  stats,
-  dailyActivity,
-  streakDays = 0,
-}: StatsViewProps) {
-  const {
-    group1Sufficient,
-    group2Insufficient,
-    weakestTopic,
-    totalAttempts,
-    totalCorrect,
-    overallAccuracy,
-  } = stats;
-
-  const isNewLearner = totalAttempts === 0;
-
-  // Tìm số câu lớn nhất trong 14 ngày để chuẩn hóa tỷ lệ chiều cao cột biểu đồ SVG
-  const maxDailyCount = Math.max(
-    ...dailyActivity.map((d) => d.count),
-    10 // Tối thiểu 10 câu để biểu đồ có không gian thoáng
-  );
-
-  return (
-    <div className="max-w-5xl mx-auto space-y-8 pt-2 pb-16 animate-in fade-in duration-200">
-      {/* 1. Header Màn hình Thống kê: Đơn giản, tự tin, đồng bộ với Lý thuyết & Luyện tập */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-            Thống kê học tập
-          </h1>
+function Metric({label,value,description}:{label:string;value:string;description:string}){
+  return <Card variant="stat" className="min-w-0 space-y-2">
+    <p className="text-xs font-semibold text-[#475569]">{label}</p>
+    <p className="break-words font-mono text-2xl font-bold tracking-tight tabular-nums text-[#0F172A] sm:text-3xl">{value}</p>
+    <p className="text-xs leading-relaxed text-[#475569]">{description}</p>
+  </Card>;
+}
+function ActivityChart({days,field,title,color}:{days:ActivityDay[];field:"count"|"reviewCount";title:string;color:string}){
+  const max=Math.max(1,...days.map(d=>d[field]));
+  return <section aria-label={title} className="space-y-2">
+    <h3 className="text-sm font-semibold text-[#0F172A]">{title}</h3>
+    <div className="grid grid-cols-7 gap-1.5 sm:grid-cols-14" aria-hidden="true">
+      {days.map(d=><div key={d.date} className={`flex min-w-0 flex-col items-center justify-end gap-1 rounded-md border px-1 py-2 ${d.isToday?"border-[#2563EB] bg-[#EFF6FF]":"border-[#E2E8F0] bg-[#FAFAF7]"}`}>
+        <span className="max-w-full truncate font-mono text-[11px] tabular-nums text-[#0F172A]" title={number(d[field])}>{number(d[field])}</span>
+        <div className="flex h-14 w-full justify-center items-end border-b border-[#CBD5E1]">
+          <div className="w-3 rounded-t-sm" style={{height:`${d[field]/max*100}%`,backgroundColor:color}}/>
         </div>
-
-        {/* Nút Primary duy nhất của màn hình */}
-        {weakestTopic ? (
-          <Link
-            href={`/practice/new?topic=${encodeURIComponent(weakestTopic.tagCode)}&count=10`}
-            className={buttonVariants({ variant: "primary", size: "cta", className: "shrink-0 shadow-xs" })}
-          >
-            <TrendingUp className="w-4 h-4" />
-            {isNewLearner
-              ? "Làm bài chẩn đoán đầu tiên (10 câu) →"
-              : "Luyện chủ điểm yếu nhất ngay →"}
-          </Link>
-        ) : (
-          <div className="text-[13px] font-mono text-[#64748B]">
-            Cửa sổ đánh giá <span className="font-semibold text-[#0F172A]">20 câu</span> gần nhất
-          </div>
-        )}
-      </div>
-
-      {/* 2. Hàng chỉ số KPI tổng thể */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Card className="p-4 bg-white border border-[#E2E8F0] shadow-xs text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-            Số câu đã làm
-          </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#0F172A] mt-1 tabular-nums">
-            {totalAttempts}
-          </div>
-          <div className="text-[11px] text-[#64748B] mt-0.5">
-            Chính thức
-          </div>
-        </Card>
-
-        <Card className="p-4 bg-white border border-[#E2E8F0] shadow-xs text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-            Số câu đúng
-          </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#047857] mt-1 tabular-nums">
-            {totalCorrect}
-          </div>
-          <div className="text-[11px] text-[#64748B] mt-0.5">
-            Làm đúng
-          </div>
-        </Card>
-
-        <Card className="p-4 bg-white border border-[#E2E8F0] shadow-xs text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-            Tỷ lệ đúng
-          </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#2563EB] mt-1 tabular-nums">
-            {overallAccuracy}%
-          </div>
-          <div className="text-[11px] text-[#64748B] mt-0.5">
-            <span className="font-mono">{totalCorrect}/{totalAttempts}</span> câu
-          </div>
-        </Card>
-
-        <Card className="p-4 bg-white border border-[#E2E8F0] shadow-xs text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
-            Chủ điểm đạt chuẩn
-          </div>
-          <div className="text-2xl sm:text-3xl font-mono font-bold text-[#0F172A] mt-1 tabular-nums">
-            {group1Sufficient.filter((t) => t.masteryLabel === "mastered").length}
-            <span className="text-sm font-normal text-[#64748B]"> / 16</span>
-          </div>
-          <div className="text-[11px] text-[#047857] mt-0.5 font-semibold">
-            Độ thành thạo ≥ 75%
-          </div>
-        </Card>
-      </div>
-
-      {/* 3. Bố cục 2 cột chính: Cột trái (Chẩn đoán & Biểu đồ) / Cột phải (Danh sách 16 chủ điểm) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* ========================================================
-            CỘT TRÁI (5/12 Desktop): Chẩn đoán điểm yếu + Biểu đồ 14 ngày
-            ======================================================== */}
-        <div className="lg:col-span-5 space-y-6">
-          {/* A. Thẻ Cảnh báo điểm yếu nhất cần khắc phục (Hero Diagnostic Card) */}
-          {weakestTopic ? (
-            <Card
-              className={`p-5 sm:p-6 border shadow-xs relative overflow-hidden ${
-                weakestTopic.totalAttempts >= 5
-                  ? "bg-rose-50/50 border-rose-200"
-                  : "bg-slate-50 border-slate-200"
-              }`}
-            >
-              <div className="flex items-start gap-3">
-                <div
-                  className={`p-2.5 rounded-xl shrink-0 ${
-                    weakestTopic.totalAttempts >= 5
-                      ? "bg-rose-100 text-rose-700"
-                      : "bg-blue-100 text-blue-700"
-                  }`}
-                >
-                  {weakestTopic.totalAttempts >= 5 ? (
-                    <AlertTriangle className="w-5 h-5" />
-                  ) : (
-                    <BookOpen className="w-5 h-5" />
-                  )}
-                </div>
-                <div className="space-y-1.5 flex-1">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                    {weakestTopic.totalAttempts >= 5
-                      ? "Chủ điểm cần cải thiện nhất"
-                      : "Gợi ý chủ điểm bắt đầu"}
-                  </div>
-                  <h2 className="text-lg sm:text-xl font-bold text-[#0F172A]">
-                    {weakestTopic.nameVi}
-                  </h2>
-                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                    {weakestTopic.totalAttempts >= 5 ? (
-                      <>
-                        Độ thành thạo hiện tại:{" "}
-                        <span className="font-mono font-bold text-rose-700">
-                          {weakestTopic.masteryPercentage}%
-                        </span>{" "}
-                        ({weakestTopic.correctAttempts}/{weakestTopic.totalAttempts} câu đúng). Cần luyện thêm chủ điểm này để nâng điểm thi thực tế.
-                      </>
-                    ) : (
-                      <>
-                        Chủ điểm cốt lõi trong đề thi. Bạn đã làm{" "}
-                        <span className="font-mono font-bold">
-                          {weakestTopic.totalAttempts}/5
-                        </span>{" "}
-                        câu cần thiết để kích hoạt chẩn đoán.
-                      </>
-                    )}
-                  </p>
-
-                  <div className="pt-2">
-                    <Link
-                      href={`/practice/new?topic=${encodeURIComponent(weakestTopic.tagCode)}&count=10`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors group"
-                    >
-                      <span>Luyện 10 câu cho chủ điểm này</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          ) : null}
-
-          {/* B. Biểu đồ 14 ngày (SVG thuần túy, WCAG AA, có bảng sr-only, Chuẩn Precision Swiss Tokens) */}
-          <Card className="p-5 sm:p-6 bg-white border border-[#E2E8F0] shadow-xs space-y-4">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 flex-wrap gap-2">
-              <div className="flex items-center gap-2">
-                <StreakFlame
-                  streak={streakDays}
-                  size="sm"
-                  isLitToday={dailyActivity.find((d) => d.isToday)?.count ? true : false}
-                  animate={false}
-                />
-                <h3 className="text-sm font-bold text-[#0F172A]">
-                  Tần suất luyện tập 14 ngày gần nhất
-                </h3>
-                {streakDays > 0 && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] text-xs font-mono font-bold">
-                    <span>Chuỗi {streakDays} ngày</span>
-                  </span>
-                )}
-              </div>
-              <span className="text-[11px] text-[#475569] font-mono">
-                Số câu / ngày
-              </span>
-            </div>
-
-            {isNewLearner ? (
-              <div className="py-8 text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-[#F1F5F9] text-[#475569] mx-auto flex items-center justify-center">
-                  <Calendar className="w-6 h-6" />
-                </div>
-                <p className="text-xs text-[#475569] max-w-xs mx-auto leading-relaxed">
-                  Chưa ghi nhận hoạt động nào. Hãy hoàn thành phiên làm bài đầu tiên để xem biểu đồ tần suất học tập của bạn!
-                </p>
-                <Link
-                  href="/practice/new"
-                  className={buttonVariants({ variant: "secondary", size: "sm" })}
-                >
-                  Khởi tạo phiên ngay
-                </Link>
-              </div>
-            ) : (
-              <div>
-                {/* Biểu đồ SVG thuần túy: aria-hidden để tránh làm rối thiết bị trợ thính */}
-                <div className="relative pt-4 pb-1" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 420 135"
-                    className="w-full h-34 sm:h-38 overflow-hidden"
-                  >
-                    {/* Đường lưới nền mờ */}
-                    <line
-                      x1="0"
-                      y1="20"
-                      x2="420"
-                      y2="20"
-                      stroke="#E2E8F0"
-                      strokeDasharray="3 3"
-                    />
-                    <line
-                      x1="0"
-                      y1="60"
-                      x2="420"
-                      y2="60"
-                      stroke="#E2E8F0"
-                      strokeDasharray="3 3"
-                    />
-                    <line
-                      x1="0"
-                      y1="100"
-                      x2="420"
-                      y2="100"
-                      stroke="#E2E8F0"
-                    />
-
-                    {/* Các cột dữ liệu 14 ngày (Precision Swiss #2563EB) */}
-                    {dailyActivity.map((day, idx) => {
-                      const colWidth = 18;
-                      const gap = 12;
-                      const x = 5 + idx * (colWidth + gap);
-                      const barHeight =
-                        day.count > 0
-                          ? Math.max(8, (day.count / maxDailyCount) * 78)
-                          : 0;
-                      const y = 100 - barHeight;
-
-                      const isCurrentDay = day.isToday;
-                      const hasActivity = day.count > 0;
-
-                      return (
-                        <g key={day.date} className="group">
-                          {/* Cột số câu */}
-                          {hasActivity ? (
-                            <rect
-                              x={x}
-                              y={y}
-                              width={colWidth}
-                              height={barHeight}
-                              rx="4"
-                              fill={isCurrentDay ? "#1D4ED8" : "#2563EB"}
-                              className="transition-all duration-300 group-hover:opacity-90"
-                            />
-                          ) : (
-                            <rect
-                              x={x}
-                              y={98}
-                              width={colWidth}
-                              height={2}
-                              rx="1"
-                              fill={isCurrentDay ? "#2563EB" : "#E2E8F0"}
-                            />
-                          )}
-
-                          {/* Số câu trên đỉnh cột */}
-                          {hasActivity && (
-                            <text
-                              x={x + colWidth / 2}
-                              y={Math.max(16, y - 5)}
-                              textAnchor="middle"
-                              className="text-[10px] font-mono font-bold fill-[#2563EB]"
-                            >
-                              {day.count}
-                            </text>
-                          )}
-
-                          {/* Nhãn ngày bên dưới */}
-                          <text
-                            x={x + colWidth / 2}
-                            y="118"
-                            textAnchor="middle"
-                            className={`text-[9px] font-mono ${
-                              isCurrentDay
-                                ? "font-bold fill-[#2563EB]"
-                                : hasActivity
-                                  ? "font-bold fill-[#0F172A]"
-                                  : "fill-[#475569]"
-                            }`}
-                          >
-                            {day.dayLabel === "Hôm nay" ? "Nay" : day.dayLabel}
-                          </text>
-                        </g>
-                      );
-                    })}
-                  </svg>
-                </div>
-
-                {/* Bảng dữ liệu chuẩn cho Accessibility (Trình đọc màn hình) */}
-                <table className="sr-only">
-                  <caption>Số câu hỏi Part 5 đã hoàn thành trong 14 ngày gần nhất</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">Ngày</th>
-                      <th scope="col">Số câu hoàn thành</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {dailyActivity.map((day) => (
-                      <tr key={day.date}>
-                        <td>{day.fullDateFormatted} ({day.dayLabel})</td>
-                        <td>{day.count} câu</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </Card>
-
-          {/* C. Hộp giải thích 4 nhãn độ vững chuẩn học thuật (§4.7 & PD-05) */}
-          <Card className="p-5 bg-white border border-[#E2E8F0] shadow-xs space-y-3">
-            <div className="flex items-center gap-2 border-b border-slate-100 pb-2.5">
-              <HelpCircle className="w-4 h-4 text-slate-500" />
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F172A]">
-                Ý nghĩa 4 mức nhãn Độ thành thạo
-              </h3>
-            </div>
-
-            <div className="space-y-2.5 text-xs text-[#475569]">
-              <div className="flex items-start gap-2.5">
-                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] shrink-0">
-                  Thành thạo
-                </span>
-                <p className="leading-relaxed">
-                  <strong className="text-[#0F172A]">Thành thạo (≥ 75% hoặc Fast-Track):</strong> Làm đúng ổn định, tự tin xử lý cả câu bẫy ngữ pháp.
-                </p>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] shrink-0">
-                  Khá chắc
-                </span>
-                <p className="leading-relaxed">
-                  <strong className="text-[#0F172A]">Khá chắc (50% – 74%):</strong> Nắm được kiến thức cơ bản, phong độ ổn định trong các câu gần nhất.
-                </p>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3] shrink-0">
-                  Cần củng cố
-                </span>
-                <p className="leading-relaxed">
-                  <strong className="text-[#0F172A]">Cần củng cố (&lt; 50%):</strong> Tỷ lệ sai còn cao trên mẫu đã làm, cần ưu tiên luyện tập thêm.
-                </p>
-              </div>
-
-              <div className="flex items-start gap-2.5">
-                <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#F1F5F9] text-[#475569] border-[#E2E8F0] shrink-0">
-                  Khởi động
-                </span>
-                <p className="leading-relaxed">
-                  <strong className="text-[#0F172A]">Đang khởi động (&lt; 5 câu):</strong> Đang thu thập mẫu ban đầu, chưa xếp hạng để đảm bảo khách quan.
-                </p>
-              </div>
-            </div>
-          </Card>
-        </div>
-
-        {/* ========================================================
-            CỘT PHẢI (7/12 Desktop): Bảng 16 Chủ điểm chia 2 Nhóm
-            ======================================================== */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* NHÓM 1: CHỦ ĐIỂM ĐÃ ĐỦ DỮ LIỆU (Sắp xếp tăng dần theo độ vững) */}
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-emerald-600" />
-                <h3 className="text-sm font-bold text-[#0F172A] tracking-tight">
-                  Chủ điểm đã có dữ liệu ({group1Sufficient.length}/16)
-                </h3>
-              </div>
-              <span className="text-[11px] text-[#64748B]">
-                Sắp xếp từ yếu đến thành thạo
-              </span>
-            </div>
-
-            {group1Sufficient.length === 0 ? (
-              <Card className="p-6 bg-slate-50 border border-[#E2E8F0] text-center space-y-2">
-                <p className="text-xs text-[#64748B] leading-relaxed">
-                  Chưa có chủ điểm nào đạt mốc tối thiểu 5 câu làm bài.
-                </p>
-                <p className="text-xs text-slate-500">
-                  Hãy tiếp tục làm bài ở các chủ điểm thuộc Nhóm 2 bên dưới để kích hoạt phân tích!
-                </p>
-              </Card>
-            ) : (
-              <div className="space-y-2.5">
-                {group1Sufficient.map((topic) => {
-                  const badge = topic.badgeInfo;
-                  const accuracy = Math.round(
-                    (topic.correctAttempts / topic.totalAttempts) * 100
-                  );
-
-                  return (
-                    <Card
-                      key={topic.tagId}
-                      className="p-4 bg-white border border-[#E2E8F0] shadow-xs hover:border-[#2563EB]/40 transition-colors"
-                    >
-                      <div className="flex items-center justify-between gap-3 mb-2">
-                        <div className="space-y-0.5">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-sm font-bold text-[#0F172A]">
-                              {topic.nameVi}
-                            </span>
-                            <span
-                              className={`px-2 py-0.5 rounded text-[11px] font-semibold uppercase tracking-wider border ${badge.badgeClass}`}
-                            >
-                              {badge.labelVi}
-                            </span>
-                          </div>
-                          <div className="text-[11px] text-[#64748B]">
-                            Làm đúng <span className="font-mono">{topic.correctAttempts}/{topic.totalAttempts}</span> câu ({accuracy}%) • Độ thành thạo: <span className="font-mono">{topic.masteryPercentage}%</span>
-                          </div>
-                        </div>
-
-                        {/* Nút Luyện sang /practice/new */}
-                        <Link
-                          href={`/practice/new?topic=${encodeURIComponent(topic.tagCode)}`}
-                          className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#2563EB] transition-colors"
-                        >
-                          <span>Luyện</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </Link>
-                      </div>
-
-                      {/* Thanh tiến độ độ vững 8px chuẩn quy chuẩn (§5.5) */}
-                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full transition-all duration-300 ${badge.barClass}`}
-                          style={{
-                            width: `${Math.min(100, Math.max(5, topic.masteryPercentage))}%`,
-                          }}
-                        />
-                      </div>
-                    </Card>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* NHÓM 2: CHỦ ĐIỂM CHƯA ĐỦ DỮ LIỆU (< 5 CÂU) */}
-          <div className="space-y-3 pt-2">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-slate-400" />
-                <h3 className="text-sm font-bold text-[#0F172A] tracking-tight">
-                  Chưa đủ dữ liệu ({group2Insufficient.length}/16)
-                </h3>
-              </div>
-              <span className="text-[11px] text-[#64748B]">
-                Cần tối thiểu 5 câu để đánh giá
-              </span>
-            </div>
-
-            {group2Insufficient.length === 0 ? (
-              <Card className="p-4 bg-emerald-50/50 border border-emerald-200 text-center text-xs text-emerald-800">
-                Chúc mừng! Bạn đã tích lũy đủ dữ liệu thống kê cho toàn bộ 16 chủ điểm ngữ pháp TOEIC.
-              </Card>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {group2Insufficient.map((topic) => {
-                  const needed = Math.max(0, 5 - topic.totalAttempts);
-
-                  return (
-                    <div
-                      key={topic.tagId}
-                      className="p-3.5 rounded-xl bg-[#FAFAF7] border border-[#E2E8F0] flex items-center justify-between gap-3 hover:border-slate-300 transition-colors"
-                    >
-                      <div className="space-y-1">
-                        <div className="text-xs font-bold text-[#0F172A]">
-                          {topic.nameVi}
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-mono text-[#64748B]">
-                            {topic.totalAttempts}/5 câu
-                          </span>
-                          <span className="text-[10px] text-amber-700 font-medium">
-                            (Còn thiếu {needed} câu)
-                          </span>
-                        </div>
-                        {/* Thanh xám thể hiện tiến độ tới mốc 5 câu */}
-                        <div className="w-24 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                          <div
-                            className="h-full bg-slate-400 transition-all"
-                            style={{ width: `${(topic.totalAttempts / 5) * 100}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      <Link
-                        href={`/practice/new?topic=${encodeURIComponent(topic.tagCode)}`}
-                        className="shrink-0 inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold text-slate-700 bg-white border border-[#8190A6]/40 hover:border-[#2563EB] hover:text-[#2563EB] transition-colors"
-                      >
-                        Luyện +
-                      </Link>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
+        <span className="text-[10px] text-[#475569]">{d.fullDateFormatted}</span>
+      </div>)}
     </div>
-  );
+    <p className="text-xs text-[#475569]">Thang riêng: 0–{number(max)} lượt/ngày.</p>
+  </section>;
+}
+function ExamPanel({exams,error}:ExamAnalyticsResult){
+  const [selectedId,setSelectedId]=useState<string|null>(null);
+  const selected=exams.find(e=>e.id===selectedId)??exams[0];
+  const latestReading=exams.find(e=>e.readingScore!==null);
+  const latestListening=exams.find(e=>e.listeningScore!==null);
+  const modeLabel=(e:ExamAnalyticsItem)=>e.mode==="reading"?"Reading":e.mode==="listening"?"Listening":e.mode==="full"?"Listening & Reading":"Chưa rõ phần thi";
+  return <Card className="space-y-4">
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div><h2 className="text-lg font-bold">Thi thử TOEIC</h2><p className="mt-1 text-xs text-[#475569]">Tối đa 20 lần nộp gần nhất đã hoàn tất.</p></div>
+      <Link href="/exam" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Phòng thi <ArrowRight className="size-4" aria-hidden="true"/></Link>
+    </div>
+    {error?<p role="status" className="text-sm text-[#9F1239]">{error}</p>:exams.length===0?<p className="text-sm text-[#475569]">Chưa có kết quả thi thử được lưu.</p>:<>
+      <div className="grid grid-cols-2 gap-3">
+        <Metric label="Reading gần nhất" value={latestReading?number(latestReading.readingScore!)+"/495":"—"} description={latestReading?dateLabel(latestReading.date):"Chưa có điểm phần Đọc"}/>
+        <Metric label="Listening gần nhất" value={latestListening?number(latestListening.listeningScore!)+"/495":"—"} description={latestListening?dateLabel(latestListening.date):"Chưa có điểm phần Nghe"}/>
+      </div>
+      <p className="text-xs leading-relaxed text-[#475569]">Điểm quy đổi mô phỏng đã lưu, không phải điểm ETS chính thức. Không cộng hai phần từ các lần thi khác nhau.</p>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {(["readingScore","listeningScore"] as const).map(field=>{
+          const series=exams.filter(e=>e[field]!==null).slice(0,10).reverse();
+          return <section key={field} aria-label={field==="readingScore"?"Điểm Reading theo lần thi":"Điểm Listening theo lần thi"} className="min-w-0 space-y-2 rounded-lg border border-[#E2E8F0] p-3">
+            <h3 className="text-sm font-semibold">{field==="readingScore"?"Reading":"Listening"} · tối đa 10 lần</h3>
+            {series.length===0?<p className="text-xs text-[#475569]">Chưa có dữ liệu.</p>:<div className="flex items-end gap-1.5">
+              {series.map(e=><div key={e.id} className="flex min-w-0 flex-1 flex-col items-center gap-1" aria-label={`${dateLabel(e.date)}: ${e[field]}/495 điểm`}>
+                <span className="max-w-full truncate font-mono text-[10px]">{e[field]}</span>
+                <div className="flex h-20 w-full items-end justify-center border-b border-[#CBD5E1]"><div className="w-full max-w-8 rounded-t-sm bg-[#2563EB]" style={{height:`${(e[field]??0)/495*100}%`}}/></div>
+                <span className="text-[10px] text-[#475569]">{dateLabel(e.date).split("/").slice(0,2).join("/")}</span>
+              </div>)}
+            </div>}
+            <p className="text-[11px] text-[#475569]">Thang 0–495; thứ tự từ cũ đến mới, không phải trục thời gian liên tục.</p>
+          </section>;
+        })}
+      </div>
+      <label className="block text-sm font-semibold" htmlFor="stats-exam">Chọn lần thi để xem theo Part</label>
+      <select id="stats-exam" value={selected?.id??""} onChange={e=>setSelectedId(e.target.value)} className="min-h-11 w-full min-w-0 rounded-lg border border-[#8190A6] bg-white px-3 text-sm">
+        {exams.map(e=><option key={e.id} value={e.id}>{dateLabel(e.date)} · {modeLabel(e)} · {e.title}</option>)}
+      </select>
+      {selected&&<div className="space-y-3" aria-live="polite">
+        <p className="break-words text-sm font-semibold">{selected.title} · {modeLabel(selected)}</p>
+        {selected.parts.length===0?<p className="text-xs text-[#475569]">Lần thi này không lưu đủ dữ liệu từng Part.</p>:selected.parts.map(p=><div key={p.part} className="space-y-1">
+          <div className="flex items-baseline justify-between gap-2 text-sm"><span>Part {p.part}</span><span className="font-mono tabular-nums">{p.correct}/{p.total} đúng</span></div>
+          <div className="h-2 rounded-full bg-[#E2E8F0]" role="progressbar" aria-label={`Tỷ lệ đúng Part ${p.part}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p.correct/p.total*100)}><div className="h-full rounded-full bg-[#2563EB]" style={{width:`${p.correct/p.total*100}%`}}/></div>
+        </div>)}
+      </div>}
+      <details className="border-t border-[#E2E8F0] pt-2"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#2563EB]">Lịch sử điểm theo từng phần ({exams.length})</summary>
+        <div className="space-y-2">{exams.map(e=><div key={e.id} className="rounded-lg border border-[#E2E8F0] p-3">
+          <p className="break-words text-sm font-semibold">{e.title}</p><p className="mt-1 text-xs text-[#475569]">{dateLabel(e.date)} · {modeLabel(e)}</p>
+          <p className="mt-2 text-xs font-mono tabular-nums">R: {e.readingScore??"—"} · L: {e.listeningScore??"—"}</p>
+        </div>)}</div>
+      </details>
+    </>}
+  </Card>;
+}
+export function StatsView({stats,dailyActivity,streak,examAnalytics,reviewAnalytics}:StatsViewProps){
+  const topics=[...stats.group1Sufficient,...stats.group2Insufficient];
+  const byCode=new Map(topics.map(t=>[t.tagCode,t]));
+  const [selectedCode,setSelectedCode]=useState<string|null>(null);
+  const selected:TopicMasteryItem|undefined=byCode.get(selectedCode??stats.weakestTopic?.tagCode??ROADMAP_STEPS[0].tagCode);
+  const mastered=topics.filter(t=>t.masteryLabel==="mastered").length;
+  const totals=summarizeActivity(dailyActivity.days);
+  return <div className="mx-auto max-w-5xl space-y-6 pb-20 pt-2 sm:space-y-8">
+    <header className="flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0"><p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Góc học tập · Phân tích năng lực</p><h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">Thống kê học tập</h1><p className="mt-2 text-sm text-[#475569]">Nhìn lại nhịp học và chọn điểm cần củng cố.</p></div>
+      <Link href="/" className={buttonVariants({variant:"primary",size:"cta"})}>Việc nên học hôm nay <ArrowRight className="size-4" aria-hidden="true"/></Link>
+    </header>
+    <section aria-label="Lịch sử luyện tập" className="space-y-3">
+      <h2 className="text-base font-bold">Kết quả tích lũy</h2>
+      {stats.error?<p role="status" className="rounded-lg border border-[#E2E8F0] p-4 text-sm text-[#9F1239]">{stats.error}</p>:<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Metric label="Lượt luyện có chủ điểm" value={number(stats.totalAttempts)} description="Lịch sử attempts"/>
+        <Metric label="Lượt trả lời đúng" value={number(stats.totalCorrect)} description="Trong cùng phạm vi"/>
+        <Metric label="Tỷ lệ đúng lịch sử" value={stats.totalAttempts>0?pct(stats.overallAccuracy):"—"} description={stats.totalAttempts>0?`${number(stats.totalCorrect)}/${number(stats.totalAttempts)} lượt`:"Chưa có lượt luyện"}/>
+        <Metric label="Chủ điểm thành thạo" value={`${mastered}/${topics.length}`} description="Theo nhãn ARM hiện tại"/>
+      </div>}
+      <p className="text-xs leading-relaxed text-[#475569]">Đếm lượt trả lời chính thức có chủ điểm, không phải số câu hỏi duy nhất. Không cộng lượt tự luyện lý thuyết, FSRS hoặc đề thi thử vào chỉ số này.</p>
+    </section>
+    <Card className="space-y-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div><h2 className="flex items-center gap-2 text-lg font-bold"><Calendar className="size-5 text-[#2563EB]" aria-hidden="true"/> Nhịp học · 14 ngày</h2><p className="mt-1 text-xs text-[#475569]">Ngày theo múi giờ Việt Nam, gồm hôm nay.</p></div>
+        {streak.error?<p role="status" className="text-xs text-[#9F1239]">{streak.error}</p>:<div className="flex items-center gap-2"><StreakFlame streak={streak.streakDays} size="sm" isLitToday={streak.hasStudiedToday} animate={false}/><span className="font-mono text-sm font-semibold">{streak.streakDays>=365?"≥":""}{streak.streakDays} ngày</span></div>}
+      </div>
+      {dailyActivity.error?<p role="status" className="text-sm text-[#9F1239]">{dailyActivity.error}</p>:<>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <Metric label="Lượt trả lời" value={number(totals.count)} description="14 ngày"/>
+          <Metric label="Tỷ lệ đúng" value={totals.accuracy===null?"—":pct(totals.accuracy)} description="14 ngày"/>
+          <Metric label="Lượt ôn thẻ" value={number(totals.reviews)} description="FSRS · tất cả sổ"/>
+          <Metric label="Ngày có hoạt động" value={`${totals.activeDays}/14`} description="Luyện hoặc ôn"/>
+        </div>
+        <ActivityChart days={dailyActivity.days} field="count" title="Luyện câu hỏi" color="#2563EB"/>
+        <ActivityChart days={dailyActivity.days} field="reviewCount" title="Ôn từ vựng FSRS" color="#047857"/>
+        <details className="border-t border-[#E2E8F0] pt-2">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#2563EB]">Bảng số liệu từng ngày</summary>
+          <table className="w-full table-fixed text-left text-xs"><caption className="sr-only">Hoạt động 14 ngày</caption><thead className="text-[#475569]"><tr><th className="py-2">Ngày</th><th>Lượt luyện</th><th>Đúng</th><th>Ôn thẻ</th></tr></thead><tbody>
+            {dailyActivity.days.map(d=><tr key={d.date} className="border-t border-[#E2E8F0]"><th scope="row" className="py-2 font-medium">{d.fullDateFormatted}{d.isToday?" · Nay":""}</th><td className="break-words font-mono">{number(d.count)}</td><td className="break-words font-mono">{number(d.correct)}</td><td className="break-words font-mono">{number(d.reviewCount)}</td></tr>)}
+          </tbody></table>
+        </details>
+      </>}
+    </Card>
+    <Card className="space-y-4">
+      <div><h2 className="flex items-center gap-2 text-lg font-bold"><Target className="size-5 text-[#2563EB]" aria-hidden="true"/> Bản đồ 16 chủ điểm</h2><p className="mt-1 text-sm text-[#475569]">ARM dùng tối đa 20 lượt gần nhất cho từng chủ điểm; dưới 5 lượt chưa đủ dữ liệu. Nhãn thành thạo có thể đạt theo Fast-track.</p></div>
+      {stats.error?<p role="status" className="text-sm text-[#9F1239]">Chưa thể xác định độ vững.</p>:<>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#475569]">
+          {(["needs_review","proficient","mastered","insufficient"] as const).map(label=><span key={label} className="inline-flex items-center gap-1.5"><span className={`size-3 rounded-sm border ${statusClasses[label]}`} aria-hidden="true"/>{shortStatus[label]} ({topics.filter(t=>t.masteryLabel===label).length})</span>)}
+        </div>
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4" role="group" aria-label="Chọn chủ điểm phân tích">
+          {ROADMAP_STEPS.map(step=>{
+            const t=byCode.get(step.tagCode);
+            const name=CANONICAL_GRAMMAR_TAGS[step.tagCode]?.shortName??step.tagCode;
+            const status=t?.masteryLabel;
+            return <button type="button" key={step.tagCode} disabled={!t} aria-pressed={selected?.tagCode===step.tagCode} onClick={()=>setSelectedCode(step.tagCode)} className={`min-w-0 min-h-24 space-y-1 rounded-lg border p-3 text-left ${status?statusClasses[status]:"border-[#CBD5E1] bg-[#F8FAFC] text-[#475569]"} ${selected?.tagCode===step.tagCode?"ring-2 ring-[#2563EB] ring-offset-1":""}`}>
+              <span className="block break-words text-xs font-semibold">{name}</span>
+              <span className="block font-mono text-xl font-bold tabular-nums">{t&&t.windowTotal>=5?pct(t.masteryPercentage):"—"}</span>
+              <span className="block text-[11px] leading-snug">{status?shortStatus[status]:"Chưa tải được"}</span>
+            </button>;
+          })}
+        </div>
+        {selected&&<section aria-label="Chi tiết chủ điểm" className="space-y-3 rounded-lg border border-[#E2E8F0] bg-[#FAFAF7] p-4" aria-live="polite">
+          <h3 className="text-base font-bold">{selected.nameVi}</h3>
+          <div className="grid grid-cols-2 gap-2">
+            <div><p className="text-xs text-[#475569]">Cửa sổ gần nhất</p><p className="font-mono text-lg font-bold">{selected.windowCorrect}/{selected.windowTotal} đúng</p></div>
+            <div><p className="text-xs text-[#475569]">Toàn bộ lịch sử</p><p className="break-words font-mono text-lg font-bold">{number(selected.correctAttempts)}/{number(selected.totalAttempts)} đúng</p></div>
+          </div>
+          {selected.windowTotal>=5?<><div className="flex justify-between gap-2 text-xs"><span>Điểm ARM</span><span className="font-mono font-semibold">{pct(selected.masteryPercentage)}</span></div><div className="h-2 overflow-hidden rounded-full bg-[#E2E8F0]" role="progressbar" aria-label="Điểm ARM chủ điểm" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selected.masteryPercentage}><div className={`h-full ${selected.badgeInfo.barClass}`} style={{width:`${selected.masteryPercentage}%`}}/></div></>:<p className="text-sm text-[#475569]">Cần thêm {5-selected.windowTotal} lượt để đủ mẫu đánh giá.</p>}
+          <p className="text-xs text-[#475569]">ARM phản ánh độ vững theo mẫu hiện có, không phải tỷ lệ đúng hay dự báo điểm thi TOEIC.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/learn/${encodeURIComponent(selected.tagCode)}`} className={buttonVariants({variant:"secondary",size:"default"})}><BookOpen className="size-4" aria-hidden="true"/> Xem lý thuyết</Link>
+            <Link href={`/practice/new?topic=${encodeURIComponent(selected.tagCode)}&count=10`} className={buttonVariants({variant:"secondary",size:"default"})}><ChartNoAxesColumn className="size-4" aria-hidden="true"/> Chọn phiên luyện</Link>
+          </div>
+        </section>}
+      </>}
+    </Card>
+    <Card className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Lịch ôn FSRS</h2><Link href="/vocab" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#2563EB] underline underline-offset-4">Sổ từ</Link></div>
+      {reviewAnalytics.error?<p role="status" className="text-sm text-[#9F1239]">{reviewAnalytics.error}</p>:<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <Metric label="Tổng số thẻ" value={number(reviewAnalytics.total??0)} description="Tất cả sổ"/>
+        <Metric label="Đến hạn hiện tại" value={number(reviewAnalytics.dueNow??0)} description="Lịch FSRS hiện tại"/>
+        <Metric label="7 ngày kế tiếp" value={number(reviewAnalytics.nextSevenDays??0)} description="Chưa đến hạn, trong 7 × 24 giờ"/>
+      </div>}
+      <p className="text-xs leading-relaxed text-[#475569]">Thống kê toàn bộ sổ, gồm cả IT. Lịch sẽ thay đổi sau khi bạn ôn; đây không phải dự báo số lượt ôn thực tế.</p>
+    </Card>
+    <ExamPanel {...examAnalytics}/>
+    <p className="flex items-start gap-2 text-xs leading-relaxed text-[#475569]"><Layers className="size-4 shrink-0" aria-hidden="true"/> Các nhóm chỉ số đo những hoạt động khác nhau. Không gộp lượt học, thẻ từ và điểm thi thành một chỉ số thành tích duy nhất.</p>
+  </div>;
 }

@@ -40,10 +40,10 @@ export function ExamQuestionNavigator({
   }, [questions, paletteFilter, flaggedIds, userAnswers]);
 
   return (
-    <Card className="p-4 bg-white border border-[#E2E8F0] shadow-2xs sticky top-18">
-      <div className="flex items-center justify-between pb-3 border-b border-[#F1F5F9]">
+    <Card className="p-4 bg-white border border-[#E2E8F0] shadow-2xs min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F1F5F9]">
         <div className="text-xs font-bold text-[#0F172A] uppercase tracking-wider">
-          Bảng điều hướng câu hỏi (101 - 200)
+          Điều hướng câu hỏi
         </div>
         <span className="text-[11px] text-[#475569]">
           Đã làm: {answeredCount}/{totalQuestions}
@@ -54,16 +54,18 @@ export function ExamQuestionNavigator({
       <div className="flex flex-wrap gap-1 pt-2.5 pb-2 text-[11px]">
         {[
           { id: "all", label: "Tất cả" },
-          { id: "p5", label: "Part 5 (30)" },
-          { id: "p6", label: "Part 6 (16)" },
-          { id: "p7", label: "Part 7 (54)" },
+          { id: "p5", label: `Part 5 (${questions.filter(q=>q.part===5).length})` },
+          { id: "p6", label: `Part 6 (${questions.filter(q=>q.part===6).length})` },
+          { id: "p7", label: `Part 7 (${questions.filter(q=>q.part===7).length})` },
           { id: "flagged", label: `Cờ (${flaggedIds.size})` },
           { id: "unanswered", label: `Chưa làm (${totalQuestions - answeredCount})` },
         ].map((tab) => (
           <button
             key={tab.id}
+            type="button"
+            aria-pressed={paletteFilter === tab.id}
             onClick={() => setPaletteFilter(tab.id as typeof paletteFilter)}
-            className={`px-2 py-1 rounded-md font-medium transition-colors cursor-pointer ${
+            className={`min-h-11 px-2 py-1 rounded-md font-medium transition-colors cursor-pointer ${
               paletteFilter === tab.id
                 ? "bg-[#2563EB] text-white"
                 : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0]"
@@ -75,7 +77,7 @@ export function ExamQuestionNavigator({
       </div>
 
       {/* Lưới 100 nút bấm câu hỏi */}
-      <div className="max-h-[380px] overflow-y-auto pr-1 grid grid-cols-5 gap-1.5 pt-2">
+      <div className="max-h-[380px] overflow-y-auto pr-1 grid grid-cols-4 sm:grid-cols-5 xl:grid-cols-4 gap-1.5 pt-2">
         {filteredQuestions.map((q) => {
           const originalIndex = questions.findIndex((item) => item.id === q.id);
           const isAnswered = userAnswers[q.id] !== undefined;
@@ -85,13 +87,16 @@ export function ExamQuestionNavigator({
           return (
             <button
               key={q.id}
+              type="button"
+              aria-current={isCurrent ? "step" : undefined}
+              aria-label={`Câu ${q.questionNumber}, ${isAnswered ? "đã làm" : "chưa làm"}${isFlagged ? ", đánh dấu" : ""}`}
               onClick={() => onSelectQuestion(originalIndex)}
-              className={`relative h-9 rounded-md text-xs font-semibold flex items-center justify-center transition-all cursor-pointer ${
+              className={`relative min-h-11 rounded-md text-xs font-semibold flex items-center justify-center transition-all cursor-pointer ${
                 isCurrent ? "ring-2 ring-[#2563EB] font-bold" : ""
               } ${
                 isAnswered
                   ? "bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
-                  : "bg-white text-[#475569] border border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                  : "bg-white text-[#475569] border border-[#8190A6] hover:bg-[#F8FAFC]"
               }`}
             >
               <span>{q.questionNumber}</span>
@@ -103,8 +108,9 @@ export function ExamQuestionNavigator({
         })}
       </div>
 
+      {filteredQuestions.length === 0 && <p className="py-3 text-sm text-[#475569]">Không có câu hỏi trong bộ lọc này.</p>}
       {/* Ghi chú chú giải */}
-      <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between text-[11px] text-[#475569]">
+      <div className="pt-3 border-t border-[#F1F5F9] flex flex-wrap items-center gap-2 text-[11px] text-[#475569]">
         <div className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded bg-[#EFF6FF] border border-[#BFDBFE]" />
           <span>Đã làm</span>

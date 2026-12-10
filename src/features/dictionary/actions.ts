@@ -29,16 +29,20 @@ function sanitizeAudioField(rawUrl?: string | null): string {
  * 3. Nếu chưa có -> Gọi Free Dictionary API lấy audio US và definitions
  * 4. Chỉ lưu cache khi có dữ liệu thực chất (không lưu dòng rỗng cho từ vô nghĩa)
  */
-export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry | null> {
+export type DictionaryLookupResult =
+  | { status: "found"; entry: DictionaryEntry }
+  | { status: "invalid" | "unauthorized" | "rate_limited" | "not_found" | "unavailable" };
+
+export async function lookupWordAction(rawWord: string): Promise<DictionaryLookupResult> {
   const word = normalizeWord(rawWord);
-  if (!word || word.length < 2) return null;
+  if (!word || word.length < 2 || word.length > 120) return { status: "invalid" };
 
   try {
     const { user, supabase } = await getOptionalUser();
-    if (!user) return null;
+    if (!user) return { status: "unauthorized" };
 
     const rl = checkRateLimit(`dict:${user.id}`, { limit: 30, windowMs: 60_000 });
-    if (!rl.allowed) return null;
+    if (!rl.allowed) return { status: "rate_limited" };
 
     // 1. Kiểm tra cache trong Database Supabase
     const { data: cached, error: cacheError } = await supabase
@@ -62,7 +66,7 @@ export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry
         console.warn("[DictionaryCache] Lỗi cập nhật lookup_count:", updateErr);
       }
 
-      return {
+      return { status: "found", entry: {
         id: cached.id,
         word: cached.word,
         phonetic: cached.phonetic || "",
@@ -74,7 +78,7 @@ export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry
         word_family: cached.word_family || [],
         collocations: cached.collocations || [],
         lookup_count: cached.lookup_count,
-      };
+      } };
     }
 
     // 2. Nhận diện loại từ (Cụm từ hoặc Từ loại kép)
@@ -84,25 +88,28 @@ export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry
 
     // 3. Chưa có trong cache -> Gọi Free Dictionary API bên ngoài (nếu là từ đơn)
     let apiEntry: Partial<DictionaryEntry> | null = null;
+    let apiUnavailable = false;
     if (!isPhrase) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 3000); // 3 giây timeout
 
         const res = await fetch(
           `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`,
           { signal: controller.signal }
         );
-        clearTimeout(timeoutId);
-
         if (res.ok) {
           const json = (await res.json()) as FreeDictApiResponseItem[];
           if (json && json.length > 0) {
             apiEntry = parseFreeDictEntries(json);
           }
+        } else if (res.status !== 404) {
+          apiUnavailable = true;
         }
       } catch {
-        // Không kết nối được API bên ngoài -> fallback sang từ điển nội bộ
+        apiUnavailable = true;
+      } finally {
+        clearTimeout(timeoutId);
       }
     }
 
@@ -135,18 +142,9 @@ export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry
     // 4. Kiểm định dữ liệu và chỉ lưu vào dictionary_cache nếu tra cứu có kết quả thực chất
     newEntry.audio_url = sanitizeAudioField(newEntry.audio_url);
 
-    const hasMeaningfulData = Boolean(
-      curated ||
-        dual ||
-        apiEntry ||
-        newEntry.meaning_vi ||
-        newEntry.definition_en ||
-        newEntry.phonetic ||
-        newEntry.audio_url
-    );
-
-    if (!hasMeaningfulData) {
-      return null;
+    // IPA/audio alone is not a dictionary definition. Do not cache inferred entries.
+    if (!newEntry.meaning_vi && !newEntry.definition_en) {
+      return { status: apiUnavailable || cacheError ? "unavailable" : "not_found" };
     }
 
     try {
@@ -181,25 +179,9 @@ export async function lookupWordAction(rawWord: string): Promise<DictionaryEntry
       console.warn("[DictionaryCache] Lỗi lưu cache qua admin client:", saveErr);
     }
 
-    return newEntry;
+    return { status: "found", entry: newEntry };
   } catch (error) {
     console.error("Lỗi tra cứu từ điển:", error);
-    // Dự phòng an toàn tuyệt đối, không làm crash ứng dụng
-    const curated = CURATED_TOEIC_TERMS[word];
-    if (curated) {
-      return {
-        word,
-        phonetic: "",
-        part_of_speech: curated.part_of_speech,
-        meaning_vi: curated.meaning_vi,
-        definition_en: "",
-        audio_url: "",
-        examples: [],
-        word_family: curated.word_family,
-        collocations: curated.collocations,
-        lookup_count: 1,
-      };
-    }
-    return null;
+    return { status: "unavailable" };
   }
 }

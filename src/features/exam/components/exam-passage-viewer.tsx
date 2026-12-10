@@ -15,20 +15,20 @@ export function ExamPassageViewer({
   content,
 }: ExamPassageViewerProps) {
   return (
-    <Card className="p-5 bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
-      <div className="flex items-center gap-2 pb-2 border-b border-[#F1F5F9]">
+    <Card className="min-w-0 p-4 sm:p-5 bg-white border border-[#E2E8F0] shadow-2xs space-y-3">
+      <div className="flex flex-wrap items-center gap-2 pb-2 border-b border-[#F1F5F9]">
         <FileText className="w-4 h-4 text-[#2563EB]" />
         <span className="text-xs font-bold text-[#0F172A] uppercase">
           {docType || "Văn bản bài đọc"}
         </span>
         {title && (
-          <span className="text-xs text-[#475569] truncate">
+          <span className="min-w-0 break-words text-xs text-[#475569]">
             — {title}
           </span>
         )}
       </div>
 
-      <div className="text-sm text-[#0F172A] leading-relaxed whitespace-pre-line font-serif bg-[#F8FAFC] p-4 rounded-lg border border-[#E2E8F0] max-h-[360px] overflow-y-auto">
+      <div role="region" aria-label="Văn bản bài thi" tabIndex={0} lang="en" className="break-words whitespace-pre-wrap text-base leading-[1.85] text-[#0F172A] bg-[#FAFAF7] p-3 sm:p-4 rounded-lg border border-[#E2E8F0] max-h-[55dvh] overflow-y-auto focus-visible:outline-2 focus-visible:outline-[#2563EB]">
         {content}
       </div>
     </Card>

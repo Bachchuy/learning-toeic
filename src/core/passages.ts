@@ -17,6 +17,19 @@ export interface BlankToken {
 
 export type PassageToken = TextToken | BlankToken;
 
+/** Resolve an explicit order first, then conventional Part 6 numbering [131..146].
+ * Never silently map an unmatched marker to the first question.
+ */
+export function resolvePart6Blank(blank: number, orders: readonly number[]): number | null {
+  const exact = orders.indexOf(blank);
+  if (exact >= 0) return exact;
+  if (blank >= 131 && blank <= 146) {
+    const relative = orders.indexOf(((blank - 131) % 4) + 1);
+    if (relative >= 0) return relative;
+  }
+  return null;
+}
+
 /**
  * Phân tích đoạn văn Part 6 thành chuỗi các Token văn bản và Token chỗ đục lỗ
  * Cho phép UI hiển thị các ô đục lỗ tương tác trực tiếp trong đoạn văn.

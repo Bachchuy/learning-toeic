@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useTransition, useMemo, useCallback, useRef } from "react";
+import { useState, useTransition, useMemo, useCallback, useRef, useEffect } from "react";
+import { IT_REVIEW_COOKIE, includesItVocab } from "@/core/review-scope";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { VocabEntry, Notebook } from "@/features/vocab/types";
@@ -11,6 +12,7 @@ import {
   type PosCategory,
 } from "@/core/vocab";
 import { resolvePhonetic } from "@/core/phonetic";
+import { entriesInNotebook, entriesInTopic, notebookReviewUrl } from "../lib/notebook-scope";
 import {
   updateVocabMeaningAction,
   deleteVocabAction,
@@ -63,6 +65,7 @@ export { getTopicVisuals, type TopicVisual };
 
 interface VocabListViewProps {
   initialEntries: VocabEntry[];
+  initialItPreference?: string;
   initialDueCount?: number;
   initialNotebooks?: Notebook[];
   initialCuratedDecks?: CuratedDeckStatus[];
@@ -70,6 +73,7 @@ interface VocabListViewProps {
 
 export function VocabListView({
   initialEntries,
+  initialItPreference,
   initialNotebooks = [],
   initialCuratedDecks = [],
 }: VocabListViewProps) {
@@ -81,27 +85,33 @@ export function VocabListView({
   const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
 
   // TASK 2: Toggle Opt-in Tiếng Anh IT & Công nghệ: Mặc định false, lưu localStorage
-  const [includeItVocab, setIncludeItVocab] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      try {
-        return localStorage.getItem("include_it_vocab_in_fsrs") === "true";
-      } catch {
-        return false;
+  const [includeItVocab, setIncludeItVocab] = useState(() => includesItVocab(initialItPreference));
+
+  // Migrate existing browser preference once without reading localStorage during SSR.
+  useEffect(() => {
+    if (initialItPreference !== undefined) return;
+    try {
+      const legacy = localStorage.getItem(IT_REVIEW_COOKIE);
+      if (legacy === "true" || legacy === "false") {
+        document.cookie = `${IT_REVIEW_COOKIE}=${legacy}; Path=/; Max-Age=31536000; SameSite=Lax`;
+        router.refresh();
       }
-    }
-    return false;
-  });
+    } catch { /* storage unavailable */ }
+  }, [initialItPreference, router]);
+
+  const [previousPreference, setPreviousPreference] = useState(initialItPreference);
+  if (previousPreference !== initialItPreference) {
+    setPreviousPreference(initialItPreference);
+    setIncludeItVocab(includesItVocab(initialItPreference));
+  }
 
   const handleToggleIncludeIt = (val: boolean) => {
+    document.cookie = `${IT_REVIEW_COOKIE}=${val}; Path=/; Max-Age=31536000; SameSite=Lax`;
     setIncludeItVocab(val);
-    if (typeof window !== "undefined") {
-      try {
-        localStorage.setItem("include_it_vocab_in_fsrs", String(val));
-      } catch {
-        // ignore
-      }
-    }
+    try { localStorage.setItem(IT_REVIEW_COOKIE, String(val)); } catch { /* storage unavailable */ }
+    router.refresh();
   };
+
 
   const [entries, setEntries] = useState<VocabEntry[]>(initialEntries);
   const [notebooks, setNotebooks] = useState<Notebook[]>(initialNotebooks);
@@ -140,18 +150,14 @@ export function VocabListView({
   // Xác định bộ thẻ IT và các topic IT
   const itDeckStatus = deckStatusById.get("it-vocab");
   const itNotebookId = itDeckStatus?.notebookId;
-  const itTopicsSet = useMemo(
-    () => new Set(itDeckStatus?.deck.topics || []),
-    [itDeckStatus]
-  );
 
   const isItEntry = useCallback(
     (e: VocabEntry) => {
       if (itNotebookId && e.notebook_id === itNotebookId) return true;
-      if (e.metadata?.topic && itTopicsSet.has(e.metadata.topic.trim())) return true;
+      // An IT topic name alone must not exclude entries in a different notebook.
       return false;
     },
-    [itNotebookId, itTopicsSet]
+    [itNotebookId]
   );
 
   // Từ vựng được tính trong FSRS Micro-learning (Tự động loại bỏ 775 từ IT nếu chưa opt-in)
@@ -182,22 +188,19 @@ export function VocabListView({
         const meta = status.deck;
         const topics = meta.topics || [];
 
-        const deckEntries = entries.filter((e) => {
-          if (status.notebookId && e.notebook_id === status.notebookId) return true;
-          if (e.metadata?.topic && topics.includes(e.metadata.topic.trim())) return true;
-          return false;
-        });
+        const deckEntries = entriesInNotebook(entries, status.notebookId);
+
 
         const wordsCount =
-          deckEntries.length > 0 ? deckEntries.length : status.userCardsCount || meta.totalCards;
-        const importedCount = deckEntries.length > 0 ? deckEntries.length : status.userCardsCount || 0;
+          deckEntries.length;
+        const importedCount = deckEntries.length;
         const reviewedCount = deckEntries.filter(
           (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
         ).length;
         const deckDue = deckEntries.filter(
           (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
         ).length;
-        const isImported = !!status.isImported || importedCount > 0;
+        const isImported = importedCount > 0;
 
         return {
           id,
@@ -230,24 +233,19 @@ export function VocabListView({
     const meta = status?.deck;
     const topics = meta?.topics || [];
 
-    const deckEntries = entries.filter((e) => {
-      if (status?.notebookId && e.notebook_id === status.notebookId) return true;
-      if (e.metadata?.topic && topics.includes(e.metadata.topic.trim())) return true;
-      return false;
-    });
+    const deckEntries = entriesInNotebook(entries, status?.notebookId);
 
     const totalCards = meta?.totalCards ?? 0;
     const wordsCount =
-      deckEntries.length > 0 ? deckEntries.length : status?.userCardsCount || totalCards;
-    const importedCount =
-      deckEntries.length > 0 ? deckEntries.length : status?.userCardsCount || 0;
+      deckEntries.length;
+    const importedCount = deckEntries.length;
     const reviewedCount = deckEntries.filter(
       (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
     ).length;
     const deckDue = deckEntries.filter(
       (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
     ).length;
-    const isImported = !!status?.isImported || importedCount > 0;
+    const isImported = importedCount > 0;
 
     return {
       id: "it-vocab",
@@ -328,9 +326,9 @@ export function VocabListView({
     if (!selectedBook) return [];
     const deckStatus = deckStatusById.get(selectedBook.id);
     return selectedBook.topics.map((topicName) => {
-      const topicEntries = entries.filter((e) => e.metadata?.topic?.trim() === topicName);
+      const topicEntries = entriesInTopic(entries, selectedBook.notebookId, topicName);
       const deckItemCount = deckStatus?.deck.topicCounts[topicName] || 0;
-      const count = topicEntries.length > 0 ? topicEntries.length : deckItemCount;
+      const count = selectedBook.isImported ? topicEntries.length : deckItemCount;
       const importedCount = topicEntries.length;
       const reviewedCount = topicEntries.filter(
         (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
@@ -372,16 +370,11 @@ export function VocabListView({
 
   // Đường dẫn ôn tập của sổ/chủ điểm đang được lọc
   const activeFilteredReviewUrl = useMemo(() => {
-    if (selectedTopicFilter) {
-      return `/review?topic=${encodeURIComponent(selectedTopicFilter)}&limit=15`;
-    }
-    if (selectedBook) {
-      return selectedBook.reviewUrl;
-    }
-    if (selectedNotebookFilter) {
-      return `/review?notebookId=${selectedNotebookFilter}`;
-    }
+    const notebookId = selectedBook?.notebookId || selectedNotebookFilter;
+    if (notebookId) return notebookReviewUrl(notebookId, selectedTopicFilter ?? undefined);
+    if (selectedBook) return null;
     return `/review?limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`;
+
   }, [selectedTopicFilter, selectedBook, selectedNotebookFilter, includeItVocab]);
 
   // Hàm tính số thẻ đến hạn trong 1 sổ tự tạo
@@ -397,30 +390,17 @@ export function VocabListView({
   // Lọc theo search, tab, từ loại, sổ tự tạo và chủ điểm
   const filteredEntries = useMemo(() => {
     return entries.filter((item) => {
-      // 0. Lọc theo Chủ điểm cụ thể
-      if (selectedTopicFilter !== null) {
-        if (item.metadata?.topic?.trim() !== selectedTopicFilter) {
-          return false;
-        }
-      } else if (selectedBookId !== null) {
-        // Lọc theo Cuốn Sổ đang chọn
-        if (selectedBookId === "it-vocab") {
-          if (!isItEntry(item)) return false;
-        } else if (deckStatusById.has(selectedBookId)) {
-          const status = deckStatusById.get(selectedBookId)!;
-          const deckTopics = status.deck.topics || [];
-          const matchesNb = status.notebookId && item.notebook_id === status.notebookId;
-          const matchesTopic = item.metadata?.topic && deckTopics.includes(item.metadata.topic.trim());
-          if (!matchesNb && !matchesTopic) return false;
-        } else {
-          // Custom notebook ID
-          if (item.notebook_id !== selectedBookId) return false;
-        }
-      } else if (selectedNotebookFilter !== null) {
-        if (item.notebook_id !== selectedNotebookFilter) {
-          return false;
-        }
+      // Notebook identity and topic are independent constraints.
+      if (selectedBookId !== null) {
+        const notebookId = selectedBook?.notebookId;
+        if (!notebookId || item.notebook_id !== notebookId) return false;
+      } else if (selectedNotebookFilter !== null && item.notebook_id !== selectedNotebookFilter) {
+        return false;
       }
+      if (selectedTopicFilter !== null && item.metadata?.topic?.trim() !== selectedTopicFilter) {
+        return false;
+      }
+
 
       // 1. Lọc theo tab Đến hạn / Tất cả
       if (filterTab === "due") {
@@ -483,8 +463,7 @@ export function VocabListView({
     selectedBookId,
     searchQuery,
     currentTime,
-    deckStatusById,
-    isItEntry,
+    selectedBook,
   ]);
 
   // Phân trang danh sách (Tránh quá tải DOM khi sổ có hàng trăm/nghìn từ vựng)
@@ -610,15 +589,15 @@ export function VocabListView({
     isImported?: boolean,
     topicName?: string
   ) => {
-    const topicParam = topicName ? `&topic=${encodeURIComponent(topicName)}` : "";
     if (isImported && notebookId) {
-      router.push(`/review?notebookId=${notebookId}${topicParam}&limit=15&studyAll=true`);
+      router.push(notebookReviewUrl(notebookId, topicName));
       return;
     }
 
     const deckStatus = deckStatusById.get(bookId);
     if (!deckStatus) {
-      router.push(`/review?limit=15&studyAll=true${topicParam}`);
+      if (notebookId) router.push(notebookReviewUrl(notebookId, topicName));
+      else setDeckImportError("Không xác định được sổ cần ôn.");
       return;
     }
 
@@ -640,9 +619,7 @@ export function VocabListView({
                 : d
             )
           );
-          router.push(
-            `/review?notebookId=${res.notebook.id}${topicParam}&limit=15&studyAll=true`
-          );
+          router.push(notebookReviewUrl(res.notebook.id, topicName));
         } else {
           setDeckImportError(res.message || "Không thể nạp bộ thẻ. Vui lòng thử lại.");
         }
@@ -657,152 +634,59 @@ export function VocabListView({
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pt-2 pb-16 animate-in fade-in duration-200">
-      {/* Header: Đơn giản, tự tin, đồng bộ với Lý thuyết & Luyện tập */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2E8F0] pb-4">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A]">
-            Sổ từ vựng
-          </h1>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Góc học tập · Từ vựng</p>
+          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">Sổ từ vựng</h1>
+          <p className="mt-2 text-sm leading-relaxed text-[#475569]">Lưu từ, khám phá theo chủ điểm và ôn đúng lịch.</p>
         </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={() => setIsCreateModalOpen(true)} className="text-sm">
+            <Plus className="size-4" aria-hidden="true" /> Thêm từ mới
+          </Button>
+          <Button variant="secondary" onClick={() => setIsNotebookManagerOpen(true)} className="text-sm">
+            <FolderPlus className="size-4" aria-hidden="true" /> Quản lý sổ
+          </Button>
+        </div>
+      </header>
 
-        <div className="flex items-center gap-3 flex-wrap">
-          <div className="text-[13px] font-mono text-[#64748B]">
-            Hiển thị <span className="font-semibold text-[#0F172A]">{fsrsActiveEntries.length}</span> từ vựng
+      <Card variant="question" className="studio-feature p-5 sm:p-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2563EB]">
+              <Flame className="size-4" aria-hidden="true" /> Lịch ôn từ vựng
+            </div>
+            <h2 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
+              {dueCount > 0 ? `${dueCount} thẻ đến hạn` : fsrsActiveEntries.length === 0 ? "Bắt đầu sổ từ của bạn" : "Không có thẻ đến hạn lúc này"}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#475569]">
+              {entries.length} từ đã lưu · {fsrsActiveEntries.filter(e => e.card).length} thẻ trong phạm vi ôn {includeItVocab ? "gồm IT" : "không gồm sổ IT"}.
+            </p>
+            <p className="text-xs leading-relaxed text-[#475569]">
+              {dueCount > 0 ? "Ôn một phiên ngắn để củng cố trí nhớ." : fsrsActiveEntries.length === 0 ? "Chọn bộ thẻ hoặc thêm từ mới để bắt đầu." : "Bạn có thể ôn tự do hoặc khám phá từ mới."}
+            </p>
           </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="secondary"
-              size="default"
-              onClick={() => setIsCreateModalOpen(true)}
-              className="flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold border-[#8190A6] text-slate-800 hover:bg-slate-100 transition-colors shadow-xs"
-              title="Thêm từ vựng mới vào sổ"
-            >
-              <Plus className="w-4 h-4 text-[#2563EB]" />
-              <span>Thêm từ mới</span>
-            </Button>
-
-            <Button
-              variant="secondary"
-              size="default"
-              onClick={() => setIsNotebookManagerOpen(true)}
-              className="flex items-center gap-1.5 h-9 px-3.5 text-xs font-semibold border-[#8190A6] text-slate-800 hover:bg-slate-100 transition-colors shadow-xs"
-              title="Quản lý và tạo sổ riêng"
-            >
-              <FolderPlus className="w-4 h-4 text-indigo-600" />
-              <span>Quản lý sổ</span>
-            </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {dueCount > 0 ? (
+              <Link href={`/review?limit=${Math.min(15, dueCount)}${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
+                className={buttonVariants({variant:"primary",size:"cta",className:"w-full sm:w-auto"})}>
+                Ôn {Math.min(15, dueCount)} thẻ <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            ) : fsrsActiveEntries.length === 0 ? (
+              <Button variant="primary" size="cta" onClick={() => setActiveMainTab("standard-decks")} className="w-full sm:w-auto">
+                Mở thư viện bộ thẻ <ArrowRight className="size-4" aria-hidden="true"/>
+              </Button>
+            ) : (
+              <Link href={`/review?studyAll=true&limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
+                className={buttonVariants({variant:"primary",size:"cta",className:"w-full sm:w-auto"})}>
+                Ôn tự do <ArrowRight className="size-4" aria-hidden="true"/>
+              </Link>
+            )}
+            <Link href="/review?studyAll=true&limit=15" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-[#2563EB] underline underline-offset-2">Chọn phạm vi ôn</Link>
           </div>
         </div>
-      </div>
-
-      {/* Thẻ FSRS: Nhắc nhở và mục tiêu ôn tập (3 trạng thái trung thực) */}
-      <Card
-        className={`p-4 sm:p-5 rounded-2xl border transition-all shadow-xs relative overflow-hidden ${
-          dueCount > 0
-            ? "bg-[#EFF6FF] border-[#BFDBFE]"
-            : fsrsActiveEntries.length === 0
-              ? "bg-[#F8FAFC] border-[#E2E8F0]"
-              : "bg-[#ECFDF5] border-[#A7F3D0]"
-        }`}
-      >
-        {dueCount > 0 ? (
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <span className="p-2.5 rounded-xl bg-[#2563EB] text-white shadow-xs shrink-0">
-                <Flame className="w-5 h-5 fill-white" />
-              </span>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
-                  Mục tiêu hôm nay (FSRS Spaced Repetition)
-                </div>
-                <div className="text-base sm:text-lg font-bold text-[#0F172A] mt-0.5">
-                  <span className="font-mono text-[#2563EB] text-xl font-extrabold">
-                    {dueCount}
-                  </span>{" "}
-                  thẻ đến hạn ôn tập{" "}
-                  {!includeItVocab && (
-                    <span className="text-xs text-[#475569] font-normal">
-                      (TOEIC cốt lõi)
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* 1 Nút Primary CTA duy nhất theo chuẩn Bất biến */}
-            <div className="flex items-center gap-3 shrink-0">
-              <Link
-                href={`/review?limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
-                className={buttonVariants({
-                  variant: "primary",
-                  size: "default",
-                  className: "min-h-[44px] px-5 text-xs sm:text-sm font-semibold shadow-sm",
-                })}
-              >
-                <span>Bắt đầu phiên 15 thẻ</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-
-              <Link
-                href="/review?studyAll=true&limit=15"
-                className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] underline shrink-0 transition-colors px-1"
-              >
-                Học theo chủ đề →
-              </Link>
-            </div>
-          </div>
-        ) : fsrsActiveEntries.length === 0 ? (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="p-2.5 rounded-xl bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE] shrink-0">
-                <Sparkles className="w-5 h-5" />
-              </span>
-              <div>
-                <div className="text-sm font-bold text-[#0F172A]">
-                  Chưa có thẻ từ vựng trong lịch ôn FSRS
-                </div>
-                <div className="text-xs text-[#475569] mt-0.5">
-                  Chọn một bộ thẻ chuẩn trên Kệ Sổ bên dưới và bấm{" "}
-                  <strong className="text-[#0F172A]">Nạp &amp; Ôn tập</strong> để kích hoạt lịch ôn ngắt quãng ngay.
-                </div>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setActiveMainTab("standard-decks")}
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer self-start sm:self-auto shadow-xs"
-            >
-              <span>Mở Thư Viện Bộ Thẻ</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <span className="p-2 rounded-xl bg-white text-[#047857] border border-[#A7F3D0] shrink-0">
-                <CheckCircle2 className="w-5 h-5" />
-              </span>
-              <div>
-                <div className="text-sm font-bold text-[#0F172A]">
-                  Tuyệt vời! Bạn đã hoàn thành toàn bộ thẻ đến hạn hôm nay
-                </div>
-                <div className="text-xs text-[#475569] mt-0.5">
-                  Đang quản lý <span className="font-mono font-bold text-[#0F172A]">{fsrsActiveEntries.length}</span> thẻ trong lịch FSRS. Bạn có thể ôn lại trước hạn bất cứ lúc nào.
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href={`/review?studyAll=true&limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
-              className="min-h-[40px] px-3.5 py-2 rounded-xl bg-white hover:bg-[#F8FAFC] border border-[#A7F3D0] text-xs font-bold text-[#047857] flex items-center gap-1.5 shrink-0 transition-colors self-start sm:self-auto shadow-xs"
-            >
-              <span>Ôn tập tự do (Ôn trước hạn)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        )}
       </Card>
+
 
       {deckImportError && (
         <div
@@ -824,11 +708,10 @@ export function VocabListView({
       {/* TASK 2: Tab View Nội Tuyến (Inline Tabs: Sổ từ của tôi & Thư Viện Bộ Thẻ) */}
       {/* ========================================================= */}
       <div className="border-b border-[#E2E8F0] pt-2">
-        <div className="flex items-center gap-2" role="tablist" aria-label="Phân loại sổ từ">
+        <div className="grid grid-cols-2 gap-2" role="group" aria-label="Phân loại sổ từ">
           <button
             type="button"
-            role="tab"
-            aria-selected={activeMainTab === "my-vocab"}
+            aria-pressed={activeMainTab === "my-vocab"}
             onClick={() => setActiveMainTab("my-vocab")}
             className={`px-4 sm:px-5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
               activeMainTab === "my-vocab"
@@ -837,7 +720,7 @@ export function VocabListView({
             }`}
           >
             <Library className="w-4 h-4" />
-            <span>Sổ từ của tôi</span>
+            <span>Sổ của tôi</span>
             <span
               className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
                 activeMainTab === "my-vocab"
@@ -851,8 +734,7 @@ export function VocabListView({
 
           <button
             type="button"
-            role="tab"
-            aria-selected={activeMainTab === "standard-decks"}
+            aria-pressed={activeMainTab === "standard-decks"}
             onClick={() => setActiveMainTab("standard-decks")}
             className={`px-4 sm:px-5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
               activeMainTab === "standard-decks"
@@ -861,7 +743,7 @@ export function VocabListView({
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>Thư Viện Bộ Thẻ</span>
+            <span>Thư viện</span>
             <span
               className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
                 activeMainTab === "standard-decks"
@@ -869,7 +751,7 @@ export function VocabListView({
                   : "bg-blue-100 text-blue-700"
               }`}
             >
-              {totalCuratedCards > 0 ? `${totalCuratedCards} từ` : "4 bộ"}
+              {curatedDecks.length} bộ
             </span>
           </button>
         </div>
@@ -888,6 +770,13 @@ export function VocabListView({
           onStartDeck={handleStartDeck}
           onOpenNotebookInMyVocab={(notebookId) => {
             setSelectedNotebookFilter(notebookId);
+            setSelectedBookId(null);
+            setSelectedTopicFilter(null);
+            setSearchQuery("");
+            setSelectedPosFilter("all");
+            setFilterTab("all");
+            setCurrentPage(1);
+            setNavigationStep("words");
             setActiveMainTab("my-vocab");
           }}
         />
@@ -910,12 +799,14 @@ export function VocabListView({
                     setNavigationStep("words");
                   }
                 }}
-                placeholder="Tìm theo từ tiếng Anh, từ loại hoặc nghĩa..."
+                aria-label="Tìm từ trong sổ"
+                placeholder="Tìm từ, nghĩa, từ loại..."
                 className="w-full h-11 pl-10 pr-9 rounded-lg border border-[#8190A6] text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 bg-white shadow-xs"
               />
               {searchQuery && (
                 <button
                   type="button"
+                  aria-label="Xóa nội dung tìm kiếm"
                   onClick={() => handleSearchChange("")}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8190A6] hover:text-[#0F172A] p-1 cursor-pointer"
                 >
@@ -968,7 +859,7 @@ export function VocabListView({
                 }`}
               >
                 <BookOpenText className="w-4 h-4 text-[#2563EB]" />
-                <span>Tất Cả Từ Vựng</span>
+                <span>Tất cả từ</span>
                 <span
                   className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full font-bold ${
                     navigationStep === "words" && selectedBookId === null && selectedTopicFilter === null
@@ -999,7 +890,7 @@ export function VocabListView({
                         Sổ Luyện Thi TOEIC Cốt Lõi
                       </h2>
                       <p className="text-xs text-[#475569]">
-                        Lộ trình từ vựng ETS và 600 Essential Words bám sát đề thi thực tế
+                        Các bộ từ vựng được tuyển chọn theo chủ điểm học TOEIC
                       </p>
                     </div>
                   </div>
@@ -1013,22 +904,8 @@ export function VocabListView({
                       book.isImported && book.reviewedCount > 0 && book.deckDue === 0;
                     const isImportingThis = importingDeckId === book.id;
 
-                    const completionRate =
-                      isUnimported || isNotStarted
-                        ? 0
-                        : isCompletedToday
-                          ? 100
-                          : book.wordsCount > 0
-                            ? Math.min(
-                                100,
-                                Math.max(
-                                  8,
-                                  Math.round(
-                                    ((book.wordsCount - book.deckDue) / book.wordsCount) * 100
-                                  )
-                                )
-                              )
-                            : 0;
+                    const completionRate = book.wordsCount > 0 ? Math.round(book.reviewedCount / book.wordsCount * 100) : 0;
+
 
                     return (
                       <Card
@@ -1071,7 +948,7 @@ export function VocabListView({
                               {book.topicsCount} chủ điểm
                             </span>
                             <span>•</span>
-                            <span>{book.wordsCount} từ vựng</span>
+                            <span>{book.importedCount}/{book.totalCards} từ đã lưu</span>
                           </div>
 
                           {/* Tiến độ FSRS & Trạng thái 3 cấp trung thực */}
@@ -1087,7 +964,7 @@ export function VocabListView({
                               ) : isNotStarted ? (
                                 <span className="font-bold text-[#2563EB] flex items-center gap-1 font-mono">
                                   <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                                  Mới nạp · {book.deckDue || book.wordsCount} thẻ chờ học
+                                  Mới nạp · {book.deckDue} thẻ chờ học
                                 </span>
                               ) : book.deckDue > 0 ? (
                                 <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -1101,6 +978,7 @@ export function VocabListView({
                                 </span>
                               )}
                             </div>
+                            <p className="text-xs text-[#475569]">Đã ôn ít nhất một lần: {book.reviewedCount}/{book.importedCount}</p>
                             <div className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all duration-300"
@@ -1178,17 +1056,8 @@ export function VocabListView({
                     const isCompletedTodayNb =
                       !isEmptyNb && reviewedCount > 0 && nbDue === 0;
 
-                    const completionRate =
-                      isEmptyNb || isNotStartedNb
-                        ? 0
-                        : isCompletedTodayNb
-                          ? 100
-                          : wordCount > 0
-                            ? Math.min(
-                                100,
-                                Math.max(8, Math.round(((wordCount - nbDue) / wordCount) * 100))
-                              )
-                            : 0;
+                    const completionRate = wordCount > 0 ? Math.round(reviewedCount / wordCount * 100) : 0;
+
 
                     return (
                       <Card
@@ -1242,7 +1111,7 @@ export function VocabListView({
                               ) : isNotStartedNb ? (
                                 <span className="font-bold text-[#2563EB] flex items-center gap-1 font-mono">
                                   <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                                  Mới tạo · {nbDue || wordCount} thẻ chờ học
+                                  Mới tạo · {nbDue} thẻ chờ học
                                 </span>
                               ) : nbDue > 0 ? (
                                 <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -1256,6 +1125,7 @@ export function VocabListView({
                                 </span>
                               )}
                             </div>
+                            <p className="text-xs text-[#475569]">Đã ôn ít nhất một lần: {reviewedCount}/{wordCount}</p>
                             <div className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
                               <div
                                 className="h-full rounded-full transition-all duration-300"
@@ -1319,7 +1189,7 @@ export function VocabListView({
                       htmlFor="it-fsrs-toggle"
                       className="text-xs font-semibold text-[#0F172A] cursor-pointer select-none"
                     >
-                      Gộp từ vựng IT vào lịch ôn FSRS hằng ngày
+                      Gộp sổ IT vào lịch ôn chung
                     </label>
                     <button
                       id="it-fsrs-toggle"
@@ -1372,7 +1242,7 @@ export function VocabListView({
                           {itBook.topicsCount} chủ điểm
                         </span>
                         <span>•</span>
-                        <span>{itBook.wordsCount} từ vựng</span>
+                        <span>{itBook.importedCount}/{itBook.totalCards} từ đã lưu</span>
                       </div>
 
                       <div className="space-y-1.5 pt-1">
@@ -1387,7 +1257,7 @@ export function VocabListView({
                           ) : itBook.reviewedCount === 0 ? (
                             <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
                               <Sparkles className="w-3.5 h-3.5 text-[#4338CA]" />
-                              Mới nạp · {itBook.deckDue || itBook.wordsCount} thẻ chờ học
+                              Mới nạp · {itBook.deckDue} thẻ chờ học
                             </span>
                           ) : itBook.deckDue > 0 ? (
                             <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -1401,28 +1271,13 @@ export function VocabListView({
                             </span>
                           )}
                         </div>
+                        <p className="text-xs text-[#475569]">Đã ôn ít nhất một lần: {itBook.reviewedCount}/{itBook.importedCount}</p>
                         <div className="w-full h-1.5 bg-[#F1F5F9] rounded-full overflow-hidden">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
                               width: `${
-                                !itBook.isImported || itBook.reviewedCount === 0
-                                  ? 0
-                                  : itBook.deckDue === 0
-                                    ? 100
-                                    : itBook.wordsCount > 0
-                                      ? Math.min(
-                                          100,
-                                          Math.max(
-                                            8,
-                                            Math.round(
-                                              ((itBook.wordsCount - itBook.deckDue) /
-                                                itBook.wordsCount) *
-                                                100
-                                            )
-                                          )
-                                        )
-                                      : 0
+                                itBook.wordsCount > 0 ? Math.round(itBook.reviewedCount / itBook.wordsCount * 100) : 0
                               }%`,
                               backgroundColor:
                                 itBook.isImported &&
@@ -1448,7 +1303,7 @@ export function VocabListView({
                         className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#4338CA] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                       >
                         <BookOpen className="w-3.5 h-3.5 text-[#4338CA]" />
-                        <span>Mở xem các chủ điểm ({itBook.topicsCount})</span>
+                        <span>Chủ điểm ({itBook.topicsCount})</span>
                       </button>
 
                       <button
@@ -1578,7 +1433,7 @@ export function VocabListView({
                     <>
                       <span className="text-slate-300">/</span>
                       <span className="text-xs sm:text-sm font-bold text-[#0F172A]">
-                        Tất cả từ vựng ({filteredEntries.length} từ)
+                        {notebooks.find(nb => nb.id === selectedNotebookFilter)?.name ?? "Tất cả từ vựng"} ({filteredEntries.length} từ)
                       </span>
                     </>
                   )}
@@ -1610,16 +1465,19 @@ export function VocabListView({
                       </>
                     )}
                   </button>
-                ) : (
+                ) : activeFilteredReviewUrl ? (
                   <Link
                     href={activeFilteredReviewUrl}
                     className="w-full sm:w-auto min-h-[40px] px-4 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer"
                   >
-                    <span>Ôn danh sách này ({filteredEntries.length} từ)</span>
+                    <span>{selectedTopicFilter ? "Ôn chủ điểm này" : selectedBook || selectedNotebookFilter ? "Ôn sổ này" : "Ôn các thẻ đến hạn"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
-                )}
+                ) : null}
               </div>
+              {(searchQuery.trim() || selectedPosFilter !== "all" || filterTab === "due") && (
+                <p className="text-xs text-[#475569]">Bộ lọc tìm kiếm và từ loại chỉ áp dụng cho danh sách xem; phiên ôn dùng phạm vi sổ/chủ điểm.</p>
+              )}
 
               {/* Hàng bộ lọc gọn gàng trên 1 dòng: Từ loại + Bộ lọc Trạng thái Đến hạn (Chuẩn Precision Swiss Tokens) */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E2E8F0]">

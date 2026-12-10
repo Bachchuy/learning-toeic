@@ -6,6 +6,7 @@ import type { SessionReviewResponse, SessionReviewItem } from "@/features/practi
 import { calculateAccuracy } from "@/core/math";
 import { DrillRunner } from "./drill-runner";
 import { AdaptiveExplanation } from "./adaptive-explanation";
+import { TutorSessionSummary, TutorReflection } from "./guided-tutor";
 import { AnswerOption } from "./answer-option";
 import { VocabSaveModal } from "@/features/vocab/components/vocab-save-modal";
 import { Card } from "@/components/ui/card";
@@ -186,6 +187,8 @@ export function PracticeResultView({ review }: PracticeResultViewProps) {
           </Link>
         </div>
       )}
+
+      {review.completed_at && <TutorSessionSummary attempts={review.attempts || []}/>}
 
       {/* 3. Danh sách câu hỏi chi tiết */}
       <div className="space-y-4 pt-2">
@@ -392,6 +395,7 @@ export function PracticeResultView({ review }: PracticeResultViewProps) {
                         explanation={item.explanation}
                         initiallyExpanded={false}
                       />
+                      {item.selected_index !== null && typeof item.is_correct === "boolean" && <TutorReflection topicName={item.tag_name_vi} explanation={item.explanation}/>}
                     </div>
                   )}
                 </div>

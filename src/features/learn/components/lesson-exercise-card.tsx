@@ -36,6 +36,7 @@ interface LessonExerciseListProps {
   ) => void;
   onExerciseReset: (exerciseId: string) => void;
   title?: string;
+  focused?: boolean;
 }
 
 export function LessonExerciseList({
@@ -44,7 +45,10 @@ export function LessonExerciseList({
   onExerciseSolved,
   onExerciseReset,
   title = "Thực hành áp dụng ngay",
+  focused = false,
 }: LessonExerciseListProps) {
+  const [showAll, setShowAll] = useState(!focused);
+  const [activeIndex, setActiveIndex] = useState(() => Math.max(0, exercises.findIndex(ex => !(ex.id in solvedMap))));
   if (exercises.length === 0) return null;
 
   const solvedCount = exercises.filter((ex) => ex.id in solvedMap).length;
@@ -86,8 +90,22 @@ export function LessonExerciseList({
         </span>
       </div>
 
+      {focused && (
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-[#0F172A]">{showAll ? "Toàn bộ câu hỏi" : `Câu ${activeIndex + 1}/${exercises.length}`}</span>
+            <button type="button" aria-pressed={showAll} onClick={() => setShowAll(v => !v)} className="min-h-11 rounded-lg border border-[#8190A6] bg-white px-3 text-xs font-semibold text-[#475569]">{showAll ? "Từng câu" : "Xem tất cả"}</button>
+          </div>
+          {!showAll && <nav aria-label="Chọn câu tự luyện" className="flex flex-wrap gap-2">
+            {exercises.map((ex, i) => {
+              const attempt = solvedMap[ex.id];
+              return <button type="button" key={ex.id} aria-current={i === activeIndex ? "step" : undefined} aria-label={`Câu ${i+1} — ${attempt ? attempt.isCorrect ? "đúng" : "chưa đúng" : "chưa làm"}`} onClick={() => setActiveIndex(i)} className={`min-h-11 min-w-11 rounded-lg border px-2 text-sm font-mono font-semibold ${i===activeIndex ? "border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]" : "border-[#8190A6] bg-white text-[#475569]"}`}>{i+1}{attempt ? attempt.isCorrect ? " ✓" : " ×" : ""}</button>;
+            })}
+          </nav>}
+        </div>
+      )}
       <div className="space-y-4">
-        {exercises.map((exercise, index) =>
+        {exercises.map((exercise, index) => !showAll && index !== activeIndex ? null :
           isFillBlankExercise(exercise) ? (
             <SingleFillBlankExerciseCard
               key={exercise.id}
@@ -117,6 +135,12 @@ export function LessonExerciseList({
         )}
       </div>
 
+      {focused && !showAll && (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" disabled={activeIndex===0} onClick={() => setActiveIndex(i=>i-1)} className="min-h-11 rounded-lg border border-[#8190A6] bg-white px-4 text-sm font-medium disabled:opacity-40">Câu trước</button>
+          <button type="button" disabled={activeIndex===exercises.length-1} onClick={() => setActiveIndex(i=>i+1)} className="min-h-11 rounded-lg bg-[#2563EB] px-4 text-sm font-semibold text-white disabled:opacity-40">Câu tiếp theo</button>
+        </div>
+      )}
       {allSolved && (
         <div
           aria-live="polite"
@@ -190,16 +214,17 @@ function ExerciseExplanationBox({
           <span>Làm lại</span>
         </button>
       </div>
-      <ul className="space-y-1.5">
+      <ol className="space-y-2">
         {steps.map((stepText, sIdx) => (
           <li
             key={sIdx}
-            className="text-[13px] sm:text-[14px] text-[#0F172A] leading-[1.6]"
+            className="flex items-start gap-2.5 text-[14px] text-[#0F172A] leading-[1.65]"
           >
-            {stepText}
+            <span aria-hidden="true" className="shrink-0 rounded bg-white border border-[#E2E8F0] px-2 py-0.5 font-mono text-xs text-[#2563EB]">{sIdx+1}</span>
+            <span className="min-w-0">{stepText}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   );
 }
@@ -267,7 +292,7 @@ function SingleMcqExerciseCard({
       </p>
 
       <div
-        role="radiogroup"
+        role="group"
         aria-label={`Lựa chọn cho câu ${index + 1}`}
         className="grid sm:grid-cols-2 gap-2.5"
       >
@@ -277,7 +302,7 @@ function SingleMcqExerciseCard({
           const isOptionSelected = selectedIndex === optIdx;
 
           let cardClass =
-            "bg-white border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#8190A6] cursor-pointer";
+            "bg-white border-[#8190A6] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#2563EB] cursor-pointer";
           let keycapClass =
             "bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]";
 
@@ -306,8 +331,7 @@ function SingleMcqExerciseCard({
             <button
               key={optIdx}
               type="button"
-              role="radio"
-              aria-checked={isOptionSelected}
+              aria-pressed={isOptionSelected}
               disabled={isSubmitted}
               onClick={() => {
                 if (!isSubmitted) setDraftSelectedIndex(optIdx);
@@ -352,7 +376,7 @@ function SingleMcqExerciseCard({
               type="button"
               disabled={selectedIndex === null}
               onClick={handleCheck}
-              className="min-h-[44px] px-5 rounded-lg bg-[#0F172A] hover:bg-[#0F172A]/90 text-white text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 w-full sm:w-auto"
+              className="min-h-[44px] px-5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 w-full sm:w-auto"
             >
               Kiểm tra đáp án
             </button>
@@ -491,7 +515,7 @@ function SingleFillBlankExerciseCard({
             <button
               type="submit"
               disabled={!draftTyped.trim()}
-              className="min-h-[44px] px-5 rounded-lg bg-[#0F172A] hover:bg-[#0F172A]/90 text-white text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 w-full sm:w-auto"
+              className="min-h-[44px] px-5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer shrink-0 w-full sm:w-auto"
             >
               Kiểm tra đáp án
             </button>
