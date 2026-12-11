@@ -29,7 +29,7 @@ async function buildCss(){
 describe("Curated illustration senses",()=>{
   it("maps only checked senses, not homographs with a different meaning",()=>{
     const mapped=essential.filter(x=>resolveVocabScene(x.word,x.meaning??""));
-    expect(mapped).toHaveLength(26);
+    expect(mapped).toHaveLength(42);
     expect(resolveVocabScene("train","đào tạo")).toBeUndefined();
     expect(resolveVocabScene("constructor","anything")).toBeUndefined();
   });
