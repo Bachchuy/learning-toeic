@@ -458,3 +458,6 @@ Visual Learning V2 — visual-first grammar workspace
 
 Visual Learning V3 — multimodal study pass
   └─► VISUAL_LEARNING_V3.md
+
+Visual Asset Factory — original vocabulary illustrations
+  └─► VISUAL_ASSET_FACTORY.md

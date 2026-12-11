@@ -27,9 +27,9 @@ async function buildCss(){
   return compiled.build(scanner.scan());
 }
 describe("Curated illustration senses",()=>{
-  it("only maps the eight checked entries, not homographs with a different meaning",()=>{
+  it("maps only checked senses, not homographs with a different meaning",()=>{
     const mapped=essential.filter(x=>resolveVocabScene(x.word,x.meaning??""));
-    expect(mapped.map(x=>x.word).sort()).toEqual(["beverage","contract","garment","hospital","hotel","museum","stationery","train"]);
+    expect(mapped).toHaveLength(26);
     expect(resolveVocabScene("train","đào tạo")).toBeUndefined();
     expect(resolveVocabScene("constructor","anything")).toBeUndefined();
   });

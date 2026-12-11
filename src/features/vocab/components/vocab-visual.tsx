@@ -1,29 +1,14 @@
 import type { VocabMetadata } from "../types";
 import { StudyIllustration, type StudyScene } from "@/components/ui/study-illustration";
+import { FactoryIllustration, type FactoryScene } from "@/components/ui/factory-illustration";
+import { resolveVocabScene } from "../lib/vocab-asset-catalog";
+export { resolveVocabScene } from "../lib/vocab-asset-catalog";
 
-/** Exact sense mappings checked against the existing Essential 600 corpus.
- * Do not infer illustrations from spelling alone (train can be a verb).
- */
-const senses: Record<string,{meaning:string;scene:StudyScene;label:string}> = {
-  train:{meaning:"Tàu hỏa",scene:"train",label:"Tàu hỏa chở khách"},
-  hotel:{meaning:"Khách sạn",scene:"hotel",label:"Tòa nhà khách sạn"},
-  contract:{meaning:"Hợp đồng",scene:"contract",label:"Văn bản hợp đồng và chữ ký"},
-  garment:{meaning:"Quần áo",scene:"garment",label:"Áo sơ mi"},
-  stationery:{meaning:"Đồ dùng văn phòng (giấy để viết và bao thư)",scene:"stationery",label:"Giấy, bút và phong bì"},
-  beverage:{meaning:"Đồ uống",scene:"beverage",label:"Cốc đồ uống"},
-  museum:{meaning:"Viện bảo tàng",scene:"museum",label:"Tòa nhà bảo tàng"},
-  hospital:{meaning:"Bệnh viện",scene:"hospital",label:"Tòa nhà bệnh viện"},
-};
-export function resolveVocabScene(word:string,meaning:string){
-  const key=word.trim().toLowerCase();
-  const match=Object.hasOwn(senses,key)?senses[key]:undefined;
-  return match && match.meaning.toLowerCase()===meaning.trim().toLowerCase()?match:undefined;
-}
 export function VocabIllustration({word,meaning}:{word:string;meaning:string}){
   const scene=resolveVocabScene(word,meaning);
   if(!scene)return null;
   return <figure className="studio-vocabulary mx-auto max-w-md space-y-2 rounded-2xl border border-border-default bg-[var(--studio-tint)] p-3">
-    <StudyIllustration scene={scene.scene} label={scene.label}/>
+    {scene.kind==="studio"?<StudyIllustration scene={scene.scene as StudyScene} label={scene.label}/>:<FactoryIllustration scene={scene.scene as FactoryScene} label={scene.label}/>}
     <figcaption className="text-center text-xs font-semibold studio-accent">Minh họa nét nghĩa · {scene.meaning}</figcaption>
   </figure>;
 }
