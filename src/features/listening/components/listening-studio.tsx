@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { StudyIllustration,type StudyScene } from "@/components/ui/study-illustration";
 import { ArrowLeft, ArrowRight, BookOpen, Headphones, Keyboard, Mic, CheckCircle2 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,7 @@ import { LISTENING_LESSONS, type PracticeListeningLesson } from "@/data/listenin
 import { compareDictation, tokenizeDictation, type DictationResult } from "@/core/listening-practice";
 
 type Mode="intensive"|"dictation"|"shadowing"|"quiz";
+const SCENES:Record<string,StudyScene>={"p2-delivery":"delivery","p2-invoice":"invoice","p3-meeting":"meeting","p3-stock":"stock","p4-maintenance":"maintenance","p4-workshop":"workshop"};
 const MODES=[{id:"intensive",label:"Nghe kỹ",Icon:Headphones},{id:"dictation",label:"Chép chính tả",Icon:Keyboard},{id:"shadowing",label:"Nói nhại",Icon:Mic},{id:"quiz",label:"Nghe hiểu",Icon:BookOpen}] as const;
 const labels={intensive:"Nghe trước, mở lời thoại để kiểm tra.",dictation:"Nghe một câu rồi gõ lại những gì bạn nghe được.",shadowing:"Nghe mẫu, đọc nhại thành tiếng và tự đối chiếu.",quiz:"Nghe toàn đoạn, chọn phương án rồi xem giải thích."};
 
@@ -66,6 +68,10 @@ function LessonSession({lesson,mode}:{lesson:PracticeListeningLesson;mode:Mode})
       <h2 className="break-words text-xl font-bold text-[#0F172A]">{lesson.title}</h2>
       <p className="text-sm text-[#475569]">{labels[mode]}</p>
     </div>
+    <figure className="studio-listening space-y-2 rounded-2xl bg-[var(--studio-tint)] p-3">
+      <StudyIllustration scene={revealed&&all?(SCENES[lesson.id]??"listen"):lesson.part===3?"dialogue":"listen"} label={revealed&&all?"Minh họa bối cảnh: "+lesson.title:lesson.part===3?"Hai người hội thoại":"Người nói"}/>
+      <figcaption className="text-center text-xs font-semibold studio-accent">{revealed&&all?"Bối cảnh bài nghe":"Nghe trước · đối chiếu sau"}</figcaption>
+    </figure>
     {mode==="intensive"&&<div role="group" aria-label="Phạm vi audio" className="flex flex-wrap gap-2">
       <Button variant={all?"primary":"secondary"} onClick={()=>setAll(true)} aria-pressed={all}>Toàn đoạn</Button>
       <Button variant={!all?"primary":"secondary"} onClick={()=>setAll(false)} aria-pressed={!all}>Từng câu</Button>
@@ -108,7 +114,7 @@ function LessonSession({lesson,mode}:{lesson:PracticeListeningLesson;mode:Mode})
     </div>}
     <section aria-label="Lời thoại" className="space-y-3 border-t border-[#E2E8F0] pt-3">
       <Button variant="secondary" aria-expanded={revealed} onClick={()=>setRevealed(v=>!v)}>{revealed?"Ẩn lời thoại":"Mở lời thoại & bản dịch"}</Button>
-      {revealed&&<div className="space-y-3">{segments.map((s,i)=><div key={i} className="rounded-lg border border-[#E2E8F0] bg-[#FAFAF7] p-3"><p lang="en" className="break-words text-base font-semibold leading-relaxed">{s.speaker?`${s.speaker}: `:""}{s.text}</p><p className="mt-2 text-sm leading-relaxed text-[#475569]">{s.vi}</p></div>)}</div>}
+      {revealed&&<div className="space-y-3">{segments.map((s,i)=><div key={i} className={`rounded-2xl border border-border-default p-3 sm:p-4 ${s.speaker==="W"?"studio-grammar bg-[var(--studio-tint)]":s.speaker==="M"?"studio-vocabulary bg-[var(--studio-tint)]":"studio-listening bg-[var(--studio-tint)]"}`}><div className="mb-2 flex items-center gap-2"><span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-white font-bold studio-accent">{s.speaker??"•"}</span><span className="text-xs font-semibold studio-accent">{s.speaker?"Người nói "+s.speaker:"Lượt nói "+(all?i+1:line+1)}</span></div><p lang="en" className="break-words text-base font-semibold leading-relaxed">{s.speaker?`${s.speaker}: `:""}{s.text}</p><p className="mt-2 text-sm leading-relaxed text-[#475569]">{s.vi}</p></div>)}</div>}
     </section>
   </Card>;
 }

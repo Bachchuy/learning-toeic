@@ -455,3 +455,6 @@ task-execution     Quy trình làm việc chuẩn SOP 5 bước (Analyze → Pla
 
 Visual Learning V2 — visual-first grammar workspace
   └─► VISUAL_LEARNING_V2.md
+
+Visual Learning V3 — multimodal study pass
+  └─► VISUAL_LEARNING_V3.md

@@ -150,14 +150,20 @@
   --color-bg-page: #F5F5FB;
   --color-border-default: #E0E4EF;
   --color-text-primary: #17233D;
-  --studio-accent: #2563EB;
-  --studio-tint: #EAF1FF;
+  --studio-blue-tint: #EAF1FF;
+  --studio-violet: #6D28D9;
+  --studio-violet-tint: #F3ECFF;
+  --studio-teal: #0F766E;
+  --studio-teal-tint: #E4F7F2;
+  --studio-amber-tint: #FFF1DB;
+  --studio-accent: var(--color-primary-default);
+  --studio-tint: var(--studio-blue-tint);
   --studio-shadow: 0 3px 14px rgb(23 35 61 / 6%);
   --studio-ease: cubic-bezier(.2,.75,.25,1);
 }
-[data-learning-area="grammar"], .studio-grammar { --studio-accent: #6D28D9; --studio-tint: #F3ECFF; }
-[data-learning-area="vocabulary"], [data-learning-area="profile"], .studio-vocabulary { --studio-accent: #0F766E; --studio-tint: #E4F7F2; }
-[data-learning-area="listening"], .studio-listening { --studio-accent: #B45309; --studio-tint: #FFF1DB; }
+[data-learning-area="grammar"], .studio-grammar { --studio-accent: var(--studio-violet); --studio-tint: var(--studio-violet-tint); }
+[data-learning-area="vocabulary"], [data-learning-area="profile"], .studio-vocabulary { --studio-accent: var(--studio-teal); --studio-tint: var(--studio-teal-tint); }
+[data-learning-area="listening"], .studio-listening { --studio-accent: var(--status-warning-text); --studio-tint: var(--studio-amber-tint); }
 [data-learning-area="exam"], .studio-exam { --studio-accent: #4338CA; --studio-tint: #EEF0FF; }
 .learning-shell {
   background-color: var(--color-bg-page);

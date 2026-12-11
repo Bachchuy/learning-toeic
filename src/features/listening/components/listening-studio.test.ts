@@ -50,6 +50,8 @@ describe("Listening Studio browser interaction",()=>{
       await page.getByRole("heading",{name:"Luyện nghe tiếng Anh"}).waitFor();
       await page.getByRole("button",{name:"Chép chính tả",exact:true}).click();
       const input=page.getByLabel("Nội dung bạn nghe được");
+      expect(await page.getByRole("img",{name:"Người nói",exact:true}).count()).toBe(1);
+      expect(await page.getByRole("img",{name:/Minh họa bối cảnh/}).count()).toBe(0);
       await input.waitFor();
       expect(await page.getByText("When will the new office chairs arrive?",{exact:true}).count()).toBe(0);
       await page.getByRole("button",{name:"Nghe đoạn audio"}).click();
@@ -69,6 +71,7 @@ describe("Listening Studio browser interaction",()=>{
       await page.getByRole("button",{name:"A. By Thursday afternoon.",exact:true}).click();
       await page.getByRole("button",{name:"Kiểm tra đáp án"}).click();
       await page.getByText("1/1 câu đúng trong bài mẫu.").waitFor();
+      await page.getByRole("img",{name:"Minh họa bối cảnh: Hỏi thời gian giao hàng"}).waitFor();
       await page.getByLabel("Dạng bài").selectOption("3");
       await page.getByRole("button",{name:"Nói nhại",exact:true}).click();
       await page.getByRole("button",{name:"Đánh dấu đã tự luyện"}).click();

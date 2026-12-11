@@ -9,6 +9,7 @@ import { getPassageTypeLabel, tokenizePart6Content, resolvePart6Blank } from "@/
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StructuredExplanationBlock } from "@/components/ui/structured-explanation";
+import { findUniqueReadingEvidence } from "@/core/reading-evidence";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 const optionsOf = (q: ReadingPassage["questions"][number]) => [q.option_a,q.option_b,q.option_c,q.option_d];
@@ -23,10 +24,13 @@ export function ReadingWorkspace({ passage }: { passage: ReadingPassage }) {
   const [pending, startTransition] = useTransition();
   const locked = useRef(false);
   const questionPanel = useRef<HTMLElement>(null);
+  const evidenceRef = useRef<HTMLElement>(null);
   const question = questions[active];
   const answered = questions.filter(q=>answers[q.id]!==undefined).length;
   const currentResult = result?.results.find(r=>r.question_id===question?.id);
   const tokens = passage.part===6 ? tokenizePart6Content(passage.content) : [];
+  const evidence = result&&passage.part===7 ? findUniqueReadingEvidence(passage.content,currentResult?.explanation.key_clue) : null;
+  const showEvidence = () => { setPane("passage"); requestAnimationFrame(()=>{evidenceRef.current?.focus({preventScroll:true});evidenceRef.current?.scrollIntoView({block:"center",behavior:"instant"});}); };
   const incorrectIndices = result ? questions.flatMap((q,i)=>result.results.some(r=>r.question_id===q.id&&!r.is_correct)?[i]:[]) : [];
   const selectQuestion = (index:number) => {
     if(index<0||index>=questions.length)return;
@@ -89,7 +93,7 @@ export function ReadingWorkspace({ passage }: { passage: ReadingPassage }) {
           </div>
           {Object.entries(passage.context_info??{}).some(([,v])=>typeof v==="string"&&v.trim())&&<dl className="mb-5 space-y-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-sm">{Object.entries(passage.context_info).filter(([,v])=>typeof v==="string"&&v.trim()).map(([k,v])=><div key={k} className="grid grid-cols-[70px_minmax(0,1fr)] gap-2"><dt className="break-words font-mono text-xs font-semibold uppercase text-[#475569]">{k}</dt><dd className="break-words text-[#0F172A]">{v}</dd></div>)}</dl>}
           <div className="whitespace-pre-wrap break-words text-[16px] leading-[1.9] text-[#0F172A]" lang="en">
-            {passage.part===7?passage.content:tokens.map((token,i)=>{
+            {passage.part===7?(evidence?<>{passage.content.slice(0,evidence.start)}<mark ref={evidenceRef} tabIndex={-1} aria-label="Dẫn chứng khớp nguyên văn" className="rounded bg-[#FFF1DB] text-text-primary underline decoration-[#B45309] decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-[#2563EB]">{passage.content.slice(evidence.start,evidence.end)}</mark>{passage.content.slice(evidence.end)}</>:passage.content):tokens.map((token,i)=>{
               if(token.type==="text")return <span key={i}>{token.value}</span>;
               const index=resolvePart6Blank(token.blankIndex,questions.map(q=>q.order_in_passage));
               if(index===null)return <span key={i}>{token.rawText}</span>;
@@ -127,6 +131,7 @@ export function ReadingWorkspace({ passage }: { passage: ReadingPassage }) {
                   </button>;
                 })}
               </div>
+              {currentResult&&evidence&&<div className="rounded-xl border border-border-default bg-[#FFF1DB] p-3 space-y-2"><p className="text-xs font-bold text-[#B45309]">DẪN CHỨNG KHỚP NGUYÊN VĂN</p><blockquote lang="en" className="break-words text-base font-semibold leading-relaxed text-text-primary">{passage.content.slice(evidence.start,evidence.end)}</blockquote><Button variant="secondary" onClick={showEvidence}>Xem dẫn chứng trong bài</Button></div>}
               {currentResult&&<StructuredExplanationBlock data={{questionTypeVi:currentResult.explanation.question_type_vi,ruleVi:currentResult.explanation.rule_vi,evidence:currentResult.explanation.key_clue,whyCorrectVi:currentResult.explanation.analysis,optionsAnalysis:currentResult.explanation.options_analysis,tipVi:currentResult.explanation.tip_vi,translationVi:currentResult.explanation.translation,vocabHints:currentResult.explanation.vocab_hints}} options={optionsOf(question)} correctIndex={currentResult.correct_index} userSelectedIndex={currentResult.user_selected} evidenceLabel={passage.part===6?"Dấu hiệu nhận biết:":"Dẫn chứng bài đọc:"}/>}
             </Card>
             <div className="flex flex-wrap items-center justify-between gap-2">

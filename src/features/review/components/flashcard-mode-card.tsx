@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import type { ReviewCardItem } from "../types";
+import { VocabIllustration,VocabConnections } from "@/features/vocab/components/vocab-visual";
 import { resolvePhonetic } from "@/core/phonetic";
 import {
   getPosBadgeInfo,
@@ -301,6 +302,8 @@ export function FlashcardModeCard({
               )}
             </div>
 
+            <VocabIllustration word={card.word} meaning={card.meaning}/>
+
             {/* 3. Khu vực Từ loại: Nếu là từ loại kép (Dual POS) -> layout 2 cột phẳng */}
             {dualDetails.isDual && dualDetails.nounMeaning && dualDetails.verbMeaning ? (
               <div className="w-full max-w-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 my-6 pt-6 border-t border-slate-100 md:divide-x md:divide-slate-100 text-left">
@@ -389,9 +392,11 @@ export function FlashcardModeCard({
               </p>
             )}
 
+            <VocabConnections metadata={card.metadata}/>
+
             {/* 4. Khu vực Câu ví dụ: Kiểu Quote thanh lịch */}
             {card.context_sentence && (
-              <div className="border-l-2 border-slate-300 pl-4 py-1 my-6 max-w-xl mx-auto text-left space-y-1.5">
+              <div className="studio-vocabulary rounded-xl border border-border-default bg-[var(--studio-tint)] p-4 my-4 max-w-xl mx-auto text-left space-y-2">
                 <p className="italic font-medium text-slate-800 leading-relaxed text-sm sm:text-base">
                   &ldquo;{renderHighlightedSentence(card.context_sentence, card.word)}&rdquo;
                 </p>
