@@ -472,5 +472,8 @@ Visual Learning Engine — VL-01–04
 Visual Learning Experience V2 — scene, grammar and guided journey
   └─► VISUAL_LEARNING_EXPERIENCE_V2.md
 
-Grammar Golden Reference — mẫu Danh từ đã duyệt, chuẩn tương tác và nghiệm thu
+Grammar Golden Reference — Word Form đã duyệt, chuẩn tương tác và nghiệm thu
   └─► GRAMMAR_GOLDEN_REFERENCE.md
+
+Tenses Golden Reference — kiểm toán T0 và lộ trình cải tiến
+  └─► TENSES_GOLDEN_REFERENCE_PLAN.md
