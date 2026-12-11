@@ -156,6 +156,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
   const isFocusScreen =
     (pathname.startsWith("/practice/") && pathname !== "/practice/new") ||
     (pathname.startsWith("/exam/") && pathname !== "/exam") ||
+    (/^\/learn\/[^/]+$/.test(pathname) && pathname !== "/learn/playground") ||
     pathname === "/review" ||
     pathname === "/login" ||
     pathname === "/reset-password" ||

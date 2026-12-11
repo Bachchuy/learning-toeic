@@ -9,6 +9,7 @@ export function parseLessonPart(search: string, moduleCount: number): number {
 export function buildLessonPartUrl(currentUrl: string, moduleIndex: number): string {
   const url = new URL(currentUrl);
   url.searchParams.set("part", String(moduleIndex + 1));
+  url.searchParams.delete("step");
   url.hash = "";
   return url.pathname + url.search;
 }

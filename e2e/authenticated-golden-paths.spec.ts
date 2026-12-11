@@ -235,36 +235,43 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     expect(pageErrors).toEqual([]);
   });
 
-  test("Grammar: chuyển học phần, tự luyện từng câu, giữ tiến độ và không ghi attempts", async ({ page, isMobile }) => {
+  test("Grammar: học từng đoạn, chuyển học phần, giữ tiến độ và không ghi attempts", async ({ page }) => {
     const {count: before, error: beforeError} = await adminClient!.from("attempts").select("id",{count:"exact",head:true}).eq("user_id",testUserId);
     expect(beforeError).toBeNull();
     await signInViaUi(page);
     await page.goto("/learn/tenses?part=1");
-    const exercises = page.getByRole("region", {name:/Thực hành nhanh Phần 1/});
-    await expect(exercises.getByRole("button",{name:"Kiểm tra đáp án",exact:true})).toHaveCount(1);
-    await expect(exercises.getByText(/regional sales director usually/)).toBeVisible();
-    await exercises.getByRole("button",{name:"B visits",exact:true}).click();
-    await exercises.getByRole("button",{name:"Kiểm tra đáp án",exact:true}).click();
-    await expect(exercises.getByText("Chính xác",{exact:false})).toBeVisible();
-    await expect(exercises.getByRole("button",{name:"Câu 1 — đúng",exact:true})).toBeVisible();
-    await exercises.getByRole("button",{name:"Câu tiếp theo",exact:true}).click();
-    await expect(exercises.getByText(/Câu 2\//,{exact:false})).toBeVisible();
-    await exercises.getByRole("button",{name:"Xem tất cả",exact:true}).click();
-    await expect(exercises.getByRole("button",{name:"Từng câu",exact:true})).toBeVisible();
-    await assertNoHorizontalOverflow(page,"/learn/tenses self practice");
-    if(isMobile) await page.getByLabel("Chọn học phần",{exact:true}).selectOption("1");
-    else await page.getByRole("navigation",{name:"Danh sách các học phần nhỏ"}).getByRole("button").nth(1).click();
+    const guided=page.locator("[data-guided-study]");
+    const region=guided.getByRole("region",{name:"Nội dung đoạn học"});
+    await expect(guided.getByRole("button",{name:"Tiếp tục",exact:true})).toBeInViewport();
+    await guided.getByRole("button",{name:"Tiếp tục",exact:true}).click();
+    await expect(page).toHaveURL(/step=present_simple-negative/);
+    await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+    const picker=guided.getByLabel("Đến đoạn",{exact:true});
+    const first=await picker.locator('option[value^="exercise-"]').first().getAttribute("value");
+    await picker.selectOption(first!);
+    await expect(region.getByText(/regional sales director usually/)).toBeVisible();
+    await region.getByRole("button",{name:"B visits",exact:true}).click();
+    await region.getByRole("button",{name:"Kiểm tra đáp án",exact:true}).click();
+    await expect(region.getByText("Chính xác",{exact:false})).toBeVisible();
+    await guided.getByRole("button",{name:"Tiếp tục",exact:true}).click();
+    await expect(region.getByRole("heading",{name:/Câu 2\//})).toBeVisible();
+    await guided.getByRole("button",{name:"Quay lại",exact:true}).click();
+    await expect(region.getByText("Giải thích từng bước",{exact:true})).toBeVisible();
+    await page.reload();
+    await expect(region.getByText("Chính xác",{exact:false})).toBeVisible();
+    await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+    await guided.getByLabel("Chọn học phần",{exact:true}).selectOption("1");
     await expect(page).toHaveURL(/part=2/);
-    await expect(page.getByRole("region",{name:/Thực hành nhanh Phần 2/})).toBeVisible();
     await page.goBack();
     await expect(page).toHaveURL(/part=1/);
-    await expect(page.getByRole("region",{name:/Thực hành nhanh Phần 1/})).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole("button",{name:"Câu 1 — đúng",exact:true})).toBeVisible();
+    await expect(region.getByText("Chính xác",{exact:false})).toBeVisible();
+    await guided.getByRole("button",{name:"Tra cứu toàn bài",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Trở lại học từng đoạn"})).toBeVisible();
+    await page.getByRole("button",{name:"Trở lại học từng đoạn"}).click();
+    await expect(region.getByText("Chính xác",{exact:false})).toBeVisible();
     const {count: after, error: afterError} = await adminClient!.from("attempts").select("id",{count:"exact",head:true}).eq("user_id",testUserId);
-    expect(afterError).toBeNull();
-    expect(after).toBe(before);
-    await assertNoHorizontalOverflow(page,"/learn/tenses after reload");
+    expect(afterError).toBeNull();expect(after).toBe(before);
+    await assertNoHorizontalOverflow(page,"/learn/tenses guided");
   });
 
   test("Visual Learning Journey: protected scene and grammar practice without DB writes",async({page})=>{

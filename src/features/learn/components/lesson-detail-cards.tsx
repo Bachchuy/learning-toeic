@@ -3,7 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GrammarFormula } from "./grammar-formula";
+import { WordFamilyExample } from "./word-family-example";
+import { getWordFamily,WORD_FAMILY_RULE } from "@/core/wordFamilyExamples";
+import { getRuleFocusSpans } from "@/core/lessonSemanticRoles";
+import { InlineEnglish } from "./inline-english";
 import { ConceptFocus, TenseTimeline } from "./tense-visual";
+import { getTenseDemo } from "../lib/playground";
 import type {
   DetailedTopicSection,
   GrammarLesson,
@@ -22,6 +27,7 @@ import {
 } from "lucide-react";
 import {
   HighlightedExample,
+  SemanticLegend,
   RecallableTranslation,
 } from "./lesson-highlights-context";
 
@@ -74,12 +80,11 @@ export function DetailedSectionCard({
             )}
 
             <p className="text-[14px] text-[#0F172A] leading-[1.65]">
-              {r.explanation}
+              <InlineEnglish text={r.explanation} enabled={sec.title.startsWith("Vị trí & Dấu hiệu nhận diện Động từ")?"extended":sec.title==="Vị trí & Cách dùng của Tính từ (Adjectives)"||sec.title==="Vị trí & Cách dùng của Trạng từ (Adverbs)"}/>
             </p>
 
             {/* Ví dụ song ngữ sạch, hỗ trợ Ẩn dịch */}
-            <div className="space-y-2.5">
-              {r.examples.map((ex, exIdx) => (
+            {(() => {const examples=r.examples.map((ex, exIdx) => r.title===WORD_FAMILY_RULE&&getWordFamily(ex.en)?<WordFamilyExample key={exIdx} example={ex.en} recallMode={recallMode}/>:(
                 <div
                   key={exIdx}
                   className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2"
@@ -89,17 +94,21 @@ export function DetailedSectionCard({
                     <HighlightedExample
                       text={ex.en}
                       explicitHighlight={ex.highlight}
+                      semanticSpans={getRuleFocusSpans(r.title,ex.en)}
                     />
                     &rdquo;
                   </div>
+                  <SemanticLegend text={ex.en} semanticSpans={getRuleFocusSpans(r.title,ex.en)}/>
                   <RecallableTranslation
                     textVi={ex.vi}
                     recallMode={recallMode}
                   />
                 </div>
-              ))}
-            </div>
+              ));return focused?<ConceptFocus compact unit="ví dụ" labels={r.examples.map((_,i)=>String(i+1))} allLabel="Xem mọi ví dụ">{examples}</ConceptFocus>:<div className="space-y-2.5">{examples}</div>;})()}
 
+            {(r.signals?.length || r.tip) ? <details open={!focused || undefined} className="rounded-lg border border-border-default px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Dấu hiệu và lưu ý</summary>
+              <div className="space-y-3 pb-3">
             {r.signals && r.signals.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-[11px] font-semibold text-[#475569] mr-1">
@@ -124,13 +133,15 @@ export function DetailedSectionCard({
                 />
                 <div className="leading-[1.55]">
                   <span className="font-bold text-[#2563EB]">Mẹo Part 5: </span>
-                  <span>{r.tip}</span>
+                  <InlineEnglish text={r.tip} enabled={sec.title.startsWith("Vị trí & Dấu hiệu nhận diện Động từ")?"extended":sec.title==="Vị trí & Cách dùng của Tính từ (Adjectives)"||sec.title==="Vị trí & Cách dùng của Trạng từ (Adverbs)"}/>
                 </div>
               </div>
             )}
+              </div>
+            </details>:null}
           </div>
         ));
-        return focused ? <ConceptFocus labels={sec.rules.map(r=>r.title)}>{rules}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{rules}</div>;
+        return focused ? <ConceptFocus unit="quy tắc" labels={sec.rules.map(r=>r.title)}>{rules}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{rules}</div>;
       })()}
     </section>
   );
@@ -399,9 +410,10 @@ export function TenseCard({
         </span>
       </div>
 
-      <TenseTimeline tense={tense}/>
-
-      {focused && usage && <section aria-label="Ví dụ minh họa" className="studio-vocabulary rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4 sm:p-5 space-y-3">
+      {focused?<ConceptFocus unit="dạng câu" labels={["Khẳng định","Phủ định","Nghi vấn"]} allLabel="Xem cả ba công thức">{[
+        <div key="affirmative" className="space-y-3">
+          <TenseTimeline tense={tense}/>
+          {usage && <section aria-label="Ví dụ minh họa" className="studio-vocabulary rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           {SceneIcon && <div aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white studio-accent"><SceneIcon className="size-10" strokeWidth={1.5}/></div>}
           <div className="min-w-0 flex-1">
@@ -410,9 +422,13 @@ export function TenseCard({
           </div>
         </div>
         <p lang="en" className="text-lg font-semibold leading-relaxed text-text-primary sm:text-xl"><HighlightedExample text={usage.exampleEn}/></p>
-        <RecallableTranslation textVi={usage.exampleVi} recallMode={recallMode}/>
+        <SemanticLegend text={usage.exampleEn}/><RecallableTranslation textVi={usage.exampleVi} recallMode={recallMode}/>
       </section>}
-
+          <div className="rounded-lg border border-border-default bg-bg-page p-3 space-y-1"><p className="text-xs font-semibold text-text-secondary">Khẳng định</p><GrammarFormula formula={tense.formula.affirmative}/></div>
+        </div>,
+        ...(["negative","question"] as const).map((form,i)=>{const demo=getTenseDemo(tense.id,form);return <div key={form} className="rounded-lg border border-border-default bg-bg-page p-3 space-y-3"><p className="text-sm font-semibold">{i===0?"Phủ định":"Nghi vấn"}</p><GrammarFormula formula={tense.formula[form]}/>{demo&&<><p lang="en" className="text-lg font-semibold leading-relaxed"><HighlightedExample text={demo.en}/></p><SemanticLegend text={demo.en}/><RecallableTranslation textVi={demo.vi} recallMode={recallMode}/><p className="text-sm text-text-secondary">{demo.context}</p></>}</div>;})
+      ]}</ConceptFocus>:<>
+      <TenseTimeline tense={tense}/>
       {/* Bảng công thức 3 thể gọn 1 khung thay vì 3 thẻ rời */}
       <div className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-[#F8FAFC] divide-y divide-[#E2E8F0] text-[12px] sm:text-[13px]">
         <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
@@ -441,11 +457,13 @@ export function TenseCard({
         </div>
       </div>
 
+
+      </>}
       {/* Cách dùng và ví dụ (hỗ trợ Ẩn dịch) */}
       <details open={!focused || undefined} className="rounded-xl border border-border-default bg-white p-3 sm:p-4">
         <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold studio-accent">Tất cả cách dùng và ví dụ ({tense.usages.length})</summary>
       <div className="space-y-3 pt-2">
-        {tense.usages.map((usage, idx) => (
+        {(() => {const usages=tense.usages.map((usage, idx) => (
           <div
             key={idx}
             className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2 text-sm"
@@ -466,11 +484,12 @@ export function TenseCard({
               />
             </div>
           </div>
-        ))}
+        ));return focused?<ConceptFocus unit="cách dùng" labels={tense.usages.map(u=>u.context)} allLabel="Xem mọi cách dùng">{usages}</ConceptFocus>:usages;})()}
       </div>
 
       </details>
 
+      <details open={!focused || undefined} className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Dấu hiệu và lưu ý khi dùng thì</summary><div className="space-y-3 pb-3">
       {/* Dấu hiệu nhận biết */}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[11px] font-semibold text-[#475569] mr-1">
@@ -506,6 +525,7 @@ export function TenseCard({
           <span>{tense.toeicTip}</span>
         </div>
       </div>
+      </div></details>
     </div>
   );
 }

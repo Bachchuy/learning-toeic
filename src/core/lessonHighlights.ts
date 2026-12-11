@@ -7,6 +7,7 @@
  */
 
 import type { GrammarLesson } from "./grammarLessons";
+import { LESSON_SEMANTIC_ANNOTATIONS } from "./lessonSemanticAnnotations";
 
 export {
   splitTextWithHighlights,
@@ -1072,7 +1073,8 @@ export function getExampleHighlights(
       ? explicitHighlight.filter(Boolean)
       : [explicitHighlight];
   }
-  return LESSON_EXAMPLE_HIGHLIGHTS[sentenceEn] ?? [];
+  if (Object.hasOwn(LESSON_EXAMPLE_HIGHLIGHTS,sentenceEn)) return LESSON_EXAMPLE_HIGHLIGHTS[sentenceEn];
+  return Object.hasOwn(LESSON_SEMANTIC_ANNOTATIONS,sentenceEn) ? LESSON_SEMANTIC_ANNOTATIONS[sentenceEn].map(s=>s.text) : [];
 }
 
 /**
@@ -1085,7 +1087,7 @@ export function collectLessonHighlightsMap(
   const map: Record<string, string[]> = {};
   const addSentence = (sentence?: string) => {
     if (!sentence || sentence in map) return;
-    const hits = LESSON_EXAMPLE_HIGHLIGHTS[sentence];
+    const hits = getExampleHighlights(sentence);
     if (hits && hits.length > 0) {
       map[sentence] = hits;
     }

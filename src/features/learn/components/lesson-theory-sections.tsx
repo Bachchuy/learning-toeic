@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { ConceptFocus, TenseAtlas } from "./tense-visual";
+import {WordFormSuffixRecap,WordFormTrap} from "./word-form-recap";
+import {getSuffixRecap,getWordFormTrap} from "@/core/wordFormRecap";
 import type {
   GrammarLesson,
   GrammarLessonCheatSheetItem,
@@ -152,8 +154,8 @@ export function CoreRuleSection({
               Bản chất cốt lõi cần nhớ
             </h2>
             {!isExpanded && (
-              <p className="text-[12px] text-[#475569] truncate">
-                {lesson.coreRule.definition}
+              <p className="text-[13px] leading-relaxed text-[#475569]">
+                Mở khi cần ôn lại quy tắc chung của chủ điểm.
               </p>
             )}
           </div>
@@ -198,7 +200,7 @@ export function CoreRuleSection({
             />
             <div className="leading-[1.6]">
               <span className="font-bold text-[#2563EB]">
-                Mẹo nhận diện nhanh:{" "}
+                Cách suy luận:{" "}
               </span>
               {lesson.coreRule.deepInsight}
             </div>
@@ -237,17 +239,16 @@ export function ModuleTheoryContent({
                 id={`cheatsheet-heading-${mod.partNumber}`}
                 className="text-[17px] font-bold text-[#0F172A]"
               >
-                Phần {mod.partNumber}: Bảng dấu hiệu nhận diện trong 5 giây
+                Phần {mod.partNumber}: Bảng dấu hiệu nhận diện và kiểm tra
               </h2>
               <p className="text-[12px] text-[#475569]">
-                Quét nhanh từ khóa để chọn ngay đáp án đúng
+                Dùng dấu hiệu để định hướng, sau đó kiểm tra cấu trúc và nghĩa của cả câu
               </p>
             </div>
           </div>
 
-          <ul className="divide-y divide-[#E2E8F0]">
-            {lesson.cheatSheet.map((item, idx) => (
-              <li key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
+          {(() => {const items=lesson.cheatSheet.map((item, idx) => (
+              <div key={idx} className="py-3 first:pt-0 last:pb-0 space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <span className="font-mono text-[13px] font-bold text-[#2563EB] bg-[#EFF6FF] px-2.5 py-0.5 rounded border border-[#BFDBFE]">
                     {item.signal}
@@ -256,14 +257,13 @@ export function ModuleTheoryContent({
                     → {item.rule}
                   </span>
                 </div>
-                <div className="text-[13px] text-[#475569] italic pl-1">
+                {getSuffixRecap(item.signal,item.example)?<WordFormSuffixRecap signal={item.signal} example={item.example}/>:<div className="text-[13px] text-[#475569] italic pl-1">
                   Ví dụ: &ldquo;
                   <HighlightedExample text={item.example} />
                   &rdquo;
-                </div>
-              </li>
-            ))}
-          </ul>
+                </div>}
+              </div>
+            ));return focused?<ConceptFocus unit="dấu hiệu" labels={lesson.cheatSheet.map(item=>item.signal)} allLabel="Xem mọi dấu hiệu">{items}</ConceptFocus>:<div className="divide-y divide-[#E2E8F0]">{items}</div>;})()}
         </section>
 
         {/* Bẫy ETS thường gặp */}
@@ -289,8 +289,7 @@ export function ModuleTheoryContent({
               </div>
             </div>
 
-            <div className="space-y-4">
-              {lesson.traps.map((trap, idx) => (
+            {(() => {const items=lesson.traps.map((trap, idx) => getWordFormTrap(trap.badExample,trap.goodExample)?<div key={idx} className="space-y-3"><h3 className="font-semibold">{trap.title}</h3><WordFormTrap bad={trap.badExample} good={trap.goodExample}/></div>:(
                 <div
                   key={idx}
                   className="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] space-y-2.5 text-[13px]"
@@ -328,8 +327,7 @@ export function ModuleTheoryContent({
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+              ));return focused?<ConceptFocus unit="lỗi thường gặp" labels={lesson.traps.map(t=>t.title)} allLabel="Xem mọi lỗi">{items}</ConceptFocus>:<div className="space-y-4">{items}</div>;})()}
           </section>
         )}
       </div>
@@ -362,8 +360,7 @@ export function ModuleTheoryContent({
             </h2>
           </div>
 
-          <div className="divide-y divide-[#E2E8F0]">
-            {sequenceRules.map((rule, idx) => (
+          {(() => {const rules=sequenceRules.map((rule, idx) => (
               <div key={idx} className="py-4 first:pt-0 last:pb-0 space-y-2.5">
                 <div className="flex items-start gap-2.5">
                   <span className="w-6 h-6 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
@@ -422,8 +419,7 @@ export function ModuleTheoryContent({
                   </div>
                 )}
               </div>
-            ))}
-          </div>
+            ));return focused?<ConceptFocus unit="quy tắc" labels={sequenceRules.map(rule=>rule.pattern)}>{rules}</ConceptFocus>:<div className="divide-y divide-[#E2E8F0]">{rules}</div>;})()}
         </section>
       );
     }
@@ -447,7 +443,7 @@ export function ModuleTheoryContent({
         </div>
 
         {focused && <TenseAtlas tenses={tenses}/>}
-        {focused ? <ConceptFocus key={mod.partNumber} labels={groupTenses.map(t=>t.nameVi)}>{groupTenses.map((tense,tIdx)=><TenseCard key={tense.id} tense={tense} index={tIdx} recallMode={recallMode} focused/>)}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{groupTenses.map((tense,tIdx)=><div key={tense.id} className="py-5 first:pt-0 last:pb-0"><TenseCard tense={tense} index={tIdx} recallMode={recallMode}/></div>)}</div>}
+        {focused ? <ConceptFocus key={mod.partNumber} unit="thì" labels={groupTenses.map(t=>t.nameVi)}>{groupTenses.map((tense,tIdx)=><TenseCard key={tense.id} tense={tense} index={tIdx} recallMode={recallMode} focused/>)}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{groupTenses.map((tense,tIdx)=><div key={tense.id} className="py-5 first:pt-0 last:pb-0"><TenseCard tense={tense} index={tIdx} recallMode={recallMode}/></div>)}</div>}
 
         {groupComparisons.length > 0 && (
           <div className="space-y-3 pt-5 border-t border-[#E2E8F0]">
@@ -465,7 +461,7 @@ export function ModuleTheoryContent({
                 <ComparisonCard
                   key={comp.id}
                   comp={comp}
-                  defaultOpen={cIdx === 0}
+                  defaultOpen={!focused && cIdx === 0}
                   recallMode={recallMode}
                 />
               ))}

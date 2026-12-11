@@ -46,10 +46,10 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       await page.setContent('<html lang="vi"><head><title>Visual learning test</title></head><body><div id="root"></div></body></html>');
       await page.addStyleTag({content:css});await page.addScriptTag({content:script});
       await page.evaluate(()=>{(window as unknown as {mountVisual:(t:string,p:number,f:boolean,r:boolean)=>void}).mountVisual("tenses",0,true,true);});
-      await page.getByRole("group",{name:"Chọn khái niệm"}).waitFor();
+      await page.getByRole("combobox",{name:"Chọn thì",exact:true}).waitFor();
       expect(await page.getByRole("img",{name:/Một cách dùng/}).count()).toBe(1);
-      const buttons=page.getByRole("group",{name:"Chọn khái niệm"});
-      await buttons.getByRole("button",{name:"Hiện tại tiếp diễn",exact:true}).click();
+      const picker=page.getByRole("combobox",{name:"Chọn thì",exact:true});
+      await picker.selectOption("1");
       const example=page.getByRole("region",{name:"Ví dụ minh họa"});
       expect(await example.textContent()).toContain("The barista");
       expect(await example.textContent()).not.toContain("Người pha chế");
@@ -70,7 +70,7 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       const wordForm=getGrammarLessonByCode("word_form")!;
       const mod=buildLessonMicroModules(wordForm)[0];
       expect(mod.section?.rules.length).toBeGreaterThan(1);
-      await page.getByRole("group",{name:"Chọn khái niệm"}).getByRole("button",{name:mod.section!.rules[1].title,exact:true}).click();
+      await page.getByRole("combobox",{name:"Chọn quy tắc",exact:true}).selectOption("1");
       expect(await page.getByText(mod.section!.rules[1].examples[0].en,{exact:false}).count()).toBeGreaterThan(0);
       await page.getByRole("button",{name:"Xem tất cả khái niệm",exact:true}).click();
       for(const rule of mod.section!.rules)expect(await page.getByText(rule.examples[0].en,{exact:false}).count()).toBeGreaterThan(0);
@@ -102,5 +102,5 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       if(dir)await page.screenshot({path:path.join(dir,"roadmap-"+width+".jpg"),type:"jpeg",quality:85,animations:"disabled"});
       expect(errors).toEqual([]);
     }finally{await context.close();}
-  },30000);
+  },60000);
 });

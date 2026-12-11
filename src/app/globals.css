@@ -210,3 +210,46 @@
 
 /* Visual Learning V2: diagram surfaces use the existing section tokens. */
 .visual-lesson-figure { background-color: var(--studio-tint); }
+
+/* Learning answer feedback: correctness is independent of section accent.
+   A locked correct option must remain legible, not look disabled/incorrect. */
+.study-answer[data-result="correct"] {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-text);
+  color: var(--status-success-text);
+  opacity: 1;
+}
+.study-answer[data-result="retry"] {
+  background-color: var(--status-warning-bg);
+  border-color: var(--status-warning-text);
+  color: var(--status-warning-text);
+}
+.study-answer[data-result="review"] {
+  background-color: var(--status-info-bg);
+  border-color: var(--status-info-text);
+  color: var(--status-info-text);
+  opacity: 1;
+}
+.study-answer[data-result="correct"]:disabled,
+.study-answer[data-result="review"]:disabled { opacity: 1; cursor: default; }
+.study-answer[data-result="inactive"]:disabled { opacity: 1; color: var(--color-text-secondary); cursor: default; }
+.study-feedback[data-result="correct"] {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-text);
+  color: var(--status-success-text);
+}
+.study-feedback[data-result="retry"] {
+  background-color: var(--status-warning-bg);
+  border-color: var(--status-warning-text);
+  color: var(--status-warning-text);
+}
+@keyframes study-check-pop {
+  0% { transform: scale(.65); opacity: .4; }
+  65% { transform: scale(1.13); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .study-answer { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+  .study-answer[data-result="correct"] .study-check { animation: study-check-pop 280ms var(--studio-ease) both; }
+  .study-feedback[data-result="correct"] { animation: studio-appear 220ms var(--studio-ease) both; }
+}

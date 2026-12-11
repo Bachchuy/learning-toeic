@@ -165,6 +165,16 @@ export function LessonExerciseList({
   );
 }
 
+/** Single question for the linear study workspace. Same answer/check/persistence implementation. */
+export function GuidedExercise({exercise,index,attempt,onSolved,onReset}:{
+ exercise:LessonPracticeExercise;index:number;attempt?:StoredExerciseAttempt;
+ onSolved:(attempt:StoredExerciseAttempt)=>void;onReset:()=>void;
+}){
+ return isFillBlankExercise(exercise)
+ ? <SingleFillBlankExerciseCard key={exercise.id} exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(typedAnswer,isCorrect)=>onSolved({typedAnswer,isCorrect})} onReset={onReset}/>
+ : <SingleMcqExerciseCard key={exercise.id} exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(selectedIndex,isCorrect)=>onSolved({selectedIndex,isCorrect})} onReset={onReset}/>;
+}
+
 function ExerciseStatusBadge({ isCorrect }: { isCorrect: boolean }) {
   return (
     <span

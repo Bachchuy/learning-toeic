@@ -66,6 +66,22 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
       en: "Garments become wrinkled after they have been tried on several times at the store.",
       vi: "Quần áo trở nên nhăn nhúm sau khi được thử nhiều lần tại cửa hàng.",
     },
+    {
+      en: "The reception area stays clean throughout the day.",
+      vi: "Khu vực lễ tân luôn sạch sẽ suốt cả ngày.",
+    },
+    {
+      en: "The revised schedule seems reasonable.",
+      vi: "Lịch trình sửa đổi có vẻ hợp lý.",
+    },
+    {
+      en: "The new equipment appears reliable.",
+      vi: "Thiết bị mới có vẻ đáng tin cậy.",
+    },
+    {
+      en: "The documents look accurate.",
+      vi: "Các tài liệu trông có vẻ chính xác.",
+    },
   ],
   "word_form::Cấu trúc: Make / Keep / Find + Tân ngữ + Tính từ": [
     {
@@ -76,6 +92,10 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
       en: "A quality raincoat can repel rain and keep you dry.",
       vi: "Một chiếc áo mưa chất lượng có thể chống thấm và giữ cho bạn luôn khô ráo.",
     },
+    {
+      en: "The new lighting makes the office brighter.",
+      vi: "Hệ thống chiếu sáng mới làm văn phòng sáng hơn.",
+    },
   ],
   "word_form::Đứng giữa Trợ động từ và Động từ chính": [
     {
@@ -85,6 +105,10 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
     {
       en: "Warranties for this kind of appliance are frequently limited in their coverage.",
       vi: "Chế độ bảo hành cho loại thiết bị này thường bị giới hạn về phạm vi.",
+    },
+    {
+      en: "The team is currently reviewing the contract.",
+      vi: "Nhóm hiện đang xem xét hợp đồng.",
     },
   ],
   "word_form::Đứng trước Tính từ hoặc Trạng từ khác để nhấn mạnh": [
@@ -101,6 +125,14 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
     {
       en: "Technically, the contractor was dismissed from the project due to missed deadlines.",
       vi: "Về mặt nguyên tắc kỹ thuật, nhà thầu đã bị chấm dứt hợp đồng do trễ hạn.",
+    },
+    {
+      en: "The assistant checked the figures carefully.",
+      vi: "Trợ lý đã kiểm tra các số liệu một cách cẩn thận.",
+    },
+    {
+      en: "The guests waited patiently.",
+      vi: "Các vị khách đã kiên nhẫn chờ đợi.",
     },
     {
       en: "Sam drove carefully along the narrow road after the evening storm.",

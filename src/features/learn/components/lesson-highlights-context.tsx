@@ -3,6 +3,8 @@
 import { createContext, useContext, useState } from "react";
 import { Eye } from "lucide-react";
 import { splitTextWithHighlights } from "@/core/lessonHighlightUtils";
+import { LESSON_SEMANTIC_ANNOTATIONS } from "@/core/lessonSemanticAnnotations";
+import { SEMANTIC_ROLES,semanticLabel,splitSemanticText,type SemanticSpan } from "@/core/lessonSemanticRoles";
 
 export const LessonHighlightsContext = createContext<Record<string, string[]>>(
   {}
@@ -65,13 +67,17 @@ export function RecallableTranslation({
 export function HighlightedExample({
   text,
   explicitHighlight,
+  semanticSpans,
   tone = "primary",
 }: {
   text: string;
   explicitHighlight?: string | string[];
+  semanticSpans?:readonly SemanticSpan[];
   tone?: "primary" | "invertedPrimary" | "warning";
 }) {
   const highlightsMap = useLessonHighlights();
+  const semantic=semanticSpans??(Object.hasOwn(LESSON_SEMANTIC_ANNOTATIONS,text)?LESSON_SEMANTIC_ANNOTATIONS[text]:undefined);
+  if(semanticSpans!==undefined||semantic?.length)return <>{splitSemanticText(text,semantic??[]).map((seg,i)=>{if(!seg.span)return <span key={i}>{seg.text}</span>;const style=SEMANTIC_ROLES[seg.span.role];return <mark key={i} data-grammar-role={seg.span.role} title={semanticLabel(seg.span)} className="rounded-sm font-semibold underline decoration-2 underline-offset-4 box-decoration-clone" style={{color:style.ink,backgroundColor:style.bg,textDecorationColor:style.ink}}>{seg.text}</mark>;})}</>;
   const highlights = explicitHighlight
     ? Array.isArray(explicitHighlight)
       ? explicitHighlight.filter(Boolean)
@@ -99,4 +105,13 @@ export function HighlightedExample({
       )}
     </>
   );
+}
+
+/** Textual legend matches the exact marked phrase; color is not the only cue. */
+export function SemanticLegend({text,semanticSpans}:{text:string;semanticSpans?:readonly SemanticSpan[]}){
+ const spans=semanticSpans??(Object.hasOwn(LESSON_SEMANTIC_ANNOTATIONS,text)?LESSON_SEMANTIC_ANNOTATIONS[text]:undefined);
+ if(!spans?.length)return null;
+ const groups=new Map<string,{label:string;words:string[];ink:string;bg:string}>();
+ for(const span of spans){const label=semanticLabel(span),key=span.role+":"+label;const word=span.role==="verbSuffix"?"-"+span.text:span.text;const existing=groups.get(key);if(existing){if(!existing.words.includes(word))existing.words.push(word);}else groups.set(key,{...SEMANTIC_ROLES[span.role],label,words:[word]});}
+ return <div role="group" aria-label="Chú giải vai trò ngữ pháp" className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs leading-relaxed">{Array.from(groups.values()).map(group=><span key={group.label} className="max-w-full break-words"><span lang="en" className="rounded-sm font-semibold underline underline-offset-2" style={{color:group.ink,backgroundColor:group.bg}}>{group.words.join(" · ")}</span> <span className="text-text-secondary">— {group.label}</span></span>)}</div>;
 }

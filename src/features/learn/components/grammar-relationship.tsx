@@ -16,10 +16,6 @@ export function GrammarRelationship({tagCode,alternate}:{tagCode:string;alternat
  description=alternate?"Một hành động đang diễn ra quanh mốc hiện tại.":"Các chấm minh họa hành động lặp lại.";
  drawing=<><path d="M14 65H286" stroke="#64748B" strokeWidth="1.5"/><path d="M150 8V73" stroke={ink} strokeDasharray="3 3"/>{alternate?<rect x="106" y="34" width="88" height="18" rx="9" fill="currentColor"/>:[40,95,150,205,260].map(x=><circle key={x} cx={x} cy="44" r="6" fill="currentColor"/>)}<text x="150" y="12" textAnchor="middle" fontSize="10" fill={ink}>Bây giờ</text><g fontSize="10" fill={ink}><text x="14" y="88">Quá khứ</text><text x="286" y="88" textAnchor="end">Tương lai</text></g></>;
  break;
- case "word_form":
- description="Một họ từ: success là danh từ, successful là tính từ, successfully là trạng từ.";
- drawing=<><Box x={111} y={3}>success</Box>{[52,150,248].map(x=><Arrow key={x} x1={150} y1={38} x2={x} y2={54}/>)}<Box x={5} y={55} w={94} fill={alternate?"#DDEAFE":"#fff"}>noun</Box><Box x={103} y={55} w={94} fill={alternate?"#DDEAFE":"#fff"}>adjective</Box><Box x={201} y={55} w={94} fill={alternate?"#DDEAFE":"#fff"}>adverb</Box></>;
- break;
  case "passive_voice":
  description=alternate?"Đối tượng chịu tác động đứng đầu câu bị động.":"Tác nhân thực hiện hành động lên đối tượng.";
  drawing=<><Box x={8} y={8} w={94}>{alternate?"The goods":"They"}</Box><Box x={198} y={8} w={94}>{alternate?"by them":"the goods"}</Box><Arrow x1={alternate?198:102} y1={25} x2={alternate?102:198} y2={25}/><Box x={96} y={52} w={108}>{alternate?"are inspected":"inspect"}</Box><path d="M150 42V52" stroke="currentColor" strokeWidth="2"/></>;
@@ -33,8 +29,8 @@ export function GrammarRelationship({tagCode,alternate}:{tagCode:string;alternat
  drawing=<><g fill={ink} fontSize="12" fontWeight="700"><text x="10" y="32">A</text><text x="10" y="70">B</text></g><rect x="32" y="16" width="236" height="21" rx="5" fill="currentColor"/><rect x="32" y="54" width={alternate?236:150} height="21" rx="5" fill="#FFFFFF" stroke="currentColor" strokeWidth="2"/><text x="283" y="31" fontSize="11" textAnchor="end" fill={ink}>{alternate?"=":"›"}</text></>;
  break;
  case "relative_clauses":
- description=alternate?"Mệnh đề who works here bổ nghĩa cho the clerk.":"Câu đơn giới thiệu người làm việc tại đây.";
- drawing=<><Box x={7} y={8} w={102}>The clerk</Box><Box x={190} y={8} w={103}>{alternate?"is helpful":"works here"}</Box><Arrow x1={110} y1={25} x2={188} y2={25}/>{alternate&&<><Box x={7} y={53} w={146}>who works here</Box><Arrow x1={60} y1={53} x2={60} y2={43}/></>}</>;
+ description=alternate?"Mệnh đề who works here bổ nghĩa cho the clerk.":"Câu đơn mô tả người nhân viên hay giúp đỡ.";
+ drawing=<><Box x={7} y={8} w={102}>The clerk</Box><Box x={190} y={8} w={103}>is helpful</Box><Arrow x1={110} y1={25} x2={188} y2={25}/>{alternate&&<><Box x={7} y={53} w={146}>who works here</Box><Arrow x1={60} y1={53} x2={60} y2={43}/></>}</>;
  break;
  case "conjunctions_prepositions":
  description=alternate?"Because of đi với cụm danh từ the rain.":"Because đi với mệnh đề có chủ ngữ it và động từ rained.";

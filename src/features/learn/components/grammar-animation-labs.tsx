@@ -71,12 +71,13 @@ export function ModalSceneLab(){
 /** Derivational stages use the existing, reviewed-in-app success word family. */
 export function WordFactoryLab(){
  const [index,setIndex]=useState(0);
- const slot=WORD_SLOTS[index];
- return <Frame title="Word Factory · Xưởng tạo từ"><p className="text-sm text-text-secondary">Chọn một từ loại và quan sát cách gốc từ success kết hợp hậu tố.</p>
+ const slots=[...WORD_SLOTS,{role:"Động từ",before:"We hope to",word:"succeed",after:".",why:"Sau hope to dùng động từ nguyên mẫu succeed. Đây là dạng động từ cùng họ với success, không phải success cộng một hậu tố."}];
+ const slot=slots[index];
+ return <Frame title="Word Factory · Xưởng tạo từ"><p className="text-sm text-text-secondary">Chọn từ loại để xem dạng từ, chức năng và cách dùng. Không phải mọi từ cùng họ đều tạo bằng cách thêm hậu tố.</p>
  <div className="space-y-3 rounded-xl bg-[var(--studio-tint)] p-4">
- <div className="flex min-h-20 flex-wrap items-center justify-center gap-2" lang="en"><span className="rounded-lg border border-border-input bg-white px-3 py-3 text-lg font-bold">success</span>{index>=1&&<><span aria-hidden="true">+</span><span className="rounded-lg border border-[var(--studio-accent)] bg-white px-3 py-3 font-bold studio-accent">-ful</span></>}{index===2&&<><span aria-hidden="true">+</span><span className="rounded-lg border border-[var(--studio-accent)] bg-white px-3 py-3 font-bold studio-accent">-ly</span></>}</div>
- <p className="text-center text-sm text-text-secondary">↓ Kết quả</p><p lang="en" className="break-words text-center text-2xl font-extrabold studio-accent">{slot.word}</p><p className="text-center text-sm font-semibold">{slot.role}</p></div>
- <div role="group" aria-label="Từ loại cần tạo" className="flex flex-wrap gap-2">{WORD_SLOTS.map((w,i)=><Choice key={w.word} label={w.role} on={index===i} action={()=>setIndex(i)}/>)}</div>
+ <div className="flex min-h-20 flex-wrap items-center justify-center gap-2" lang="en"><span className="rounded-lg border border-border-input bg-white px-3 py-3 text-lg font-bold">{index===3?"succeed":"success"}</span>{(index===1||index===2)&&<><span aria-hidden="true">+</span><span className="rounded-lg border border-[var(--studio-accent)] bg-white px-3 py-3 font-bold studio-accent">-ful</span></>}{index===2&&<><span aria-hidden="true">+</span><span className="rounded-lg border border-[var(--studio-accent)] bg-white px-3 py-3 font-bold studio-accent">-ly</span></>}</div>
+ <p className="text-center text-sm text-text-secondary">{index===3?"Dạng động từ cùng họ":"↓ Kết quả"}</p><p lang="en" className="break-words text-center text-2xl font-extrabold studio-accent">{slot.word}</p><p className="text-center text-sm font-semibold">{slot.role}</p></div>
+ <div role="group" aria-label="Từ loại cần tạo" className="flex flex-wrap gap-2">{slots.map((w,i)=><Choice key={w.word} label={w.role} on={index===i} action={()=>setIndex(i)}/>)}</div>
  <div role="status" className="space-y-1 rounded-xl border border-border-default p-3"><p lang="en" className="break-words text-lg font-bold">{slot.before} <span className="studio-accent">{slot.word}</span>{slot.after==="."?".":" "+slot.after}</p><p className="text-sm text-text-secondary">{slot.why}</p></div>
  </Frame>;
 }
@@ -90,7 +91,7 @@ export function ClauseBuilderLab(){
  {expanded&&<div className="border-l-2 border-[var(--studio-accent)] pl-3 text-sm"><p className="font-bold studio-accent">who works here → The clerk</p><p className="text-text-secondary">Mệnh đề quan hệ bổ nghĩa cho danh từ đứng trước.</p></div>}
  </div>
  <div role="group" aria-label="Cấu trúc mệnh đề" className="flex flex-wrap gap-2"><Choice label="Câu đơn" on={!expanded} action={()=>setExpanded(false)}/><Choice label="Thêm mệnh đề quan hệ" on={expanded} action={()=>setExpanded(true)}/></div>
- <div role="status" className="space-y-1 rounded-xl border border-border-default p-3"><p lang="en" className="break-words text-lg font-bold">{(expanded?s.after:s.before).filter(Boolean).join(" ")}</p><p className="text-sm text-text-secondary">{expanded?s.note:"Câu đơn: The clerk là chủ ngữ, works here là vị ngữ."}</p></div>
+ <div role="status" className="space-y-1 rounded-xl border border-border-default p-3"><p lang="en" className="break-words text-lg font-bold">{(expanded?s.after:s.before).filter(Boolean).join(" ")}</p><p className="text-sm text-text-secondary">{expanded?s.note:"Câu đơn: The clerk là chủ ngữ, is helpful là vị ngữ. Khi thêm who works here, vị ngữ chính không đổi."}</p></div>
  </Frame>;
 }
 export function comparisonSentence(a:number,b:number){

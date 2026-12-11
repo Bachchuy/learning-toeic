@@ -36,7 +36,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
     },
     {
       id: "tenses-ex-2",
-      moduleIndex: 1,
+      moduleIndex: 3,
       skillFocus: "Hiện tại hoàn thành đi với mệnh đề Since",
       questionStem:
         "Mr. Henderson _______ as the head of the accounting department since the firm opened five years ago.",
@@ -93,7 +93,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
     },
     {
       id: "tenses-ex-5",
-      moduleIndex: 1,
+      moduleIndex: 3,
       skillFocus: "Thói quen quá khứ Used to + V-inf",
       questionStem:
         "Before modern computer spreadsheets were introduced, accountants _______ financial statements by hand.",

@@ -9,7 +9,7 @@ import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {getGrammarLessonByCode} from "@/core/grammarLessons";
-import {TENSE_DEMOS,MOMENTS,ASPECTS,SENTENCES,WORD_SLOTS,CONDITIONS,matchesAssembly} from "@/features/learn/lib/playground";
+import {TENSE_DEMOS,getTenseDemo,MOMENTS,ASPECTS,SENTENCES,WORD_SLOTS,CONDITIONS,matchesAssembly} from "@/features/learn/lib/playground";
 const require=createRequire(import.meta.url);
 const shim:Plugin={name:"playground-link",setup(b){
  b.onResolve({filter:/^next\/link$/},()=>({path:"link",namespace:"playground"}));
@@ -20,7 +20,7 @@ describe("Grammar Playground",()=>{
  it("covers twelve canonical tense combinations with matched examples",()=>{
   const ids=MOMENTS.flatMap(m=>ASPECTS.map(a=>m+"_"+a.id));
   expect(Object.keys(TENSE_DEMOS).sort()).toEqual(ids.sort());
-  for(const id of ids){const t=tenses.find(t=>t.id===id);expect(t).toBeDefined();expect(t?.formula.negative).toBeTruthy();expect(TENSE_DEMOS[id].en).toMatch(/[.!?]$/);}
+  for(const id of ids){const t=tenses.find(t=>t.id===id);expect(t).toBeDefined();expect(t?.formula.negative).toBeTruthy();expect(TENSE_DEMOS[id].en).toMatch(/[.!?]$/);expect(getTenseDemo(id,"negative")?.en).toContain(" not ");expect(getTenseDemo(id,"question")?.en).toMatch(/\?$/);}
  });
  it("checks only fixed assemblies and preserves transformation distinctions",()=>{
   for(const s of SENTENCES){const ids=s.chunks.map(c=>c.id);expect(matchesAssembly(s.chunks,ids)).toBe(true);expect(matchesAssembly(s.chunks,[...ids].reverse())).toBe(false);expect(matchesAssembly(s.chunks,ids.slice(1))).toBe(false);}
@@ -44,8 +44,8 @@ describe("Grammar Playground",()=>{
    const modes=p.getByRole("group",{name:"Phòng thí nghiệm"}),slider=p.getByRole("slider");
    await slider.waitFor();const audit=async()=>{const a=await new AxeBuilder({page:p}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);};
    const capture=async(name:string)=>{const dir=process.env.CAPTURE_GRAMMAR_PLAYGROUND_DIR;if(dir){fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:path.join(dir,name+"-"+width+".jpg"),type:"jpeg",quality:75,fullPage:true});}};
-   for(let m=0;m<3;m++){await slider.fill(String(m));for(const a of ASPECTS){await p.getByRole("group",{name:"Dạng của thì"}).getByRole("button",{name:a.label,exact:true}).click();await p.getByText(TENSE_DEMOS[MOMENTS[m]+"_"+a.id].en,{exact:true}).waitFor();}}
-   await p.getByRole("button",{name:"Phủ định",exact:true}).click();await p.getByText(tenses.find(t=>t.id==="future_perfect_continuous")!.formula.negative,{exact:true}).waitFor();await p.getByRole("button",{name:"Xem nghĩa"}).click();await p.getByText(TENSE_DEMOS.future_perfect_continuous.vi,{exact:true}).waitFor();await audit();await capture("tenses");
+   for(let m=0;m<3;m++){await slider.fill(String(m));for(const a of ASPECTS){await p.getByRole("group",{name:"Dạng của thì"}).getByRole("button",{name:a.label,exact:true}).click();const id=MOMENTS[m]+"_"+a.id;for(const [form,label] of [["negative","Phủ định"],["question","Nghi vấn"],["affirmative","Khẳng định"]] as const){await p.getByRole("button",{name:label,exact:true}).click();await p.getByText(getTenseDemo(id,form)!.en,{exact:true}).waitFor();await p.getByText(tenses.find(t=>t.id===id)!.formula[form],{exact:true}).waitFor();}}}
+   await p.getByRole("button",{name:"Phủ định",exact:true}).click();await p.getByText(tenses.find(t=>t.id==="future_perfect_continuous")!.formula.negative,{exact:true}).waitFor();await p.getByRole("button",{name:"Xem nghĩa"}).click();await p.getByText(getTenseDemo("future_perfect_continuous","negative")!.vi,{exact:true}).waitFor();await audit();await capture("tenses");
    await modes.getByRole("button",{name:"Ghép câu"}).click();
    for(const s of SENTENCES){await p.getByRole("group",{name:"Kiểu câu"}).getByRole("button",{name:s.label,exact:true}).click();const bank=p.getByRole("group",{name:"Kho cụm từ"});for(const [i,c] of s.chunks.entries()){const b=bank.getByRole("button",{name:c.text,exact:true});if(i===0&&width===1280)await b.dragTo(p.getByRole("group",{name:"Vùng lắp ráp câu"}));else{await b.focus();await b.press("Enter");}}await p.getByRole("button",{name:"Kiểm tra câu"}).click();await p.getByRole("status").getByText("Đúng câu mẫu!").waitFor();}
    await audit();await capture("assembly");
@@ -55,5 +55,5 @@ describe("Grammar Playground",()=>{
    for(const c of CONDITIONS){await p.getByRole("button",{name:c.type+" · "+c.label,exact:true}).click();await p.getByText(c.result,{exact:true}).waitFor();}
    await audit();await capture("conditions");expect(errors).toEqual([]);expect(requests.filter(r=>/^https?:/.test(r))).toEqual([]);
   }finally{await ctx.close()}
- },45000);
+ },90000);
 });

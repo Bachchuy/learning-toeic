@@ -28,6 +28,8 @@ import {
 
 import { GrammarConceptPreview } from "./grammar-concept-preview";
 import { LessonLearningPath, LessonPracticeLab } from "./lesson-practice-lab";
+import { LessonTutor } from "./lesson-tutor";
+import { LessonGuidedFlow } from "./lesson-guided-flow";
 
 interface LessonDetailViewProps {
   lesson: GrammarLesson;
@@ -36,7 +38,24 @@ interface LessonDetailViewProps {
   highlightsBySentence: Record<string, string[]>;
 }
 
-export function LessonDetailView({
+export function LessonDetailView(props:LessonDetailViewProps){
+ const search=useSyncExternalStore(subscribeUrlSearch,getUrlSearchSnapshot,getServerUrlSearchSnapshot);
+ const reference=new URLSearchParams(search).get("view")==="reference";
+ function navigate(part:number,step?:string,mode="guided"){
+  const url=new URL(window.location.href);
+  url.searchParams.set("part",String(part+1));
+  if(step)url.searchParams.set("step",step);else url.searchParams.delete("step");
+  if(mode==="reference")url.searchParams.set("view","reference");else url.searchParams.delete("view");
+  url.hash="";
+  const next=url.pathname+url.search;
+  if(next!==window.location.pathname+window.location.search+window.location.hash){window.history.pushState(null,"",next);window.dispatchEvent(new PopStateEvent("popstate"));}
+ }
+ const part=parseLessonPart(search,props.modules.length),step=new URLSearchParams(search).get("step")??undefined;
+ if(reference)return <div className="mx-auto max-w-6xl px-3 sm:px-6"><div className="sticky top-0 z-20 flex items-center justify-between border-b border-border-default bg-bg-page py-2"><span className="text-sm text-text-secondary">Chế độ tra cứu</span><button type="button" onClick={()=>{navigate(part,step);window.scrollTo(0,0)}} className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white">Trở lại học từng đoạn</button></div><LessonReferenceView {...props}/></div>;
+ return <LessonHighlightsContext.Provider value={props.highlightsBySentence}><LessonGuidedFlow lesson={props.lesson} modules={props.modules} roadmapContext={props.roadmapContext} search={search} onNavigate={navigate} onReference={()=>navigate(part,step,"reference")}/></LessonHighlightsContext.Provider>;
+}
+
+function LessonReferenceView({
   lesson,
   modules,
   roadmapContext,
@@ -113,7 +132,7 @@ function LessonModulesWorkspace({
   );
 
   const activeModuleIndex = parseLessonPart(searchRaw, modules.length);
-  const [viewAll, setViewAll] = useState<boolean>(false);
+  const [viewAll, setViewAll] = useState<boolean>(true);
   const [mobileCheatSheetOpen, setMobileCheatSheetOpen] =
     useState<boolean>(false);
 
@@ -229,7 +248,7 @@ function LessonModulesWorkspace({
           <div className="space-y-2">
             <label htmlFor="lesson-mobile-part" className="block text-xs font-semibold text-[#475569]">Chọn học phần</label>
             <select id="lesson-mobile-part" value={viewAll ? "all" : String(activeModuleIndex)} onChange={e => e.target.value === "all" ? setViewAll(true) : handleSelectModule(Number(e.target.value))} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white px-3 text-base text-[#0F172A]">
-              {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.shortTitleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
+              {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.titleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
               <option value="all">Xem toàn bộ học phần</option>
             </select>
             {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa làm hết</button>}
@@ -326,10 +345,10 @@ function LessonModulesWorkspace({
           {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
         </div>}
         <div id="lesson-observation" tabIndex={-1} className="studio-grammar scroll-mt-24">
-          {viewAll || activeModuleIndex === 0 ? <GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/> :
+          {viewAll ? <GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact recallMode={recallMode} discoveryId="lesson-discovery"/> :
             <details key={currentModule.partNumber} className="rounded-xl border border-border-default bg-white px-3">
-              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem lại minh họa tổng quan</summary>
-              <div className="pb-3"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/></div>
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem minh họa tổng quan (tùy chọn)</summary>
+              <div className="pb-3"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact recallMode={recallMode} discoveryId="lesson-discovery"/></div>
             </details>}
         </div>
         {/* Nội dung chính: Xem toàn bộ hoặc Xem từng Học phần nhỏ */}
@@ -347,13 +366,14 @@ function LessonModulesWorkspace({
                   mod={mod}
                   recallMode={recallMode}
                 />
+                <LessonTutor key={lesson.tagCode+"-"+mod.index} tagCode={lesson.tagCode} module={mod}/>
                 {mod === modules[0] && <LessonPracticeLab key={lesson.tagCode+"-all"} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>}
                 <div id={mod === modules[0]?"lesson-practice":undefined} tabIndex={mod === modules[0]?-1:undefined} className="scroll-mt-24"><LessonExerciseList
                   exercises={mod.exercises}
                   solvedMap={solvedMap}
                   onExerciseSolved={recordExerciseResult}
                   onExerciseReset={clearExerciseResult}
-                  title={`Bài tập Phần ${mod.partNumber}: ${mod.shortTitleVi}`}
+                  title={`Bài tập Phần ${mod.partNumber}: ${mod.titleVi}`}
                 /></div>
               </div>
             ))}
@@ -382,6 +402,7 @@ function LessonModulesWorkspace({
               focused
             />
 
+            <LessonTutor key={lesson.tagCode+"-"+currentModule.index} tagCode={lesson.tagCode} module={currentModule}/>
             <LessonPracticeLab key={lesson.tagCode} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
 
             {/* Bài tập thực hành ngay cho học phần hiện tại */}
@@ -534,7 +555,7 @@ function LessonModulesWorkspace({
                         isActive ? "font-bold text-[#2563EB]" : "font-medium text-[#0F172A]"
                       }`}
                     >
-                      {mod.shortTitleVi}
+                      {mod.titleVi}
                     </span>
                   </span>
 

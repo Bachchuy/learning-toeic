@@ -76,31 +76,33 @@ export function TenseAtlas({ tenses }: { tenses: TenseItem[] }) {
   );
 }
 
-export function ConceptFocus({ labels, children, allLabel = "Xem tất cả khái niệm" }: {
+export function ConceptFocus({ labels, children, allLabel = "Xem tất cả khái niệm", unit = "ý", compact = false }: {
   labels: string[];
   children: React.ReactNode[];
   allLabel?: string;
+  unit?: string;
+  compact?: boolean;
 }) {
   const [index,setIndex]=useState(0);
   const [all,setAll]=useState(false);
   if (!labels.length) return null;
   if (labels.length===1) return <>{children[0]}</>;
   const selected=Math.min(index,labels.length-1);
-  return <div className="space-y-4">
-    <div className="space-y-2 rounded-xl bg-[var(--studio-tint)] p-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-mono text-xs font-bold studio-accent">KHÁM PHÁ · {selected+1}/{labels.length}</span>
-        <button type="button" className="min-h-11 rounded-lg px-2 text-sm font-semibold studio-accent underline underline-offset-4" aria-pressed={all} onClick={()=>setAll(v=>!v)}>{all?"Học từng ý":allLabel}</button>
-      </div>
-      {!all&&<div className="grid grid-cols-2 gap-2" role="group" aria-label="Chọn khái niệm">
-        {labels.map((label,i)=><button key={i} type="button" aria-pressed={selected===i} onClick={()=>setIndex(i)} className={`min-h-11 min-w-0 rounded-lg border p-2 text-left text-sm font-semibold break-words ${selected===i?"border-[var(--studio-accent)] bg-white studio-accent":"border-border-default bg-white text-text-secondary"}`}>{label}</button>)}
-      </div>}
+  return <div className={compact?"space-y-2":"space-y-3"}>
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="text-xs font-semibold text-text-secondary tabular-nums" aria-live="polite">{unit.charAt(0).toUpperCase()+unit.slice(1)} {selected+1}/{labels.length}</span>
+      <button type="button" className="min-h-11 px-2 text-sm font-semibold text-primary underline underline-offset-4" aria-pressed={all} onClick={()=>setAll(v=>!v)}>{all?"Học từng "+unit:allLabel}</button>
     </div>
+    {!all&&!compact&&<label className="block text-xs font-medium text-text-secondary">Chọn {unit}
+      <select aria-label={"Chọn "+unit} value={selected} onChange={e=>setIndex(Number(e.target.value))} className="mt-1 block min-h-11 w-full rounded-lg border border-border-input bg-white px-2 text-base text-text-primary">
+        {labels.map((label,i)=><option key={i} value={i}>{i+1}. {label}</option>)}
+      </select>
+    </label>}
     {all ? <div className="space-y-6">{children}</div> : <div key={selected}>{children[selected]}</div>}
-    {!all&&<div className="flex items-center justify-between gap-2">
-      <button type="button" disabled={selected===0} className="min-h-11 rounded-lg border border-border-default bg-white px-3 text-sm font-semibold disabled:opacity-50" onClick={()=>setIndex(i=>Math.max(0,i-1))}>← Trước</button>
+    {!all&&<div className="flex items-center justify-between gap-2" role="group" aria-label={"Điều hướng "+unit}>
+      <button type="button" disabled={selected===0} className="min-h-11 rounded-lg border border-border-input bg-white px-3 text-sm font-semibold disabled:opacity-40" onClick={()=>setIndex(i=>Math.max(0,i-1))}>← Trước</button>
       <span className="text-xs text-text-secondary tabular-nums">{selected+1}/{labels.length}</span>
-      <button type="button" disabled={selected===labels.length-1} className="min-h-11 rounded-lg border border-border-default bg-white px-3 text-sm font-semibold studio-accent disabled:opacity-50" onClick={()=>setIndex(i=>Math.min(labels.length-1,i+1))}>Tiếp →</button>
+      <button type="button" disabled={selected===labels.length-1} className="min-h-11 rounded-lg border border-border-input bg-white px-3 text-sm font-semibold text-primary disabled:opacity-40" onClick={()=>setIndex(i=>Math.min(labels.length-1,i+1))}>Tiếp →</button>
     </div>}
   </div>;
 }

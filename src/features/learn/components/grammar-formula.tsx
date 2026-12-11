@@ -1,33 +1,44 @@
 import { splitGrammarFormula } from "@/core/lesson-navigation";
+import { SEMANTIC_ROLES,type SemanticRole } from "@/core/lessonSemanticRoles";
 
-/** Only label exact explicit notation, never guess syntactic roles from prose. */
-const roles:Record<string,{label:string;style:string}>={
-  S:{label:"Chủ ngữ",style:"bg-[#EAF1FF] text-[#1D4ED8]"},
-  O:{label:"Tân ngữ",style:"bg-[#FFF1DB] text-[#B45309]"},
-  Object:{label:"Tân ngữ",style:"bg-[#FFF1DB] text-[#B45309]"},
-  NOUN:{label:"Danh từ",style:"bg-[#E4F7F2] text-[#0F766E]"},
-  Adj:{label:"Tính từ",style:"bg-[#F3ECFF] text-[#6D28D9]"},
-  ADJECTIVE:{label:"Tính từ",style:"bg-[#F3ECFF] text-[#6D28D9]"},
-  ADV:{label:"Trạng từ",style:"bg-[#FFF1DB] text-[#B45309]"},
-  "V-ing":{label:"Dạng -ing",style:"bg-[#E4F7F2] text-[#0F766E]"},
-  "V-inf":{label:"Nguyên mẫu",style:"bg-[#E4F7F2] text-[#0F766E]"},
-  "V3/V-ed":{label:"Quá khứ phân từ",style:"bg-[#E4F7F2] text-[#0F766E]"},
-  "V2/V-ed":{label:"Dạng quá khứ",style:"bg-[#E4F7F2] text-[#0F766E]"},
-  "am/is/are":{label:"Dạng be",style:"bg-[#F3ECFF] text-[#6D28D9]"},
-  "have/has":{label:"Dạng have",style:"bg-[#F3ECFF] text-[#6D28D9]"},
+type Token={text:string;role?:SemanticRole;label?:string};
+type FormulaRow=Token[];
+const t=(text:string,role:SemanticRole,label?:string):Token=>({text,role,label});
+const plus:Token={text:"+"};
+const known:Record<string,Token>={
+ S:t("S","subject","Chủ ngữ"),O:t("O","object","Tân ngữ"),Object:t("Object","object","Tân ngữ"),
+ NOUN:t("NOUN","noun","Danh từ"),Adj:t("Adj","adjective"),ADJECTIVE:t("ADJECTIVE","adjective"),
+ ADV:t("ADV","adverb"),Adv:t("Adv","adverb"),V:t("V","verb"),
+ "V-ing":t("V-ing","ing","Dạng -ing"),"V-inf":t("V-inf","infinitive","Nguyên mẫu"),
+ "V3/V-ed":t("V3/V-ed","participle","Quá khứ phân từ"),"V2/V-ed":t("V2/V-ed","verb","Dạng quá khứ"),
+ "am/is/are":t("am/is/are","auxiliary","Dạng be"),"have/has":t("have/has","auxiliary","Dạng have")
 };
-export function GrammarFormula({ formula }: { formula: string }) {
-  const parts = splitGrammarFormula(formula);
-  if (!parts) return <span className="break-words font-mono font-semibold">{formula}</span>;
-  return <span className="inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-2 font-mono font-semibold" aria-label={formula}>
-    {parts.map((part, i) => {
-      const role=Object.hasOwn(roles,part)?roles[part]:undefined;
-      return <span key={i} className="inline-flex max-w-full items-center gap-1.5">
-        {i > 0 && <span className="text-[#475569]" aria-hidden="true">+</span>}
-        <span className={`flex min-w-0 flex-col rounded-lg border border-border-default px-2.5 py-2 ${role?.style??"bg-white text-text-primary"}`}>
-          <span className="break-words">{part}</span>{role&&<span className="font-sans text-[10px] font-medium text-text-secondary">{role.label}</span>}
-        </span>
-      </span>;
-    })}
-  </span>;
+const explicit:Record<string,FormulaRow[]>={
+ "S + (ADV) + V + ... / S + modal + V-inf + ...":[[t("S","subject","Chủ ngữ"),plus,t("(ADV)","adverb","Trạng từ (nếu có)"),plus,t("V","verb","Động từ chia phù hợp"),{text:"…"}],[t("S","subject","Chủ ngữ"),plus,t("must / can / should / will","modal","Động từ khuyết thiếu"),plus,t("V-inf","infinitive","Nguyên mẫu không to"),{text:"…"}]],
+ "-ize / -ise (finalize), -en (widen, strengthen), -ate (participate), -ify (notify, simplify)":[[t("-ize / -ise","verbSuffix","finalize / organise"),t("-en","verbSuffix","widen / strengthen"),t("-ate","verbSuffix","participate"),t("-ify","verbSuffix","notify / simplify")]],
+ "Verb / Noun / Adjective / Adverb (Word Families)":[[t("Verb","verb"),{text:"/"},t("Noun","noun"),{text:"/"},t("Adjective","adjective"),{text:"/"},t("Adverb","adverb")]],
+ "be / remain / stay / seem / appear / become / look + ADJECTIVE":[[
+ t("be / remain / stay / seem / appear / become / look","linkingVerb","Động từ nối"),plus,t("ADJECTIVE","adjective")]],
+ "make / keep / find + Object + ADJECTIVE":[[
+ t("make / keep / find","verb","Động từ"),plus,t("Object","object","Tân ngữ"),plus,t("ADJECTIVE","adjective")]],
+ "have/has + ADV + V3 / be + ADV + V-ing / modal + ADV + V-inf / be + ADV + V3":[
+ [t("have/has","auxiliary","Trợ động từ"),plus,t("ADV","adverb"),plus,t("V3","participle","Quá khứ phân từ")],
+ [t("be","auxiliary","Trợ động từ"),plus,t("ADV","adverb"),plus,t("V-ing","ing","Dạng -ing")],
+ [t("modal","modal","Động từ khuyết thiếu"),plus,t("ADV","adverb"),plus,t("V-inf","infinitive","Nguyên mẫu")],
+ [t("be","auxiliary","Trợ động từ"),plus,t("ADV","adverb"),plus,t("V3","participle","Quá khứ phân từ")]],
+ "ADV + Adj / ADV + Adv":[[t("ADV","adverb"),plus,t("Adj","adjective")],[t("ADV","adverb"),plus,t("Adv","adverb")]],
+ "ADV, S + V + (O)  hoặc  S + V + (O) + ADV":[
+ [t("ADV","adverb"),{text:","},t("S","subject","Chủ ngữ"),plus,t("V","verb"),plus,t("(O)","object","Tân ngữ")],
+ [t("S","subject","Chủ ngữ"),plus,t("V","verb"),plus,t("(O)","object","Tân ngữ"),plus,t("ADV","adverb")]]
+};
+export function GrammarFormula({formula}:{formula:string}){
+ const parts=splitGrammarFormula(formula);
+ const rows=Object.hasOwn(explicit,formula)?explicit[formula]:parts?[parts.flatMap((part,i)=>[...(i?[plus]:[]),Object.hasOwn(known,part)?known[part]:{text:part}])]:null;
+ if(!rows)return <span className="break-words font-mono font-semibold">{formula}</span>;
+ return <span className="flex flex-wrap items-start gap-2" aria-label={formula} data-grammar-formula>
+ {rows.map((row,i)=><span key={i} className="flex max-w-full flex-wrap items-center gap-1 font-mono text-xs font-semibold sm:gap-1.5 sm:text-sm">
+ {i>0&&<span className="text-xs font-sans text-text-secondary">hoặc</span>}
+ {row.map((item,j)=>{const style=item.role?SEMANTIC_ROLES[item.role]:undefined;return style?<span key={j} data-formula-role={item.role} className="inline-flex min-w-0 max-w-full flex-col rounded-lg px-1.5 py-1 sm:px-2.5 sm:py-1.5" style={{color:style.ink,backgroundColor:style.bg}}><span className="break-words">{item.text}</span><span className={"font-sans text-[10px] font-medium sm:text-[11px]"+(item.role==="verbSuffix"?" text-text-secondary":"")}>{item.label??style.label}</span></span>:<span key={j} className="break-words text-text-secondary">{item.text}</span>;})}
+ </span>)}
+ </span>;
 }

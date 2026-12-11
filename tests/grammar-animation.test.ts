@@ -62,7 +62,7 @@ describe("Grammar Animation Studio",()=>{
     await modal.getByRole("img",{name:m.label,exact:true}).waitFor();
    }
    const word=p.getByRole("region",{name:"Word Factory · Xưởng tạo từ"});
-   for(const [role,result] of [["Danh từ","success"],["Tính từ","successful"],["Trạng từ","successfully"]]){
+   for(const [role,result] of [["Danh từ","success"],["Tính từ","successful"],["Trạng từ","successfully"],["Động từ","succeed"]]){
     await word.getByRole("button",{name:role,exact:true}).press("Enter");
     expect(await word.getByRole("status").locator("span").innerText()).toBe(result);
    }
@@ -70,7 +70,7 @@ describe("Grammar Animation Studio",()=>{
    await clause.getByRole("button",{name:"Thêm mệnh đề quan hệ"}).click();
    expect(await clause.getByRole("status").locator('[lang="en"]').innerText()).toBe("The clerk who works here is helpful.");
    await clause.getByRole("button",{name:"Câu đơn"}).click();
-   expect(await clause.getByRole("status").locator('[lang="en"]').innerText()).toBe("The clerk works here.");
+   expect(await clause.getByRole("status").locator('[lang="en"]').innerText()).toBe("The clerk is helpful.");
    const compare=p.getByRole("region",{name:"Comparison Simulator · Mô phỏng so sánh"});
    const speed=compare.getByRole("slider",{name:"Tốc độ A"});
    expect(await compare.getByRole("status").innerText()).toContain("A is faster than B.");

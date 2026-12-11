@@ -8,17 +8,27 @@ import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {getGrammarLessonSummaries} from "@/core/grammarLessons";
-import {GRAMMAR_SKETCHES} from "@/features/learn/components/grammar-sketch";
+import {GRAMMAR_SKETCHES,SKETCH_GUIDANCE,WORD_FAMILY_EXAMPLES} from "@/features/learn/components/grammar-sketch";
 
 const require=createRequire(import.meta.url);
 describe("Grammar Academy",()=>{
   it("has a distinct orientation example for every curriculum topic",()=>{
     const tags=getGrammarLessonSummaries().map(l=>l.tagCode).sort();
     expect(Object.keys(GRAMMAR_SKETCHES).sort()).toEqual(tags);
-    for(const s of Object.values(GRAMMAR_SKETCHES)){
+    expect(Object.keys(SKETCH_GUIDANCE).sort()).toEqual(tags);
+    for(const [tag,s] of Object.entries(GRAMMAR_SKETCHES)){
+      const g=SKETCH_GUIDANCE[tag as keyof typeof SKETCH_GUIDANCE];
+      expect(g.roles[0]).toHaveLength(s.before.filter(Boolean).length);expect(g.roles[1]).toHaveLength(s.after.filter(Boolean).length);
+      expect(g.labels[0]).not.toEqual(g.labels[1]);expect(g.explanations[0]).not.toEqual(g.explanations[1]);expect(g.question).toBeTruthy();expect(g.answer).toBeTruthy();
       expect(s.before.join(" ")).not.toEqual(s.after.join(" "));
       expect(s.note.length).toBeGreaterThan(10);
     }
+  });
+  it("uses two complete word families and contextual examples, not POS names as alternate words",()=>{
+    for(const [i,words] of [GRAMMAR_SKETCHES.word_form.before,GRAMMAR_SKETCHES.word_form.after].entries()){
+      expect(words).toHaveLength(4);for(const [j,word] of words.entries())expect(WORD_FAMILY_EXAMPLES[i][j].en).toContain(word);
+    }
+    expect(GRAMMAR_SKETCHES.word_form.after).toEqual(["beauty","beautify","beautiful","beautifully"]);
   });
   let browser:Browser,css:string,script:string;
   beforeAll(async()=>{
@@ -40,15 +50,21 @@ describe("Grammar Academy",()=>{
       page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>requests.push(r.url()));
       await page.setContent('<html lang="vi"><head><title>Grammar Academy</title></head><body><div id="root"></div></body></html>');
       await page.addStyleTag({content:css});await page.addScriptTag({content:script});
-      await page.getByRole("button",{name:"Thử đổi ví dụ"}).first().waitFor();
+      await page.getByRole("button",{name:/^Đối chiếu:/}).first().waitFor();
       expect(await page.locator("figure").count()).toBe(16);
-      expect(await page.getByRole("img").count()).toBe(8);
+      expect(await page.getByRole("img").count()).toBe(7);
       for(const [tag,sketch] of Object.entries(GRAMMAR_SKETCHES)){
         const sec=page.getByRole("region",{name:tag,exact:true});
-        const toggle=sec.getByRole("button",{name:"Thử đổi ví dụ"});
+        const guide=SKETCH_GUIDANCE[tag as keyof typeof SKETCH_GUIDANCE];
+        const toggle=sec.getByRole("button",{name:"Đối chiếu: "+guide.labels[1],exact:true});
+        expect(await sec.locator("[data-sketch-token]").allTextContents()).toEqual(sketch.before.filter(Boolean));
+        expect(await sec.locator("[data-sketch-explanation]").innerText()).toBe(guide.explanations[0]);
         await toggle.focus();await toggle.press("Enter");
-        expect(await sec.getByRole("button",{name:"Ví dụ ban đầu"}).getAttribute("aria-pressed")).toBe("true");
-        for(const word of sketch.after.filter(Boolean))expect(await sec.locator('[lang="en"]').getByText(word,{exact:true}).count()).toBe(1);
+        expect(await sec.getByRole("button",{name:"Quay lại: "+guide.labels[0],exact:true}).getAttribute("aria-pressed")).toBe("true");
+        expect(await sec.locator("[data-sketch-token]").allTextContents()).toEqual(sketch.after.filter(Boolean));
+        expect(await sec.locator("[data-sketch-explanation]").innerText()).toBe(guide.explanations[1]);
+        const discovery=sec.locator("details").filter({hasText:"Tự giải thích:"});await discovery.locator("summary").click();expect(await discovery.innerText()).toContain(guide.answer);
+        await sec.getByRole("button",{name:"Quay lại: "+guide.labels[0],exact:true}).click();expect(await sec.locator("[data-sketch-token]").allTextContents()).toEqual(sketch.before.filter(Boolean));
       }
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       const audit=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();

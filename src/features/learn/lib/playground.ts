@@ -34,3 +34,26 @@ export const CONDITIONS=[
  {label:"Trái quá khứ",type:"Loại 3",if:"If we had checked the invoice,",result:"we would have noticed the error.",vi:"Nếu đã kiểm tra hóa đơn, chúng tôi hẳn đã nhận ra lỗi.",pattern:"If + had + V3, would have + V3",note:"Giả định trái với sự việc đã xảy ra."}
 ] as const;
 export function matchesAssembly(expected:readonly {id:string}[],actual:readonly string[]){return expected.length===actual.length&&expected.every((c,i)=>c.id===actual[i]);}
+
+// Explicitly authored transformations of fixed teaching examples, not a general conjugator.
+export type DemoForm="affirmative"|"negative"|"question";
+const TENSE_OTHER_FORMS:Record<string,Record<Exclude<DemoForm,"affirmative">,{en:string;vi:string}>>={
+ past_simple:{negative:{en:"The clerk did not check the invoices yesterday.",vi:"Nhân viên không kiểm tra hóa đơn hôm qua."},question:{en:"Did the clerk check the invoices yesterday?",vi:"Nhân viên có kiểm tra hóa đơn hôm qua không?"}},
+ past_continuous:{negative:{en:"The clerk was not checking the invoices at 9 yesterday.",vi:"Lúc 9 giờ hôm qua, nhân viên không đang kiểm tra hóa đơn."},question:{en:"Was the clerk checking the invoices at 9 yesterday?",vi:"Lúc 9 giờ hôm qua, nhân viên có đang kiểm tra hóa đơn không?"}},
+ past_perfect:{negative:{en:"The clerk had not checked the invoices before the meeting began.",vi:"Nhân viên chưa kiểm tra hóa đơn trước khi cuộc họp bắt đầu."},question:{en:"Had the clerk checked the invoices before the meeting began?",vi:"Nhân viên đã kiểm tra hóa đơn trước khi cuộc họp bắt đầu chưa?"}},
+ past_perfect_continuous:{negative:{en:"The clerk had not been checking invoices for an hour before the meeting began.",vi:"Trước khi cuộc họp bắt đầu, nhân viên chưa kiểm tra hóa đơn liên tục được một giờ."},question:{en:"Had the clerk been checking invoices for an hour before the meeting began?",vi:"Trước khi cuộc họp bắt đầu, nhân viên đã kiểm tra hóa đơn liên tục được một giờ chưa?"}},
+ present_simple:{negative:{en:"The clerk does not check invoices every morning.",vi:"Nhân viên không kiểm tra hóa đơn vào mỗi buổi sáng."},question:{en:"Does the clerk check invoices every morning?",vi:"Nhân viên có kiểm tra hóa đơn mỗi sáng không?"}},
+ present_continuous:{negative:{en:"The clerk is not checking the invoices now.",vi:"Hiện giờ nhân viên không kiểm tra hóa đơn."},question:{en:"Is the clerk checking the invoices now?",vi:"Hiện giờ nhân viên có đang kiểm tra hóa đơn không?"}},
+ present_perfect:{negative:{en:"The clerk has not checked the invoices yet.",vi:"Nhân viên vẫn chưa kiểm tra hóa đơn."},question:{en:"Has the clerk checked the invoices yet?",vi:"Nhân viên đã kiểm tra hóa đơn chưa?"}},
+ present_perfect_continuous:{negative:{en:"The clerk has not been checking invoices for an hour.",vi:"Nhân viên chưa kiểm tra hóa đơn liên tục được một giờ."},question:{en:"Has the clerk been checking invoices for an hour?",vi:"Nhân viên đã kiểm tra hóa đơn liên tục được một giờ chưa?"}},
+ future_simple:{negative:{en:"The clerk will not check the invoices tomorrow.",vi:"Nhân viên sẽ không kiểm tra hóa đơn ngày mai."},question:{en:"Will the clerk check the invoices tomorrow?",vi:"Nhân viên sẽ kiểm tra hóa đơn ngày mai chứ?"}},
+ future_continuous:{negative:{en:"The clerk will not be checking the invoices at 9 tomorrow.",vi:"Lúc 9 giờ ngày mai, nhân viên sẽ không đang kiểm tra hóa đơn."},question:{en:"Will the clerk be checking the invoices at 9 tomorrow?",vi:"Lúc 9 giờ ngày mai, nhân viên sẽ đang kiểm tra hóa đơn chứ?"}},
+ future_perfect:{negative:{en:"The clerk will not have checked the invoices by noon tomorrow.",vi:"Đến trưa mai, nhân viên sẽ chưa kiểm tra xong hóa đơn."},question:{en:"Will the clerk have checked the invoices by noon tomorrow?",vi:"Đến trưa mai, nhân viên sẽ kiểm tra xong hóa đơn chứ?"}},
+ future_perfect_continuous:{negative:{en:"By noon tomorrow, the clerk will not have been checking invoices for two hours.",vi:"Đến trưa mai, nhân viên sẽ chưa kiểm tra hóa đơn liên tục được hai giờ."},question:{en:"By noon tomorrow, will the clerk have been checking invoices for two hours?",vi:"Đến trưa mai, nhân viên sẽ kiểm tra hóa đơn liên tục được hai giờ chứ?"}}
+};
+export function getTenseDemo(id:string,form:DemoForm){
+ const affirmative=TENSE_DEMOS[id];if(!affirmative)return undefined;
+ if(form==="affirmative")return affirmative;
+ const alternate=TENSE_OTHER_FORMS[id]?.[form];if(!alternate)return undefined;
+ return {...alternate,context:form==="negative"?"Phủ định nội dung của câu trong phạm vi thời gian đã nêu.":"Hỏi liệu nội dung của câu có đúng trong phạm vi thời gian đã nêu hay không."};
+}
