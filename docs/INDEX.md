@@ -461,3 +461,6 @@ Visual Learning V3 — multimodal study pass
 
 Visual Asset Factory — original vocabulary illustrations
   └─► VISUAL_ASSET_FACTORY.md
+
+Visual Learning Engine — VL-01–04
+  └─► VISUAL_LEARNING_ENGINE.md

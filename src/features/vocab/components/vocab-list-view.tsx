@@ -688,6 +688,11 @@ export function VocabListView({
       </Card>
 
 
+      <section className="studio-vocabulary flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4">
+        <div className="min-w-0 space-y-1"><h2 className="flex items-center gap-2 text-base font-bold studio-accent"><Sparkles className="size-5" aria-hidden="true"/> Học bằng hình</h2><p className="text-sm text-text-secondary">Khám phá tranh, ghép hình, nhớ từ và phân biệt khái niệm.</p></div>
+        <Link href="/vocab/visual" className={buttonVariants({variant:"secondary",className:"w-full sm:w-auto"})}>Mở Visual Studio <ArrowRight className="size-4" aria-hidden="true"/></Link>
+      </section>
+
       {deckImportError && (
         <div
           role="alert"
