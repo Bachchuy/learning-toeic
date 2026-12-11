@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 
 import { GrammarConceptPreview } from "./grammar-concept-preview";
+import { LessonLearningPath, LessonPracticeLab } from "./lesson-practice-lab";
 
 interface LessonDetailViewProps {
   lesson: GrammarLesson;
@@ -99,7 +100,7 @@ export function LessonDetailView({
           </p>
           {roadmapContext && <details className="text-sm text-[#475569]"><summary className="cursor-pointer min-h-10 py-2 font-semibold text-[#6D28D9]">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
           <Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#5B21B6] underline underline-offset-4">Mở Grammar Playground →</Link>
-        </div><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact/></div>
+        </div><div id="lesson-observation" tabIndex={-1} className="scroll-mt-24"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/></div></div>
       </header>
 
       <LessonModulesWorkspace
@@ -352,14 +353,16 @@ function LessonModulesWorkspace({
           </div>
         )}
 
+          <LessonLearningPath/>
+
         {/* Nội dung chính: Xem toàn bộ hoặc Xem từng Học phần nhỏ */}
         {viewAll ? (
           <div className="space-y-8">
-            <CoreRuleSection
+            <div id="lesson-explanation" tabIndex={-1} className="scroll-mt-24"><CoreRuleSection
               lesson={lesson}
               defaultExpanded={true}
               key={`${lesson.tagCode}-core-all`}
-            />
+            /></div>
             {modules.map((mod) => (
               <div key={mod.partNumber} className="space-y-5">
                 <ModuleTheoryContent
@@ -367,13 +370,14 @@ function LessonModulesWorkspace({
                   mod={mod}
                   recallMode={recallMode}
                 />
-                <LessonExerciseList
+                {mod === modules[0] && <LessonPracticeLab key={lesson.tagCode+"-all"} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>}
+                <div id={mod === modules[0]?"lesson-practice":undefined} tabIndex={mod === modules[0]?-1:undefined} className="scroll-mt-24"><LessonExerciseList
                   exercises={mod.exercises}
                   solvedMap={solvedMap}
                   onExerciseSolved={recordExerciseResult}
                   onExerciseReset={clearExerciseResult}
                   title={`Bài tập Phần ${mod.partNumber}: ${mod.shortTitleVi}`}
-                />
+                /></div>
               </div>
             ))}
             <PracticeBridgeSection
@@ -394,11 +398,11 @@ function LessonModulesWorkspace({
                 {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="min-h-11 inline-flex items-center gap-2 font-semibold text-[#2563EB] underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
               </div>
             </div>
-            <CoreRuleSection
+            <div id="lesson-explanation" tabIndex={-1} className="scroll-mt-24"><CoreRuleSection
               lesson={lesson}
               defaultExpanded={false}
               key={`${lesson.tagCode}-core-${activeModuleIndex === 0 ? "open" : "closed"}`}
-            />
+            /></div>
 
             {/* Lý thuyết trọng tâm của học phần hiện tại */}
             <ModuleTheoryContent
@@ -408,8 +412,10 @@ function LessonModulesWorkspace({
               focused
             />
 
+            <LessonPracticeLab key={lesson.tagCode+"-"+currentModule.partNumber} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
+
             {/* Bài tập thực hành ngay cho học phần hiện tại */}
-            <div id="lesson-practice" className="scroll-mt-6">
+            <div id="lesson-practice" tabIndex={-1} className="scroll-mt-24">
             <LessonExerciseList
               key={currentModule.partNumber}
               focused
