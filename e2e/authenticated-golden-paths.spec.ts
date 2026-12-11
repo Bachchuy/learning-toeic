@@ -79,10 +79,10 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     }
   });
 
-  async function signInViaUi(page: Page) {
+  async function signInViaUi(page: Page, email = testEmail, password = testPassword) {
     await page.goto("/login");
-    await page.locator('input[type="email"]').fill(testEmail);
-    await page.locator('input[name="password"]').fill(testPassword);
+    await page.locator('input[type="email"]').fill(email);
+    await page.locator('input[name="password"]').fill(password);
     await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
     await page.waitForURL((url) => url.pathname === "/", { timeout: 15000 });
   }
@@ -265,6 +265,40 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     expect(afterError).toBeNull();
     expect(after).toBe(before);
     await assertNoHorizontalOverflow(page,"/learn/tenses after reload");
+  });
+
+  test("Visual Learning Journey: protected scene and grammar practice without DB writes",async({page})=>{
+    const counts=async()=>{
+      const result=await Promise.all(["attempts","card_reviews","vocab_entries"].map(table=>adminClient!.from(table).select("id",{count:"exact",head:true}).eq("user_id",testUserId)));
+      for(const x of result)expect(x.error).toBeNull();
+      return result.map(x=>x.count);
+    };
+    const before=await counts();
+    await signInViaUi(page);
+    await page.goto("/vocab");
+    await page.getByRole("link",{name:/Mở Visual Studio/}).click();
+    await expect(page).toHaveURL(/\/vocab\/visual$/);
+    await page.getByRole("link",{name:/Thử hành trình học bằng hình/}).click();
+    await expect(page).toHaveURL(/\/vocab\/visual\/journey$/);
+    await expect(page.getByRole("heading",{name:"Một hành trình, ba nhiệm vụ"})).toBeVisible();
+    await page.getByLabel("Chọn hành trình").selectOption("station");
+    const points=page.getByRole("group",{name:"Danh sách điểm khám phá"}).getByRole("button");
+    for(let i=0;i<4;i++)await points.nth(i).click();
+    await page.getByRole("button",{name:/Sang ghép câu/}).click();
+    const bank=page.getByRole("group",{name:"Các cụm từ"});
+    for(const s of ["The express train to Chicago","departs","at 8:30 AM","tomorrow."])await bank.getByRole("button",{name:s,exact:true}).click();
+    await page.getByRole("button",{name:"Kiểm tra câu"}).click();
+    await expect(page.getByRole("status").getByText("Đúng trật tự!")).toBeVisible();
+    await page.getByRole("button",{name:"Thử dạng còn lại"}).click();
+    for(const s of ["The express train to Chicago","does","not","depart","at 8:30 AM","tomorrow."])await bank.getByRole("button",{name:s,exact:true}).click();
+    await page.getByRole("button",{name:"Kiểm tra câu"}).click();
+    await page.getByRole("button",{name:/Sang nhớ từ/}).click();
+    for(let i=0;i<4;i++){await page.getByRole("button",{name:"Xem đáp án",exact:true}).click();await page.getByRole("button",{name:i===3?"Hoàn thành":"Từ tiếp theo",exact:true}).click();}
+    await expect(page.getByRole("heading",{name:"Hoàn thành hành trình"})).toBeVisible();
+    await assertNoHorizontalOverflow(page,"/vocab/visual/journey");
+    expect(await counts()).toEqual(before);
+    await page.reload();
+    await expect(page.getByRole("button",{name:/Sang ghép câu/})).toBeDisabled();
   });
 
   test("Vocabulary: chủ điểm cùng tên không trộn giữa hai sổ", async ({ page }) => {
@@ -519,24 +553,35 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     page,
     isMobile,
   }) => {
-    await signInViaUi(page);
+    // This independent test uses its own account: the shared golden-path account
+    // has a real ten-login/15-minute limit. Do not bypass production throttling.
+    const email = `feedback-${testUserId}@example.com`;
+    const password = "SyntheticFeedback123!";
+    const { data, error } = await adminClient!.auth.admin.createUser({ email, password, email_confirm: true });
+    expect(error).toBeNull();
+    expect(data.user).not.toBeNull();
+    try {
+      await signInViaUi(page, email, password);
 
-    if (isMobile) {
-      await page.getByRole("button", { name: "Mở hộp góp ý" }).click();
-    } else {
-      await page.getByRole("button", { name: /Góp ý & Báo lỗi/ }).click();
+      if (isMobile) {
+        await page.getByRole("button", { name: "Mở hộp góp ý" }).click();
+      } else {
+        await page.getByRole("button", { name: /Góp ý & Báo lỗi/ }).click();
+      }
+
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+
+      await dialog
+        .locator("#feedback-message")
+        .fill("E2E test kiểm tra kênh góp ý tự động hoạt động ổn định.");
+      await dialog.getByRole("button", { name: "Gửi góp ý" }).click();
+
+      await expect(
+        dialog.locator("text=Cảm ơn bạn! Góp ý đã được ghi nhận.")
+      ).toBeVisible({ timeout: 15000 });
+    } finally {
+      await adminClient!.auth.admin.deleteUser(data.user!.id);
     }
-
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-
-    await dialog
-      .locator("#feedback-message")
-      .fill("E2E test kiểm tra kênh góp ý tự động hoạt động ổn định.");
-    await dialog.getByRole("button", { name: "Gửi góp ý" }).click();
-
-    await expect(
-      dialog.locator("text=Cảm ơn bạn! Góp ý đã được ghi nhận.")
-    ).toBeVisible({ timeout: 15000 });
   });
 });

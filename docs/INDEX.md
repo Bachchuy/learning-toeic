@@ -464,3 +464,6 @@ Visual Asset Factory — original vocabulary illustrations
 
 Visual Learning Engine — VL-01–04
   └─► VISUAL_LEARNING_ENGINE.md
+
+Visual Learning Experience V2 — scene, grammar and guided journey
+  └─► VISUAL_LEARNING_EXPERIENCE_V2.md

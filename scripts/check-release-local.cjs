@@ -8,7 +8,8 @@ if(!["all","privacy","desktop","mobile"].includes(mode))throw Error("Usage: node
 const git=(args,cwd=root)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]});
 const status=JSON.parse(execSync("npx --yes supabase@3.6.0 status -o json",{cwd:root,encoding:"utf8",stdio:["ignore","pipe","pipe"]}));
 const url=status.API_URL??status.PROJECT_URL;
-if(!["http://127.0.0.1:54321","http://localhost:54321"].includes(url))throw Error("Refusing non-local database");
+// Fixed local CLI ports only; 56421 is the isolated Windows QA alternative.
+if(!["http://127.0.0.1:54321","http://localhost:54321","http://127.0.0.1:56421","http://localhost:56421"].includes(url))throw Error("Refusing non-local database");
 const anon=status.PUBLISHABLE_KEY??status.ANON_KEY,service=status.SECRET_KEY??status.SERVICE_ROLE_KEY;
 if(!anon||!service)throw Error("Missing local keys");
 const env={...process.env,NEXT_PUBLIC_SUPABASE_URL:url,NEXT_PUBLIC_SUPABASE_ANON_KEY:anon,SUPABASE_SERVICE_ROLE_KEY:service,TEST_SUPABASE_URL:url,TEST_SUPABASE_ANON_KEY:anon,TEST_SUPABASE_SERVICE_ROLE_KEY:service,PLAYWRIGHT_TEST_BASE_URL:"http://127.0.0.1:3001",PLAYWRIGHT_TEST_PRODUCTION_BUILD:"1",RUN_LIVE_DB_TESTS:"0"};
@@ -34,7 +35,7 @@ try{
   run("npm ci --no-audit --no-fund --prefer-offline");
   run("npm run build");
   if(mode==="all"){
-    run("npm run typecheck");run("npm run lint");run("npm run test -- --reporter=dot");
+    run("npm run typecheck");run("npm run lint");run("npm run test -- --reporter=dot --maxWorkers=2");
     run("npx vitest run tests/remediation-integration.test.ts",{RUN_LIVE_DB_TESTS:"1"});
   }
   if(mode==="privacy")run("npx playwright test e2e/privacy-lifecycle.spec.ts --workers=1");

@@ -4,7 +4,8 @@ import {readFile} from "node:fs/promises";
 import {randomUUID} from "node:crypto";
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL??"";
 const key=process.env.SUPABASE_SERVICE_ROLE_KEY??"";
-const local=/^http:\/\/(127\.0\.0\.1|localhost):54321$/.test(url)&&!!key;
+// Only the standard local CLI port and the explicitly approved isolated QA port.
+const local=/^http:\/\/(127\.0\.0\.1|localhost):(?:54321|56421)$/.test(url)&&!!key;
 
 test("Personal export exceeds 1000 rows, isolates users, logout and confirmed deletion cascade",async({page})=>{
   test.skip(!local,"Local synthetic accounts only");

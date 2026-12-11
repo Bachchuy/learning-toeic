@@ -69,6 +69,7 @@ export function VisualLearningStudio({includeIT=false}:{includeIT?:boolean}){
       </div>
       <h1 className="text-2xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Nhìn hình, nhớ từ</h1>
       <p className="text-sm leading-relaxed text-text-secondary">Bốn cách học bằng tranh. Kết quả chỉ dùng trong phiên này, không ghi lịch sử hay thay đổi FSRS.</p>
+      <Link href="/vocab/visual/journey" className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-input bg-white px-3 py-2 text-sm font-semibold studio-accent ${focusStyle}`}>Thử hành trình học bằng hình <ArrowRight size={16} aria-hidden="true"/></Link>
     </header>
     <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)]">
       <aside className="space-y-3">
