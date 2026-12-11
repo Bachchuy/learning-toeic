@@ -45,8 +45,6 @@ export function LessonCard({
           </span>
         </div>
 
-        <GrammarSketch tagCode={lesson.tagCode} compact/>
-
         {/* Title & Tagline */}
         <div>
           <h2 className="text-[18px] font-bold text-[#0F172A] leading-snug tracking-tight group-hover:text-[#2563EB] transition-colors min-h-[44px] flex flex-wrap items-baseline content-start gap-x-1">
@@ -65,7 +63,9 @@ export function LessonCard({
           </p>
         </div>
 
-        {/* Quick Highlights (không dùng emoji, 100% icon đồng nhất & đúng bảng Token) */}
+        <GrammarSketch tagCode={lesson.tagCode} compact/>
+
+        {/* Quick Highlights */}
         <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#F1F5F9] text-[#0F172A] font-mono font-medium border border-[#E2E8F0] tabular-nums">
             <Layers className="w-3 h-3 text-[#2563EB]" aria-hidden="true" />
@@ -101,9 +101,7 @@ export function LessonCard({
             </span>
           </span>
         ) : (
-          <span className="text-[12px] font-mono text-[#475569]">
-            #{lesson.tagCode}
-          </span>
+          <span className="text-xs text-text-secondary">Chưa tự luyện</span>
         )}
 
         <Link

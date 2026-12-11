@@ -282,9 +282,10 @@ export function RoadmapView({
         </div>
       </section>
 
-      <section aria-label="Bản đồ lộ trình" className="space-y-3">
-        <h2 className="text-xl font-bold text-text-primary">Bản đồ hành trình</h2>
-        <p className="text-sm text-text-secondary">Bốn chặng, mở tự do theo nhu cầu. Chọn chặng để xem chủ điểm.</p>
+      <details className="rounded-xl border border-border-default bg-white px-3">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem bản đồ hành trình 4 chặng</summary>
+        <section aria-label="Bản đồ lộ trình" className="space-y-3 pb-3">
+        <p className="text-sm text-text-secondary">Chọn chặng để xem chủ điểm. Bên dưới luôn có danh sách đầy đủ.</p>
         <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
           {roadmap.stages.map(({stage,steps,clearedCount,totalSteps,status})=>{
             const colors=[["#F3ECFF","#6D28D9"],["#E4F7F2","#0F766E"],["#EAF1FF","#1D4ED8"],["#FFF1DB","#92400E"]];
@@ -298,6 +299,7 @@ export function RoadmapView({
           })}
         </div>
       </section>
+      </details>
 
       {/* 3. Trục Lộ Trình 4 Chặng */}
       <div className="space-y-4">

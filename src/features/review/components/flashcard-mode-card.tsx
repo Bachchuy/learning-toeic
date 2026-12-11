@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import type { ReviewCardItem } from "../types";
-import { VocabIllustration,VocabConnections } from "@/features/vocab/components/vocab-visual";
+import { VocabIllustration,VocabConnections,resolveVocabScene } from "@/features/vocab/components/vocab-visual";
 import { resolvePhonetic } from "@/core/phonetic";
 import {
   getPosBadgeInfo,
@@ -94,7 +94,7 @@ export function FlashcardModeCard({
         e.target instanceof HTMLButtonElement ||
         e.target instanceof HTMLSelectElement ||
         e.target instanceof HTMLAnchorElement ||
-        (e.target instanceof HTMLElement && e.target.isContentEditable)
+        (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest("summary")))
       ) {
         return;
       }
@@ -144,7 +144,7 @@ export function FlashcardModeCard({
 
 
   return (
-    <div className="w-full bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col min-h-[360px] sm:min-h-[400px] justify-between p-4 sm:p-6 relative transition-all">
+    <div className="w-full bg-white rounded-xl border border-border-default flex min-w-0 flex-col min-h-[320px] justify-between p-4 sm:p-6 relative">
       {/* 1. Header của thẻ: Huy hiệu từ loại bên trái, Lượt ôn bên phải */}
       <div className="flex items-center justify-between w-full">
         <span
@@ -165,9 +165,9 @@ export function FlashcardModeCard({
       <div className="py-3 sm:py-4 flex flex-col items-center justify-center text-center space-y-3 flex-1">
         {!isFlipped ? (
           /* MẶT TRƯỚC: TỪ VỰNG */
-          <div className="space-y-4 animate-in fade-in duration-150 w-full flex flex-col items-center">
+          <div className="space-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150 w-full flex flex-col items-center">
             <div className="space-y-2">
-              <h2 className="text-4xl font-bold tracking-tight text-slate-900">
+              <h2 lang="en" className="break-words text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
                 {card.word}
               </h2>
 
@@ -247,10 +247,10 @@ export function FlashcardModeCard({
           </div>
         ) : (
           /* MẶT SAU: HIỆN NGHĨA + GIẢI THÍCH + VÍ DỤ */
-          <div className="space-y-4 animate-in zoom-in-95 duration-150 w-full">
+          <div className="space-y-3 w-full">
             {/* Từ chính cỡ lớn + phiên âm + 1 nút phát âm trung tâm */}
             <div className="space-y-1">
-              <h2 className="text-4xl font-bold tracking-tight text-slate-900">
+              <h2 lang="en" className="break-words text-3xl sm:text-4xl font-bold tracking-tight text-text-primary">
                 {card.word}
               </h2>
               {dualDetails.isDual &&
@@ -302,11 +302,10 @@ export function FlashcardModeCard({
               )}
             </div>
 
-            <VocabIllustration word={card.word} meaning={card.meaning}/>
 
             {/* 3. Khu vực Từ loại: Nếu là từ loại kép (Dual POS) -> layout 2 cột phẳng */}
             {dualDetails.isDual && dualDetails.nounMeaning && dualDetails.verbMeaning ? (
-              <div className="w-full max-w-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 my-6 pt-6 border-t border-slate-100 md:divide-x md:divide-slate-100 text-left">
+              <div className="w-full max-w-xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4 my-3 pt-3 border-t border-slate-100 md:divide-x md:divide-slate-100 text-left">
                 {/* Cột Danh từ */}
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -373,7 +372,7 @@ export function FlashcardModeCard({
               </div>
             ) : (
               /* Từ loại đơn */
-              <div className="my-6 pt-6 border-t border-slate-100 text-center space-y-2">
+              <div className="my-3 pt-3 border-t border-slate-100 text-center space-y-2">
                 <div className="inline-flex items-center gap-2">
                   <span className="whitespace-nowrap inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-700">
                     {posInfo.shortBadge}
@@ -387,26 +386,25 @@ export function FlashcardModeCard({
 
             {/* Định nghĩa tiếng Anh / Giải thích tự nhiên */}
             {detailedExplanation && (
-              <p className="text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+              <p className="text-sm text-text-secondary max-w-lg mx-auto leading-relaxed">
                 {detailedExplanation}
               </p>
             )}
 
-            <VocabConnections metadata={card.metadata}/>
 
             {/* 4. Khu vực Câu ví dụ: Kiểu Quote thanh lịch */}
             {card.context_sentence && (
-              <div className="studio-vocabulary rounded-xl border border-border-default bg-[var(--studio-tint)] p-4 my-4 max-w-xl mx-auto text-left space-y-2">
+              <div className="studio-vocabulary rounded-xl border border-border-default bg-[var(--studio-tint)] p-3 my-3 max-w-xl mx-auto text-left space-y-2">
                 <p className="italic font-medium text-slate-800 leading-relaxed text-sm sm:text-base">
                   &ldquo;{renderHighlightedSentence(card.context_sentence, card.word)}&rdquo;
                 </p>
                 {card.context_translation && (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-text-secondary">
                     Dịch: &ldquo;{card.context_translation}&rdquo;
                   </p>
                 )}
                 {dualDetails.isDual && (
-                  <div className="text-xs text-slate-400 flex items-center gap-1.5 pt-1">
+                  <div className="text-xs text-text-secondary flex items-center gap-1.5 pt-1">
                     <span>Vai trò trong câu ví dụ:</span>
                     <span className="font-semibold text-slate-600">
                       {isVerbContext ? "Động từ (Verb)" : "Danh từ (Noun)"}
@@ -415,6 +413,8 @@ export function FlashcardModeCard({
                 )}
               </div>
             )}
+            {resolveVocabScene(card.word,card.meaning)&&<details className="mx-auto max-w-xl rounded-lg border border-border-default p-3 text-left"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-primary">Xem minh họa nét nghĩa</summary><VocabIllustration word={card.word} meaning={card.meaning}/></details>}
+            <VocabConnections metadata={card.metadata}/>
           </div>
         )}
       </div>
@@ -431,7 +431,7 @@ export function FlashcardModeCard({
           >
             <Eye className="w-4 h-4" />
             <span>Lật thẻ xem nghĩa</span>
-            <span className="text-[11px] font-mono opacity-80">(Phím Space)</span>
+            <span className="text-[11px] font-mono">(Phím Space)</span>
           </button>
         ) : (
           <div className="space-y-2">
@@ -451,7 +451,7 @@ export function FlashcardModeCard({
                     type="button"
                     disabled={isPending}
                     onClick={() => onRateCard(p.rating)}
-                    className="group flex flex-col items-center justify-center min-h-[60px] p-2.5 rounded-lg bg-white border border-[#8190A6] hover:border-slate-300 hover:bg-slate-50/80 transition-all shadow-2xs cursor-pointer active:scale-[0.98] disabled:opacity-50"
+                    className="group flex flex-col items-center justify-center min-h-[60px] p-2.5 rounded-lg bg-white border border-border-input hover:bg-bg-muted transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <div className="flex items-center gap-1.5">
                       <kbd className="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 text-slate-500 rounded">

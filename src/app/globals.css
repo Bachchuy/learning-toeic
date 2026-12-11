@@ -31,9 +31,9 @@
     --status-info-text: #4338CA;
     --status-info-bg: #EEF2FF;
     /* Typography Tokens */
-    --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-mono: var(--font-jetbrains-mono), "Geist Mono", monospace;
-    --font-ipa: "Segoe UI", -apple-system, BlinkMacSystemFont, "Lucida Sans Unicode", "DejaVu Sans", var(--font-be-vietnam-pro), sans-serif;
+    --font-sans: var(--font-be-vietnam-pro, "Be Vietnam Pro"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), "Geist Mono", monospace;
+    --font-ipa: "Segoe UI", -apple-system, BlinkMacSystemFont, "Lucida Sans Unicode", "DejaVu Sans", var(--font-be-vietnam-pro, "Be Vietnam Pro"), sans-serif;
   }
 
   html {
@@ -75,9 +75,9 @@
 
   --color-bg-learn: var(--color-bg-learn);
 
-  --font-sans: var(--font-be-vietnam-pro), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), "Geist Mono", monospace;
-  --font-ipa: "Segoe UI", -apple-system, BlinkMacSystemFont, "Lucida Sans Unicode", "DejaVu Sans", var(--font-be-vietnam-pro), sans-serif;
+  --font-sans: var(--font-be-vietnam-pro, "Be Vietnam Pro"), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono, "JetBrains Mono"), "Geist Mono", monospace;
+  --font-ipa: "Segoe UI", -apple-system, BlinkMacSystemFont, "Lucida Sans Unicode", "DejaVu Sans", var(--font-be-vietnam-pro, "Be Vietnam Pro"), sans-serif;
 }
 
 .font-ipa {
@@ -147,9 +147,9 @@
 /* Colorful Learning Studio — RC1, Figma design reference.
    Brand and correctness semantics stay independent of section identity. */
 :root {
-  --color-bg-page: #F5F5FB;
-  --color-border-default: #E0E4EF;
-  --color-text-primary: #17233D;
+  --color-bg-page: #F8FAFC;
+  --color-border-default: #E2E8F0;
+  --color-text-primary: #0F172A;
   --studio-blue-tint: #EAF1FF;
   --studio-violet: #6D28D9;
   --studio-violet-tint: #F3ECFF;
@@ -158,7 +158,7 @@
   --studio-amber-tint: #FFF1DB;
   --studio-accent: var(--color-primary-default);
   --studio-tint: var(--studio-blue-tint);
-  --studio-shadow: 0 3px 14px rgb(23 35 61 / 6%);
+  --studio-shadow: none;
   --studio-ease: cubic-bezier(.2,.75,.25,1);
 }
 [data-learning-area="grammar"], .studio-grammar { --studio-accent: var(--studio-violet); --studio-tint: var(--studio-violet-tint); }
@@ -167,13 +167,13 @@
 [data-learning-area="exam"], .studio-exam { --studio-accent: #4338CA; --studio-tint: #EEF0FF; }
 .learning-shell {
   background-color: var(--color-bg-page);
-  background-image: radial-gradient(ellipse at 95% 0%, var(--studio-tint) 0%, transparent 48%);
+
 }
 .learning-sidebar { box-shadow: 3px 0 16px rgb(23 35 61 / 3%); }
 .learning-mobile-header, .learning-mobile-nav { box-shadow: 0 3px 16px rgb(23 35 61 / 6%); }
-.learning-nav-link[aria-current="page"] { background-color: var(--studio-tint); color: var(--studio-accent); }
-.learning-nav-link[aria-current="page"] svg { color: var(--studio-accent); }
-.learning-nav-link[aria-current="page"] > span[aria-hidden="true"] { background-color: var(--studio-accent); }
+.learning-nav-link[aria-current="page"] { background-color: var(--color-primary-subtle); color: var(--color-primary-hover); }
+.learning-nav-link[aria-current="page"] svg { color: var(--color-primary-hover); }
+.learning-nav-link[aria-current="page"] > span[aria-hidden="true"] { background-color: var(--color-primary-default); }
 .learning-card {
   border-radius: 16px;
   box-shadow: var(--studio-shadow);
@@ -181,8 +181,8 @@
 .learning-card[data-card-variant="question"] { border-left-color: var(--studio-accent); }
 .learning-card[data-card-variant="stat"] { background-color: var(--studio-tint); }
 .learning-button { border-radius: 12px; }
-.learning-button-primary:not(:disabled) { box-shadow: 0 3px 9px rgb(37 99 235 / 20%); }
-.learning-button-primary:not(:disabled):active { box-shadow: 0 1px 4px rgb(37 99 235 / 14%); }
+.learning-button-primary:not(:disabled) { box-shadow: none; }
+
 .studio-feature {
   background-image: linear-gradient(120deg, var(--studio-tint), #FFFFFF 94%);
 }
@@ -194,8 +194,8 @@
 .learning-focus { background-color: #F8FAFC; }
 .learning-focus .learning-card { box-shadow: 0 2px 8px rgb(23 35 61 / 4%); }
 @media (hover: hover) and (pointer: fine) {
-  .learning-button-primary:not(:disabled):hover { box-shadow: 0 5px 14px rgb(37 99 235 / 24%); }
-  .learning-nav-link:not([aria-current="page"]):hover { background-color: var(--studio-tint); }
+
+  .learning-nav-link:not([aria-current="page"]):hover { background-color: var(--color-bg-muted); }
 }
 @keyframes studio-appear {
   from { opacity: .65; transform: translateY(5px); }

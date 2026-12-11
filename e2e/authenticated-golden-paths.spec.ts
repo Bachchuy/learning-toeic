@@ -444,7 +444,7 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     }
   });
 
-  test("Reading exam: đánh dấu, nộp bài và ẩn đáp án câu bỏ trống", async ({ page }) => {
+  test("Reading exam: đánh dấu, nộp bài và ẩn đáp án câu bỏ trống", async ({ page,isMobile }) => {
     test.skip(!["127.0.0.1","localhost"].includes(new URL(supabaseUrl).hostname), "Synthetic exam fixture requires local DB");
     const slug="wp06-synthetic-"+testUserId;
     const makeQuestion=(number:number)=>({id:"synthetic-"+number,stem:"Synthetic question "+number,options:["Alpha","Beta","Gamma","Delta"]});
@@ -460,6 +460,13 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
       await signInViaUi(page);
       await page.goto("/exam/"+slug);
       expect(await page.content()).not.toContain("Synthetic private explanation");
+      await expect(page.getByRole("button",{name:"Nộp bài",exact:true})).toBeVisible();
+      if(isMobile){
+        const paletteToggle=page.getByRole("button",{name:/Bảng câu hỏi ·/});
+        await expect(paletteToggle).toBeVisible();
+        await paletteToggle.click();
+        await expect(paletteToggle).toHaveAttribute("aria-expanded","true");
+      }
       await page.getByRole("button",{name:"Part 7 (54)",exact:true}).click();
       await page.getByRole("button",{name:"Câu 147, chưa làm",exact:true}).click();
       await expect(page.getByRole("region",{name:"Văn bản bài thi"})).toBeVisible();
@@ -524,7 +531,9 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
       await assertNoHorizontalOverflow(page,"/ adaptive");
       await page.goto("/stats");
       await expect(page.getByText("Lượt trả lời",{exact:true}).locator("..")).toContainText("1.011");
+      await page.getByText("Xem kết quả tích lũy",{exact:true}).click();
       await expect(page.getByText("Lượt luyện có chủ điểm",{exact:true}).locator("..")).toContainText("1.011");
+      await page.getByText("Xem bản đồ 16 chủ điểm",{exact:true}).click();
       await expect(page.getByRole("group",{name:"Chọn chủ điểm phân tích"}).getByRole("button")).toHaveCount(16);
       const detail=page.getByRole("region",{name:"Chi tiết chủ điểm"});
       await expect(detail.getByText("0/6 đúng",{exact:true})).toHaveCount(2);
@@ -547,6 +556,40 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
       await expect(page.getByRole("button",{name:"Hãy chọn chủ điểm"})).toBeDisabled();
       await expect(page.getByRole("alert").filter({hasText:"không tồn tại"})).toBeVisible();
     } finally { await adminClient!.auth.admin.deleteUser(userId); }
+  });
+
+  test("Listening exam: lưu đúng một lần nộp và ẩn lời giải câu bỏ trống", async ({page})=>{
+    test.skip(!["127.0.0.1","localhost"].includes(new URL(supabaseUrl).hostname),"Synthetic exam requires local DB");
+    const email="listening-"+testUserId+"@example.com",password="SyntheticListening123!";
+    const {data:created,error:authError}=await adminClient!.auth.admin.createUser({email,password,email_confirm:true});
+    expect(authError).toBeNull();
+    const userId=created.user!.id;
+    let examId:string|undefined;
+    try{
+      const slug="p6-listening-"+testUserId;
+      const part2=[{id:"p6-l1",stem:"When is the meeting?",options:["Yesterday","At noon","In the office"]},{id:"p6-l2",stem:"Where is the meeting?",options:["At noon","In the office","Yesterday"]}];
+      const {data:exam,error}=await adminClient!.from("exam_sets").insert({slug,title:"Synthetic P6 Listening",exam_type:"listening_only",duration_minutes:45,total_questions:2,parts_summary:{part2:2,totalListening:2},content:{listening:{part2}},status:"published"}).select("id").single();
+      expect(error).toBeNull();examId=exam!.id;
+      const {error:keyError}=await adminClient!.from("exam_set_answers").insert(part2.map(q=>({exam_set_id:examId,question_id:q.id,part:2,correct_answer:"B",correct_index:1,explanation:"Private P6 explanation "+q.id})));
+      expect(keyError).toBeNull();
+      await signInViaUi(page,email,password);
+      await page.goto("/exam/"+slug+"/listening");
+      expect(await page.content()).not.toContain("Private P6 explanation");
+      await page.getByRole("button",{name:"B Phương án B",exact:true}).click();
+      await assertNoHorizontalOverflow(page,"/exam listening");
+      await page.getByRole("button",{name:"Nộp bài",exact:true}).click();
+      const dialog=page.getByRole("dialog",{name:"Xác nhận nộp bài thi?"});
+      await dialog.getByRole("button",{name:"Xác nhận nộp bài",exact:true}).evaluate(el=>{(el as HTMLButtonElement).click();(el as HTMLButtonElement).click();});
+      await expect(page.getByRole("heading",{name:"Bảng Điểm TOEIC Listening"})).toBeVisible();
+      await expect(page.getByText(/Đáp án và giải thích chi tiết được ẩn/).first()).toBeVisible();
+      expect(await page.content()).not.toContain("Private P6 explanation p6-l2");
+      const {data:attempts,error:attemptError}=await adminClient!.from("exam_attempts").select("user_answers,correct_count_listening").eq("user_id",userId).eq("exam_set_id",examId);
+      expect(attemptError).toBeNull();expect(attempts).toHaveLength(1);expect(attempts![0]).toMatchObject({user_answers:{"p6-l1":1},correct_count_listening:1});
+      await assertNoHorizontalOverflow(page,"/exam listening result");
+    }finally{
+      if(examId)await adminClient!.from("exam_sets").delete().eq("id",examId);
+      await adminClient!.auth.admin.deleteUser(userId);
+    }
   });
 
   test("4. Kênh Góp ý nhanh (FeedbackModal): Mở modal, gửi góp ý thật vào DB và nhận thông báo thành công", async ({

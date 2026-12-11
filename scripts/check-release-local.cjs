@@ -4,7 +4,7 @@ const {execFileSync,execSync,spawnSync}=require("node:child_process");
 const fs=require("node:fs"),path=require("node:path"),{randomUUID}=require("node:crypto");
 const root=path.resolve(__dirname,"..");
 const mode=process.argv[2]??"all";
-if(!["all","privacy","desktop","mobile"].includes(mode))throw Error("Usage: node scripts/check-release-local.cjs [all|privacy|desktop|mobile]");
+if(!["all","e2e","privacy","desktop","mobile"].includes(mode))throw Error("Usage: node scripts/check-release-local.cjs [all|e2e|privacy|desktop|mobile]");
 const git=(args,cwd=root)=>execFileSync("git",args,{cwd,encoding:"utf8",stdio:["ignore","pipe","pipe"]});
 const status=JSON.parse(execSync("npx --yes supabase@3.6.0 status -o json",{cwd:root,encoding:"utf8",stdio:["ignore","pipe","pipe"]}));
 const url=status.API_URL??status.PROJECT_URL;

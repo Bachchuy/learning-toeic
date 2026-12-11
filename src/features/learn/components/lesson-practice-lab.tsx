@@ -4,6 +4,7 @@ import {useState} from "react";
 import type {TenseItem} from "@/core/grammarLessons";
 import {Tenses,Assembly,WordLab,Conditional} from "./grammar-playground";
 import {GRAMMAR_SKETCHES} from "./grammar-sketch";
+import {SpatialLab,VoiceMotionLab,ModalSceneLab,WordFactoryLab,ClauseBuilderLab,ComparisonSimulator} from "./grammar-animation-labs";
 
 type Topic = keyof typeof GRAMMAR_SKETCHES;
 type ContrastTopic = Exclude<Topic,"tenses"|"word_form"|"passive_voice"|"conditionals">;
@@ -40,15 +41,18 @@ function ContrastLab({topic}:{topic:ContrastTopic}){
 /** One topic-level activity per workspace, mounted only when requested. */
 export function LessonPracticeLab({tagCode,tenses=[]}:{tagCode:string;tenses?:TenseItem[]}){
  const [open,setOpen]=useState(false);
+ const [activity,setActivity]=useState<"visual"|"exercise">("visual");
  if(!Object.prototype.hasOwnProperty.call(GRAMMAR_SKETCHES,tagCode))return null;
  const topic=tagCode as Topic;
- return <section id="lesson-application" tabIndex={-1} aria-label="Vận dụng tương tác" className="studio-grammar scroll-mt-24 space-y-3 rounded-2xl border border-[#DED5F1] bg-[#F3ECFF] p-3 sm:p-4">
- <div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="font-mono text-xs font-bold studio-accent">04 · VẬN DỤNG</p><h2 className="mt-1 text-lg font-bold text-text-primary">Thử ngay với cấu trúc này</h2><p className="mt-1 text-sm text-text-secondary">Thực hành bổ trợ cho chủ điểm, không ghi điểm hay tiến độ bài tập.</p></div><button type="button" aria-expanded={open} aria-controls="lesson-lab-content" className={control+" studio-accent"} onClick={()=>setOpen(v=>!v)}>{open?"Thu gọn thực hành":"Mở thực hành tương tác"}</button></div>
- <div id="lesson-lab-content" hidden={!open}>{open&&(topic==="tenses"?<Tenses tenses={tenses}/>:topic==="word_form"?<WordLab/>:topic==="passive_voice"?<Assembly initialVariant={1}/>:topic==="conditionals"?<Conditional/>:<ContrastLab topic={topic}/>)}</div>
- <a href="#lesson-practice" className="inline-flex min-h-11 items-center text-sm font-semibold studio-accent underline underline-offset-4">Đến bài tập kiểm chứng ↓</a>
+ const hasVisual=["conjunctions_prepositions","passive_voice","modals","word_form","relative_clauses","comparisons"].includes(topic);
+ const showVisual=hasVisual&&activity==="visual";
+ return <section id="lesson-application" tabIndex={-1} aria-label="Vận dụng tương tác" className="studio-grammar scroll-mt-24 space-y-3 rounded-xl border border-border-default bg-white p-3 sm:p-4">
+ <div className="flex flex-wrap items-center justify-between gap-2"><div className="min-w-0"><p className="font-mono text-xs font-bold studio-accent">BỔ TRỢ CHỦ ĐIỂM</p><h2 className="mt-1 text-lg font-bold text-text-primary">Thực hành tương tác</h2><p className="mt-1 text-sm text-text-secondary">Chọn mô phỏng để khám phá. Không tính điểm tự luyện.</p></div><button type="button" aria-expanded={open} aria-controls="lesson-lab-content" className={control+" studio-accent"} onClick={()=>setOpen(v=>!v)}>{open?"Thu gọn thực hành":"Mở thực hành tương tác"}</button></div>
+ <div id="lesson-lab-content" hidden={!open} className="space-y-3">{open&&hasVisual&&<div role="group" aria-label="Chọn loại thực hành" className="flex flex-wrap gap-2"><button type="button" aria-pressed={activity==="visual"} className={control+(activity==="visual"?" !border-primary !bg-primary-subtle text-primary":"")} onClick={()=>setActivity("visual")}>Quan sát mô phỏng</button><button type="button" aria-pressed={activity==="exercise"} className={control+(activity==="exercise"?" !border-primary !bg-primary-subtle text-primary":"")} onClick={()=>setActivity("exercise")}>Bài tương tác bổ sung</button></div>}{open&&showVisual&&topic==="conjunctions_prepositions"&&<SpatialLab/>}{open&&showVisual&&topic==="passive_voice"&&<VoiceMotionLab/>}{open&&showVisual&&topic==="modals"&&<ModalSceneLab/>}{open&&showVisual&&topic==="word_form"&&<WordFactoryLab/>}{open&&showVisual&&topic==="relative_clauses"&&<ClauseBuilderLab/>}{open&&showVisual&&topic==="comparisons"&&<ComparisonSimulator/>}{open&&!showVisual&&(topic==="tenses"?<Tenses tenses={tenses}/>:topic==="word_form"?<WordLab/>:topic==="passive_voice"?<Assembly initialVariant={1}/>:topic==="conditionals"?<Conditional/>:<ContrastLab topic={topic}/>)}</div>
+ <a href="#lesson-practice" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">Đến bài tập kiểm chứng ↓</a>
  </section>;
 }
 export function LessonLearningPath(){
  const items=[["01","Quan sát","lesson-observation"],["02","Khám phá","lesson-discovery"],["03","Giải thích","lesson-explanation"],["04","Vận dụng","lesson-application"],["05","Kiểm chứng","lesson-practice"]] as const;
- return <nav aria-label="Các bước học tương tác" className="rounded-2xl border border-border-default bg-white p-3"><p className="mb-2 text-xs font-semibold text-text-secondary">CÁCH HỌC · CHỌN BƯỚC ĐỂ ĐI ĐẾN NỘI DUNG</p><ol className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">{items.map(([n,label,id])=><li key={id} className="min-w-0"><a href={"#"+id} className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-lg bg-bg-page px-2 py-2 text-xs font-semibold text-text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-[#6D28D9]"><span className="font-mono studio-accent">{n}</span>{label}</a></li>)}</ol></nav>;
+ return <nav aria-label="Các bước học tương tác" className="rounded-2xl border border-border-default bg-white p-3"><p className="mb-2 text-xs font-semibold text-text-secondary">CÁCH HỌC · CHỌN BƯỚC ĐỂ ĐI ĐẾN NỘI DUNG</p><ol className="grid grid-cols-2 gap-1.5 sm:grid-cols-5">{items.map(([n,label,id])=><li key={id} className="min-w-0"><a href={"#"+id} onClick={()=>{const target=document.getElementById(id);const disclosure=target?.closest("details")??(id==="lesson-observation"?target?.querySelector("details"):null);if(disclosure)disclosure.open=true;}} className="flex min-h-11 flex-wrap items-center gap-1.5 rounded-lg bg-bg-page px-2 py-2 text-xs font-semibold text-text-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-[#6D28D9]"><span className="font-mono studio-accent">{n}</span>{label}</a></li>)}</ol></nav>;
 }

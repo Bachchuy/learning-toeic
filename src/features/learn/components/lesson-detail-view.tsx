@@ -17,13 +17,9 @@ import { PracticeBridgeSection } from "./lesson-detail-cards";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
-  Clock,
-  Compass,
   Eye,
   EyeOff,
-  Layers,
   LayoutList,
   RotateCcw,
   Target,
@@ -53,9 +49,9 @@ export function LessonDetailView({
 
   return (
     <LessonHighlightsContext.Provider value={highlightsBySentence}>
-      <article className="space-y-6 pt-2 pb-20 animate-in fade-in duration-200">
+      <article className="space-y-4 pt-2 pb-20 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       {/* 1. Header & Breadcrumb (luôn nằm ngoài Suspense để DOM luôn chỉ có đúng 1 thẻ <h1>) */}
-      <header className="studio-grammar rounded-2xl border border-[#DED5F1] bg-white p-3 sm:p-5 space-y-2">
+      <header className="studio-grammar space-y-1 border-b border-border-default pb-3">
         <Link
           href="/learn"
           className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 -ml-1 px-1 rounded-lg text-[13px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors focus:outline-hidden focus:underline"
@@ -64,43 +60,12 @@ export function LessonDetailView({
           <span>Quay lại Lộ trình &amp; Lý thuyết</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-            <BookOpen className="w-3 h-3" aria-hidden="true" />
-            {lesson.categoryVi}
-          </span>
-          {roadmapContext && (
-            <Link
-              href="/learn"
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-[0.04em] bg-[#FAFAF7] text-[#2563EB] border border-[#E2E8F0] hover:border-[#2563EB] transition-colors"
-            >
-              <Compass className="w-3 h-3" aria-hidden="true" />
-              <span>
-                Bước {roadmapContext.step.order}/16 · Chặng{" "}
-                {roadmapContext.stage.stageNumber}
-              </span>
-            </Link>
-          )}
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#475569] px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] tabular-nums">
-            <Layers className="w-3 h-3" aria-hidden="true" />
-            {modules.length} học phần · {totalExercises} bài tập
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#475569] px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] tabular-nums">
-            <Clock className="w-3 h-3" aria-hidden="true" />
-            ~{lesson.estimatedMinutes} phút
-          </span>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-text-secondary">{lesson.categoryVi}{roadmapContext ? ` · Bước ${roadmapContext.step.order}/16` : ""} · ~{lesson.estimatedMinutes} phút</p>
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-text-primary sm:text-[32px]">{lesson.titleVi}</h1>
+          <p className="max-w-[68ch] text-sm leading-relaxed text-text-secondary">{lesson.taglineVi}</p>
+          {roadmapContext && <details className="text-sm text-text-secondary"><summary className="min-h-11 cursor-pointer py-2 font-semibold studio-accent">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
         </div>
-
-        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:items-center"><div className="space-y-2">
-          <h1 className="text-[24px] sm:text-[32px] font-bold tracking-[-0.02em] text-[#0F172A] leading-[1.2]">
-            {lesson.titleVi}
-          </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#475569] leading-[1.6] max-w-[68ch]">
-            {lesson.taglineVi}
-          </p>
-          {roadmapContext && <details className="text-sm text-[#475569]"><summary className="cursor-pointer min-h-10 py-2 font-semibold text-[#6D28D9]">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
-          <Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#5B21B6] underline underline-offset-4">Mở Grammar Playground →</Link>
-        </div><div id="lesson-observation" tabIndex={-1} className="scroll-mt-24"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/></div></div>
       </header>
 
       <LessonModulesWorkspace
@@ -210,14 +175,14 @@ function LessonModulesWorkspace({
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5 lg:items-start space-y-6 lg:space-y-0">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5 lg:items-start space-y-4 lg:space-y-0">
       {/* CỘT TRÁI: KHU VỰC HỌC TẬP CHÍNH (~65-72 ký tự/dòng trên Desktop) */}
-      <div className="min-w-0 space-y-6">
+      <div className="min-w-0 space-y-4">
         {/* Thanh điều hướng & công cụ gọn cho Mobile/Tablet (<1024px) */}
         <div id="lesson-module-start" tabIndex={-1} className="sr-only">Nội dung học phần {activeModuleIndex + 1}</div>
         <section
           aria-label="Điều hướng các học phần nhỏ trên di động"
-          className="lg:hidden p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-3"
+          className="lg:hidden rounded-xl border border-border-default bg-white p-3 space-y-2"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-[12px] font-mono text-[#475569] tabular-nums">
@@ -237,7 +202,7 @@ function LessonModulesWorkspace({
               <button
                 type="button"
                 onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
-                className="inline-flex items-center gap-1 min-h-[36px] px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-11 px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Đặt lại</span>
@@ -353,8 +318,20 @@ function LessonModulesWorkspace({
           </div>
         )}
 
-          <LessonLearningPath/>
+          <details className="px-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Các bước học và lối tắt</summary><LessonLearningPath/><Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-text-secondary underline underline-offset-4">Phòng thực hành ngữ pháp →</Link></details>
 
+        {!viewAll && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-2">
+          <p className="text-sm font-semibold text-text-primary">Học phần {currentModule.partNumber}/{modules.length}</p>
+          <span className="text-xs tabular-nums text-text-secondary">{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
+          {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
+        </div>}
+        <div id="lesson-observation" tabIndex={-1} className="studio-grammar scroll-mt-24">
+          {viewAll || activeModuleIndex === 0 ? <GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/> :
+            <details key={currentModule.partNumber} className="rounded-xl border border-border-default bg-white px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem lại minh họa tổng quan</summary>
+              <div className="pb-3"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact discoveryId="lesson-discovery"/></div>
+            </details>}
+        </div>
         {/* Nội dung chính: Xem toàn bộ hoặc Xem từng Học phần nhỏ */}
         {viewAll ? (
           <div className="space-y-8">
@@ -391,13 +368,6 @@ function LessonModulesWorkspace({
         ) : (
           <div className="space-y-6">
             {/* Bản chất cốt lõi: Mở gọn ở Phần 1, thu gọn ở Phần 2+ để không phải cuộn lại */}
-            <div className="rounded-2xl bg-[#F3ECFF] p-3 sm:p-4 space-y-1.5">
-              <p className="text-sm font-bold text-[#6D28D9]">Học phần {currentModule.partNumber}/{modules.length} · {currentModule.shortTitleVi}</p>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-[#475569]">
-                <span>{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
-                {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="min-h-11 inline-flex items-center gap-2 font-semibold text-[#2563EB] underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
-              </div>
-            </div>
             <div id="lesson-explanation" tabIndex={-1} className="scroll-mt-24"><CoreRuleSection
               lesson={lesson}
               defaultExpanded={false}
@@ -412,7 +382,7 @@ function LessonModulesWorkspace({
               focused
             />
 
-            <LessonPracticeLab key={lesson.tagCode+"-"+currentModule.partNumber} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
+            <LessonPracticeLab key={lesson.tagCode} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
 
             {/* Bài tập thực hành ngay cho học phần hiện tại */}
             <div id="lesson-practice" tabIndex={-1} className="scroll-mt-24">
@@ -452,7 +422,7 @@ function LessonModulesWorkspace({
                 <button
                   type="button"
                   onClick={() => handleSelectModule(activeModuleIndex + 1)}
-                  className="min-h-[48px] px-6 rounded-lg text-[15px] font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className={`min-h-12 px-4 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${getModuleStats(currentModule).completed || !currentModule.exercises.length ? "bg-primary hover:bg-primary-hover text-white" : "border border-border-input bg-white text-primary hover:bg-primary-subtle"}`}
                 >
                   <span>
                     Tiếp tục Phần {activeModuleIndex + 2}:{" "}
@@ -560,7 +530,7 @@ function LessonModulesWorkspace({
                       )}
                     </span>
                     <span
-                      className={`text-[13px] truncate ${
+                      className={`text-[13px] leading-snug break-words ${
                         isActive ? "font-bold text-[#2563EB]" : "font-medium text-[#0F172A]"
                       }`}
                     >
@@ -656,7 +626,7 @@ function LessonModulesWorkspace({
         </section>
 
         {/* 2. Ngăn Tra nhanh Dấu hiệu 5 giây (giảm Split-Attention khi đọc & làm bài) */}
-        <QuickCheatSheetPanel items={lesson.cheatSheet} />
+        <QuickCheatSheetPanel items={lesson.cheatSheet} defaultOpen={false} />
 
         {/* 3. Lối tắt luyện đề Part 5 chính thức */}
         <Link

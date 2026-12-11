@@ -45,11 +45,13 @@ const TENSE_COMPARISON_BY_GROUP: Record<
 export function QuickCheatSheetPanel({
   items,
   onClose,
+  defaultOpen = true,
 }: {
   items: GrammarLessonCheatSheetItem[];
   onClose?: () => void;
+  defaultOpen?: boolean;
 }) {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
 
   if (items.length === 0) return null;
 
@@ -63,7 +65,7 @@ export function QuickCheatSheetPanel({
           type="button"
           aria-expanded={isOpen}
           onClick={() => setIsOpen((v) => !v)}
-          className="flex items-center gap-2 text-left cursor-pointer min-h-[32px]"
+          className="flex items-center gap-2 text-left cursor-pointer min-h-11"
         >
           <span className="w-6 h-6 rounded-md bg-[#ECFDF5] border border-[#A7F3D0] text-[#047857] flex items-center justify-center shrink-0">
             <Zap className="w-3.5 h-3.5" aria-hidden="true" />
@@ -86,7 +88,7 @@ export function QuickCheatSheetPanel({
             type="button"
             aria-label={isOpen ? "Thu gọn bảng tra nhanh" : "Mở bảng tra nhanh"}
             onClick={() => setIsOpen((v) => !v)}
-            className="p-1 rounded text-[#475569] hover:text-[#0F172A] cursor-pointer"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-[#475569] hover:text-[#0F172A] cursor-pointer"
           >
             {isOpen ? (
               <ChevronUp className="w-4 h-4" aria-hidden="true" />

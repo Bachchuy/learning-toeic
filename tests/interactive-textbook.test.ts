@@ -41,6 +41,14 @@ describe("Interactive Textbook",()=>{
     await select.selectOption(tag);
     const lab=p.getByRole("region",{name:"Vận dụng tương tác"}),open=lab.getByRole("button",{name:"Mở thực hành tương tác"});
     expect(await open.getAttribute("aria-expanded")).toBe("false");await open.focus();await open.press("Enter");
+    const switcher=lab.getByRole("group",{name:"Chọn loại thực hành"});
+    if(await switcher.count()){
+     expect(await switcher.getByRole("button",{name:"Quan sát mô phỏng"}).getAttribute("aria-pressed")).toBe("true");
+     expect(await lab.getByRole("group",{name:"Chọn cấu trúc phù hợp"}).count()).toBe(0);
+     await switcher.getByRole("button",{name:"Bài tương tác bổ sung"}).press("Enter");
+     expect(await switcher.getByRole("button",{name:"Bài tương tác bổ sung"}).getAttribute("aria-pressed")).toBe("true");
+     for(const name of ["Phòng thí nghiệm giới từ không gian","Quan sát chuyển đổi chủ động – bị động","Sắc thái trong tình huống công sở","Word Factory · Xưởng tạo từ","Clause Builder · Xưởng mệnh đề","Comparison Simulator · Mô phỏng so sánh"])expect(await lab.getByRole("region",{name,exact:true}).count()).toBe(0);
+    }
     if(tag in CONTRAST_PROMPTS){
      const opts=lab.getByRole("group",{name:"Chọn cấu trúc phù hợp"}).getByRole("button");
      await opts.nth(1).click();await lab.getByRole("status").getByText("Chưa phù hợp. Thử lựa chọn còn lại.").waitFor();

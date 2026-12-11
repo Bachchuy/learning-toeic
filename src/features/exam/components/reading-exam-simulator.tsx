@@ -40,6 +40,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [evaluation, setEvaluation] = useState<ExamReadingEvaluation | null>(null);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
+  const [paletteOpen,setPaletteOpen]=useState(false);
 
   const currentQuestion: ReadingQuestionItem | undefined = questions[currentIdx];
 
@@ -143,7 +144,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     if (evaluation || showSubmitModal || isSubmitting || timeLeft === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLElement && (e.target.closest("input, textarea, select, button, a, [contenteditable=true]")))) {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLElement && (e.target.closest("input, textarea, select, button, a, summary, [contenteditable=true]")))) {
         return;
       }
 
@@ -188,7 +189,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
   return (
     <div className="w-full min-h-dvh flex flex-col bg-[#F8FAFC] pb-24">
       {/* 1. STICKY FOCUSED HEADER: Đồng hồ đếm ngược, Tiến độ, Nộp bài */}
-      <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 py-3 shadow-xs">
+      <header className="sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-3 py-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           {/* Nút thoát & Tên đề */}
           <div className="flex items-center gap-3 min-w-0">
@@ -203,7 +204,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
             </Link>
             <div className="h-5 w-px bg-[#E2E8F0] hidden sm:block" />
             <div className="min-w-0">
-              <h1 className="text-sm font-bold text-[#0F172A] truncate">{title}</h1>
+              <h1 className="text-sm font-bold text-[#0F172A] break-words">{title}</h1>
               <div className="text-[11px] text-[#475569] flex items-center gap-2">
                 <span>{totalQuestions} câu Đọc (Part 5–7)</span>
                 <span>•</span>
@@ -226,7 +227,8 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
             <Button
               onClick={() => setShowSubmitModal(true)}
               disabled={isSubmitting}
-              className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold min-h-11 px-4 rounded-lg shadow-none cursor-pointer"
+              variant="primary"
+              className="min-h-11 px-4"
             >
               {isSubmitting ? (
                 <>
@@ -258,25 +260,28 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
       )}
 
       {/* 2. MAIN EXAM BODY: Question Palette + Workspace */}
-      <div className="max-w-7xl mx-auto w-full px-4 pt-4 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_244px] gap-4 items-start flex-1">
+      <div className="max-w-7xl mx-auto w-full px-4 pt-4 grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_244px] gap-3 items-start flex-1">
         {/* Cột trái / Palette điều hướng nhanh 100 câu (Lg: 4 cột, Desktop: Sticky) */}
-        <aside className="min-w-0 space-y-3 order-2 xl:sticky xl:top-24">
+        <aside className="min-w-0 space-y-2 order-1 xl:order-2 xl:sticky xl:top-24">
+          <button type="button" aria-expanded={paletteOpen} aria-controls="exam-palette" onClick={()=>setPaletteOpen(v=>!v)} className="flex min-h-11 w-full items-center justify-between rounded-lg border border-border-default bg-white px-3 text-sm font-semibold xl:hidden">Bảng câu hỏi · {answeredCount}/{totalQuestions}<ChevronRight className={`size-4 ${paletteOpen?"rotate-90":""}`} aria-hidden="true"/></button>
+          <div id="exam-palette" className={paletteOpen?"block":"hidden xl:block"}>
           <ExamQuestionNavigator
             questions={questions}
             currentIdx={currentIdx}
             userAnswers={userAnswers}
             flaggedIds={flaggedIds}
-            onSelectQuestion={(idx) => setCurrentIdx(idx)}
+            onSelectQuestion={(idx) => {setCurrentIdx(idx);setPaletteOpen(false);}}
             totalQuestions={totalQuestions}
           />
+          </div>
         </aside>
 
         {/* Cột phải / Khu vực làm bài (Lg: 8 cột) */}
-        <section aria-label="Khu vực làm bài" className="min-w-0 space-y-4 order-1">
+        <section aria-label="Khu vực làm bài" className="min-w-0 space-y-3 order-2 xl:order-1">
           {currentQuestion && (
             <div className="space-y-4">
               {/* Question Header Status */}
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3.5 rounded-xl border border-[#E2E8F0] shadow-2xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-2">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-1 rounded bg-[#2563EB] text-white text-xs font-bold font-mono">
                     Câu {currentQuestion.questionNumber}
@@ -316,7 +321,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                 )}
 
               {/* Câu hỏi & 4 Phương án A/B/C/D */}
-              <Card className="min-w-0 p-4 sm:p-6 bg-white border border-[#E2E8F0] shadow-2xs space-y-5">
+              <Card className="min-w-0 p-4 sm:p-6 bg-white border border-[#E2E8F0]  space-y-5">
                 <div className="text-base font-semibold text-[#0F172A] leading-relaxed">
                   {currentQuestion.stem}
                 </div>
@@ -333,7 +338,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                         aria-pressed={isSelected}
                         disabled={isSubmitting || timeLeft===0}
                         onClick={() => handleSelectOption(currentQuestion.id, optIdx)}
-                        className={`w-full min-h-[52px] text-left p-3.5 rounded-lg border transition-all flex items-center gap-3.5 cursor-pointer ${
+                        className={`w-full min-h-[52px] text-left p-3.5 rounded-lg border transition-colors flex items-center gap-3.5 cursor-pointer ${
                           isSelected
                             ? "bg-[#EFF6FF] border-[#2563EB] text-[#0F172A] shadow-xs"
                             : "bg-white border-[#8190A6] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#2563EB]"
@@ -362,7 +367,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
               </div>
               {/* Navigation Controls: Câu trước / Câu tiếp theo */}
-              <div className="flex items-center justify-between pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
                 <Button
                   variant="secondary"
                   onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
@@ -373,7 +378,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
                   <span>Câu trước</span>
                 </Button>
 
-                <span className="text-xs text-[#475569] font-medium hidden sm:inline">
+                <span className="text-xs text-[#475569] font-medium hidden xl:inline">
                   Mẹo: Dùng phím <kbd className="px-1.5 py-0.5 rounded bg-[#F1F5F9] border text-[10px] font-mono">A</kbd>{" "}
                   <kbd className="px-1.5 py-0.5 rounded bg-[#F1F5F9] border text-[10px] font-mono">B</kbd>{" "}
                   <kbd className="px-1.5 py-0.5 rounded bg-[#F1F5F9] border text-[10px] font-mono">C</kbd>{" "}

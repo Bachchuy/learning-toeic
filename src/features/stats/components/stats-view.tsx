@@ -75,7 +75,7 @@ function ExamPanel({exams,error}:ExamAnalyticsResult){
           return <section key={field} aria-label={field==="readingScore"?"Điểm Reading theo lần thi":"Điểm Listening theo lần thi"} className="min-w-0 space-y-2 rounded-lg border border-[#E2E8F0] p-3">
             <h3 className="text-sm font-semibold">{field==="readingScore"?"Reading":"Listening"} · tối đa 10 lần</h3>
             {series.length===0?<p className="text-xs text-[#475569]">Chưa có dữ liệu.</p>:<div className="flex items-end gap-1.5">
-              {series.map(e=><div key={e.id} className="flex min-w-0 flex-1 flex-col items-center gap-1" aria-label={`${dateLabel(e.date)}: ${e[field]}/495 điểm`}>
+              {series.map(e=><div key={e.id} role="group" className="flex min-w-0 flex-1 flex-col items-center gap-1" aria-label={`${dateLabel(e.date)}: ${e[field]}/495 điểm`}>
                 <span className="max-w-full truncate font-mono text-[10px]">{e[field]}</span>
                 <div className="flex h-20 w-full items-end justify-center border-b border-[#CBD5E1]"><div className="w-full max-w-8 rounded-t-sm bg-[#2563EB]" style={{height:`${(e[field]??0)/495*100}%`}}/></div>
                 <span className="text-[10px] text-[#475569]">{dateLabel(e.date).split("/").slice(0,2).join("/")}</span>
@@ -112,12 +112,48 @@ export function StatsView({stats,dailyActivity,streak,examAnalytics,reviewAnalyt
   const selected:TopicMasteryItem|undefined=byCode.get(selectedCode??stats.weakestTopic?.tagCode??ROADMAP_STEPS[0].tagCode);
   const mastered=topics.filter(t=>t.masteryLabel==="mastered").length;
   const totals=summarizeActivity(dailyActivity.days);
-  return <div className="mx-auto max-w-5xl space-y-6 pb-20 pt-2 sm:space-y-8">
+  return <div className="mx-auto max-w-5xl space-y-4 pb-8 pt-2 sm:space-y-5">
     <header className="flex flex-wrap items-end justify-between gap-3">
-      <div className="min-w-0"><p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Góc học tập · Phân tích năng lực</p><h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">Thống kê học tập</h1><p className="mt-2 text-sm text-[#475569]">Nhìn lại nhịp học và chọn điểm cần củng cố.</p></div>
-      <Link href="/" className={buttonVariants({variant:"primary",size:"cta"})}>Việc nên học hôm nay <ArrowRight className="size-4" aria-hidden="true"/></Link>
+      <div className="min-w-0"><h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">Thống kê học tập</h1><p className="mt-2 text-sm text-[#475569]">Nhìn lại nhịp học và chọn điểm cần củng cố.</p></div>
+      <Link href="/" className={buttonVariants({variant:"secondary",size:"default"})}>Việc nên học hôm nay <ArrowRight className="size-4" aria-hidden="true"/></Link>
     </header>
-    <section aria-label="Lịch sử luyện tập" className="space-y-3">
+    <Card className="space-y-4">
+      <div><h2 className="flex items-center gap-2 text-lg font-bold"><Target className="size-5 text-[#2563EB]" aria-hidden="true"/> Chẩn đoán ngữ pháp</h2><p className="mt-1 text-sm text-[#475569]">ARM dùng tối đa 20 lượt gần nhất cho từng chủ điểm; dưới 5 lượt chưa đủ dữ liệu. Nhãn thành thạo có thể đạt theo Fast-track.</p></div>
+      {stats.error?<p role="status" className="text-sm text-[#9F1239]">Chưa thể xác định độ vững.</p>:<>
+        <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#475569]">
+          {(["needs_review","proficient","mastered","insufficient"] as const).map(label=><span key={label} className="inline-flex items-center gap-1.5"><span className={`size-3 rounded-sm border ${statusClasses[label]}`} aria-hidden="true"/>{shortStatus[label]} ({topics.filter(t=>t.masteryLabel===label).length})</span>)}
+        </div>
+        <p className="text-sm text-text-secondary">{selectedCode?"Chủ điểm đang xem":stats.weakestTopic?"Chủ điểm cần chú ý theo dữ liệu hiện có":"Chọn chủ điểm để kiểm tra độ vững; chưa xác định điểm yếu."}</p>
+        {selected&&<section aria-label="Chi tiết chủ điểm" className="space-y-3 rounded-lg border border-[#E2E8F0] bg-bg-page p-4" aria-live="polite">
+          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-lg font-bold">{selected.nameVi}</h3><span className={`rounded-md border px-2 py-1 text-xs font-semibold ${statusClasses[selected.masteryLabel]}`}>{shortStatus[selected.masteryLabel]}</span></div>
+          <div className="grid grid-cols-2 gap-2">
+            <div><p className="text-xs text-[#475569]">Cửa sổ gần nhất</p><p className="font-mono text-lg font-bold">{selected.windowCorrect}/{selected.windowTotal} đúng</p></div>
+            <div><p className="text-xs text-[#475569]">Toàn bộ lịch sử</p><p className="break-words font-mono text-lg font-bold">{number(selected.correctAttempts)}/{number(selected.totalAttempts)} đúng</p></div>
+          </div>
+          {selected.windowTotal>=5?<><div className="flex justify-between gap-2 text-xs"><span>Điểm ARM</span><span className="font-mono font-semibold">{pct(selected.masteryPercentage)}</span></div><div className="h-2 overflow-hidden rounded-full bg-[#E2E8F0]" role="progressbar" aria-label="Điểm ARM chủ điểm" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selected.masteryPercentage}><div className={`h-full ${selected.badgeInfo.barClass}`} style={{width:`${selected.masteryPercentage}%`}}/></div></>:<p className="text-sm text-[#475569]">Cần thêm {5-selected.windowTotal} lượt để đủ mẫu đánh giá.</p>}
+          <p className="text-xs text-[#475569]">ARM phản ánh độ vững theo mẫu hiện có, không phải tỷ lệ đúng hay dự báo điểm thi TOEIC.</p>
+          <div className="flex flex-wrap gap-2">
+            <Link href={`/learn/${encodeURIComponent(selected.tagCode)}`} className={buttonVariants({variant:"primary",size:"default"})}><BookOpen className="size-4" aria-hidden="true"/> Xem lý thuyết</Link>
+            <Link href={`/practice/new?topic=${encodeURIComponent(selected.tagCode)}&count=10`} className={buttonVariants({variant:"secondary",size:"default"})}><ChartNoAxesColumn className="size-4" aria-hidden="true"/> Chọn phiên luyện</Link>
+          </div>
+        </section>}
+        <details className="border-t border-border-default pt-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Xem bản đồ 16 chủ điểm</summary>
+        <div className="grid grid-cols-2 gap-2 md:grid-cols-4" role="group" aria-label="Chọn chủ điểm phân tích">
+          {ROADMAP_STEPS.map(step=>{
+            const t=byCode.get(step.tagCode);
+            const name=CANONICAL_GRAMMAR_TAGS[step.tagCode]?.shortName??step.tagCode;
+            const status=t?.masteryLabel;
+            return <button type="button" key={step.tagCode} disabled={!t} aria-pressed={selected?.tagCode===step.tagCode} onClick={()=>setSelectedCode(step.tagCode)} className={`min-w-0 min-h-20 space-y-1 rounded-lg border p-3 text-left ${status?statusClasses[status]:"border-[#CBD5E1] bg-[#F8FAFC] text-[#475569]"} ${selected?.tagCode===step.tagCode?"ring-2 ring-[#2563EB] ring-offset-1":""}`}>
+              <span className="block break-words text-xs font-semibold">{name}</span>
+              <span className="block font-mono text-xl font-bold tabular-nums">{t&&t.windowTotal>=5?pct(t.masteryPercentage):"—"}</span>
+              <span className="block text-[11px] leading-snug">{status?shortStatus[status]:"Chưa tải được"}</span>
+            </button>;
+          })}
+        </div>
+</details>
+      </>}
+    </Card>
+    <details className="rounded-xl border border-border-default bg-white px-4"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-primary">Xem kết quả tích lũy</summary><section aria-label="Lịch sử luyện tập" className="space-y-3 pb-3">
       <h2 className="text-base font-bold">Kết quả tích lũy</h2>
       {stats.error?<p role="status" className="rounded-lg border border-[#E2E8F0] p-4 text-sm text-[#9F1239]">{stats.error}</p>:<div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Metric label="Lượt luyện có chủ điểm" value={number(stats.totalAttempts)} description="Lịch sử attempts"/>
@@ -126,7 +162,7 @@ export function StatsView({stats,dailyActivity,streak,examAnalytics,reviewAnalyt
         <Metric label="Chủ điểm thành thạo" value={`${mastered}/${topics.length}`} description="Theo nhãn ARM hiện tại"/>
       </div>}
       <p className="text-xs leading-relaxed text-[#475569]">Đếm lượt trả lời chính thức có chủ điểm, không phải số câu hỏi duy nhất. Không cộng lượt tự luyện lý thuyết, FSRS hoặc đề thi thử vào chỉ số này.</p>
-    </section>
+    </section></details>
     <Card className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div><h2 className="flex items-center gap-2 text-lg font-bold"><Calendar className="size-5 text-[#2563EB]" aria-hidden="true"/> Nhịp học · 14 ngày</h2><p className="mt-1 text-xs text-[#475569]">Ngày theo múi giờ Việt Nam, gồm hôm nay.</p></div>
@@ -139,47 +175,14 @@ export function StatsView({stats,dailyActivity,streak,examAnalytics,reviewAnalyt
           <Metric label="Lượt ôn thẻ" value={number(totals.reviews)} description="FSRS · tất cả sổ"/>
           <Metric label="Ngày có hoạt động" value={`${totals.activeDays}/14`} description="Luyện hoặc ôn"/>
         </div>
-        <ActivityChart days={dailyActivity.days} field="count" title="Luyện câu hỏi" color="#2563EB"/>
-        <ActivityChart days={dailyActivity.days} field="reviewCount" title="Ôn từ vựng FSRS" color="#047857"/>
+        <details className="border-t border-border-default pt-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-primary">Xem biểu đồ nhịp học</summary><ActivityChart days={dailyActivity.days} field="count" title="Luyện câu hỏi" color="#2563EB"/>
+        <ActivityChart days={dailyActivity.days} field="reviewCount" title="Ôn từ vựng FSRS" color="#047857"/></details>
         <details className="border-t border-[#E2E8F0] pt-2">
           <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-[#2563EB]">Bảng số liệu từng ngày</summary>
           <table className="w-full table-fixed text-left text-xs"><caption className="sr-only">Hoạt động 14 ngày</caption><thead className="text-[#475569]"><tr><th className="py-2">Ngày</th><th>Lượt luyện</th><th>Đúng</th><th>Ôn thẻ</th></tr></thead><tbody>
             {dailyActivity.days.map(d=><tr key={d.date} className="border-t border-[#E2E8F0]"><th scope="row" className="py-2 font-medium">{d.fullDateFormatted}{d.isToday?" · Nay":""}</th><td className="break-words font-mono">{number(d.count)}</td><td className="break-words font-mono">{number(d.correct)}</td><td className="break-words font-mono">{number(d.reviewCount)}</td></tr>)}
           </tbody></table>
         </details>
-      </>}
-    </Card>
-    <Card className="space-y-4">
-      <div><h2 className="flex items-center gap-2 text-lg font-bold"><Target className="size-5 text-[#2563EB]" aria-hidden="true"/> Bản đồ 16 chủ điểm</h2><p className="mt-1 text-sm text-[#475569]">ARM dùng tối đa 20 lượt gần nhất cho từng chủ điểm; dưới 5 lượt chưa đủ dữ liệu. Nhãn thành thạo có thể đạt theo Fast-track.</p></div>
-      {stats.error?<p role="status" className="text-sm text-[#9F1239]">Chưa thể xác định độ vững.</p>:<>
-        <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#475569]">
-          {(["needs_review","proficient","mastered","insufficient"] as const).map(label=><span key={label} className="inline-flex items-center gap-1.5"><span className={`size-3 rounded-sm border ${statusClasses[label]}`} aria-hidden="true"/>{shortStatus[label]} ({topics.filter(t=>t.masteryLabel===label).length})</span>)}
-        </div>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-4" role="group" aria-label="Chọn chủ điểm phân tích">
-          {ROADMAP_STEPS.map(step=>{
-            const t=byCode.get(step.tagCode);
-            const name=CANONICAL_GRAMMAR_TAGS[step.tagCode]?.shortName??step.tagCode;
-            const status=t?.masteryLabel;
-            return <button type="button" key={step.tagCode} disabled={!t} aria-pressed={selected?.tagCode===step.tagCode} onClick={()=>setSelectedCode(step.tagCode)} className={`min-w-0 min-h-24 space-y-1 rounded-lg border p-3 text-left ${status?statusClasses[status]:"border-[#CBD5E1] bg-[#F8FAFC] text-[#475569]"} ${selected?.tagCode===step.tagCode?"ring-2 ring-[#2563EB] ring-offset-1":""}`}>
-              <span className="block break-words text-xs font-semibold">{name}</span>
-              <span className="block font-mono text-xl font-bold tabular-nums">{t&&t.windowTotal>=5?pct(t.masteryPercentage):"—"}</span>
-              <span className="block text-[11px] leading-snug">{status?shortStatus[status]:"Chưa tải được"}</span>
-            </button>;
-          })}
-        </div>
-        {selected&&<section aria-label="Chi tiết chủ điểm" className="space-y-3 rounded-lg border border-[#E2E8F0] bg-[#FAFAF7] p-4" aria-live="polite">
-          <h3 className="text-base font-bold">{selected.nameVi}</h3>
-          <div className="grid grid-cols-2 gap-2">
-            <div><p className="text-xs text-[#475569]">Cửa sổ gần nhất</p><p className="font-mono text-lg font-bold">{selected.windowCorrect}/{selected.windowTotal} đúng</p></div>
-            <div><p className="text-xs text-[#475569]">Toàn bộ lịch sử</p><p className="break-words font-mono text-lg font-bold">{number(selected.correctAttempts)}/{number(selected.totalAttempts)} đúng</p></div>
-          </div>
-          {selected.windowTotal>=5?<><div className="flex justify-between gap-2 text-xs"><span>Điểm ARM</span><span className="font-mono font-semibold">{pct(selected.masteryPercentage)}</span></div><div className="h-2 overflow-hidden rounded-full bg-[#E2E8F0]" role="progressbar" aria-label="Điểm ARM chủ điểm" aria-valuemin={0} aria-valuemax={100} aria-valuenow={selected.masteryPercentage}><div className={`h-full ${selected.badgeInfo.barClass}`} style={{width:`${selected.masteryPercentage}%`}}/></div></>:<p className="text-sm text-[#475569]">Cần thêm {5-selected.windowTotal} lượt để đủ mẫu đánh giá.</p>}
-          <p className="text-xs text-[#475569]">ARM phản ánh độ vững theo mẫu hiện có, không phải tỷ lệ đúng hay dự báo điểm thi TOEIC.</p>
-          <div className="flex flex-wrap gap-2">
-            <Link href={`/learn/${encodeURIComponent(selected.tagCode)}`} className={buttonVariants({variant:"secondary",size:"default"})}><BookOpen className="size-4" aria-hidden="true"/> Xem lý thuyết</Link>
-            <Link href={`/practice/new?topic=${encodeURIComponent(selected.tagCode)}&count=10`} className={buttonVariants({variant:"secondary",size:"default"})}><ChartNoAxesColumn className="size-4" aria-hidden="true"/> Chọn phiên luyện</Link>
-          </div>
-        </section>}
       </>}
     </Card>
     <Card className="space-y-3">

@@ -38,7 +38,7 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
         )
       : null;
   return (
-    <div className="w-full max-w-5xl mx-auto space-y-8 animate-in fade-in duration-300">
+    <div className="w-full max-w-5xl mx-auto space-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300">
       {/* Header: Đơn giản, tự tin, đồng bộ với Lý thuyết & Luyện tập */}
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 border-b border-[#E2E8F0] pb-4">
         <div>
@@ -46,22 +46,13 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
             Thi thử TOEIC
           </h1>
         </div>
-        <div className="text-[13px] font-mono text-[#64748B]">
-          Hiển thị <span className="font-semibold text-[#0F172A]">{exams.length}</span> đề thi · 75 phút / 100 câu
+        <div className="text-[13px] font-mono text-text-secondary">
+          Có <span className="font-semibold text-[#0F172A]">{exams.length}</span> đề thi · Reading 75 phút / Listening 45 phút
         </div>
       </div>
 
-      <Card variant="question" className="studio-listening studio-feature flex flex-wrap items-center justify-between gap-4">
-        <div className="min-w-0 space-y-1">
-          <h2 className="flex items-center gap-2 text-base font-bold"><Headphones className="size-5 text-[#2563EB]" aria-hidden="true"/> Listening Studio</h2>
-          <p className="text-sm text-[#475569]">Tự luyện nghe, chép chính tả và nói nhại trước khi thi.</p>
-        </div>
-        <Link href="/listening" className={buttonVariants({variant:"secondary",size:"cta"})}>Mở khu luyện nghe <ArrowRight className="size-4" aria-hidden="true"/></Link>
-      </Card>
-
-      {/* Format Quy chuẩn ETS Summary Box */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <Card className="p-4 bg-white border border-[#E2E8F0] shadow-2xs">
+      <details className="rounded-lg border border-border-default bg-white px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-primary">Cấu trúc phần thi Reading</summary><div className="pb-3"><div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <Card className="p-4 bg-white border border-[#E2E8F0] ">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center font-bold text-sm text-[#2563EB]">
               P5
@@ -96,14 +87,13 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
             </div>
           </div>
         </Card>
-      </div>
-
+      </div></div></details>
       {/* Danh sách các đề thi */}
       <div className="space-y-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-lg font-bold text-[#0F172A] flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-[#2563EB]" />
-            <span>Bộ đề thi chuẩn ETS TOEIC 2024</span>
+            <span>Bộ đề thi thử TOEIC 2024</span>
           </h2>
           <span className="text-xs text-[#475569]">{exams.length} đề thi sẵn sàng</span>
         </div>
@@ -122,7 +112,7 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
             {exams.map((exam, index) => (
               <Card
                 key={exam.id}
-                className="p-5 bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-all flex flex-col justify-between shadow-2xs group"
+                className="p-5 bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors flex flex-col justify-between shadow-2xs group"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
@@ -138,16 +128,16 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors line-clamp-1">
+                  <h3 className="text-base font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors break-words">
                     {exam.title}
                   </h3>
 
-                  <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-relaxed">
                     {exam.description || "Đề thi thử chuẩn cấu trúc đề thi thật ETS TOEIC 2024. Phù hợp đánh giá trình độ và rèn luyện kỹ năng quản lý thời gian."}
                   </p>
 
                   {/* Specs */}
-                  <div className="flex items-center gap-4 pt-2 text-xs text-[#475569] border-t border-[#F1F5F9]">
+                  <div className="flex flex-wrap items-center gap-2 pt-2 text-xs text-[#475569] border-t border-[#F1F5F9]">
                     <div className="flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
                       <span>{exam.duration_minutes} phút</span>
@@ -191,6 +181,7 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
         )}
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border-default pt-2"><p className="text-sm text-text-secondary">Muốn luyện nghe trước khi thi?</p><Link href="/listening" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"><Headphones className="size-4" aria-hidden="true"/> Mở khu luyện nghe <ArrowRight className="size-4" aria-hidden="true"/></Link></div>
       {/* Lịch sử làm bài thi thử (Batch 8 F6) */}
       <section
         id="history"

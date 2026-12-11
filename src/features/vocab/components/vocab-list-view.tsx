@@ -633,11 +633,10 @@ export function VocabListView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pt-2 pb-16 animate-in fade-in duration-200">
+    <div className="mx-auto max-w-5xl space-y-4 pt-2 pb-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Góc học tập · Từ vựng</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#0F172A] sm:text-4xl">Sổ từ vựng</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">Sổ từ vựng</h1>
           <p className="mt-2 text-sm leading-relaxed text-[#475569]">Lưu từ, khám phá theo chủ điểm và ôn đúng lịch.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -650,9 +649,9 @@ export function VocabListView({
         </div>
       </header>
 
-      <Card variant="question" className="studio-feature p-5 sm:p-6">
+      <Card variant="question" className="p-4 sm:p-5">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-          <div className="space-y-3">
+          <div className="space-y-2">
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#2563EB]">
               <Flame className="size-4" aria-hidden="true" /> Lịch ôn từ vựng
             </div>
@@ -688,10 +687,10 @@ export function VocabListView({
       </Card>
 
 
-      <section className="studio-vocabulary flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4">
-        <div className="min-w-0 space-y-1"><h2 className="flex items-center gap-2 text-base font-bold studio-accent"><Sparkles className="size-5" aria-hidden="true"/> Học bằng hình</h2><p className="text-sm text-text-secondary">Khám phá tranh, ghép hình, nhớ từ và phân biệt khái niệm.</p></div>
-        <Link href="/vocab/visual" className={buttonVariants({variant:"secondary",className:"w-full sm:w-auto"})}>Mở Visual Studio <ArrowRight className="size-4" aria-hidden="true"/></Link>
-      </section>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-2">
+        <Link href="/vocab/visual" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"><Sparkles className="size-4" aria-hidden="true"/> Học bằng hình · Mở Visual Studio <ArrowRight className="size-4" aria-hidden="true"/></Link>
+        <span className="text-xs text-text-secondary">Khám phá, ghép hình và nhớ từ</span>
+      </div>
 
       {deckImportError && (
         <div
@@ -718,7 +717,7 @@ export function VocabListView({
             type="button"
             aria-pressed={activeMainTab === "my-vocab"}
             onClick={() => setActiveMainTab("my-vocab")}
-            className={`px-4 sm:px-5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
+            className={`min-h-11 px-3 sm:px-5 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
               activeMainTab === "my-vocab"
                 ? "border-[#2563EB] text-[#2563EB] bg-[#EFF6FF]"
                 : "border-transparent text-[#475569] hover:text-slate-900 hover:bg-slate-50"
@@ -741,7 +740,7 @@ export function VocabListView({
             type="button"
             aria-pressed={activeMainTab === "standard-decks"}
             onClick={() => setActiveMainTab("standard-decks")}
-            className={`px-4 sm:px-5 py-2.5 rounded-t-xl text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
+            className={`min-h-11 px-3 sm:px-5 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
               activeMainTab === "standard-decks"
                 ? "border-[#2563EB] text-[#2563EB] bg-[#EFF6FF]"
                 : "border-transparent text-[#475569] hover:text-slate-900 hover:bg-slate-50"
@@ -806,7 +805,7 @@ export function VocabListView({
                 }}
                 aria-label="Tìm từ trong sổ"
                 placeholder="Tìm từ, nghĩa, từ loại..."
-                className="w-full h-11 pl-10 pr-9 rounded-lg border border-[#8190A6] text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 bg-white shadow-xs"
+                className="w-full h-11 pl-10 pr-9 rounded-lg border border-[#8190A6] text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 bg-white "
               />
               {searchQuery && (
                 <button
@@ -821,7 +820,7 @@ export function VocabListView({
             </div>
 
             {/* Segmented Control Chuyển đổi giữa Kệ Sổ và Tất Cả Từ Vựng */}
-            <div className="inline-flex rounded-lg border border-[#8190A6] p-0.5 bg-[#F8FAFC] self-start sm:self-auto h-11 items-center shrink-0">
+            <div className="inline-flex flex-wrap rounded-lg border border-border-default p-0.5 bg-bg-page self-start sm:self-auto items-center shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -830,9 +829,9 @@ export function VocabListView({
                   setSelectedNotebookFilter(null);
                   setSelectedTopicFilter(null);
                 }}
-                className={`px-3.5 h-9.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 min-h-11 text-xs font-semibold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
                   navigationStep === "books" || navigationStep === "topics"
-                    ? "bg-white text-[#0F172A] shadow-xs"
+                    ? "bg-white text-[#0F172A] "
                     : "text-[#475569] hover:text-[#0F172A]"
                 }`}
               >
@@ -857,9 +856,9 @@ export function VocabListView({
                   setSelectedNotebookFilter(null);
                   setSelectedTopicFilter(null);
                 }}
-                className={`px-3.5 h-9.5 text-xs font-bold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
+                className={`px-3 min-h-11 text-xs font-semibold rounded-md transition-all cursor-pointer flex items-center gap-1.5 ${
                   navigationStep === "words" && selectedBookId === null && selectedTopicFilter === null
-                    ? "bg-white text-[#0F172A] shadow-xs"
+                    ? "bg-white text-[#0F172A] "
                     : "text-[#475569] hover:text-[#0F172A]"
                 }`}
               >
@@ -882,7 +881,7 @@ export function VocabListView({
           {/* CẤP 1: KỆ SỔ (navigationStep === 'books' - Mặc định)       */}
           {/* ========================================================= */}
           {navigationStep === "books" && (
-            <div className="space-y-8 animate-in fade-in duration-150">
+            <div className="space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150">
               {/* KHU VỰC CHÍNH: 🎯 Sổ Luyện Thi TOEIC Cốt Lõi */}
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -915,13 +914,13 @@ export function VocabListView({
                     return (
                       <Card
                         key={book.id}
-                        className="p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all flex flex-col justify-between space-y-4 group"
+                        className="p-5 bg-white border border-[#E2E8F0] rounded-2xl hover:border-[#2563EB]/40 transition-colors flex flex-col justify-between space-y-4 group"
                       >
                         <div className="space-y-3">
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div
-                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs border"
+                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0  border"
                                 style={{
                                   backgroundColor: `${book.color}15`,
                                   borderColor: `${book.color}30`,
@@ -935,7 +934,7 @@ export function VocabListView({
                                   {book.badge}
                                 </span>
                                 <h3
-                                  className="text-sm sm:text-base font-bold text-[#0F172A] truncate"
+                                  className="text-sm sm:text-base font-bold text-[#0F172A] break-words"
                                   title={book.title}
                                 >
                                   {book.title}
@@ -1006,7 +1005,7 @@ export function VocabListView({
                               setSelectedTopicFilter(null);
                               setSelectedNotebookFilter(book.notebookId || null);
                             }}
-                            className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                            className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer "
                           >
                             <BookOpen className="w-3.5 h-3.5 text-[#475569]" />
                             <span>Mở xem các chủ điểm</span>
@@ -1067,13 +1066,13 @@ export function VocabListView({
                     return (
                       <Card
                         key={nb.id}
-                        className="p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-xs hover:shadow-md hover:border-[#2563EB]/40 transition-all flex flex-col justify-between space-y-4 group"
+                        className="p-5 bg-white border border-[#E2E8F0] rounded-2xl hover:border-[#2563EB]/40 transition-colors flex flex-col justify-between space-y-4 group"
                       >
                         <div className="space-y-3">
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-2.5 min-w-0">
                               <div
-                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs border"
+                                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0  border"
                                 style={{
                                   backgroundColor: `${nb.color}15`,
                                   borderColor: `${nb.color}30`,
@@ -1087,7 +1086,7 @@ export function VocabListView({
                                   Sổ cá nhân
                                 </span>
                                 <h3
-                                  className="text-sm sm:text-base font-bold text-[#0F172A] truncate"
+                                  className="text-sm sm:text-base font-bold text-[#0F172A] break-words"
                                   title={nb.name}
                                 >
                                   {nb.name}
@@ -1152,7 +1151,7 @@ export function VocabListView({
                               setSelectedTopicFilter(null);
                               setNavigationStep("words");
                             }}
-                            className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                            className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer "
                           >
                             <BookOpen className="w-3.5 h-3.5 text-[#475569]" />
                             <span>Mở xem từ vựng</span>
@@ -1172,7 +1171,7 @@ export function VocabListView({
               </div>
 
               {/* KHU VỰC PHỤ: Tiếng Anh Chuyên Ngành Mở Rộng (Dành cho IT & Tech) */}
-              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] shadow-xs space-y-4">
+              <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]  space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -1189,7 +1188,7 @@ export function VocabListView({
                   </div>
 
                   {/* Toggle Switch persist vào localStorage */}
-                  <div className="flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-xl border border-[#C7D2FE] shadow-xs shrink-0 self-start sm:self-auto">
+                  <div className="flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-xl border border-[#C7D2FE]  shrink-0 self-start sm:self-auto">
                     <label
                       htmlFor="it-fsrs-toggle"
                       className="text-xs font-semibold text-[#0F172A] cursor-pointer select-none"
@@ -1207,7 +1206,7 @@ export function VocabListView({
                       }`}
                     >
                       <span
-                        className={`block w-4 h-4 rounded-full bg-white transition-transform shadow-xs absolute top-1 left-1 ${
+                        className={`block w-4 h-4 rounded-full bg-white transition-transform  absolute top-1 left-1 ${
                           includeItVocab ? "translate-x-5" : "translate-x-0"
                         }`}
                       />
@@ -1217,11 +1216,11 @@ export function VocabListView({
 
                 {/* Thẻ Sổ IT */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  <Card className="p-5 bg-white border border-[#E2E8F0] rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between space-y-4">
+                  <Card className="p-5 bg-white border border-[#E2E8F0] rounded-2xl  hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs border bg-[#EEF2FF] border-[#C7D2FE] text-[#4338CA]">
+                          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0  border bg-[#EEF2FF] border-[#C7D2FE] text-[#4338CA]">
                             <Code2 className="w-5 h-5" />
                           </div>
                           <div className="min-w-0">
@@ -1229,7 +1228,7 @@ export function VocabListView({
                               CHUYÊN NGÀNH CNTT
                             </span>
                             <h3
-                              className="text-sm sm:text-base font-bold text-[#0F172A] truncate"
+                              className="text-sm sm:text-base font-bold text-[#0F172A] break-words"
                               title={itBook.title}
                             >
                               {itBook.title}
@@ -1305,7 +1304,7 @@ export function VocabListView({
                           setSelectedTopicFilter(null);
                           setSelectedNotebookFilter(itBook.notebookId || null);
                         }}
-                        className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#4338CA] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                        className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#EEF2FF] hover:bg-[#E0E7FF] text-[#4338CA] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer "
                       >
                         <BookOpen className="w-3.5 h-3.5 text-[#4338CA]" />
                         <span>Chủ điểm ({itBook.topicsCount})</span>
@@ -1391,7 +1390,7 @@ export function VocabListView({
           {/* CẤP 3: CHI TIẾT SỔ / TẤT CẢ TỪ VỰNG (navigationStep === 'words') */}
           {/* ========================================================= */}
           {navigationStep === "words" && (
-            <div className="space-y-4 animate-in fade-in duration-150">
+            <div className="space-y-4 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150">
               {/* Header Breadcrumb Điều hướng 3 Cấp */}
               <div className="p-3 sm:p-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5 flex-wrap">
@@ -1403,7 +1402,7 @@ export function VocabListView({
                       setSelectedTopicFilter(null);
                       setSelectedNotebookFilter(null);
                     }}
-                    className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#BFDBFE] text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer flex items-center gap-1 shadow-xs shrink-0"
+                    className="min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#BFDBFE] text-xs font-bold text-[#0F172A] hover:bg-[#F8FAFC] transition-colors cursor-pointer flex items-center gap-1  shrink-0"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Quay lại Kệ Sổ</span>
@@ -1428,7 +1427,7 @@ export function VocabListView({
                   {selectedTopicFilter && (
                     <>
                       <span className="text-slate-300">/</span>
-                      <span className="text-xs sm:text-sm font-bold text-[#0F172A] truncate bg-white px-2.5 py-0.5 rounded-md border border-[#BFDBFE]">
+                      <span className="text-xs sm:text-sm font-bold text-[#0F172A] break-words bg-white px-2.5 py-0.5 rounded-md border border-[#BFDBFE]">
                         {getTopicVisuals(selectedTopicFilter).titleVi} ({selectedTopicFilter}) • {filteredEntries.length} từ
                       </span>
                     </>
@@ -1456,7 +1455,7 @@ export function VocabListView({
                         selectedTopicFilter || undefined
                       )
                     }
-                    className="w-full sm:w-auto min-h-[40px] px-4 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto min-h-11 px-4 py-1.5 rounded-lg border border-border-input bg-white hover:bg-bg-muted disabled:opacity-60 text-primary text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shrink-0 cursor-pointer"
                   >
                     {importingDeckId === selectedBook.id ? (
                       <>
@@ -1473,7 +1472,7 @@ export function VocabListView({
                 ) : activeFilteredReviewUrl ? (
                   <Link
                     href={activeFilteredReviewUrl}
-                    className="w-full sm:w-auto min-h-[40px] px-4 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs shrink-0 cursor-pointer"
+                    className="w-full sm:w-auto min-h-11 px-4 py-1.5 rounded-lg border border-border-input bg-white hover:bg-bg-muted text-primary text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shrink-0 cursor-pointer"
                   >
                     <span>{selectedTopicFilter ? "Ôn chủ điểm này" : selectedBook || selectedNotebookFilter ? "Ôn sổ này" : "Ôn các thẻ đến hạn"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1485,18 +1484,20 @@ export function VocabListView({
               )}
 
               {/* Hàng bộ lọc gọn gàng trên 1 dòng: Từ loại + Bộ lọc Trạng thái Đến hạn (Chuẩn Precision Swiss Tokens) */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#F8FAFC] p-2.5 rounded-xl border border-[#E2E8F0]">
+              <details className="rounded-lg border border-border-default bg-white px-3">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-primary">Lọc và tùy chỉnh danh sách{selectedPosFilter!=="all"||filterTab==="due"||hideMeanings||!showExamples?" · Đang áp dụng":""}</summary>
+              <div className="space-y-3 pb-3">
                 {/* Các pill lọc TỪ LOẠI */}
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+                <div className="flex flex-wrap items-center gap-1.5 text-xs">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-[#475569] mr-1 shrink-0">
                     Từ loại:
                   </span>
                   <button
                     type="button"
                     onClick={() => handlePosFilter("all")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "all"
-                        ? "bg-[#0F172A] text-white border-[#0F172A] shadow-xs"
+                        ? "bg-[#0F172A] text-white border-[#0F172A] "
                         : "bg-white text-[#475569] border-[#E2E8F0] hover:bg-[#F1F5F9]"
                     }`}
                   >
@@ -1505,9 +1506,9 @@ export function VocabListView({
                   <button
                     type="button"
                     onClick={() => handlePosFilter("noun")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "noun"
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                        ? "bg-[#2563EB] text-white border-[#2563EB] "
                         : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                     }`}
                   >
@@ -1516,9 +1517,9 @@ export function VocabListView({
                   <button
                     type="button"
                     onClick={() => handlePosFilter("verb")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "verb"
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                        ? "bg-[#2563EB] text-white border-[#2563EB] "
                         : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                     }`}
                   >
@@ -1527,9 +1528,9 @@ export function VocabListView({
                   <button
                     type="button"
                     onClick={() => handlePosFilter("adjective")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "adjective"
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                        ? "bg-[#2563EB] text-white border-[#2563EB] "
                         : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                     }`}
                   >
@@ -1538,9 +1539,9 @@ export function VocabListView({
                   <button
                     type="button"
                     onClick={() => handlePosFilter("adverb")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "adverb"
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                        ? "bg-[#2563EB] text-white border-[#2563EB] "
                         : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                     }`}
                   >
@@ -1549,9 +1550,9 @@ export function VocabListView({
                   <button
                     type="button"
                     onClick={() => handlePosFilter("phrase")}
-                    className={`min-h-[36px] px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
+                    className={`min-h-11 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shrink-0 border ${
                       selectedPosFilter === "phrase"
-                        ? "bg-[#2563EB] text-white border-[#2563EB] shadow-xs"
+                        ? "bg-[#2563EB] text-white border-[#2563EB] "
                         : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                     }`}
                   >
@@ -1562,13 +1563,13 @@ export function VocabListView({
                 {/* Cụm công cụ bên phải: Lọc Đến hạn + 2 Nút Công tắc (Che nghĩa & Hiện ví dụ) */}
                 <div className="flex items-center gap-2 flex-wrap">
                   {/* Bộ lọc trạng thái: Tất cả | Đến hạn */}
-                  <div className="inline-flex rounded-lg border border-[#8190A6] p-0.5 bg-white self-start md:self-auto h-8 items-center shrink-0">
+                  <div className="inline-flex rounded-lg border border-[#8190A6] p-0.5 bg-white self-start md:self-auto items-center shrink-0">
                     <button
                       type="button"
                       onClick={() => handleTabChange("all")}
-                      className={`px-2.5 h-7 text-[11px] font-semibold rounded transition-all cursor-pointer font-mono ${
+                      className={`px-2.5 min-h-11 text-xs font-semibold rounded transition-all cursor-pointer font-mono ${
                         filterTab === "all"
-                          ? "bg-slate-900 text-white shadow-xs"
+                          ? "bg-slate-900 text-white "
                           : "text-[#475569] hover:text-[#0F172A]"
                       }`}
                     >
@@ -1577,9 +1578,9 @@ export function VocabListView({
                     <button
                       type="button"
                       onClick={() => handleTabChange("due")}
-                      className={`px-2.5 h-7 text-[11px] font-semibold rounded transition-all cursor-pointer font-mono ${
+                      className={`px-2.5 min-h-11 text-xs font-semibold rounded transition-all cursor-pointer font-mono ${
                         filterTab === "due"
-                          ? "bg-[#EEF2FF] text-[#4338CA] shadow-xs"
+                          ? "bg-[#EEF2FF] text-[#4338CA] "
                           : "text-[#475569] hover:text-[#4338CA]"
                       }`}
                     >
@@ -1592,13 +1593,14 @@ export function VocabListView({
                   {/* Nút Công tắc 1: Che nghĩa (text-amber-600 bg-amber-50) */}
                   <button
                     type="button"
+                    aria-pressed={hideMeanings}
                     onClick={() => {
                       setHideMeanings((prev) => !prev);
                       setRevealedCardIds(new Set());
                     }}
-                    className={`h-8 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
+                    className={`min-h-11 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
                       hideMeanings
-                        ? "bg-amber-50 text-amber-700 border-amber-300 font-bold shadow-xs"
+                        ? "bg-amber-50 text-amber-700 border-amber-300 font-bold "
                         : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
                     }`}
                     title="Che nghĩa tiếng Việt để tự nhớ (Bấm vào thẻ để hiện nghĩa)"
@@ -1614,10 +1616,11 @@ export function VocabListView({
                   {/* Nút Công tắc 2: Hiện ví dụ (text-slate-600 bg-slate-100) */}
                   <button
                     type="button"
+                    aria-pressed={showExamples}
                     onClick={() => setShowExamples((prev) => !prev)}
-                    className={`h-8 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
+                    className={`min-h-11 px-2.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all border cursor-pointer ${
                       showExamples
-                        ? "bg-slate-100 text-slate-700 border-slate-300 font-bold shadow-xs"
+                        ? "bg-slate-100 text-slate-700 border-slate-300 font-bold "
                         : "bg-white text-slate-500 border-slate-200 hover:bg-slate-50"
                     }`}
                     title="Bật/Tắt hiển thị câu ví dụ ngữ cảnh"
@@ -1631,6 +1634,7 @@ export function VocabListView({
                   </button>
                 </div>
               </div>
+              </details>
 
               {/* Neo cuộn trang mượt */}
               <div ref={listTopRef} className="-mt-2 scroll-mt-6" />
@@ -1659,7 +1663,7 @@ export function VocabListView({
               return (
                 <Card
                   key={item.id}
-                  className="p-5 bg-white border border-[#E2E8F0] shadow-xs flex flex-col justify-between space-y-3.5 hover:border-[#2563EB]/40 hover:shadow-sm transition-all"
+                  className="p-5 bg-white border border-[#E2E8F0]  flex flex-col justify-between space-y-3.5 hover:border-[#2563EB]/40 hover:shadow-sm transition-all"
                 >
                   <div className="space-y-2.5">
                     {/* Header thẻ: Từ vựng + Từ loại + Trạng thái FSRS */}
@@ -1803,7 +1807,7 @@ export function VocabListView({
                         <button
                           type="button"
                           onClick={() => setRevealedCardIds((prev) => new Set(prev).add(item.id))}
-                          className="text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                          className="text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200/90 px-2.5 py-1 rounded-md inline-flex items-center gap-1.5 transition-colors cursor-pointer "
                           title="Bấm để mở nghĩa tiếng Việt"
                         >
                           <EyeOff className="w-3.5 h-3.5 text-amber-600" />
@@ -1906,7 +1910,7 @@ export function VocabListView({
 
                   {/* Hộp xác nhận xóa */}
                   {isDeleting && (
-                    <div className="p-2.5 rounded-md bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-between gap-2 text-xs text-[#BE123C] animate-in fade-in duration-150">
+                    <div className="p-2.5 rounded-md bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-between gap-2 text-xs text-[#BE123C] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150">
                       <span className="font-medium">Xác nhận xóa từ này?</span>
                       <div className="flex items-center gap-1.5">
                         <button
@@ -1937,7 +1941,7 @@ export function VocabListView({
             <nav
               role="navigation"
               aria-label="Phân trang danh sách từ vựng"
-              className="p-4 rounded-xl bg-white border border-[#E2E8F0] shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
+              className="p-4 rounded-xl bg-white border border-[#E2E8F0]  flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
             >
               <div className="text-[#475569] font-medium text-center sm:text-left">
                 Hiển thị{" "}
@@ -1961,7 +1965,7 @@ export function VocabListView({
                       setCurrentPage((p) => Math.max(1, p - 1));
                       scrollToCardsTop();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-xs"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors "
                     aria-label="Trang trước"
                   >
                     ← Trước
@@ -1988,7 +1992,7 @@ export function VocabListView({
                           scrollToCardsTop();
                         }}
                         aria-current={isCurrent ? "page" : undefined}
-                        className={`min-w-8 h-8 px-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer shadow-xs ${
+                        className={`min-w-8 h-8 px-2 rounded-lg text-xs font-mono font-bold transition-all cursor-pointer  ${
                           isCurrent
                             ? "bg-[#2563EB] text-white shadow-sm"
                             : "bg-white text-slate-700 border border-[#E2E8F0] hover:bg-slate-50"
@@ -2006,7 +2010,7 @@ export function VocabListView({
                       setCurrentPage((p) => Math.min(totalPages, p + 1));
                       scrollToCardsTop();
                     }}
-                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors shadow-xs"
+                    className="px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-xs font-medium text-[#0F172A] hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors "
                     aria-label="Trang sau"
                   >
                     Sau →
@@ -2026,7 +2030,7 @@ export function VocabListView({
                     }}
                     className={`px-2 py-0.5 rounded font-mono text-[11px] font-semibold transition-all cursor-pointer ${
                       pageSize === size
-                        ? "bg-slate-900 text-white shadow-xs"
+                        ? "bg-slate-900 text-white "
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >

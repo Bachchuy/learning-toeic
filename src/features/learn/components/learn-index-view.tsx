@@ -234,7 +234,7 @@ export function LearnIndexView({
         </div>
       </div>
 
-      <Link href="/learn/playground" className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-[#DED5F1] bg-white px-4 py-3 text-sm font-bold text-[#5B21B6] underline-offset-4 hover:underline"><span>Grammar Playground · Thử nghiệm ngữ pháp</span><span aria-hidden="true">→</span></Link>
+
       {viewMode === "roadmap" ? (
         <div role="tabpanel" aria-labelledby="tab-roadmap">
           <RoadmapView
@@ -315,8 +315,10 @@ export function LearnIndexView({
               })}
             </div>
 
-            {/* Hàng 3: Bộ lọc phụ & Sắp xếp */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 text-[12px]">
+            {/* Advanced controls are optional; search and categories remain visible. */}
+            <details open={onlyTraps || durationFilter !== "all" || sortBy !== "default" || undefined} className="rounded-lg border border-border-default bg-white px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Lọc nâng cao và sắp xếp</summary>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 text-[12px]">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -408,6 +410,7 @@ export function LearnIndexView({
                 )}
               </div>
             </div>
+            </details>
           </div>
 
           {/* Lesson Cards Grid */}
@@ -453,6 +456,7 @@ export function LearnIndexView({
           )}
         </div>
       )}
+      <footer className="border-t border-border-default pt-3"><Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-text-secondary underline underline-offset-4">Khám phá phòng thực hành ngữ pháp →</Link></footer>
     </div>
   );
 }

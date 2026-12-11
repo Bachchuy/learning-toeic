@@ -322,6 +322,10 @@ RC-02 / RC-03 — vòng đời dữ liệu, kiểm thử phát hành local và b
 RC1 — Colorful Learning Studio · Figma reference + visual refinement
   └─► RC_UI_COLOR_MOTION.md
 
+Focused Learning System — approved master plan and P0/P1 evidence
+  └─► FOCUSED_LEARNING_SYSTEM.md
+  └─► RC07_FOCUSED_STUDY.md
+
 Kế hoạch phục hồi sau kiểm toán (APPROVED — Batch 0 → Batch 8 & chỉ mục bằng chứng)
   └─► RECOVERY_PLAN.md
 

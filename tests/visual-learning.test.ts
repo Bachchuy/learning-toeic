@@ -76,6 +76,10 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       for(const rule of mod.section!.rules)expect(await page.getByText(rule.examples[0].en,{exact:false}).count()).toBeGreaterThan(0);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       await page.evaluate(()=>{(window as unknown as {mountRoadmap:()=>void}).mountRoadmap();});
+      const mapDisclosure=page.locator("details").filter({has:page.getByText("Xem bản đồ hành trình 4 chặng",{exact:true})});
+      await mapDisclosure.locator("summary").waitFor();
+      expect(await mapDisclosure.getAttribute("open")).toBeNull();
+      await mapDisclosure.locator("summary").click();
       const map=page.getByRole("region",{name:"Bản đồ lộ trình"});
       await map.waitFor();
       const stages=map.getByRole("button");

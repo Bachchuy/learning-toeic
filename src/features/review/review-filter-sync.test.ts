@@ -616,7 +616,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
     }
   }, 15_000);
 
-  it("d) mở /review?limit=15 → chọn 'Marketing' ở sidebar → mở Tùy chỉnh chọn lại tất cả chủ đề với limit=15, studyAll=false → tải đúng queue ban đầu", async () => {
+  it("d) mở /review?limit=15 → mở danh sách chủ đề và chọn 'Marketing' → mở Tùy chỉnh chọn lại tất cả chủ đề với limit=15, studyAll=false → tải đúng queue ban đầu", async () => {
     const allDueCards = [makeCard("all-1", "dispatch"), makeCard("all-2", "invoice")];
     const marketingCards = [makeCard("mkt-1", "campaign"), makeCard("mkt-2", "brand")];
 
@@ -641,8 +641,9 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       const { page } = session;
       await page.getByText("Nghĩa dispatch").waitFor({ state: "visible" });
 
-      // Select "Marketing" in desktop sidebar -> navigates URL & loads Marketing queue
-      await page.locator("aside").getByRole("button", { name: /Marketing/ }).click();
+      // Open the topic disclosure, then select Marketing -> same URL and queue contract.
+      await page.getByRole("button",{name:/Chủ đề: Tổng hợp/}).click();
+      await page.locator("#review-topics").getByRole("button", { name: /Marketing/ }).click();
       await page.getByText("Nghĩa campaign").waitFor({ state: "visible" });
       expect(session.getCurrentUrl()).toBe("/review?topic=Marketing&limit=15");
 
