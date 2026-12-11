@@ -98,6 +98,7 @@ export function LessonDetailView({
             {lesson.taglineVi}
           </p>
           {roadmapContext && <details className="text-sm text-[#475569]"><summary className="cursor-pointer min-h-10 py-2 font-semibold text-[#6D28D9]">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
+          <Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#5B21B6] underline underline-offset-4">Mở Grammar Playground →</Link>
         </div><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact/></div>
       </header>
 

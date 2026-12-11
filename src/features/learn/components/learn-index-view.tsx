@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import type { GrammarLessonSummary } from "@/core/grammarLessons";
 import {
   buildLearningRoadmap,
@@ -233,6 +234,7 @@ export function LearnIndexView({
         </div>
       </div>
 
+      <Link href="/learn/playground" className="flex min-h-11 items-center justify-between gap-3 rounded-2xl border border-[#DED5F1] bg-white px-4 py-3 text-sm font-bold text-[#5B21B6] underline-offset-4 hover:underline"><span>Grammar Playground · Thử nghiệm ngữ pháp</span><span aria-hidden="true">→</span></Link>
       {viewMode === "roadmap" ? (
         <div role="tabpanel" aria-labelledby="tab-roadmap">
           <RoadmapView
