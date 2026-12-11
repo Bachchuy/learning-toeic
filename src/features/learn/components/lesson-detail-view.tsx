@@ -30,6 +30,8 @@ import {
   Zap,
 } from "lucide-react";
 
+import { GrammarConceptPreview } from "./grammar-concept-preview";
+
 interface LessonDetailViewProps {
   lesson: GrammarLesson;
   modules: LessonMicroModule[];
@@ -52,7 +54,7 @@ export function LessonDetailView({
     <LessonHighlightsContext.Provider value={highlightsBySentence}>
       <article className="space-y-6 pt-2 pb-20 animate-in fade-in duration-200">
       {/* 1. Header & Breadcrumb (luôn nằm ngoài Suspense để DOM luôn chỉ có đúng 1 thẻ <h1>) */}
-      <header className="studio-feature rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 space-y-2.5">
+      <header className="studio-grammar rounded-2xl border border-[#DED5F1] bg-white p-3 sm:p-5 space-y-2">
         <Link
           href="/learn"
           className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 -ml-1 px-1 rounded-lg text-[13px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors focus:outline-hidden focus:underline"
@@ -88,21 +90,15 @@ export function LessonDetailView({
           </span>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:items-center"><div className="space-y-2">
           <h1 className="text-[24px] sm:text-[32px] font-bold tracking-[-0.02em] text-[#0F172A] leading-[1.2]">
             {lesson.titleVi}
           </h1>
           <p className="text-[14px] sm:text-[15px] text-[#475569] leading-[1.6] max-w-[68ch]">
             {lesson.taglineVi}
           </p>
-        </div>
-
-        {roadmapContext && (
-          <div className="p-3 rounded-lg bg-[#FAFAF7] border border-[#E2E8F0] border-l-4 border-l-[#2563EB] text-[12px] sm:text-[13px] text-[#475569] leading-relaxed">
-            <span className="font-semibold text-[#0F172A]">Trọng tâm: </span>
-            {roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}
-          </div>
-        )}
+          {roadmapContext && <details className="text-sm text-[#475569]"><summary className="cursor-pointer min-h-10 py-2 font-semibold text-[#6D28D9]">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
+        </div><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact/></div>
       </header>
 
       <LessonModulesWorkspace
@@ -212,7 +208,7 @@ function LessonModulesWorkspace({
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_312px] lg:gap-6 lg:items-start space-y-6 lg:space-y-0">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5 lg:items-start space-y-6 lg:space-y-0">
       {/* CỘT TRÁI: KHU VỰC HỌC TẬP CHÍNH (~65-72 ký tự/dòng trên Desktop) */}
       <div className="min-w-0 space-y-6">
         {/* Thanh điều hướng & công cụ gọn cho Mobile/Tablet (<1024px) */}
@@ -390,9 +386,8 @@ function LessonModulesWorkspace({
         ) : (
           <div className="space-y-6">
             {/* Bản chất cốt lõi: Mở gọn ở Phần 1, thu gọn ở Phần 2+ để không phải cuộn lại */}
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 space-y-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Học phần {currentModule.partNumber}/{modules.length}</p>
-              <p className="text-xl font-bold tracking-tight text-[#0F172A]">{currentModule.titleVi}</p>
+            <div className="rounded-2xl bg-[#F3ECFF] p-3 sm:p-4 space-y-1.5">
+              <p className="text-sm font-bold text-[#6D28D9]">Học phần {currentModule.partNumber}/{modules.length} · {currentModule.shortTitleVi}</p>
               <div className="flex flex-wrap items-center gap-3 text-sm text-[#475569]">
                 <span>{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
                 {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="min-h-11 inline-flex items-center gap-2 font-semibold text-[#2563EB] underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}

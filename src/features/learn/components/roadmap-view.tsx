@@ -23,6 +23,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 
+import { GrammarSketch } from "./grammar-sketch";
+
 interface RoadmapViewProps {
   roadmap: LearningRoadmapState;
   localProgressStore?: LearnProgressStore;
@@ -191,7 +193,7 @@ export function RoadmapView({
       {/* 2. Hero Card: Bước Tiếp Theo Khuyên Học (CHỨA NÚT PRIMARY DUY NHẤT CỦA MÀN HÌNH) */}
       <section
         aria-labelledby="next-roadmap-step-heading"
-        className="p-5 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#2563EB] space-y-4"
+        className="p-4 sm:p-5 rounded-2xl bg-[#F3ECFF] border border-[#DED5F1] space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -224,7 +226,7 @@ export function RoadmapView({
           </span>
         </div>
 
-        <div className="space-y-1.5">
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:items-center"><div className="space-y-2">
           <h2
             id="next-roadmap-step-heading"
             className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
@@ -235,7 +237,7 @@ export function RoadmapView({
           <p className="text-[14px] text-[#475569] leading-relaxed">
             {nextStep.prerequisiteReason}
           </p>
-        </div>
+        </div><GrammarSketch tagCode={nextStep.tagCode} compact/></div>
 
         <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono text-[#475569]">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
@@ -280,21 +282,20 @@ export function RoadmapView({
         </div>
       </section>
 
-      <section aria-label="Bản đồ lộ trình" className="rounded-2xl border border-border-default bg-white p-4 sm:p-5 space-y-3">
-        <h2 className="text-lg font-bold text-text-primary">Bản đồ hành trình</h2>
-        <p className="text-sm text-text-secondary">Chọn một chủ điểm để học. Mỗi ô phản ánh trạng thái hiện tại của lộ trình.</p>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {roadmap.stages.map(({stage,steps})=><div key={stage.id} className="space-y-2 rounded-xl bg-[var(--studio-tint)] p-3">
-            <h3 className="text-sm font-bold studio-accent">Chặng {stage.stageNumber}</h3>
-            <div className="grid grid-cols-2 gap-2">{steps.map(step=>{
-              const meta=getStepStatusMeta(step);
-              return <Link key={step.tagCode} href={`/learn/${step.tagCode}`} className="min-h-24 rounded-xl border border-border-default bg-white p-2.5 flex flex-col gap-1.5 hover:border-[var(--studio-accent)]">
-                <span aria-hidden="true" className={`w-fit rounded-md border px-2 py-1 text-xs font-bold ${meta.badgeClass}`}>{String(step.order).padStart(2,"0")} {meta.symbol}</span>
-                <span className="text-sm font-semibold leading-snug text-text-primary break-words">{step.nameVi}</span>
-                <span className="text-xs leading-snug text-text-secondary">{meta.label}</span>
-              </Link>;
-            })}</div>
-          </div>)}
+      <section aria-label="Bản đồ lộ trình" className="space-y-3">
+        <h2 className="text-xl font-bold text-text-primary">Bản đồ hành trình</h2>
+        <p className="text-sm text-text-secondary">Bốn chặng, mở tự do theo nhu cầu. Chọn chặng để xem chủ điểm.</p>
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          {roadmap.stages.map(({stage,steps,clearedCount,totalSteps,status})=>{
+            const colors=[["#F3ECFF","#6D28D9"],["#E4F7F2","#0F766E"],["#EAF1FF","#1D4ED8"],["#FFF1DB","#92400E"]];
+            const [bg,ink]=colors[(stage.stageNumber-1)%colors.length];
+            return <button key={stage.id} type="button" aria-controls={`roadmap-panel-${stage.id}`} aria-expanded={Boolean(expandedStageIds[stage.id])} onClick={()=>{setExpandedStageIds(old=>({...old,[stage.id]:true}));requestAnimationFrame(()=>document.getElementById(`stage-heading-${stage.id}`)?.scrollIntoView({block:"start",behavior:"instant"}));}} className="min-w-0 rounded-2xl border border-[#E2E8F0] p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5" style={{background:bg,color:ink}}>
+              <span className="flex items-center justify-between text-xs font-bold"><span>CHẶNG {stage.stageNumber}</span><span>{clearedCount}/{totalSteps}</span></span>
+              <svg aria-hidden="true" viewBox="0 0 180 60" className="my-2 h-12 w-full"><path d="M18 42Q42 8 68 32T120 20T162 36" stroke="currentColor" strokeWidth="3" strokeDasharray="5 4" fill="none"/>{steps.map((step,i)=>{const x=18+i*144/Math.max(1,steps.length-1),y=[42,22,32,36,24,36][i%6];return <g key={step.tagCode}><circle cx={x} cy={y} r="9" fill={step.isGateCleared?ink:"#fff"} stroke={ink} strokeWidth="2"/><text x={x} y={y+3} fontSize="8" fontWeight="700" fill={step.isGateCleared?"#fff":ink} textAnchor="middle">{step.isGateCleared?"✓":i+1}</text></g>})}</svg>
+              <span className="block text-sm font-bold leading-snug text-[#17233D]">{stage.titleVi}</span>
+              <span className="mt-2 block text-xs font-medium">{getStageStatusMeta(status).label}</span>
+            </button>;
+          })}
         </div>
       </section>
 
@@ -359,7 +360,7 @@ export function RoadmapView({
 
                     <h2
                       id={`stage-heading-${stage.id}`}
-                      className="text-[16px] sm:text-[18px] font-bold text-[#0F172A] leading-snug break-words"
+                      className="scroll-mt-6 text-[16px] sm:text-[18px] font-bold text-[#0F172A] leading-snug break-words"
                     >
                       {stage.titleVi}
                     </h2>
@@ -473,6 +474,7 @@ export function RoadmapView({
                                   </span>
                                 </div>
 
+                                <GrammarSketch tagCode={step.tagCode} compact/>
                                 {/* Lý do phụ thuộc kiến thức */}
                                 <p className="text-[13px] text-[#475569] leading-relaxed">
                                   {step.prerequisiteReason}

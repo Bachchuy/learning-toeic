@@ -184,20 +184,21 @@ export function LearnIndexView({
   return (
     <div className="space-y-6 pt-2 pb-16 animate-in fade-in duration-200">
       {/* Header + Chuyển chế độ Lộ trình / 16 chủ điểm */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-1">
         <div className="space-y-1">
           <div className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569]">
-            Giáo trình TOEIC Part 5
+            GRAMMAR ACADEMY · TOEIC PART 5
           </div>
-          <h1 className="text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-[#0F172A] leading-tight">
             Học lý thuyết theo lộ trình
           </h1>
+          <p className="max-w-xl text-sm leading-relaxed text-text-secondary">Hiểu cấu trúc qua hình, học từng ý và luyện ngay với ví dụ thực tế.</p>
         </div>
 
         <div
           role="tablist"
           aria-label="Chế độ xem bài học ngữ pháp"
-          className="grid grid-cols-2 sm:inline-flex p-1 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] gap-1"
+          className="grid grid-cols-2 sm:inline-flex p-1 rounded-lg bg-white border border-[#DED5F1] gap-1"
         >
           <button
             type="button"
@@ -207,7 +208,7 @@ export function LearnIndexView({
             onClick={() => setViewMode("roadmap")}
             className={`min-h-[44px] px-3.5 py-2 rounded-md text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "roadmap"
-                ? "bg-white text-[#0F172A] border border-[#E2E8F0]"
+                ? "bg-[#F3ECFF] text-[#6D28D9] border border-[#DED5F1]"
                 : "text-[#475569] hover:text-[#0F172A]"
             }`}
           >
@@ -222,7 +223,7 @@ export function LearnIndexView({
             onClick={() => setViewMode("all")}
             className={`min-h-[44px] px-3.5 py-2 rounded-md text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "all"
-                ? "bg-white text-[#0F172A] border border-[#E2E8F0]"
+                ? "bg-[#F3ECFF] text-[#6D28D9] border border-[#DED5F1]"
                 : "text-[#475569] hover:text-[#0F172A]"
             }`}
           >

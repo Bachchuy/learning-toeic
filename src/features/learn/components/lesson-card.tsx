@@ -7,8 +7,10 @@ import {
   CheckCircle2,
   Clock,
   Layers,
-  Zap, Clock3, Network, Puzzle, TextCursorInput,
+  Zap,
 } from "lucide-react";
+
+import { GrammarSketch } from "./grammar-sketch";
 
 interface LessonCardProps {
   lesson: GrammarLessonSummary;
@@ -24,14 +26,12 @@ export function LessonCard({
   const mainTitle = titleMatch ? titleMatch[1] : lesson.titleVi;
   const englishTitle = titleMatch ? titleMatch[2] : null;
   const { microSummary } = lesson;
-  const illustrations = { verbs: Clock3, words_phrases: TextCursorInput, clauses: Network, structures: Puzzle } as const;
-  const Illustration = illustrations[lesson.category];
   const allSelfDone =
     microSummary.exerciseCount > 0 &&
     selfPracticeDone >= microSummary.exerciseCount;
 
   return (
-    <div className="relative flex flex-col justify-between p-5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors group">
+    <div className="relative flex flex-col justify-between p-4 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors group">
       <div className="space-y-3">
         {/* Category & Time */}
         <div className="flex items-center justify-between gap-2">
@@ -45,15 +45,11 @@ export function LessonCard({
           </span>
         </div>
 
-        <div aria-hidden="true" className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl bg-[var(--studio-tint)] studio-accent">
-          <div className="absolute size-24 rounded-full border border-current opacity-10"/>
-          <div className="absolute size-16 rounded-full border border-current opacity-20"/>
-          <Illustration className="relative size-12" strokeWidth={1.5}/>
-        </div>
+        <GrammarSketch tagCode={lesson.tagCode} compact/>
 
         {/* Title & Tagline */}
         <div>
-          <h2 className="text-[17px] font-bold text-[#0F172A] leading-snug tracking-tight group-hover:text-[#2563EB] transition-colors min-h-[44px] flex flex-wrap items-baseline content-start gap-x-1">
+          <h2 className="text-[18px] font-bold text-[#0F172A] leading-snug tracking-tight group-hover:text-[#2563EB] transition-colors min-h-[44px] flex flex-wrap items-baseline content-start gap-x-1">
             <span>{mainTitle}</span>
             {englishTitle && (
               <>

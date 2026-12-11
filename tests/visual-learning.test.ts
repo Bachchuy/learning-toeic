@@ -8,7 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
-import {getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
+import {getGrammarLessonByCode,buildLessonMicroModules,getGrammarLessonSummaries} from "@/core/grammarLessons";
 
 const require=createRequire(import.meta.url);
 const shims:Plugin={name:"visual-lesson-link-shim",setup(b){
@@ -77,7 +77,23 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       await page.evaluate(()=>{(window as unknown as {mountRoadmap:()=>void}).mountRoadmap();});
       const map=page.getByRole("region",{name:"Bản đồ lộ trình"});
-      await map.waitFor();expect(await map.getByRole("link").count()).toBe(16);
+      await map.waitFor();
+      const stages=map.getByRole("button");
+      expect(await stages.count()).toBe(4);
+      const reached:string[]=[];
+      for(let i=0;i<4;i++){
+        const button=stages.nth(i);
+        const panelId=await button.getAttribute("aria-controls");
+        expect(panelId).toBeTruthy();
+        await button.focus();await button.press("Enter");
+        expect(await button.getAttribute("aria-expanded")).toBe("true");
+        const panel=page.locator("[id="+JSON.stringify(panelId)+"]");
+        await panel.waitFor();
+        const destinations=await panel.getByRole("link").evaluateAll(links=>links.map(a=>a.getAttribute("href")??"").filter(h=>/^\/learn\/[a-z_]+$/.test(h)));
+        expect(destinations.length).toBeGreaterThan(0);
+        reached.push(...destinations);
+      }
+      expect(reached.sort()).toEqual(getGrammarLessonSummaries().map(l=>"/learn/"+l.tagCode).sort());
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       if(dir)await page.screenshot({path:path.join(dir,"roadmap-"+width+".jpg"),type:"jpeg",quality:85,animations:"disabled"});
       expect(errors).toEqual([]);
