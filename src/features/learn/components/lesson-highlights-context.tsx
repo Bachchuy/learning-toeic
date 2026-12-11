@@ -51,7 +51,7 @@ export function RecallableTranslation({
       type="button"
       onClick={() => setRevealed(true)}
       aria-expanded={false}
-      className="inline-flex items-center gap-1.5 min-h-[36px] px-2.5 py-1 rounded-md bg-[#F1F5F9] hover:bg-[#EFF6FF] text-[#475569] hover:text-[#2563EB] border border-dashed border-[#8190A6] text-[12px] font-medium transition-colors cursor-pointer text-left"
+      className="inline-flex items-center gap-1.5 min-h-11 px-2.5 py-1 rounded-md bg-[#F1F5F9] hover:bg-[#EFF6FF] text-[#475569] hover:text-[#2563EB] border border-dashed border-[#8190A6] text-[12px] font-medium transition-colors cursor-pointer text-left"
     >
       <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
       <span>Chạm để xem nghĩa tiếng Việt</span>

@@ -7,7 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Layers,
-  Zap,
+  Zap, Clock3, Network, Puzzle, TextCursorInput,
 } from "lucide-react";
 
 interface LessonCardProps {
@@ -24,6 +24,8 @@ export function LessonCard({
   const mainTitle = titleMatch ? titleMatch[1] : lesson.titleVi;
   const englishTitle = titleMatch ? titleMatch[2] : null;
   const { microSummary } = lesson;
+  const illustrations = { verbs: Clock3, words_phrases: TextCursorInput, clauses: Network, structures: Puzzle } as const;
+  const Illustration = illustrations[lesson.category];
   const allSelfDone =
     microSummary.exerciseCount > 0 &&
     selfPracticeDone >= microSummary.exerciseCount;
@@ -41,6 +43,12 @@ export function LessonCard({
             <Clock className="w-3 h-3 text-[#475569]" aria-hidden="true" />
             <span>~{lesson.estimatedMinutes} phút</span>
           </span>
+        </div>
+
+        <div aria-hidden="true" className="relative flex h-24 items-center justify-center overflow-hidden rounded-xl bg-[var(--studio-tint)] studio-accent">
+          <div className="absolute size-24 rounded-full border border-current opacity-10"/>
+          <div className="absolute size-16 rounded-full border border-current opacity-20"/>
+          <Illustration className="relative size-12" strokeWidth={1.5}/>
         </div>
 
         {/* Title & Tagline */}
@@ -104,7 +112,7 @@ export function LessonCard({
 
         <Link
           href={`/learn/${lesson.tagCode}`}
-          className="inline-flex items-center gap-1.5 min-h-[36px] text-[13px] font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] transition-colors focus:outline-hidden focus:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] transition-colors focus:outline-hidden focus:underline cursor-pointer"
         >
           <span className="after:absolute after:inset-0" aria-hidden="true" />
           <span>Học lý thuyết</span>

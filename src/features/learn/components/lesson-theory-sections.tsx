@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ConceptFocus, TenseAtlas } from "./tense-visual";
 import type {
   GrammarLesson,
   GrammarLessonCheatSheetItem,
@@ -210,10 +211,12 @@ export function ModuleTheoryContent({
   lesson,
   mod,
   recallMode,
+  focused = false,
 }: {
   lesson: GrammarLesson;
   mod: LessonMicroModule;
   recallMode: boolean;
+  focused?: boolean;
 }) {
   if (mod.kind === "summary_practice") {
     return (
@@ -431,7 +434,7 @@ export function ModuleTheoryContent({
     );
 
     return (
-      <section className="p-5 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-6">
+      <section className="p-3 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-4">
         <div className="border-b border-[#F1F5F9] pb-3">
           <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#2563EB]">
             Học phần {mod.partNumber} · ~{mod.estimatedMinutes} phút
@@ -441,17 +444,8 @@ export function ModuleTheoryContent({
           </h2>
         </div>
 
-        <div className="divide-y divide-[#E2E8F0]">
-          {groupTenses.map((tense, tIdx) => (
-            <div key={tense.id} className="py-5 first:pt-0 last:pb-0">
-              <TenseCard
-                tense={tense}
-                index={tIdx}
-                recallMode={recallMode}
-              />
-            </div>
-          ))}
-        </div>
+        {focused && <TenseAtlas tenses={tenses}/>}
+        {focused ? <ConceptFocus key={mod.partNumber} labels={groupTenses.map(t=>t.nameVi)}>{groupTenses.map((tense,tIdx)=><TenseCard key={tense.id} tense={tense} index={tIdx} recallMode={recallMode} focused/>)}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{groupTenses.map((tense,tIdx)=><div key={tense.id} className="py-5 first:pt-0 last:pb-0"><TenseCard tense={tense} index={tIdx} recallMode={recallMode}/></div>)}</div>}
 
         {groupComparisons.length > 0 && (
           <div className="space-y-3 pt-5 border-t border-[#E2E8F0]">
@@ -484,6 +478,8 @@ export function ModuleTheoryContent({
   if (mod.section) {
     return (
       <DetailedSectionCard
+        key={mod.partNumber}
+        focused={focused}
         sec={mod.section}
         partNumber={mod.partNumber}
         minutes={mod.estimatedMinutes}

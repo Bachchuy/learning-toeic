@@ -452,3 +452,6 @@ task-execution     Quy trình làm việc chuẩn SOP 5 bước (Analyze → Pla
 ---
 
 *INDEX tạo: 25/10/2026 · Cập nhật khi có quyết định mới trong `03-decisions/`*
+
+Visual Learning V2 — visual-first grammar workspace
+  └─► VISUAL_LEARNING_V2.md

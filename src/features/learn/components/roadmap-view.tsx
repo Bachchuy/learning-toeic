@@ -280,6 +280,24 @@ export function RoadmapView({
         </div>
       </section>
 
+      <section aria-label="Bản đồ lộ trình" className="rounded-2xl border border-border-default bg-white p-4 sm:p-5 space-y-3">
+        <h2 className="text-lg font-bold text-text-primary">Bản đồ hành trình</h2>
+        <p className="text-sm text-text-secondary">Chọn một chủ điểm để học. Mỗi ô phản ánh trạng thái hiện tại của lộ trình.</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {roadmap.stages.map(({stage,steps})=><div key={stage.id} className="space-y-2 rounded-xl bg-[var(--studio-tint)] p-3">
+            <h3 className="text-sm font-bold studio-accent">Chặng {stage.stageNumber}</h3>
+            <div className="grid grid-cols-2 gap-2">{steps.map(step=>{
+              const meta=getStepStatusMeta(step);
+              return <Link key={step.tagCode} href={`/learn/${step.tagCode}`} className="min-h-24 rounded-xl border border-border-default bg-white p-2.5 flex flex-col gap-1.5 hover:border-[var(--studio-accent)]">
+                <span aria-hidden="true" className={`w-fit rounded-md border px-2 py-1 text-xs font-bold ${meta.badgeClass}`}>{String(step.order).padStart(2,"0")} {meta.symbol}</span>
+                <span className="text-sm font-semibold leading-snug text-text-primary break-words">{step.nameVi}</span>
+                <span className="text-xs leading-snug text-text-secondary">{meta.label}</span>
+              </Link>;
+            })}</div>
+          </div>)}
+        </div>
+      </section>
+
       {/* 3. Trục Lộ Trình 4 Chặng */}
       <div className="space-y-4">
         {roadmap.stages.map((stageProgress) => {

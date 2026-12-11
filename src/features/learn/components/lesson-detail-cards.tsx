@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GrammarFormula } from "./grammar-formula";
+import { ConceptFocus, TenseTimeline } from "./tense-visual";
 import type {
   DetailedTopicSection,
   GrammarLesson,
@@ -17,6 +18,7 @@ import {
   ChevronUp,
   Info,
   Lightbulb,
+  Footprints, Coffee, House, Music, Plane, Film, Clapperboard, Briefcase, ShoppingBag, Umbrella, GraduationCap, Users,
 } from "lucide-react";
 import {
   HighlightedExample,
@@ -28,14 +30,16 @@ export function DetailedSectionCard({
   partNumber,
   minutes,
   recallMode,
+  focused = false,
 }: {
   sec: DetailedTopicSection;
   partNumber: number;
   minutes: number;
   recallMode: boolean;
+  focused?: boolean;
 }) {
   return (
-    <section className="p-5 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-5">
+    <section className="p-3 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-4">
       <div className="border-b border-[#F1F5F9] pb-3.5">
         <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#2563EB]">
           Học phần {partNumber} · ~{minutes} phút
@@ -50,9 +54,8 @@ export function DetailedSectionCard({
         )}
       </div>
 
-      {/* Bỏ thẻ lồng thẻ 3 lớp: dùng cấu trúc phẳng phân tách bằng đường kẻ mảnh + khối công thức nổi bật */}
-      <div className="divide-y divide-[#E2E8F0]">
-        {sec.rules.map((r, rIdx) => (
+      {(() => {
+        const rules = sec.rules.map((r, rIdx) => (
           <div key={rIdx} className="py-5 first:pt-0 last:pb-0 space-y-3">
             <div className="flex items-start gap-2.5">
               <span className="w-6 h-6 rounded bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
@@ -64,7 +67,8 @@ export function DetailedSectionCard({
             </div>
 
             {r.formula && (
-              <div className="p-3 rounded-lg bg-[#F1F5F9] border-l-4 border-l-[#2563EB] font-mono text-[13px] font-bold text-[#0F172A] break-words">
+              <div className="visual-lesson-figure rounded-xl border border-border-default p-3 space-y-2 break-words">
+                <div className="text-xs font-bold uppercase tracking-wide studio-accent">Cấu trúc</div>
                 <GrammarFormula formula={r.formula}/>
               </div>
             )}
@@ -78,9 +82,9 @@ export function DetailedSectionCard({
               {r.examples.map((ex, exIdx) => (
                 <div
                   key={exIdx}
-                  className="pl-3.5 border-l-2 border-[#E2E8F0] space-y-1.5"
+                  className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2"
                 >
-                  <div className="text-[14px] text-[#0F172A] font-medium leading-[1.75]">
+                  <div className="text-base sm:text-lg text-text-primary font-medium leading-relaxed">
                     &ldquo;
                     <HighlightedExample
                       text={ex.en}
@@ -125,8 +129,9 @@ export function DetailedSectionCard({
               </div>
             )}
           </div>
-        ))}
-      </div>
+        ));
+        return focused ? <ConceptFocus labels={sec.rules.map(r=>r.title)}>{rules}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{rules}</div>;
+      })()}
     </section>
   );
 }
@@ -342,15 +347,37 @@ export function PracticeBridgeSection({
 /**
  * Component hiển thị chi tiết một Thì động từ theo bố cục phẳng, bảng cấu trúc 3 thể gọn mắt.
  */
+const TENSE_SCENES = {
+  present_simple: { Icon: Footprints, match: "jogs" },
+  present_continuous: { Icon: Coffee, match: "coffee" },
+  present_perfect: { Icon: House, match: "coastal town" },
+  present_perfect_continuous: { Icon: Music, match: "guitar" },
+  past_simple: { Icon: Plane, match: "flight tickets" },
+  past_continuous: { Icon: Film, match: "comedy film" },
+  past_perfect: { Icon: Clapperboard, match: "movie" },
+  past_perfect_continuous: { Icon: Briefcase, match: "working hard" },
+  future_simple: { Icon: ShoppingBag, match: "heavy bags" },
+  future_continuous: { Icon: Umbrella, match: "beach" },
+  future_perfect: { Icon: GraduationCap, match: "course projects" },
+  future_perfect_continuous: { Icon: Users, match: "sales team" },
+} as const;
+
 export function TenseCard({
   tense,
   index,
   recallMode,
+  focused = false,
 }: {
   tense: TenseItem;
   index: number;
   recallMode: boolean;
+  focused?: boolean;
 }) {
+  const scene = TENSE_SCENES[tense.id as keyof typeof TENSE_SCENES];
+  const sceneIndex = scene ? tense.usages.findIndex(u=>u.exampleEn.includes(scene.match)) : -1;
+  const featuredIndex = sceneIndex >= 0 ? sceneIndex : 0;
+  const usage = tense.usages[featuredIndex];
+  const SceneIcon = sceneIndex >= 0 ? scene?.Icon : undefined;
   return (
     <div className="space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -371,6 +398,20 @@ export function TenseCard({
           {tense.groupVi}
         </span>
       </div>
+
+      <TenseTimeline tense={tense}/>
+
+      {focused && usage && <section aria-label="Ví dụ minh họa" className="studio-vocabulary rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {SceneIcon && <div aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white studio-accent"><SceneIcon className="size-10" strokeWidth={1.5}/></div>}
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-bold uppercase tracking-wide studio-accent">Nhìn ngữ cảnh</p>
+            <p className="mt-1 text-sm font-medium text-text-primary">{usage.context}</p>
+          </div>
+        </div>
+        <p lang="en" className="text-lg font-semibold leading-relaxed text-text-primary sm:text-xl"><HighlightedExample text={usage.exampleEn}/></p>
+        <RecallableTranslation textVi={usage.exampleVi} recallMode={recallMode}/>
+      </section>}
 
       {/* Bảng công thức 3 thể gọn 1 khung thay vì 3 thẻ rời */}
       <div className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-[#F8FAFC] divide-y divide-[#E2E8F0] text-[12px] sm:text-[13px]">
@@ -401,18 +442,20 @@ export function TenseCard({
       </div>
 
       {/* Cách dùng và ví dụ (hỗ trợ Ẩn dịch) */}
-      <div className="space-y-3">
+      <details open={!focused || undefined} className="rounded-xl border border-border-default bg-white p-3 sm:p-4">
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold studio-accent">Tất cả cách dùng và ví dụ ({tense.usages.length})</summary>
+      <div className="space-y-3 pt-2">
         {tense.usages.map((usage, idx) => (
           <div
             key={idx}
-            className="pl-3.5 border-l-2 border-[#E2E8F0] space-y-1 text-[13px]"
+            className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2 text-sm"
           >
             <div className="font-bold text-[#0F172A]">{usage.context}</div>
             <p className="text-[#475569] text-[13px] leading-[1.6]">
               {usage.explanation}
             </p>
             <div className="pt-1 space-y-1">
-              <div className="font-medium text-[#0F172A] leading-[1.75]">
+              <div className="font-medium text-text-primary text-base sm:text-lg leading-relaxed">
                 &ldquo;
                 <HighlightedExample text={usage.exampleEn} />
                 &rdquo;
@@ -425,6 +468,8 @@ export function TenseCard({
           </div>
         ))}
       </div>
+
+      </details>
 
       {/* Dấu hiệu nhận biết */}
       <div className="flex flex-wrap items-center gap-1.5">

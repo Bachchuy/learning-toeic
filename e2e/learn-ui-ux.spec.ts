@@ -133,6 +133,16 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(page.locator("h1")).toContainText("Thì động từ");
     await assertNoHorizontalOverflow(page, "/learn/tenses");
+    await expect(page.getByRole("img",{name:/Một cách dùng/})).toHaveCount(1);
+    await page.getByText("Bản đồ 12 thì · 3 thời điểm × 4 dạng",{exact:true}).click();
+    await expect(page.getByText("Tương lai hoàn thành tiếp diễn",{exact:true}).first()).toBeVisible();
+    const concepts=page.getByRole("group",{name:"Chọn khái niệm"});
+    await concepts.getByRole("button",{name:"Hiện tại tiếp diễn",exact:true}).click();
+    await expect(page.getByRole("region",{name:"Ví dụ minh họa"})).toContainText("The barista");
+    await expect(page.getByRole("img",{name:/hành động đang diễn ra/})).toBeVisible();
+    await concepts.getByRole("button",{name:"Hiện tại đơn",exact:true}).click();
+    await page.getByText("Bản đồ 12 thì · 3 thời điểm × 4 dạng",{exact:true}).click();
+    await assertNoHorizontalOverflow(page,"/learn/tenses concept selector");
 
     if (isMobile) {
       // Mobile: Có các nút điều khiển và mở được bảng Tra nhanh 5 giây
@@ -182,6 +192,7 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
 
     // Kiểm tra gạch chân / đánh dấu từ khóa + nhiều ví dụ + bài tập điền từ trong /learn/word_form
     await page.goto("/learn/word_form");
+    await page.getByRole("button",{name:"Xem tất cả khái niệm",exact:true}).click();
     await expect(
       page.locator("mark", { hasText: "The recent expansion" })
     ).toBeVisible();

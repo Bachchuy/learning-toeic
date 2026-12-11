@@ -400,7 +400,7 @@ function LessonModulesWorkspace({
             </div>
             <CoreRuleSection
               lesson={lesson}
-              defaultExpanded={activeModuleIndex === 0}
+              defaultExpanded={false}
               key={`${lesson.tagCode}-core-${activeModuleIndex === 0 ? "open" : "closed"}`}
             />
 
@@ -409,6 +409,7 @@ function LessonModulesWorkspace({
               lesson={lesson}
               mod={currentModule}
               recallMode={recallMode}
+              focused
             />
 
             {/* Bài tập thực hành ngay cho học phần hiện tại */}

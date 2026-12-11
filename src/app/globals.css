@@ -201,3 +201,6 @@
   .learning-nav-link { transition: background-color 160ms var(--studio-ease), color 160ms var(--studio-ease); }
   .learning-card [role="progressbar"] > div { transition: width 220ms var(--studio-ease); }
 }
+
+/* Visual Learning V2: diagram surfaces use the existing section tokens. */
+.visual-lesson-figure { background-color: var(--studio-tint); }
