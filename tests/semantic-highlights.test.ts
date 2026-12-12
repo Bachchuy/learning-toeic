@@ -27,6 +27,9 @@ describe("Curated semantic highlights",()=>{
   }
   console.log("Semantic coverage",counts,"missing:",missing);
   expect(missing).toEqual([]);
+   // Retain curated extra examples when renaming teaching headings.
+   expect(counts.subject_verb).toBe("22/22");
+   expect(counts.modals).toBe("11/11");
   expect(Object.keys(TENSE_DEMOS)).toHaveLength(12);
   for(const id of Object.keys(TENSE_DEMOS))for(const form of ["affirmative","negative","question"] as const)expect(data[getTenseDemo(id,form)!.en]?.length).toBeGreaterThan(1);
  });

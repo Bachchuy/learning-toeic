@@ -5,7 +5,10 @@ import { parseLessonPart, buildLessonPartUrl } from "@/core/lesson-navigation";
 import Link from "next/link";
 import type { GrammarLesson, LessonMicroModule } from "@/core/grammarLessons";
 import type { getRoadmapContextByTag } from "@/core/roadmap";
+import {getExercisePrerequisite,WORD_FORMATION_BRIDGE} from "../lib/exercise-prerequisites";
+import {InlineEnglish} from "./inline-english";
 import { LessonExerciseList } from "@/features/learn/components/lesson-exercise-card";
+import {getStudyModuleStats,moduleKey} from "../lib/study-completion";
 import { useLearnTopicProgress } from "@/features/learn/lib/learn-progress-storage";
 import { LessonHighlightsContext } from "./lesson-highlights-context";
 import {
@@ -138,6 +141,7 @@ function LessonModulesWorkspace({
 
   const {
     solved: solvedMap,
+    confirmedModules,confirmModule,
     recallMode,
     recordExerciseResult,
     clearExerciseResult,
@@ -183,13 +187,13 @@ function LessonModulesWorkspace({
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  const firstUnsolvedModule = modules.findIndex(mod => mod.exercises.some(ex => !(ex.id in solvedMap)));
+  const firstUnsolvedModule = modules.findIndex(mod => !getStudyModuleStats(mod,{solved:solvedMap,recallMode,confirmedModules}).completed);
   const getModuleStats = (mod: LessonMicroModule) => {
     const done = mod.exercises.filter((ex) => ex.id in solvedMap).length;
     const correct = mod.exercises.filter(
       (ex) => solvedMap[ex.id]?.isCorrect
     ).length;
-    const completed = mod.exercises.length > 0 && done === mod.exercises.length;
+    const completed = getStudyModuleStats(mod,{solved:solvedMap,recallMode,confirmedModules}).completed;
     return { done, correct, total: mod.exercises.length, completed };
   };
 
@@ -251,7 +255,7 @@ function LessonModulesWorkspace({
               {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.titleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
               <option value="all">Xem toàn bộ học phần</option>
             </select>
-            {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa làm hết</button>}
+            {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa hoàn thành</button>}
             <p className="text-xs text-[#475569]">Tiến độ tự luyện lưu trên thiết bị này.</p>
           </div>
 
@@ -366,7 +370,8 @@ function LessonModulesWorkspace({
                   mod={mod}
                   recallMode={recallMode}
                 />
-                <LessonTutor key={lesson.tagCode+"-"+mod.index} tagCode={lesson.tagCode} module={mod}/>
+                <PracticePrerequisiteCards tag={lesson.tagCode} mod={mod}/>
+                 <LessonTutor key={lesson.tagCode+"-"+mod.index} tagCode={lesson.tagCode} module={mod}/>
                 {mod === modules[0] && <LessonPracticeLab key={lesson.tagCode+"-all"} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>}
                 <div id={mod === modules[0]?"lesson-practice":undefined} tabIndex={mod === modules[0]?-1:undefined} className="scroll-mt-24"><LessonExerciseList
                   exercises={mod.exercises}
@@ -375,6 +380,7 @@ function LessonModulesWorkspace({
                   onExerciseReset={clearExerciseResult}
                   title={`Bài tập Phần ${mod.partNumber}: ${mod.titleVi}`}
                 /></div>
+                <ModuleCompletionControl stats={getModuleStats(mod)} onConfirm={()=>confirmModule(moduleKey(mod))}/>
               </div>
             ))}
             <PracticeBridgeSection
@@ -402,6 +408,7 @@ function LessonModulesWorkspace({
               focused
             />
 
+            <PracticePrerequisiteCards tag={lesson.tagCode} mod={currentModule}/>
             <LessonTutor key={lesson.tagCode+"-"+currentModule.index} tagCode={lesson.tagCode} module={currentModule}/>
             <LessonPracticeLab key={lesson.tagCode} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
 
@@ -421,6 +428,7 @@ function LessonModulesWorkspace({
               }
             />
             </div>
+            <ModuleCompletionControl stats={getModuleStats(currentModule)} onConfirm={()=>confirmModule(moduleKey(currentModule))}/>
 
             {/* Thanh chuyển bước: 1 nút Primary duy nhất + nút Quay lại Secondary */}
             {activeModuleIndex < modules.length - 1 ? (
@@ -663,4 +671,13 @@ function LessonModulesWorkspace({
       </aside>
     </div>
   );
+}
+
+function PracticePrerequisiteCards({tag,mod}:{tag:string;mod:import("@/core/grammarLessons").LessonMicroModule}){
+ const items=[tag==="word_form"&&mod.kind==="summary_practice"?WORD_FORMATION_BRIDGE:undefined,getExercisePrerequisite(tag,mod)].filter(x=>x!==undefined);
+ return items.length?<div className="space-y-3">{items.map(item=><section key={item.title} className="space-y-2 rounded-xl border border-border-default bg-white p-4"><h3 className="font-bold">{item.title}</h3>{item.body.split(/\n\s*\n/).map((part,i)=><p className="text-sm leading-relaxed" key={i}><InlineEnglish text={part} enabled="grammar"/></p>)}</section>)}</div>:null;
+}
+
+function ModuleCompletionControl({stats,onConfirm}:{stats:{done:number;correct:number;total:number;completed:boolean};onConfirm:()=>void}){
+ return <div className="rounded-lg border border-border-default bg-white p-3 space-y-2"><p className="text-sm">{stats.completed?"✓ Đã học xong"+(stats.correct<stats.done?" · Cần củng cố":""):stats.done===stats.total?"Nếu đã học lý thuyết và xem lời giải, xác nhận hoàn thành học phần.":"Còn "+(stats.total-stats.done)+" câu chưa làm."}</p>{!stats.completed&&stats.done===stats.total&&<button type="button" className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white" onClick={onConfirm}>Đánh dấu đã học xong</button>}</div>;
 }

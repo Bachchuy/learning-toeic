@@ -30,6 +30,7 @@ import {
 import { comparisonGroups } from "../lib/lesson-flow";
 import { SequenceStudy, TenseTrap } from "./tense-situations";
 import { InlineEnglish } from "./inline-english";
+import { GrammarFormula } from "./grammar-formula";
 
 /**
  * Ngăn tra nhanh Dấu hiệu 5 giây ở Rail phải (Desktop) hoặc Drawer inline (Mobile).
@@ -178,7 +179,7 @@ export function CoreRuleSection({
                 <span className="font-mono text-[11px] font-bold text-[#2563EB] bg-[#EFF6FF] px-1.5 py-0.5 rounded shrink-0 mt-0.5 tabular-nums">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <span>{formula}</span>
+                <GrammarFormula formula={formula}/>
               </li>
             ))}
           </ul>

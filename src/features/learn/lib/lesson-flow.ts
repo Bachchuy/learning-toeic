@@ -1,6 +1,7 @@
 import type { GrammarLesson, LessonMicroModule, TenseComparison } from "@/core/grammarLessons";
 import type { LessonPracticeExercise } from "@/core/lessonExerciseUtils";
-import { getModuleTutorEntries,type TutorStep } from "./lesson-tutor";
+import { getModuleTutorEntries,getTutorRuleAnchor,type TutorStep } from "./lesson-tutor";
+import {getExercisePrerequisite,WORD_FORMATION_BRIDGE} from "./exercise-prerequisites";
 
 export type StudyExample={en:string;vi?:string;highlight?:string};
 type Example=StudyExample;
@@ -19,6 +20,8 @@ export function buildStudyScreens(lesson:GrammarLesson,mod:LessonMicroModule,las
   if(mod.section.description)add("intro",mod.titleVi,mod.section.description);
   mod.section.rules.forEach((r,i)=>{
    screens.push({kind:"content",id:"rule-"+i,title:r.title,label:"Quy tắc",body:r.explanation,formula:r.formula,examples:r.examples,notes:r.signals,tip:r.tip,legacyIds:[...r.examples.slice(1).map((_,j)=>"rule-"+i+"-example-"+j),"rule-"+i+"-notes"]});
+    const contextual=getModuleTutorEntries(lesson.tagCode,mod).filter(e=>getTutorRuleAnchor(lesson.tagCode,mod,e.id)==="rule-"+i);
+    contextual.forEach(({id,question})=>screens.push({kind:"tutor",id,title:"Vận dụng ngay",label:"Hỏi đáp",question}));
   });
  }else if(mod.kind==="summary_practice"){
   lesson.cheatSheet.forEach((s,i)=>add("signal-"+i,s.signal,s.rule,undefined,{en:s.example},undefined,"Ôn dấu hiệu"));
@@ -46,12 +49,18 @@ export function buildStudyScreens(lesson:GrammarLesson,mod:LessonMicroModule,las
   });
  }
  if(!screens.length)add("intro",mod.titleVi,lesson.coreRule.definition);
+ if(lesson.tagCode==="word_form"&&mod.kind==="summary_practice"){
+  add("word-formation-bridge",WORD_FORMATION_BRIDGE.title,WORD_FORMATION_BRIDGE.body,undefined,undefined,undefined,"Chuẩn bị tự điền");
+ }
+ const prerequisites=getExercisePrerequisite(lesson.tagCode,mod);
+ if(prerequisites)add("practice-prerequisite",prerequisites.title,prerequisites.body,undefined,undefined,undefined,"Chuẩn bị tự luyện");
  let mixedIndex=0;
  getModuleTutorEntries(lesson.tagCode,mod).filter(e=>!screens.some(s=>s.id===e.id)).forEach(({id,question},i)=>{const mixed=id.startsWith("tutor-mixed-");screens.push({kind:"tutor",id,title:mixed?"Phân biệt từ loại · Câu "+(++mixedIndex)+"/4":i===0?"Học cùng gia sư":"Vận dụng cùng gia sư",label:mixed?"Luyện tổng hợp":"Hỏi đáp",question});});
  if(last){
   screens.push({kind:"lab",id:"lab",title:"Thực hành tương tác",label:"Bổ trợ"},{kind:"overview",id:"overview",title:"Minh họa tổng quan",label:"Bổ trợ"});
  }
- mod.exercises.forEach((exercise,index)=>screens.push({kind:"exercise",id:"exercise-"+exercise.id,title:"Câu "+(index+1)+"/"+mod.exercises.length,label:"Tự luyện",exercise,index}));
+ const orderedExercises=lesson.tagCode==="word_form"?[...mod.exercises].sort((a,b)=>Number(a.kind==="fill_blank")-Number(b.kind==="fill_blank")):mod.exercises;
+ orderedExercises.forEach((exercise,index)=>screens.push({kind:"exercise",id:"exercise-"+exercise.id,title:"Câu "+(index+1)+"/"+mod.exercises.length,label:"Tự luyện",exercise,index}));
  screens.push({kind:"finish",id:"finish",title:last?"Kết thúc chủ điểm":"Kết thúc học phần",label:"Tổng kết"});
  return screens;
 }

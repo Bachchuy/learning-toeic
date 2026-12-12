@@ -28,7 +28,7 @@ const EXPECTED_PUBLIC_TABLES = [
 ] as const;
 
 describe("pgTAP SQL test suite integrity", () => {
-  it("kiểm tra đủ 2 file pgTAP với BEGIN / SELECT plan(N) / finish() / ROLLBACK khớp số assertion", () => {
+  it("kiểm tra đủ 3 file pgTAP với BEGIN / SELECT plan(N) / finish() / ROLLBACK khớp số assertion", () => {
     const files = fs
       .readdirSync(TESTS_DIR)
       .filter((f) => f.endsWith(".sql"))
@@ -37,20 +37,21 @@ describe("pgTAP SQL test suite integrity", () => {
     expect(files).toEqual([
       "01_rls_and_security_invariants.sql",
       "02_wilson_and_rpc_contracts.sql",
+      "03_learn_progress_snapshots.sql",
     ]);
 
     for (const file of files) {
       const sql = fs.readFileSync(path.join(TESTS_DIR, file), "utf-8");
-      expect(sql).toMatch(/^\s*BEGIN;/);
-      expect(sql).toMatch(/SELECT \* FROM finish\(\);/);
-      expect(sql).toMatch(/ROLLBACK;\s*$/);
+      expect(sql).toMatch(/^\s*BEGIN;/i);
+      expect(sql).toMatch(/SELECT \* FROM finish\(\);/i);
+      expect(sql).toMatch(/ROLLBACK;\s*$/i);
 
-      const planMatch = sql.match(/SELECT plan\((\d+)\);/);
+      const planMatch = sql.match(/SELECT plan\((\d+)\);/i);
       expect(planMatch).not.toBeNull();
       const declaredCount = Number(planMatch![1]);
 
       const assertionMatches = sql.match(
-        /^\s*SELECT\s+(?:is|ok|throws_ok|lives_ok)\s*\(/gm
+        /^\s*(?:WITH[^\n]+?\s+)?SELECT\s+(?:is|ok|throws_ok|lives_ok)\s*\(/gmi
       );
       expect(assertionMatches?.length).toBe(declaredCount);
     }

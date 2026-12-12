@@ -151,7 +151,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x1",
       kind: "fill_blank",
-      moduleIndex: 0,
+      moduleIndex: 4,
       skillFocus: "Danh từ đứng sau mạo từ 'an'",
       questionStem:
         "The two companies reached an _______ after several days of intense negotiations regarding contract terms.",
@@ -166,7 +166,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x2",
       kind: "fill_blank",
-      moduleIndex: 0,
+      moduleIndex: 4,
       skillFocus: "Danh từ đứng sau tính từ sở hữu 'their'",
       questionStem:
         "Many retail customers expressed their _______ with the sudden price increase on household items.",
@@ -181,7 +181,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x3",
       kind: "fill_blank",
-      moduleIndex: 1,
+      moduleIndex: 4,
       skillFocus: "Tính từ đứng giữa mạo từ 'a' và cụm danh từ",
       questionStem:
         "The director emphasized that clear communication is essential to maintain a _______ working relationship with suppliers.",
@@ -215,7 +215,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x5",
       kind: "fill_blank",
-      moduleIndex: 2,
+      moduleIndex: 4,
       skillFocus: "Trạng từ thể cách bổ nghĩa cho động từ thường",
       questionStem:
         "The human resources associate spoke _______ to the press to avoid misrepresenting the updated pension policy.",
@@ -244,7 +244,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x7",
       kind: "fill_blank",
-      moduleIndex: 3,
+      moduleIndex: 4,
       skillFocus: "Động từ nguyên mẫu sau 'be obligated to'",
       questionStem:
         "Under the updated warranty terms, the manufacturer is obligated to _______ any defective components without extra charge.",
@@ -387,12 +387,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 3,
       skillFocus: "Danh từ tập hợp (committee) chia số ít khi thống nhất hành động",
       questionStem:
-        "The executive committee _______ approved the budget allocation for the new research laboratory.",
+        "In formal American English, the executive committee as a single body _______ approved the budget allocation for the new research laboratory.",
       wordCue: "has / have",
       acceptedAnswers: ["has"],
       explanationStepByStep: [
         "Bước 1: 'The executive committee' (ủy ban điều hành) hành động như một tập thể thống nhất ra quyết định.",
-        "Bước 2: Chia động từ số ít → 'has'.",
+        "Bước 2: Trong cách dùng tiếng Anh Mỹ trang trọng được yêu cầu, coi ủy ban là một đơn vị và chọn has. Tiếng Anh Anh cũng có thể dùng have với danh từ tập hợp.",
         "Đáp án chuẩn: has.",
       ],
     },
@@ -407,7 +407,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       acceptedAnswers: ["is"],
       explanationStepByStep: [
         "Bước 1: Trong cấu trúc 'There + be', động từ chia theo danh từ thật đứng ngay sau nó.",
-        "Bước 2: 'a large amount of research data' là cụm danh từ không đếm được → chia số ít 'is'.",
+        "Bước 2: Trung tâm của cụm là amount (số ít), nên chọn is; data nằm trong cụm of.",
         "Đáp án chuẩn: is.",
       ],
     },
@@ -577,12 +577,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 0,
       skillFocus: "Giới từ tương phản Despite + V-ing / Cụm danh từ",
       questionStem:
-        "_______ receiving slightly lower revenues this quarter, the retail brand continued expanding into new cities.",
+        "_______ slightly lower revenues this quarter, the retail brand continued expanding into new cities.",
       wordCue: "Although / Despite",
       acceptedAnswers: ["despite"],
       explanationStepByStep: [
-        "Bước 1: Theo sau chỗ trống là cụm danh động từ 'receiving slightly lower revenues...' (không có chủ ngữ + động từ chia thì).",
-        "Bước 2: 'Although' chỉ đi với mệnh đề (S + V); giới từ 'Despite' đi với cụm danh từ / V-ing.",
+        "Bước 1: Theo sau chỗ trống là cụm danh từ 'slightly lower revenues this quarter'.",
+        "Bước 2: Despite nhận cụm danh từ này. Although thường nhận mệnh đề, đôi khi có mệnh đề rút gọn, nhưng không phù hợp với cụm danh từ đang xét.",
         "Đáp án chuẩn: Despite.",
       ],
     },
@@ -1114,7 +1114,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       acceptedAnswers: ["were"],
       explanationStepByStep: [
         "Bước 1: Câu ước trái với thực tế ở hiện tại dùng Quá khứ giả định.",
-        "Bước 2: Động từ 'to be' trong câu điều kiện loại 2 và câu 'wish' chuẩn dùng 'were' cho mọi ngôi.",
+        "Bước 2: Interest rates là chủ ngữ số nhiều, nên dùng were. Với chủ ngữ số ít trong giả định, were là dạng trang trọng; was cũng có thể gặp.",
         "Đáp án chuẩn: were.",
       ],
     },
@@ -1314,12 +1314,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 2,
       skillFocus: "Lượng từ tích cực 'a few' trước Danh từ đếm được số nhiều",
       questionStem:
-        "The coordinator invited _______ senior engineers to the planning session because their input was essential.",
+        "The coordinator invited _______ senior engineers to the planning session, and was pleased to have several experts available to help.",
       wordCue: "a few / few",
       acceptedAnswers: ["a few"],
       explanationStepByStep: [
         "Bước 1: Sau chỗ trống là danh từ đếm được số nhiều 'senior engineers' nên dùng 'few / a few'.",
-        "Bước 2: Ngữ cảnh mang nghĩa tích cực ('ý kiến của họ rất cần thiết' nên đã mời được một vài người) → chọn 'a few'.",
+        "Bước 2: Người điều phối hài lòng vì có một số chuyên gia hỗ trợ; a few nhấn mạnh sự hiện diện của một vài người.",
         "Đáp án chuẩn: a few.",
       ],
     },
@@ -1343,12 +1343,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 3,
       skillFocus: "Chia động từ số ít với danh từ không đếm được (luggage)",
       questionStem:
-        "All passenger luggage checked at Terminal 2 _______ screened electronically before boarding.",
+        "As a routine procedure, all passenger luggage checked at Terminal 2 _______ screened electronically before boarding.",
       wordCue: "is / are",
-      acceptedAnswers: ["is", "was"],
+      acceptedAnswers: ["is"],
       explanationStepByStep: [
         "Bước 1: 'luggage' (hành lý) là danh từ không đếm được nên luôn chia động từ số ít.",
-        "Bước 2: Chọn động từ số ít 'is' (hoặc 'was').",
+        "Bước 2: Chọn is để diễn đạt quy trình thường lệ ở hiện tại.",
         "Đáp án chuẩn: is.",
       ],
     },
@@ -1569,7 +1569,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       wordCue: "might / must",
       acceptedAnswers: ["might", "may"],
       explanationStepByStep: [
-        "Bước 1: Ngữ cảnh 'if Wi-Fi fails' chỉ tình huống có thể xảy ra (50/50), không chắc chắn.",
+        "Bước 1: Ngữ cảnh 'if Wi-Fi fails' chỉ tình huống có thể xảy ra không chắc chắn; không có tỷ lệ phần trăm cố định.",
         "Bước 2: Dùng 'might' hoặc 'may' diễn tả khả năng không chắc chắn.",
         "Đáp án chuẩn: might.",
       ],
@@ -1580,11 +1580,11 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       skillFocus: "Suy đoán phủ định ở hiện tại: can't + be",
       questionStem:
         "That invoice figure _______ correct because it shows triple our actual order volume for June.",
-      options: ["A. mustn't be", "B. can't be", "C. shouldn't", "D. needn't be"],
+      options: ["A. must be", "B. can't be", "C. shouldn't", "D. needn't be"],
       correctIndex: 1,
       explanationStepByStep: [
         "Bước 1: Suy luận logic phủ định chắc chắn ở hiện tại ('Không đời nào / chắc chắn không thể đúng').",
-        "Bước 2: Tiếng Anh dùng 'can't + V-inf' (không dùng 'mustn't' để suy đoán).",
+        "Bước 2: Can't be là cách thông dụng để suy luận phủ định mạnh. Mustn't thường biểu thị cấm đoán, nhưng không nên coi mọi cách dùng suy luận với must not là bất khả thi.",
         "Kết luận: Chọn (B) can't be.",
       ],
     },

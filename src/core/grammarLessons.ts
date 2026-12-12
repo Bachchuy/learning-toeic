@@ -1433,13 +1433,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Kỹ thuật triệt tiêu thành phần chèn giữa Chủ ngữ và Động từ",
-        "description": "ETS luôn tìm cách làm dài chủ ngữ bằng cách chèn thêm các cụm từ bổ nghĩa.",
+        "title": "1. Tìm chủ ngữ chính trong câu dài",
+        "description": "Khi chủ ngữ có nhiều từ bổ nghĩa, danh từ gần động từ chưa chắc là chủ ngữ chính. Ví dụ, trong the shipment of electronic components, shipment là danh từ trung tâm. Học cách tìm trung tâm của chủ ngữ rồi mới chọn động từ số ít hay số nhiều.",
         "rules": [
           {
             "title": "Cụm giới từ chèn giữa (Prepositional Phrases)",
             "formula": "S (chính) + [giới từ + N phụ] + VERB",
-            "explanation": "Động từ luôn chia theo danh từ đứng trước giới từ đầu tiên. Bỏ qua toàn bộ phần trong ngoặc vuông.",
+            "explanation": "Trong mẫu này, động từ hòa hợp với danh từ trung tâm của chủ ngữ, không phải danh từ nằm trong cụm giới từ bổ nghĩa. Ví dụ, the shipment of components có chủ ngữ trung tâm là shipment.",
             "examples": [
               {
                 "en": "The shipment of electronic components has arrived at the warehouse.",
@@ -1472,12 +1472,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Quy tắc Đại từ bất định & Cụm từ chỉ lượng",
-        "description": "Các chủ ngữ đặc biệt luôn chia số ít hoặc số nhiều cố định.",
+        "description": "Each of the participants và a number of participants đều nói về người tham gia, nhưng cách chia động từ khác nhau. Hãy nhận diện từ hoặc cụm từ quyết định số của chủ ngữ.",
         "rules": [
           {
-            "title": "Đại từ bất định luôn chia ĐỘNG TỪ SỐ ÍT",
+            "title": "Each, everyone, somebody và các mẫu chủ ngữ số ít",
             "formula": "Each / Every / Anyone / Everyone / Somebody / Nobody / Either of / Neither of + V(số ít)",
-            "explanation": "Dù dịch nghĩa có thể là 'mọi người' nhưng về mặt ngữ pháp luôn đi với động từ số ít.",
+            "explanation": "Các mẫu each of, everyone và somebody trong bài này thường lấy động từ số ít. Không áp dụng quy tắc này cho mọi đại từ bất định, chẳng hạn several hoặc many.",
             "examples": [
               {
                 "en": "Each of the participants receives a certificate upon completion.",
@@ -1515,12 +1515,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Quy tắc Liên từ nối kép & Cụm nối đặc biệt",
-        "description": "Chia động từ theo chủ ngữ gần nhất hoặc chủ ngữ đứng trước.",
+        "description": "So sánh hai nhóm: neither A nor B thường hòa hợp với thành phần gần động từ, còn A along with B vẫn lấy A làm chủ ngữ chính. Nhận diện cụm nối trước khi chia động từ.",
         "rules": [
           {
             "title": "Either... or, Neither... nor, Not only... but also (Chia theo B gần nhất)",
-            "formula": "Either A or B / Neither A nor B / Not only A but also B + VERB (chia theo B)",
-            "explanation": "Động từ chia theo danh từ đứng gần nó nhất.",
+            "formula": "Either A or B + VERB (chia theo B)  |  Neither A nor B + VERB (chia theo B)  |  Not only A but also B + VERB (chia theo B)",
+            "explanation": "Trong ba mẫu liên từ tương quan đang xét, thường hòa hợp với chủ ngữ gần động từ hơn. Khi hai chủ ngữ khác số gây câu gượng, nên viết lại câu.",
             "examples": [
               {
                 "en": "Neither the director nor his assistants were aware of the regulation change.",
@@ -1544,12 +1544,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "4. Danh từ Tập hợp (Collective Nouns) & Cấu trúc Chủ ngữ giả",
-        "description": "Quy tắc hòa hợp trong ngữ cảnh thông báo và báo cáo doanh nghiệp.",
+        "description": "Khi nói về một tập thể như committee, cần xét tập thể được xem là một đơn vị hay các thành viên. Với there is/are, hãy nhìn cụm danh từ theo sau để chọn dạng động từ.",
         "rules": [
           {
             "title": "Danh từ Tập hợp doanh nghiệp (staff, committee, board, management)",
             "formula": "The committee / board / management / staff + V(số ít khi coi là một thể thống nhất)",
-            "explanation": "Trong đề thi TOEIC chuẩn ETS, các danh từ tập hợp doanh nghiệp chỉ một tổ chức thống nhất thường đi với động từ số ít.",
+            "explanation": "Danh từ tập hợp thường đi với động từ số ít khi coi nhóm là một đơn vị. Tiếng Anh Anh cũng cho phép số nhiều khi nhấn mạnh các thành viên; staff có thể dùng số nhiều. Không coi đây là quy định riêng của ETS.",
             "examples": [
               {
                 "en": "The executive committee has decided to postpone the annual conference until October.",
@@ -1650,15 +1650,15 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "keyFormulas": [
         "Công thức nền tảng: be + V3/V-ed (is/are/was/were/been/being + V3)",
         "Ngoại động từ chủ động: S + V(chủ động) + TÂN NGỮ (O)",
-        "Ngoại động từ bị động: S + be + V3 (KHÔNG có tân ngữ phía sau, hoặc đi kèm by + O)",
+        "Mẫu bị động cơ bản: S + be + V3 (+ by + tác nhân). Với động từ hai tân ngữ, có thể giữ một tân ngữ.",
         "Thể truyền khiến: Have/Get something + V3/V-ed (nhờ/thuê ai làm việc gì)"
       ],
       "deepInsight": "Trước hết xác định động từ có thể dùng với tân ngữ và chủ ngữ là tác nhân hay đối tượng. Không có tân ngữ không đủ để kết luận bị động: The parcel arrived là chủ động. Một số câu bị động vẫn có tân ngữ: She was offered a job."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng công thức Bị động chuẩn 8 thì trong TOEIC",
-        "description": "Nguyên tắc bất biến: Mọi câu bị động đều phải có dạng Động từ BE + V3/V-ed.",
+        "title": "1. Cấu trúc bị động theo các nhóm thì",
+        "description": "Khi muốn nhấn mạnh đối tượng chịu tác động thay vì người thực hiện, ta thường dùng bị động với be + V3. V3 giữ nguyên, còn dạng be thay đổi theo thì và chủ ngữ. Học phần này so sánh các thì đơn, hoàn thành, tiếp diễn và mẫu có modal.",
         "rules": [
           {
             "title": "Bị động các thì đơn (Hiện tại đơn, Quá khứ đơn, Tương lai đơn)",
@@ -1678,7 +1678,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động các thì hoàn thành & tiếp diễn",
             "formula": "have/has/had + been + V3  |  am/is/are/was/were + being + V3",
-            "explanation": "Bị động hoàn thành luôn có 'been', bị động tiếp diễn luôn có 'being'.",
+            "explanation": "Trong các mẫu với be đang học, bị động hoàn thành dùng been và bị động tiếp diễn dùng being. Dạng will have been + V3 cũng tồn tại; dạng hoàn thành tiếp diễn bị động hiếm gặp và thường được diễn đạt lại.",
             "examples": [
               {
                 "en": "The hotel policy has been revised to provide complimentary breakfast for all guests.",
@@ -1694,7 +1694,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động với Động từ khuyết thiếu (Modal Verbs)",
             "formula": "modal (can, must, should, may) + be + V3/V-ed",
-            "explanation": "Theo sau modal verb luôn là 'be' nguyên mẫu kết hợp với V3.",
+            "explanation": "Trong mẫu bị động đơn với modal, dùng modal + be + V3. Be giữ nguyên mẫu sau modal; V3 biểu thị hành động mà chủ ngữ chịu tác động.",
             "examples": [
               {
                 "en": "Safety helmets must be worn at all times inside the construction site.",
@@ -1706,11 +1706,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Bị động với Động từ 2 Tân ngữ & Thể truyền khiến",
-        "description": "Các dạng bị động nâng cao thường xuyên xuất hiện ở các câu 120-130 của Part 5.",
+        "description": "Có những câu bị động vẫn còn tân ngữ sau động từ, chẳng hạn khi ai đó được cấp quyền truy cập. Ta cũng học mẫu have/get + vật + V3 để diễn đạt việc nhờ người khác làm một dịch vụ.",
         "rules": [
           {
-            "title": "Bị động với Động từ 2 tân ngữ (give, send, offer, provide, grant)",
-            "formula": "S(người) + be + V3 + Object(vật)  hoặc  S(vật) + be + V3 + to/for + Object(người)",
+            "title": "Bị động với Động từ 2 tân ngữ (give, send, offer, grant)",
+            "formula": "S(người) + be + V3 + Object(vật)  |  S(vật) + be + V3 + to/for + Object(người)",
             "explanation": "Khi chuyển bị động với chủ ngữ chỉ người, phía sau V3 vẫn có thể còn 1 tân ngữ chỉ vật.",
             "examples": [
               {
@@ -1723,7 +1723,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Thể truyền khiến bị động (Causative Form)",
             "formula": "have / get + Something + V3/V-ed",
-            "explanation": "Nhờ vả hoặc thuê chuyên gia làm dịch vụ cho mình.",
+            "explanation": "Thường diễn tả việc sắp xếp cho người khác làm một việc; have something done còn có thể diễn tả trải nghiệm ngoài ý muốn, như have a bag stolen.",
             "examples": [
               {
                 "en": "The manager had the promotional brochures reprinted before the convention.",
@@ -1734,8 +1734,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "3. Bị động Khách quan / Bị động Tường thuật & Thể Sai khiến",
-        "description": "Dạng bị động đặc thù trong các bản tin kinh tế, báo cáo thị trường và thông báo văn phòng.",
+        "title": "3. Bị động trong câu tường thuật và thông báo",
+        "description": "Khi muốn nói một điều được báo cáo, kỳ vọng hoặc lên lịch mà không cần nêu người báo cáo, ta có thể dùng It is reported that... hoặc S + be expected to... Học cách phân biệt hai mẫu theo thành phần đứng sau.",
         "rules": [
           {
             "title": "Bị động Khách quan với Mệnh đề That",
@@ -1755,7 +1755,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động với Động từ Tường thuật dạng Cá nhân (S + be expected to + V-inf)",
             "formula": "S + is/are/was/were + expected / scheduled / supposed / said + TO + V-inf",
-            "explanation": "Chủ ngữ là đối tượng được lên lịch trình hoặc được kỳ vọng sẽ thực hiện hành động.",
+            "explanation": "Chủ ngữ là đối tượng được nói đến. Sau to có thể dùng động từ chủ động (to finish) hoặc bị động (to be finished), tùy vai trò và nghĩa.",
             "examples": [
               {
                 "en": "Dr. Aris Thorne is scheduled to deliver the keynote address at the technology symposium.",
@@ -1802,13 +1802,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy nội động từ (Intransitive Verbs) KHÔNG BAO GIỜ có bị động",
         "trapDescription": "Các nội động từ như happen, occur, arrive, rise, exist, remain không bao giờ nhận tân ngữ nên TUYỆT ĐỐI KHÔNG chia bị động. Thí sinh hay chọn 'was occurred' vì dịch nghĩa tiếng Việt thấy hợp.",
-        "correctRule": "Nội động từ luôn chia ở thể chủ động.",
+        "correctRule": "Động từ dùng nội động trong nghĩa đang xét không có tân ngữ trực tiếp để chuyển thành chủ ngữ bị động thông thường. Một số động từ có cả cách dùng nội động và ngoại động; một số cụm động từ + giới từ có thể tạo bị động.",
         "badExample": "The incident was happened during the night shift. (SAI)",
         "goodExample": "The incident happened during the night shift. (ĐÚNG)"
       },
       {
         "title": "Bẫy Thể truyền khiến: Have someone DO vs Have something DONE",
-        "trapDescription": "Khi dùng 'have / get' để nhờ vả hoặc thuê dịch vụ: N��u tân ngữ là NGƯỜI làm thì dùng V nguyên mẫu (have someone do); nếu tân ngữ là VẬT chịu tác động thì dùng V3/V-ed (have something done).",
+        "trapDescription": "Khi dùng 'have / get' để nhờ vả hoặc thuê dịch vụ: Nếu tân ngữ là NGƯỜI làm thì dùng V nguyên mẫu (have someone do); nếu tân ngữ là VẬT chịu tác động thì dùng V3/V-ed (have something done).",
         "correctRule": "Have + person + V-inf (chủ động)  VS  Have + object + V3/V-ed (bị động).",
         "badExample": "The manager had the technician repaired the photocopier. (SAI vì có người technician làm)",
         "goodExample": "The manager had the technician repair the photocopier. (ĐÚNG) / The manager had the photocopier repaired. (ĐÚNG)"
@@ -1842,7 +1842,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "coreRule": {
       "definition": "Trong các cặp thường gặp như because/because of và although/despite, liên từ phụ thuộc giới thiệu mệnh đề còn giới từ đi với cụm danh từ hoặc bổ ngữ thích hợp. Liên từ kết hợp có thể nối từ/cụm từ, và một số cấu trúc có mệnh đề rút gọn.",
       "keyFormulas": [
-        "LIÊN TỪ (Conjunction) + Mệnh đề (S + V + O)",
+        "Liên từ phụ thuộc trong các cặp đang học + mệnh đề (S + V, có thể không có O)",
         "GIỚI TỪ (Preposition) + Cụm Danh từ (Noun Phrase) / V-ing",
         "Nhóm 'Mặc dù': Although / Even though / While (+ S + V) VS Despite / In spite of (+ Noun/V-ing)",
         "Nhóm 'Bởi vì': Because / Since / As (+ S + V) VS Because of / Due to / Owing to (+ Noun/V-ing)"
@@ -1851,13 +1851,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Bảng đối chiếu Cặp Sinh Đôi theo 4 nhóm nghĩa lớn",
-        "description": "Tuyệt đối không dịch nghĩa đơn thuần! Hãy xem vế sau có S+V hay chỉ là Cụm danh từ.",
+        "title": "1. Phân biệt liên từ và giới từ cùng nghĩa",
+        "description": "Hai từ có thể cùng nghĩa tiếng Việt nhưng không dùng chung một cấu trúc. Ví dụ, although và despite đều có nghĩa là mặc dù.\n\nSau although thường là một mệnh đề (có chủ ngữ và động từ), còn sau despite là danh từ, cụm danh từ hoặc V-ing.\n\nTrong học phần này, ta sẽ luyện cách phân biệt ba nhóm: tương phản, nguyên nhân và thời gian. Khi làm TOEIC, hãy nhìn cả nghĩa của câu lẫn cấu trúc ngay sau chỗ trống.",
         "rules": [
           {
             "title": "Nhóm Tương phản ('Mặc dù')",
-            "formula": "LIÊN TỪ: Although / Even though / Though (+ S + V)  |  GIỚI TỪ: Despite / In spite of (+ Noun/V-ing)",
-            "explanation": "Dù cùng mang nghĩa tương phản nhưng cấu trúc ngữ pháp hoàn toàn trái ngược.",
+            "formula": "LIÊN TỪ: Although / Even though / Though + S + V  |  GIỚI TỪ: Despite / In spite of + Noun / V-ing",
+            "explanation": "Cả hai nhóm đều diễn tả sự tương phản: một việc vẫn xảy ra mặc dù có trở ngại. Khác biệt nằm ở phần theo sau: liên từ đi với mệnh đề, còn giới từ đi với danh từ, cụm danh từ hoặc V-ing.",
             "examples": [
               {
                 "en": "Although the budget was severely constrained, the campaign succeeded.",
@@ -1868,12 +1868,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Mặc dù gặp hạn chế ngân sách nghiêm trọng, chiến dịch tiếp thị vẫn thành công. (Sau Despite là Cụm danh từ: 'severe budget constraints')."
               }
             ],
-            "tip": "Thấy 'Despite' hoặc 'In spite of' mà có động từ chia thì phía sau là đáp án sai."
+            "tip": "Không đặt trực tiếp một mệnh đề có chủ ngữ và động từ chia thì sau despite hoặc in spite of. Có thể dùng despite the fact that + S + V nếu cần một mệnh đề đầy đủ."
           },
           {
             "title": "Nhóm Nguyên nhân ('Bởi vì')",
-            "formula": "LIÊN TỪ: Because / Since / As / Now that (+ S + V)  |  GIỚI TỪ: Because of / Due to / Owing to (+ Noun/V-ing)",
-            "explanation": "Diễn tả nguyên nhân dẫn tới kết quả ở mệnh đề chính.",
+            "formula": "LIÊN TỪ: Because / Since / As / Now that + S + V  |  GIỚI TỪ: Because of / Due to / Owing to + Noun / V-ing",
+            "explanation": "Cả hai nhóm đều giải thích vì sao một việc xảy ra. Dùng because, since, as hoặc now that trước mệnh đề chỉ nguyên nhân; dùng because of, due to hoặc owing to trước danh từ, cụm danh từ hoặc V-ing.",
             "examples": [
               {
                 "en": "The flight was delayed because severe storms struck the coast.",
@@ -1899,13 +1899,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Trong khi diễn giả đang thuyết trình, các khán giả đã ghi chép chi tiết."
               }
             ],
-            "tip": "CẤM dùng 'During + S + V'. Chỉ có 'While + S + V'."
+            "tip": "During đi với cụm danh từ chỉ sự kiện hoặc thời kỳ; while thường đi với mệnh đề và cũng có thể đi với mệnh đề rút gọn dạng V-ing."
           }
         ]
       },
       {
         "title": "2. Phân biệt Giới từ Thời gian kinh điển: By vs Until, During vs For",
-        "description": "Điểm bẫy ngữ nghĩa cực kỳ tinh vi trong các câu hỏi giao việc, hạn chót và lịch trình.",
+        "description": "Học phần này giúp phân biệt hạn chót hoàn thành (by) với việc kéo dài đến một mốc (until), và thời gian diễn ra sự kiện (during) với độ dài của một khoảng thời gian (for).",
         "rules": [
           {
             "title": "By (Hạn chót hoàn tất) vs Until (Duy trì liên tục đến mốc)",
@@ -1950,12 +1950,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Liên từ Điều kiện & Giả thiết: Unless, Provided that, In case",
-        "description": "Nhóm liên từ kiểm tra tư duy logic và tính mạch lạc của câu.",
+        "description": "Học cách diễn đạt điều kiện và sự chuẩn bị: unless nói về trường hợp ngoại lệ, provided that và as long as nêu điều kiện, còn in case nói về việc chuẩn bị trước để phòng một tình huống có thể xảy ra.",
         "rules": [
           {
             "title": "Unless (= If not: Trừ phi, nếu không)",
-            "formula": "Unless + S + V(khẳng định), S + will / can...",
-            "explanation": "Vì bản thân 'Unless' đã mang nghĩa phủ định, mệnh đề đi kèm 'Unless' luôn ở thể khẳng định.",
+            "formula": "Unless + mệnh đề điều kiện, mệnh đề chính (ví dụ will / can...)",
+            "explanation": "Unless thường có nghĩa là nếu không hoặc trừ khi. Không tự động thêm not chỉ vì bản dịch tiếng Việt có chữ không; hãy xét nghĩa của điều kiện trong cả câu.",
             "examples": [
               {
                 "en": "Unless we receive formal authorization by noon, the product shipment will be withheld.",
@@ -2068,13 +2068,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Bảng 15 Động từ thông dụng bắt buộc đi với TO-V",
-        "description": "Hầu hết các động từ hướng về mục tiêu, kế hoạch hoặc dự định tương lai.",
+        "title": "1. Các động từ thường đi với to + V",
+        "description": "Sau plan, decide hoặc agree, ta thường dùng to + động từ nguyên mẫu để nói về hành động dự định, quyết định hoặc đồng ý thực hiện. Ví dụ: decide to leave. Hãy học mẫu đi kèm từng động từ, không chỉ đoán theo nghĩa tương lai.",
         "rules": [
           {
             "title": "Nhóm động từ dự định, quyết định, cam kết",
             "formula": "decide / plan / intend / agree / refuse / promise / offer / afford / manage + TO-V",
-            "explanation": "Sau các động từ này không bao giờ dùng V-ing.",
+            "explanation": "Khi dùng các động từ trong danh sách để diễn đạt hành động dự định hoặc quyết định như các ví dụ, mẫu cần học là động từ + to + V.",
             "examples": [
               {
                 "en": "The student club decided to organize a charity book drive this weekend.",
@@ -2090,8 +2090,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "2. Bảng 15 Động từ thông dụng bắt buộc đi với V-ING",
-        "description": "Nhóm động từ liên quan đến sự cân nhắc, đề xuất, trì hoãn hoặc hoàn thành.",
+        "title": "2. Các động từ thường đi với V-ing",
+        "description": "Một số động từ nhận V-ing làm bổ ngữ, chẳng hạn consider traveling và enjoy reading. Học cách nhận diện mẫu của động từ chính để phân biệt với plan to travel.",
         "rules": [
           {
             "title": "Nhóm động từ cân nhắc & trì hoãn",
@@ -2121,8 +2121,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "3. Các cụm từ mà 'TO' là GIỚI TỪ (Đi với V-ing, cấm dùng V-inf)",
-        "description": "Điểm bẫy kinh điển nhất trong đề thi Part 5.",
+        "title": "3. Khi to là giới từ, không phải dấu hiệu nguyên mẫu",
+        "description": "To không phải lúc nào cũng đứng trước động từ nguyên mẫu. Trong look forward to, to là giới từ, nên có thể theo sau bằng danh từ hoặc V-ing. Ví dụ: look forward to meeting you.",
         "rules": [
           {
             "title": "Cụm thành ngữ thông dụng với giới từ 'To'",
@@ -2143,13 +2143,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "4. Động từ đi với cả TO-V và V-ING nhưng KHÁC BIỆT HOÀN TOÀN về nghĩa",
-        "description": "Nhóm động từ kiểm tra sự hiểu biết sâu sắc về ngữ cảnh quá khứ vs tương lai.",
+        "title": "4. Động từ đổi nghĩa khi đi với to + V hoặc V-ing",
+        "description": "Một số động từ chấp nhận cả hai dạng nhưng diễn đạt ý khác nhau. Ví dụ, stop working là ngừng làm việc, còn stop to work là dừng một việc khác để làm việc. Học cách phân biệt remember, regret, stop và try theo nghĩa của cả câu.",
         "rules": [
           {
             "title": "Remember & Forget: To-V (bổn phận tương lai) vs V-ing (hồi tưởng quá khứ)",
             "formula": "remember to do (nhớ phải làm gì)  |  remember doing (nhớ là đã từng làm gì)",
-            "explanation": "To-V hướng tới hành động cần thực hiện trong tương lai; V-ing hướng về kỷ niệm hoặc sự việc đã hoàn tất trong quá khứ.",
+            "explanation": "Với remember/forget, to-V nói về việc cần nhớ để thực hiện, còn V-ing nói về ký ức của trải nghiệm đã có. Mốc thời gian tương đối so với hành động nhớ, không phải luôn tương lai hoặc quá khứ so với hiện tại.",
             "examples": [
               {
                 "en": "Please remember to submit your receipts to the accounting department before the 25th.",
@@ -2164,7 +2164,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Regret: To-V (tiếc phải thông báo tin xấu) vs V-ing (hối tiếc vì điều đã làm)",
             "formula": "regret to inform/say (lấy làm tiếc phải thông báo)  |  regret doing (hối tiếc vì đã làm gì)",
-            "explanation": "Rất thường xuất hiện trong thư từ chối tuyển dụng hoặc thông báo hoãn chuyến bay của TOEIC.",
+            "explanation": "Regret to inform dùng khi tiếc phải thông báo một điều; regret doing dùng khi hối tiếc về việc mình đã làm. Hãy xác định người nói đang thông báo hay nhìn lại một hành động.",
             "examples": [
               {
                 "en": "We regret to inform you that your application was not selected for the final round.",
@@ -2179,7 +2179,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Stop: To-V (dừng lại ĐỂ làm việc khác) vs V-ing (chấm dứt hẳn hành động)",
             "formula": "stop to do (tạm dừng việc đang làm để làm việc khác)  |  stop doing (dừng hẳn việc đó)",
-            "explanation": "'stop to do' mang tính mục đích (in order to do); 'stop doing' mang nghĩa từ bỏ hoặc kết thúc.",
+            "explanation": "'stop to do' mang tính mục đích (in order to do); 'stop doing' nghĩa là ngừng hoạt động đó, có thể tạm thời hoặc lâu dài.",
             "examples": [
               {
                 "en": "The inspection team stopped to examine the emergency exit on the fourth floor.",
@@ -2210,12 +2210,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "5. Các Thành ngữ đặc biệt bắt buộc đi kèm V-ING",
-        "description": "Các cấu trúc cố định không thể phân tích theo logic thông thường.",
+        "description": "Các cụm như have difficulty doing và spend time doing diễn đạt khó khăn hoặc thời gian dành cho một hoạt động. Hãy học nguyên mẫu cấu trúc và cách dùng V-ing sau mỗi cụm.",
         "rules": [
           {
             "title": "Cụm 'There is no point in' / 'It's no use' / 'It's worth'",
             "formula": "there is no point in / it's no use / it's not worth + V-ING",
-            "explanation": "Sau các cụm từ này luôn luôn là danh động từ (V-ing).",
+            "explanation": "Khi dùng một hành động làm bổ ngữ trong các mẫu này, chọn V-ing. Một số mẫu cũng nhận cụm danh từ, như worth the effort hoặc no point in another meeting.",
             "examples": [
               {
                 "en": "There is no point in disputing the vendor invoice without valid supporting documentation.",
@@ -2261,7 +2261,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "traps": [
       {
         "title": "Bẫy từ 'To' là Giới từ chứ không phải To-infinitive",
-        "trapDescription": "Thí sinh thấy chữ 'to' là tự động chọn động từ nguyên thể (V-inf). Trong các cụm: 'look forward to', 'committed to', 'prior to', chữ 'to' là giới từ nên bắt buộc đi với V-ing.",
+        "trapDescription": "Thí sinh thấy chữ 'to' là tự động chọn động từ nguyên thể (V-inf). Trong các cụm: 'look forward to', 'committed to', 'prior to', chữ 'to' là giới từ, nên có thể theo sau bằng cụm danh từ hoặc V-ing, không dùng nguyên mẫu trực tiếp.",
         "correctRule": "Look forward to + V-ing; Prior to + V-ing/Noun.",
         "badExample": "We look forward to meet you. (SAI)",
         "goodExample": "We look forward to meeting you. (ĐÚNG)"
@@ -2303,7 +2303,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "definition": "Hiện tại phân từ có dạng -ing; quá khứ phân từ có dạng V3/V-ed. Chúng có thể tạo dạng động từ, bổ nghĩa cho danh từ hoặc tham gia mệnh đề phân từ. Trong nhiều cặp tính từ cảm xúc, -ing chỉ điều gây cảm xúc còn -ed chỉ sự trải nghiệm.",
       "keyFormulas": [
         "Phân từ chủ động: V-ing + Tân ngữ (noun) -> thực hiện hành động",
-        "Phân từ bị động: V-ed (không có tân ngữ phía sau) -> chịu tác động của hành động",
+        "Quá khứ phân từ: V3/V-ed thường biểu thị bị động hoặc kết quả/trạng thái; không xác định chỉ bằng sự có mặt của tân ngữ.",
         "Rút gọn mệnh đề quan hệ: The man [who is speaking] -> The man speaking; The document [which was signed] -> The document signed",
         "Rút gọn mệnh đề trạng ngữ đầu câu: [V-ing/V-ed]..., S + V + O"
       ],
@@ -2312,7 +2312,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "detailedSections": [
       {
         "title": "1. Tính từ phân từ (Participle Adjectives): V-ing vs V-ed",
-        "description": "Cách phân biệt tính từ chỉ tính chất chủ động (-ing) và tính từ chỉ trạng thái bị động (-ed).",
+        "description": "Một phân từ có thể bổ nghĩa cho danh từ. Với cặp tính từ cảm xúc như interesting và interested, dạng -ing thường mô tả điều gây hứng thú, còn -ed mô tả người cảm thấy hứng thú. Với các phân từ khác, hãy xét nghĩa chủ động, bị động hoặc trạng thái kết quả.",
         "rules": [
           {
             "title": "Hiện tại phân từ (V-ing) làm Tính từ",
@@ -2365,12 +2365,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Rút gọn mệnh đề quan hệ & Mệnh đề trạng ngữ",
-        "description": "Kỹ thuật lược bỏ đại từ quan hệ và to-be để câu văn súc tích.",
+        "description": "So sánh mệnh đề quan hệ đầy đủ với cụm phân từ ngắn hơn: người thực hiện hành động thường được mô tả bằng V-ing, đối tượng chịu tác động thường bằng V3. Ta cũng học Having + V3 để diễn đạt một việc xảy ra trước việc khác.",
         "rules": [
           {
             "title": "Rút gọn Mệnh đề quan hệ thành Cụm phân từ",
             "formula": "N + [who/which is + V-ing] -> N + V-ING  |  N + [which is + V-ed] -> N + V-ED",
-            "explanation": "Nếu mang nghĩa chủ động thì rút thành V-ing; nếu mang nghĩa bị động thì rút thành V-ed/V3.",
+            "explanation": "Có thể dùng cụm V-ing để bổ nghĩa mang nghĩa chủ động, và V3 cho nhiều nghĩa bị động. Không phải mệnh đề quan hệ nào cũng rút gọn được mà vẫn giữ nguyên thời gian và nghĩa.",
             "examples": [
               {
                 "en": "Anyone requesting special travel accommodations should notify HR immediately.",
@@ -2384,8 +2384,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Mệnh đề Phân từ hoàn thành: Having + V3/V-ed",
-            "formula": "Having + V3/V-ed + (Object), S + V(quá khứ đơn)",
-            "explanation": "Nhấn mạnh hành động thứ nhất đã hoàn tất trọn vẹn TRƯỚC KHI hành động thứ hai trong quá khứ diễn ra.",
+            "formula": "Having + V3/V-ed + (Object), S + V (theo ngữ cảnh)",
+            "explanation": "Having + V3 thường diễn đạt hành động xảy ra trước hành động của mệnh đề chính; mệnh đề chính không bắt buộc ở quá khứ. Hai mệnh đề thường có cùng chủ ngữ.",
             "examples": [
               {
                 "en": "Having finalized the comprehensive market audit, the consultants presented their recommendations.",
@@ -2411,7 +2411,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "traps": [
       {
         "title": "Bẫy phân từ đứng đầu câu (Dangling Participle)",
-        "trapDescription": "Khi câu bắt đầu bằng V-ing hoặc V-ed trước dấu phẩy, chủ ngữ sau dấu phẩy phải là người/vật thực hiện hành động đó.",
+        "trapDescription": "Trong mẫu mệnh đề phân từ không có chủ ngữ riêng đang học, chủ ngữ mệnh đề chính phải là đối tượng được mô tả: thực hiện hành động với V-ing hoặc chịu tác động với V3.",
         "correctRule": "Chủ ngữ của mệnh đề chính quyết định dạng V-ing hay V-ed đứng đầu câu.",
         "badExample": "Walking through the office, the lights were turned off. (SAI vì the lights không thể tự walk)",
         "goodExample": "Walking through the office, the guard turned off the lights. (ĐÚNG)"
@@ -2455,12 +2455,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Bảng tra cứu Đại từ quan hệ theo Chức năng",
-        "description": "Xác định nhanh đại từ quan hệ dựa vào danh từ phía trước và thành phần phía sau.",
+        "title": "1. Chọn đại từ quan hệ theo chức năng",
+        "description": "Mệnh đề quan hệ bổ sung thông tin về một danh từ. Ví dụ, who có thể làm chủ ngữ, whom làm tân ngữ trong văn phong trang trọng, còn whose chỉ sở hữu. Hãy xem phần sau đại từ còn thiếu thành phần nào.",
         "rules": [
           {
             "title": "Đại từ chỉ người: WHO vs WHOM",
-            "formula": "N(người) + WHO + VERB  |  N(người) + WHOM + S + V",
+            "formula": "N(người) + WHO + VERB  |  N(người) + WHOM/WHO + S + V",
             "explanation": "Who có thể làm chủ ngữ mệnh đề quan hệ; whom làm tân ngữ trong văn phong trang trọng. Mệnh đề quan hệ bổ nghĩa cho danh từ, không thay thế vị ngữ chính. Trong The engineer who designed the system received an award, designed thuộc mệnh đề quan hệ, received thuộc mệnh đề chính.",
             "examples": [
               {
@@ -2489,8 +2489,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "2. Hai quy tắc CẤM KỴ tuyệt đối với 'THAT'",
-        "description": "Điểm bẫy phổ biến nhất trong đề thi Part 5.",
+        "title": "2. Khi không dùng đại từ quan hệ that",
+        "description": "Trong mệnh đề quan hệ, không dùng that ngay sau giới từ hoặc để mở đầu mệnh đề không xác định. Hãy chọn which hoặc whom sau giới từ, và chọn đại từ phù hợp khi có dấu phẩy.",
         "rules": [
           {
             "title": "Không dùng 'THAT' sau dấu phẩy và sau Giới từ",
@@ -2507,7 +2507,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Mệnh đề Quan hệ Không Xác định (Non-defining) & Giới từ trước Đại từ",
-        "description": "Hai dạng bài câu hỏi mệnh đề quan hệ phân hóa thí sinh đạt 800+ điểm.",
+        "description": "Một mệnh đề quan hệ có thể chỉ bổ sung thông tin không cần thiết để nhận diện danh từ, thường được ngăn bằng dấu phẩy. Ta cũng học cách đặt giới từ trước whom hoặc which trong văn phong trang trọng.",
         "rules": [
           {
             "title": "Mệnh đề Không Xác định (Extra Information Clauses with Commas)",
@@ -2522,7 +2522,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Giới từ đi trước Đại từ Quan hệ (Preposition + Whom / Which)",
-            "formula": "Giới từ (in, to, with, for, about) + WHOM (cho người) / WHICH (cho vật)",
+            "formula": "Giới từ (in, to, with, for, about) + WHOM (cho người)  |  Giới từ (in, to, with, for, about) + WHICH (cho vật)",
             "explanation": "Giới từ có thể đảo lên trước đại từ quan hệ để câu văn mang tính học thuật, trang trọng. Tuyệt đối không dùng That hoặc Who sau giới từ.",
             "examples": [
               {
@@ -2566,13 +2566,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy dùng 'THAT' sau dấu phẩy hoặc giới từ",
         "trapDescription": "Học viên có thói quen chọn 'that' vì thấy tiện dụng. Nhưng trong tiếng Anh chuẩn, 'that' cấm đứng sau dấu phẩy và giới từ.",
-        "correctRule": "Sau giới từ: in which / to whom. Không có in that.",
+        "correctRule": "Sau giới từ: in which / to whom. Không dùng in that với that là đại từ quan hệ. In that vẫn có cách dùng liên từ mang nghĩa 'ở chỗ rằng'.",
         "badExample": "The project in that we invested was successful. (SAI)",
         "goodExample": "The project in which we invested was successful. (ĐÚNG)"
       },
       {
         "title": "Bẫy Lược bỏ Đại từ Quan hệ: Chỉ được lược bỏ khi làm Tân ngữ",
-        "trapDescription": "Thí sinh hay nhầm lẫn quy tắc lược bỏ đại từ. Bạn CHỈ ĐƯỢC lược bỏ đại từ quan hệ khi sau nó là một Mệnh đề (S+V). Nếu sau đại từ là Động từ (đại từ làm chủ ngữ), KHÔNG ĐƯỢC tự ý bỏ đại từ trừ khi rút gọn thành V-ing/V-ed.",
+        "trapDescription": "Thí sinh hay nhầm lẫn quy tắc lược bỏ đại từ. Trong mệnh đề quan hệ xác định, có thể lược bỏ đại từ quan hệ làm tân ngữ (khi giới từ không đứng trước đại từ). Không lược bỏ trong mệnh đề không xác định. Nếu sau đại từ là Động từ (đại từ làm chủ ngữ), KHÔNG ĐƯỢC tự ý bỏ đại từ trừ khi rút gọn thành V-ing/V-ed.",
         "correctRule": "The report (that) you wrote -> ĐÚNG (làm tân ngữ). The woman who works here -> CẤM bỏ 'who' thành 'The woman works here'.",
         "badExample": "The technician fixed the server was praised. (SAI vì thiếu who hoặc phải rút gọn thành fixing/having fixed)",
         "goodExample": "The technician who fixed the server was praised. (ĐÚNG)"
@@ -2609,7 +2609,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "Loại 1 (có thể xảy ra ở hiện tại/tương lai): If + S + V(hiện tại đơn), S + will/can + V-inf",
         "Loại 2 (trái thực tế hiện tại): If + S + V2/were, S + would/could + V-inf",
         "Loại 3 (trái thực tế quá khứ): If + S + had + V3/V-ed, S + would/could have + V3",
-        "Đảo ngữ Loại 1: SHOULD + S + V-inf, S + will/can + V-inf (thay cho If S + V)",
+        "Đảo ngữ Loại 1: SHOULD + S + V-inf, S + will/can + V-inf (tương ứng với If + S + should + V, mang sắc thái trang trọng/khả năng)",
         "Đảo ngữ Loại 2: WERE + S + to-V / Were + S..., S + would + V-inf",
         "Đảo ngữ Loại 3: HAD + S + V3/V-ed, S + would have + V3"
       ],
@@ -2617,13 +2617,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Đảo ngữ Câu điều kiện (Đặc sản đề thi TOEIC)",
-        "description": "Văn phong trang trọng thường lược bỏ chữ 'IF' và đảo trợ động từ lên đầu câu.",
+        "title": "1. Đảo ngữ trong câu điều kiện",
+        "description": "Trong thư từ trang trọng, một số câu điều kiện có thể bỏ if và đảo should hoặc had lên trước chủ ngữ. Ví dụ, Should you need help tương ứng với If you should need help. Hãy nhận diện điều kiện và kết quả trước khi đổi trật tự từ.",
         "rules": [
           {
             "title": "Đảo ngữ Câu điều kiện Loại 1 với SHOULD",
             "formula": "SHOULD + S + V-inf, S + will/can + V-inf (hoặc Câu mệnh lệnh: Please + V-inf)",
-            "explanation": "Thường dùng trong các thông báo hỗ trợ khách hàng hoặc thư từ trang trọng.",
+            "explanation": "Should + S + V có thể thay cho một mẫu điều kiện với if trong văn phong trang trọng. Phần sau dấu phẩy nêu điều cần làm hoặc kết quả nếu điều kiện xảy ra.",
             "examples": [
               {
                 "en": "Should you have any inquiries regarding your booking, please contact customer support.",
@@ -2652,12 +2652,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Thể giả định thức (Subjunctive Mood) - Yêu cầu & Khuyến nghị",
-        "description": "Dùng sau các động từ hoặc tính từ thể hiện sự khẩn cấp, yêu cầu, khuyến nghị.",
+        "description": "Khi dùng động từ như recommend hoặc require để nêu đề nghị, ta có thể dùng that + chủ ngữ + động từ nguyên mẫu không to. Học cách nhận ra mẫu giả định này thay vì tự động thêm -s theo chủ ngữ.",
         "rules": [
           {
             "title": "Cấu trúc với Động từ Khuyến nghị / Yêu cầu",
             "formula": "S1 + (suggest / recommend / request / require / insist / mandate) + that + S2 + (should) + V-INF",
-            "explanation": "Động từ của mệnh đề sau 'that' LUÔN ở dạng nguyên mẫu không chia (V-inf), bất kể S2 là số ít hay số nhiều.",
+            "explanation": "Trong mẫu giả định chỉ yêu cầu hoặc khuyến nghị, động từ sau that ở dạng nguyên mẫu không to, kể cả khi chủ ngữ số ít. Một biến thể là should + nguyên mẫu.",
             "examples": [
               {
                 "en": "The doctor strongly recommended that the patient take adequate rest and drink plenty of fluids.",
@@ -2677,7 +2677,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Hệ thống 3 Loại Câu Điều kiện Căn bản & Cấu trúc WISH",
-        "description": "Quy tắc phối hợp thì nền tảng trước khi bước vào các dạng biến thể đảo ngữ.",
+        "description": "Mỗi câu điều kiện có một phần nêu điều kiện và một phần nêu kết quả. Phân biệt khả năng thực tế ở hiện tại hoặc tương lai, giả định trái thực tế hiện tại và giả định trái thực tế quá khứ; sau đó đối chiếu với wish.",
         "rules": [
           {
             "title": "Loại 1: Có thật ở hiện tại hoặc tương lai (Real Condition)",
@@ -2692,8 +2692,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Loại 2: Trái ngược với thực tế ở hiện tại (Unreal Present)",
-            "formula": "If + S + V2/were (dùng WERE cho mọi ngôi), S + would / could + V-inf",
-            "explanation": "Giả định một tình huống không có thật hoặc không thể xảy ra ở hiện tại.",
+            "formula": "If + S + V2/were (were dùng được cho mọi ngôi trong giả định; was cũng gặp trong cách dùng ít trang trọng), S + would / could + V-inf",
+            "explanation": "Loại 2 diễn đạt một tình huống giả định trái thực tế hoặc ít có khả năng xảy ra ở hiện tại hoặc tương lai.",
             "examples": [
               {
                 "en": "If we had additional warehouse space, we could store more bulk inventory.",
@@ -2747,9 +2747,9 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "goodExample": "Should Mr. Smith need help... (ĐÚNG)"
       },
       {
-        "title": "Bẫy 'Unless' mang sẵn nghĩa phủ định (= If not), không thêm 'not'",
+        "title": "Unless và phủ định: xét nghĩa của cả điều kiện",
         "trapDescription": "Unless thường có nghĩa if not, nên không thêm phủ định nếu làm đổi nghĩa dự định. Mệnh đề phủ định sau unless vẫn có thể đúng khi ngữ cảnh yêu cầu.",
-        "correctRule": "Unless + S + V(khẳng định), S + will / can...",
+        "correctRule": "Unless + mệnh đề điều kiện, mệnh đề chính (ví dụ will / can...)",
         "badExample": "Unless you do not submit the warranty card, repairs are not covered. (SAI)",
         "goodExample": "Unless you submit the warranty card, repairs are not covered. (ĐÚNG)"
       }
@@ -2792,13 +2792,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Các Trạng từ nhấn mạnh So sánh hơn (Điểm nóng đề thi)",
-        "description": "ETS rất hay kiểm tra từ đứng trước dạng so sánh hơn để tăng mức độ.",
+        "title": "1. Từ chỉ mức độ trong so sánh hơn",
+        "description": "Faster cho biết nhanh hơn; much faster cho biết nhanh hơn nhiều. Học các từ có thể bổ nghĩa cho dạng so sánh hơn, như much, far và significantly.",
         "rules": [
           {
             "title": "Trạng từ chỉ mức độ đi với So sánh hơn",
             "formula": "much / far / significantly / considerably / substantially + MORE / Adj-er",
-            "explanation": "Các từ này mang nghĩa 'nhiều hơn đáng kể'. TUYỆT ĐỐI KHÔNG dùng 'very' trước so sánh hơn.",
+            "explanation": "Much, far và significantly nhấn mạnh mức chênh lệch trong so sánh hơn. Trong mẫu thông thường, dùng much faster thay vì very faster.",
             "examples": [
               {
                 "en": "The upgraded server system is significantly faster than the old setup.",
@@ -2818,7 +2818,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. So sánh bằng & So sánh kép",
-        "description": "Cấu trúc đồng đẳng và cấu trúc 'càng... càng...'.",
+        "description": "So sánh bằng cho biết hai đối tượng ngang nhau về một đặc điểm, thường dùng as ... as. So sánh kép diễn đạt hai sự thay đổi có liên hệ, như càng luyện nhiều thì càng tiến bộ.",
         "rules": [
           {
             "title": "So sánh bằng với AS... AS",
@@ -2846,11 +2846,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Quy tắc Biến đổi Tính từ/Trạng từ Ngắn vs Dài và So sánh Bội số",
-        "description": "Nắm vững nguyên tắc hình thành dạng so sánh và so sánh gấp nhiều lần.",
+        "description": "Ta sẽ chọn giữa dạng -er/-est và more/most, nhận diện các dạng bất quy tắc, rồi học mẫu twice as ... as để so sánh gấp hai lần.",
         "rules": [
           {
             "title": "Tính từ ngắn vs Tính từ dài & Bất quy tắc",
-            "formula": "1 âm tiết: adj-er / adj-est  |  2 âm tiết tận cùng -y: -ier / -iest  |  >=2 âm tiết: more / most",
+            "formula": "1 âm tiết: thường dùng -er / -est  |  2 âm tiết tận cùng -y: -ier / -iest  |  Nhiều tính từ 2 âm tiết và từ 3 âm tiết trở lên: more / most",
             "explanation": "Bất quy tắc: good/well -> better -> best; bad/badly -> worse -> worst; far -> further/farther -> furthest/farthest.",
             "examples": [
               {
@@ -2948,8 +2948,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     },
     "detailedSections": [
       {
-        "title": "1. Bảng phân biệt các dạng Đại từ",
-        "description": "Nắm vững chức năng của từng dạng đại từ để điền đúng vào chỗ trống.",
+        "title": "1. Dạng sở hữu và đại từ phản thân",
+        "description": "Their report có their đứng trước danh từ, còn theirs có thể thay cho cả cụm danh từ sở hữu. Học cách phân biệt hai dạng này và cách dùng đại từ phản thân như himself.",
         "rules": [
           {
             "title": "Tính từ sở hữu vs Đại từ sở hữu",
@@ -2969,7 +2969,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Đại từ phản thân (-self, -selves)",
             "formula": "by + oneself = on one's own (tự thân làm)  |  S + V + O + oneself (nhấn mạnh)",
-            "explanation": "Dùng để nhấn mạnh chủ ngữ tự làm việc mà không cần ai giúp đỡ.",
+            "explanation": "Đại từ phản thân dùng khi tân ngữ quy chiếu cùng đối tượng với chủ ngữ, hoặc để nhấn mạnh. By oneself thường nghĩa là một mình hoặc không cần giúp đỡ.",
             "examples": [
               {
                 "en": "The software engineer resolved the complex network glitch by himself.",
@@ -2987,7 +2987,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Danh từ không đếm được phổ biến trong đời sống & đề thi",
-        "description": "Các danh từ này KHÔNG BAO GIỜ có đuôi -s/es và KHÔNG đi với mạo từ a/an.",
+        "description": "Những danh từ như information, advice và equipment thường không đếm trực tiếp bằng a/an hoặc dạng số nhiều trong các nghĩa đang học. Muốn đếm từng đơn vị, có thể dùng cụm như a piece of advice.",
         "rules": [
           {
             "title": "Danh sách Danh từ không đếm được kinh điển",
@@ -3009,7 +3009,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Lượng từ & Từ Hạn định theo Loại Danh từ (Quantifiers & Determiners)",
-        "description": "Phân biệt chính xác từ chỉ số lượng đi với danh từ đếm được số nhiều vs không đếm được.",
+        "description": "Many đi với danh từ đếm được số nhiều, còn much đi với danh từ không đếm được. Ta cũng phân biệt few/a few và little/a little để hiểu người nói muốn nhấn mạnh sự thiếu hụt hay lượng hiện có.",
         "rules": [
           {
             "title": "Lượng từ đi với Danh từ Không đếm được",
@@ -3036,7 +3036,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Sắc thái khác biệt: Few vs A few & Little vs A little",
             "formula": "few / little (rất ít, hầu như không có - tiêu cực)  VS  a few / a little (một vài, một chút - tích cực)",
-            "explanation": "'Few' và 'little' mang hàm ý thiếu thốn; 'A few' và 'A little' mang hàm ý vẫn đủ dùng.",
+            "explanation": "'Few' và 'little' mang hàm ý thiếu thốn; 'A few' và 'A little' nhấn mạnh có một số/một ít; có đủ hay không phụ thuộc ngữ cảnh.",
             "examples": [
               {
                 "en": "We had a little time before the flight, so we reviewed the contract draft.",
@@ -3074,7 +3074,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy Phân biệt 'Few / Little' (tiêu cực) vs 'A few / A little' (tích cực)",
         "trapDescription": "Trong các câu có từ chỉ thái độ tiêu cực như 'hardly, unfortunately, difficult', đề thi thường kiểm tra sắc thái 'few / little' (không có mạo từ 'a').",
-        "correctRule": "few/little = hầu như không có (negative); a few/a little = một vài/một ít đủ dùng (positive).",
+        "correctRule": "few/little = hầu như không có (negative); a few/a little = một vài/một ít (thường nhấn mạnh sự hiện diện, không nhất thiết đủ dùng).",
         "badExample": "Because there was a little interest in the workshop, it was canceled. (SAI vì canceled chứng tỏ không có ai)",
         "goodExample": "Because there was little interest in the workshop, it was canceled. (ĐÚNG)"
       }
@@ -3109,20 +3109,20 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "keyFormulas": [
         "Linking Verb + TÍNH TỪ: remain / become / seem / appear / feel + ADJ",
         "Cấu trúc Find/Keep/Make + O + TÍNH TỪ (giữ/khiến cho ai/cái gì như thế nào)",
-        "Tính từ đuôi -ed: Diễn tả cảm xúc của con người (interested, excited, pleased)",
-        "Tính từ đuôi -ing: Diễn tả tính chất của sự vật, sự việc (interesting, exciting, pleasing)"
+        "Tính từ cảm xúc -ed: mô tả đối tượng trải nghiệm cảm xúc (interested, excited, pleased)",
+        "Tính từ cảm xúc -ing: mô tả người/vật/sự việc gây cảm xúc (interesting, exciting, pleasing)"
       ],
       "deepInsight": "Tìm chính xác thành phần cần bổ nghĩa. Với keep/make/find + O, xét mẫu bổ ngữ và nghĩa: keep it safe, make him work, find it easily. Không mặc định mọi chỗ sau tân ngữ đều là tính từ."
     },
     "detailedSections": [
       {
         "title": "1. Vị trí & Cấu trúc đặc biệt của Tính từ",
-        "description": "Các cấu trúc tính từ hay bẫy trong đề thi TOEIC.",
+        "description": "Tính từ không chỉ đứng trước danh từ mà còn có thể mô tả trạng thái của tân ngữ, như keep the room clean. Học mẫu này và cách phân biệt tính từ cảm xúc dạng -ed/-ing.",
         "rules": [
           {
             "title": "Cấu trúc Keep / Make / Find + Tân ngữ + Tính từ",
             "formula": "keep / make / find / leave + Object + ADJECTIVE",
-            "explanation": "Dù dịch sang tiếng Việt có từ 'một cách...', cấu trúc ngữ pháp bắt buộc dùng Tính từ.",
+            "explanation": "Khi bổ ngữ mô tả trạng thái của tân ngữ trong mẫu này, dùng tính từ. Các động từ này cũng có mẫu khác, ví dụ find the file quickly (trạng từ bổ nghĩa hành động).",
             "examples": [
               {
                 "en": "The automated security system keeps customer credentials completely secure.",
@@ -3133,7 +3133,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Phân biệt Tính từ đuôi -ed (cảm xúc) vs -ing (bản chất)",
             "formula": "Người + feel + V-ed  |  Vật/Sự việc + is + V-ing",
-            "explanation": "-ed diễn tả cảm nhận của con người; -ing diễn tả tính chất của đối tượng.",
+            "explanation": "Trong các cặp tính từ cảm xúc, -ed mô tả người hoặc đối tượng trải nghiệm cảm xúc; -ing mô tả điều hoặc người gây cảm xúc. Ví dụ an interesting person và an interested person đều đúng nhưng khác nghĩa.",
             "examples": [
               {
                 "en": "The employees were satisfied with the annual bonus package.",
@@ -3149,7 +3149,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Các Cặp Tính từ & Trạng từ Dễ Gây Nhầm Lẫn Kinh Điển",
-        "description": "Các cặp từ có hình thức bề ngoài rất giống nhau nhưng ngữ nghĩa và ngữ pháp trái ngược hoàn toàn.",
+        "description": "Thêm -ly không phải lúc nào cũng chỉ tạo ra trạng từ cùng nghĩa. Work hard là làm việc chăm chỉ, nhưng hardly work là hầu như không làm việc. Học bốn cặp hard/hardly, late/lately, near/nearly và high/highly.",
         "rules": [
           {
             "title": "Hard (chăm chỉ / vất vả / cứng) vs Hardly (hầu như không)",
@@ -3169,7 +3169,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Late (muộn, trễ) vs Lately (gần đây = recently)",
             "formula": "arrive / submit + LATE  |  have done something + LATELY",
-            "explanation": "'Late' chỉ thời gian trễ; 'Lately' là trạng từ thời gian đi với thì hiện tại hoàn thành.",
+            "explanation": "Late chỉ sự muộn hoặc trễ; lately có nghĩa là gần đây và thường gặp với dạng hoàn thành, nhưng không phải dấu hiệu bắt buộc của một thì.",
             "examples": [
               {
                 "en": "Due to flight delays, the guest speaker arrived late to the conference.",
@@ -3207,7 +3207,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Vị trí Chuẩn của Trạng từ trong Câu",
-        "description": "Quy tắc định vị trạng từ trong các cấu trúc câu phức tạp.",
+        "description": "Trạng từ chỉ tần suất như usually thường đứng trước động từ thường, nhưng sau be hoặc trợ động từ đầu tiên. So sánh vị trí của chúng trong câu để chọn đúng chỗ đặt.",
         "rules": [
           {
             "title": "Trạng từ tần suất (always, often, usually, rarely, never)",
@@ -3284,21 +3284,21 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "definition": "Modal chính như can, could, may, might, must, should, will, would diễn đạt khả năng, nghĩa vụ, lời khuyên hoặc ý nghĩa khác theo ngữ cảnh. Sau modal chính dùng dạng nguyên mẫu không to.",
       "keyFormulas": [
         "Modal verb + V-inf (không chia số ít/số nhiều, không to, không V-ing)",
-        "Must / Have to: Bắt buộc (Must = bắt buộc theo quy định nội tại, Have to = hoàn cảnh ép buộc)",
+        "Must / Have to: đều diễn đạt nghĩa vụ; khác biệt về nguồn nghĩa vụ chỉ là xu hướng, không phải quy tắc tuyệt đối.",
         "Should / Ought to / Had better: Lời khuyên, khuyến nghị",
-        "Should have + V3: Đáng lẽ ra nên làm trong quá khứ nhưng đã không làm"
+        "Should have + V3: có thể chỉ việc đáng lẽ nên làm hoặc kỳ vọng về việc đã hoàn tất, tùy ngữ cảnh."
       ],
       "deepInsight": "Phân biệt modal + V, modal + be + tính từ/cụm danh từ, modal + be + V-ing (tiếp diễn), modal + be + V3 (bị động) và modal + have + V3 (hoàn thành). Có be không đồng nghĩa bị động."
     },
     "detailedSections": [
       {
         "title": "1. Cấu trúc Động từ khuyết thiếu trong Quá khứ",
-        "description": "Diễn tả sự suy đoán hoặc nuối tiếc về một việc đã xảy ra.",
+        "description": "Should have + V3 thường nói về điều đáng lẽ nên làm, còn must have + V3 diễn đạt suy luận mạnh về quá khứ. Hai mẫu có dạng gần giống nhau nhưng khác mục đích giao tiếp.",
         "rules": [
           {
             "title": "Should have + V3/V-ed vs Must have + V3/V-ed",
             "formula": "should have + V3 (đáng lẽ nên làm)  |  must have + V3 (chắc hẳn đã xảy ra)",
-            "explanation": "Thường gặp trong các đoạn hội thoại giải trình công việc hoặc báo cáo sự cố.",
+            "explanation": "Should have + V3 thường diễn đạt lời nhận xét về việc đáng lẽ nên làm trong quá khứ. Must have + V3 là suy luận mạnh về một việc trong quá khứ dựa trên dấu hiệu hoặc thông tin đã biết.",
             "examples": [
               {
                 "en": "The technician should have checked the wiring before activating the machine.",
@@ -3314,12 +3314,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Mức độ Bắt buộc, Cấm đoán & Miễn trừ: Must vs Have to vs Mustn't vs Don't have to",
-        "description": "Các sắc thái nghĩa quyết định độ chính xác trong các quy định và thông báo nội bộ.",
+        "description": "Khi đọc nội quy, cần phân biệt việc bắt buộc làm, việc bị cấm và việc không bắt buộc. Must/have to diễn đạt nghĩa vụ, mustn't diễn đạt cấm đoán, còn don't have to nói rằng không cần làm.",
         "rules": [
           {
-            "title": "Must (Bắt buộc theo luật/quy định nội bộ) vs Have to (Bắt buộc do ngoại cảnh)",
+            "title": "Must và Have to: Hai cách diễn đạt nghĩa vụ",
             "formula": "must + V-inf  |  have/has to + V-inf",
-            "explanation": "Must và have to đều có thể diễn đạt nghĩa vụ. Sau must dùng động từ nguyên mẫu. Must be + tính từ (must be ready) mô tả trạng thái; must be + V3 (must be signed) là bị động, chủ ngữ chịu tác động.",
+            "explanation": "Must và have to đều có thể diễn đạt nghĩa vụ, kể cả quy định bên ngoài. Với nghĩa vụ tương lai, will have to là một lựa chọn phổ biến. Sau must dùng động từ nguyên mẫu. Must be + tính từ (must be ready) mô tả trạng thái; must be + V3 (must be signed) là bị động, chủ ngữ chịu tác động.",
             "examples": [
               {
                 "en": "All visitors must display their security passes prominently while on the corporate premises.",
@@ -3334,7 +3334,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Must not (Mustn't) = CẤM TUYỆT ĐỐI  VS  Don't have to / Needn't = KHÔNG CẦN THIẾT",
             "formula": "must not + V-inf (cấm làm, sai luật)  |  don't have to / needn't + V-inf (không bắt buộc, tùy chọn)",
-            "explanation": "Điểm phân hóa cực lớn trong đề thi Part 5: 'Mustn't' là sự cấm đoán; 'Don't have to' chỉ sự không bắt buộc, ai muốn làm thì vẫn được.",
+            "explanation": "Mustn't nghĩa là không được phép làm; don't have to nghĩa là không bắt buộc làm. Ví dụ, một quy định cấm vào phòng và một thông báo không bắt buộc tham dự là hai tình huống khác nhau.",
             "examples": [
               {
                 "en": "Unauthorized personnel must not enter the high-voltage electrical facility.",
@@ -3350,10 +3350,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Suy luận Logic & Khả năng ở Hiện tại: Must vs Can't vs May/Might",
-        "description": "Đánh giá mức độ chắc chắn của sự việc dựa trên các bằng chứng hiện có.",
+        "description": "Dựa vào thông tin đang có, ta có thể suy luận mạnh rằng điều gì đúng (must), không thể đúng (can't), hoặc chỉ có khả năng xảy ra (may/might/could). Không gán tỷ lệ phần trăm cố định cho các từ này.",
         "rules": [
           {
-            "title": "Must (Chắc chắn 99% là đúng) vs Can't (Chắc chắn 99% không thể xảy ra)",
+            "title": "Must (suy luận mạnh là đúng) và Can't (suy luận mạnh là không thể đúng)",
             "formula": "must + V-inf (suy đoán chắc chắn khẳng định)  |  can't + V-inf (suy đoán chắc chắn phủ định)",
             "explanation": "Dựa vào chứng cứ hiển nhiên để đưa ra kết luận logic.",
             "examples": [
@@ -3368,7 +3368,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             ]
           },
           {
-            "title": "May / Might / Could (Có khả năng, không chắc chắn 50/50)",
+            "title": "May / Might / Could (diễn đạt khả năng)",
             "formula": "may / might / could + V-inf",
             "explanation": "Diễn tả một khả năng có thể xảy ra trong tương lai hoặc hiện tại.",
             "examples": [
@@ -3437,7 +3437,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "coreRule": {
       "definition": "Đảo ngữ trong các mẫu nhấn mạnh thường đưa trợ động từ hoặc be lên trước chủ ngữ. Một số trạng từ phủ định/hạn định đặt đầu mệnh đề kích hoạt đảo ngữ; cũng có đảo ngữ điều kiện.",
       "keyFormulas": [
-        "Từ phủ định + Trợ động từ + S + V-inf (Never, Rarely, Seldom, Little, Hardly)",
+        "Từ phủ định + trợ động từ + S + dạng động từ phù hợp (V sau do/modal, V3 sau have; be có thể tự đảo)",
         "Only when / Only after / Only by + Mệnh đề/Cụm từ + Trợ động từ + S + V-inf",
         "Under no circumstances / At no time + Trợ động từ + S + V",
         "Not only + Trợ động từ + S + V..., but also..."
@@ -3447,11 +3447,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "detailedSections": [
       {
         "title": "1. Đảo ngữ với Trạng từ phủ định đứng đầu câu",
-        "description": "Khi các từ phủ định đứng đầu câu, trợ động từ được đưa lên trước chủ ngữ.",
+        "description": "Trong các mẫu đảo ngữ nhấn mạnh, khi never, rarely hoặc under no circumstances đứng đầu mệnh đề, trợ động từ đứng trước chủ ngữ. So sánh trật tự thông thường với trật tự đảo ngữ.",
         "rules": [
           {
             "title": "Trạng từ bán phủ định: Seldom, Rarely, Never, Hardly",
-            "formula": "Seldom / Rarely / Never + do/does/did + S + V-inf; hoặc has/have + S + V3",
+            "formula": "Seldom / Rarely / Never + do/does/did + S + V-inf  |  Seldom / Rarely / Never + has/have + S + V3",
             "explanation": "Dùng để nhấn mạnh mức độ hiếm hoi, bất ngờ hoặc thành tích đặc biệt.",
             "examples": [
               {
@@ -3481,11 +3481,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Đảo ngữ với Cụm 'ONLY' và Đảo ngữ Đồng tình 'SO / NEITHER'",
-        "description": "Cấu trúc nhấn mạnh điều kiện độc tôn và sự đồng thuận trong đối thoại thương mại.",
+        "description": "Only after hoặc only when có thể nhấn mạnh điều kiện hay thời điểm; khi đó đảo ngữ ở mệnh đề chính. So và neither cũng có thể dùng với trợ động từ để nói rằng một đối tượng khác cũng vậy hoặc cũng không.",
         "rules": [
           {
             "title": "Đảo ngữ với ONLY (Only after, Only when, Only by, Only if)",
-            "formula": "Only after / Only when / Only by + Mệnh đề/Cụm từ, TRỢ ĐỘNG TỪ + S + V-inf",
+            "formula": "Only after / Only when / Only by + Mệnh đề/Cụm từ, TRỢ ĐỘNG TỪ + S + dạng động từ phù hợp",
             "explanation": "Lưu ý quan trọng: Đảo ngữ diễn ra ở MỆNH ĐỀ CHÍNH, mệnh đề phụ ngay sau Only giữ nguyên trật tự thông thường.",
             "examples": [
               {
@@ -3588,11 +3588,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "detailedSections": [
       {
         "title": "1. Các Cụm Động từ + Danh từ thông dụng nhất",
-        "description": "Học trọn cụm để xử lý câu hỏi từ vựng trong 3 giây.",
+        "description": "Một số từ thường kết hợp với nhau trong những ngữ cảnh nhất định. Ví dụ, meet a deadline là kịp hạn, không phải gặp hạn chót. Học cả cụm và nghĩa để chọn động từ tự nhiên trong câu.",
         "rules": [
           {
             "title": "Cụm với deadline, demand, requirements, survey",
-            "formula": "meet the deadline / satisfy demand / conduct a survey / address concerns",
+            "formula": "meet the deadline  |  satisfy demand  |  conduct a survey  |  address concerns",
             "explanation": "Học cụm theo nghĩa: meet a deadline = kịp hạn; extend a deadline = gia hạn; miss a deadline = lỡ hạn. Một danh từ có thể kết hợp với nhiều động từ tùy ngữ cảnh.",
             "examples": [
               {
@@ -3615,11 +3615,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Cụm Trạng từ + Tính từ & Cụm Giới từ cố định",
-        "description": "Các cụm từ cố định kiểm tra độ nhạy ngôn ngữ của thí sinh.",
+        "description": "Học các cụm như conveniently located (ở vị trí thuận tiện) và in compliance with (tuân thủ). Chú ý nghĩa cả cụm thay vì dịch riêng từng từ.",
         "rules": [
           {
             "title": "Trạng từ + Tính từ thông dụng",
-            "formula": "conveniently located / highly qualified / readily available / strictly prohibited",
+            "formula": "conveniently located  |  highly qualified  |  readily available  |  strictly prohibited",
             "explanation": "Thường miêu tả vị trí khách sạn/chi nhánh hoặc bằng cấp của ứng viên.",
             "examples": [
               {
@@ -3630,7 +3630,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Cụm Giới từ cố định",
-            "formula": "in compliance with (tuân thủ) / on behalf of (thay mặt) / in accordance with (phù hợp với)",
+            "formula": "in compliance with (tuân thủ)  |  on behalf of (thay mặt)  |  in accordance with (phù hợp với)",
             "explanation": "Thường xuất hiện trong các thông báo pháp lý và thư từ kinh doanh.",
             "examples": [
               {
@@ -3643,11 +3643,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Cụm Động từ Thương mại (Business Phrasal Verbs)",
-        "description": "Các cụm động từ thường gặp nhất trong trao đổi công việc, lịch trình và đàm phán hợp đồng.",
+        "description": "Phrasal verb gồm động từ kết hợp với tiểu từ, thường có nghĩa riêng. Ví dụ, call off là hủy và put off là hoãn. Học nghĩa theo tình huống công việc và lịch trình.",
         "rules": [
           {
             "title": "Các Cụm Động từ cốt lõi trong đề thi TOEIC",
-            "formula": "call off (hủy) / put off (hoãn) / carry out (tiến hành) / set up (thiết lập) / turn down (từ chối)",
+            "formula": "call off (hủy)  |  put off (hoãn)  |  carry out (tiến hành)  |  set up (thiết lập)  |  turn down (từ chối)",
             "explanation": "Nắm vững nghĩa của từng tiểu từ (in, out, off, up, down) kết hợp với động từ gốc.",
             "examples": [
               {
@@ -3751,12 +3751,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "detailedSections": [
       {
         "title": "1. Song hành với Liên từ kết hợp (And, Or, But)",
-        "description": "Các thành phần nối với nhau phải đồng đẳng về mặt từ loại và cấu trúc.",
+        "description": "Khi liệt kê các ý có cùng chức năng, hãy dùng các thành phần có dạng ngữ pháp tương ứng. Ví dụ, clear, concise, and persuasive gồm ba tính từ cùng mô tả một đối tượng.",
         "rules": [
           {
             "title": "Chuỗi liệt kê đồng dạng",
             "formula": "Noun, Noun, and NOUN  |  Adj, Adj, and ADJECTIVE  |  V-ing, V-ing, and V-ING",
-            "explanation": "Nếu hai vế đầu là tính từ thì vế thứ ba cũng bắt buộc là tính từ.",
+            "explanation": "Trong bài liệt kê tính từ đang xét, chọn tính từ thứ ba để giữ chức năng tương ứng. Song hành không bắt buộc mọi thành phần có cùng từ loại trong mọi cấu trúc.",
             "examples": [
               {
                 "en": "The candidate's presentation was clear, concise, and persuasive.",
@@ -3778,12 +3778,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Song hành với Liên từ tương quan (Correlative Conjunctions)",
-        "description": "Các cặp liên từ luôn đi đôi với nhau.",
+        "description": "Both ... and, either ... or và neither ... nor nối hai thành phần tương ứng. Xác định hai phần được nối để chọn dạng từ hoặc cụm từ song hành.",
         "rules": [
           {
             "title": "Cặp liên từ tương quan chuẩn",
             "formula": "Both A and B  |  Not only A but also B  |  Either A or B  |  Neither A nor B",
-            "explanation": "Thành phần sau A và sau B phải hoàn toàn cùng dạng ngữ pháp.",
+            "explanation": "Hai thành phần A và B cần có chức năng tương ứng và được đặt cân đối quanh cặp liên từ.",
             "examples": [
               {
                 "en": "The initiative aimed both to expand market share and to enhance brand loyalty.",
@@ -3801,12 +3801,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Song hành với Cặp So sánh & Cấu trúc Lựa chọn",
-        "description": "Quy tắc đồng dạng trong các cấu trúc bày tỏ sự ưa thích và so sánh ngang hàng.",
+        "description": "Khi so sánh hai lựa chọn bằng prefer hoặc would rather, hãy nhìn dạng động từ ở cả hai vế: prefer doing X to doing Y hoặc would rather do X than do Y.",
         "rules": [
           {
             "title": "Prefer doing X to doing Y & Would rather do X than do Y",
             "formula": "prefer + V-ing + TO + V-ing  |  would rather + V-inf + THAN + V-inf",
-            "explanation": "Hai vế so sánh sự ưa thích bắt buộc phải cùng chung một dạng thức ngữ pháp.",
+            "explanation": "Trong hai mẫu đang học, prefer nối hai cụm V-ing bằng to; would rather nối hai động từ nguyên mẫu không to bằng than. Giữ hai lựa chọn tương ứng về cấu trúc.",
             "examples": [
               {
                 "en": "Many modern professionals prefer working remotely to commuting long distances daily.",
@@ -4073,8 +4073,8 @@ export function buildLessonMicroModules(
   sectionModules.push({
     index: summaryIdx,
     partNumber: summaryIdx + 1,
-    titleVi: "Mẹo 5 giây, Bẫy ETS & Tổng hợp thực chiến",
-    shortTitleVi: "Mẹo, Bẫy & Tổng hợp",
+    titleVi: lesson.tagCode === "word_form" ? "Biến đổi dạng từ & Vận dụng tổng hợp" : "Mẹo, lỗi thường gặp & Vận dụng tổng hợp",
+    shortTitleVi: lesson.tagCode === "word_form" ? "Biến đổi từ & Tổng hợp" : "Mẹo, Bẫy & Tổng hợp",
     estimatedMinutes: 2,
     kind: "summary_practice",
     exercises: summaryExercises,

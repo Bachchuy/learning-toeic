@@ -180,7 +180,7 @@ describe("Grammar Lessons Core Unit Tests", () => {
 
     // 4. Gerund & Infinitive: kiểm tra Remember, Regret, Stop, Try
     const gerund = getGrammarLessonByCode("gerund_infinitive");
-    expect(gerund?.detailedSections?.some((s) => s.title.includes("KHÁC BIỆT HOÀN TOÀN"))).toBe(true);
+    expect(gerund?.detailedSections?.some((s) => ["remember to do","regret to inform","stop to do","try to do"].every(pattern=>s.rules.some(r=>r.formula?.includes(pattern))))).toBe(true);
     expect(gerund?.detailedSections?.some((s) => s.title.includes("Thành ngữ đặc biệt"))).toBe(true);
 
     // 5. Word Form: kiểm tra Word Families & Động từ
@@ -193,7 +193,7 @@ describe("Grammar Lessons Core Unit Tests", () => {
 
     // 7. Passive Voice: kiểm tra Bị động khách quan / Tường thuật
     const passive = getGrammarLessonByCode("passive_voice");
-    expect(passive?.detailedSections?.some((s) => s.title.includes("Bị động Khách quan"))).toBe(true);
+    expect(passive?.detailedSections?.some((s) => s.rules.some(r=>r.formula?.startsWith("It is + said")))).toBe(true);
   });
 
   it("getGrammarLessonSummaries trả về đủ 16 tóm tắt gọn nhẹ khớp với bài học chi tiết", () => {

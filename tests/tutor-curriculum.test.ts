@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
-import {getLessonTutorSteps,getModuleTutorEntries,TUTOR_PREREQUISITES,getTutorSolution,getTutorPrompt,WORD_FORM_G1_G2,WORD_FORM_G3_G4,WORD_FORM_MIXED,PRESENT_SIMPLE_TUTORS,TENSE_MATRIX_TUTORS,TENSE_TRANSFER} from "@/features/learn/lib/lesson-tutor";
+import {getLessonTutorSteps,getModuleTutorEntries,getTutorRuleAnchor,TUTOR_PREREQUISITES,getTutorSolution,getTutorPrompt,WORD_FORM_G1_G2,WORD_FORM_G3_G4,WORD_FORM_MIXED,PRESENT_SIMPLE_TUTORS,TENSE_MATRIX_TUTORS,TENSE_TRANSFER} from "@/features/learn/lib/lesson-tutor";
 import {buildStudyScreens} from "@/features/learn/lib/lesson-flow";
 describe("Tutor curriculum alignment",()=>{
  it("completes concrete answers and preserves precise semantic roles",()=>{
@@ -16,7 +16,7 @@ describe("Tutor curriculum alignment",()=>{
     const screens=buildStudyScreens(lesson,m,i===modules.length-1);
     const entries=getModuleTutorEntries(tagCode,m);
     const first=screens.findIndex(s=>s.kind==="tutor");
-    if(first>=0){expect(screens.slice(0,first).some(s=>s.kind==="content")).toBe(true);if(tagCode!=="tenses")expect(screens.slice(first).some(s=>s.kind==="content")).toBe(false);}
+    if(first>=0){expect(screens.slice(0,first).some(s=>s.kind==="content")).toBe(true);if(tagCode!=="tenses")for(const e of entries){const anchor=getTutorRuleAnchor(tagCode,m,e.id);if(anchor){const at=screens.findIndex(s=>s.id===anchor),tutor=screens.findIndex(s=>s.id===e.id);expect(at).toBeGreaterThanOrEqual(0);expect(tutor).toBeGreaterThan(at);expect(screens.slice(at+1,tutor).every(s=>s.kind==="tutor")).toBe(true);}}}
     expect(screens.filter(s=>s.kind==="lab"||s.kind==="overview").length).toBe(i===modules.length-1?2:0);
     for(const e of entries){if(e.id==="tutor-noun")continue;const transfer=TENSE_TRANSFER.find(t=>t.id===e.id);if(transfer){
       const prerequisite=screens.findIndex(s=>s.id===transfer.after);
@@ -84,7 +84,7 @@ describe("Tutor curriculum alignment",()=>{
   expect(mixed).toHaveLength(4);
   expect(mixed.map(e=>e.question.correct)).toEqual([1,0,2,3]);
   for(const e of mixed){const q=e.question;expect(q.choices.map(c=>c.label)).toEqual(["succeed","success","successful","successfully"]);expect(getTutorPrompt(q).spans).toEqual([]);expect(getTutorSolution(q).spans.map(s=>s.text)).toEqual(q.solutionRoles!.map(s=>s.text));expect(getTutorSolution(q).sentence).not.toMatch(/_{3,}/);}
-  expect(modules.reduce((sum,m)=>sum+m.exercises.length,0)).toBe(15);
+  expect(modules.reduce((sum,m)=>sum+m.exercises.length,0)).toBe(20);
  });
  it("places since-clause and used-to practice after explicit sequence theory",()=>{
   const l=getGrammarLessonByCode("tenses")!;const m=buildLessonMicroModules(l);

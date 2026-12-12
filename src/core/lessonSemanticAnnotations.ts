@@ -1166,8 +1166,13 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "He used to commute by train, but now he is used to driving to the office every morning.": [
     {
       "start": 3,
-      "text": "used to commute",
+      "text": "used to",
       "role": "fixedPhrase"
+    },
+    {
+      "start": 11,
+      "text": "commute",
+      "role": "verb"
     },
     {
       "start": 40,
@@ -2957,13 +2962,8 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 58,
-      "text": "would",
+      "text": "would have",
       "role": "modal"
-    },
-    {
-      "start": 64,
-      "text": "have",
-      "role": "auxiliary"
     },
     {
       "start": 69,
@@ -3165,13 +3165,8 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 61,
-      "text": "would",
+      "text": "would have",
       "role": "modal"
-    },
-    {
-      "start": 67,
-      "text": "have",
-      "role": "auxiliary"
     },
     {
       "start": 72,
@@ -3285,13 +3280,8 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 43,
-      "text": "would",
+      "text": "would have",
       "role": "modal"
-    },
-    {
-      "start": 49,
-      "text": "have",
-      "role": "auxiliary"
     },
     {
       "start": 54,
@@ -3937,13 +3927,8 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "The technician should have checked the wiring before activating the machine.": [
     {
       "start": 15,
-      "text": "should",
+      "text": "should have",
       "role": "modal"
-    },
-    {
-      "start": 22,
-      "text": "have",
-      "role": "auxiliary"
     },
     {
       "start": 27,
@@ -3954,13 +3939,8 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "Mr. Lee must have missed the announcement because he was not in the auditorium.": [
     {
       "start": 8,
-      "text": "must",
+      "text": "must have",
       "role": "modal"
-    },
-    {
-      "start": 13,
-      "text": "have",
-      "role": "auxiliary"
     },
     {
       "start": 18,
@@ -4506,6 +4486,11 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   ],
   "The board would rather invest in automated tools than hire temporary personnel.": [
     {
+      "start": 10,
+      "text": "would rather",
+      "role": "modal"
+    },
+    {
       "start": 23,
       "text": "invest",
       "role": "verb"
@@ -4714,9 +4699,9 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
       "role": "time"
     },
     {
-      "start": 57,
-      "text": "to",
-      "role": "preposition"
+      "start": 49,
+      "text": "is used to",
+      "role": "fixedPhrase"
     },
     {
       "start": 60,
@@ -4742,8 +4727,13 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 52,
-      "text": "used to calculate",
+      "text": "used to",
       "role": "fixedPhrase"
+    },
+    {
+      "start": 60,
+      "text": "calculate",
+      "role": "verb"
     }
   ],
   "The clerk checked the invoices yesterday.": [
@@ -6531,12 +6521,7 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "I am used to working mornings now.": [
     {
       "start": 2,
-      "text": "am",
-      "role": "linkingVerb"
-    },
-    {
-      "start": 5,
-      "text": "used to",
+      "text": "am used to",
       "role": "fixedPhrase"
     },
     {
@@ -6553,12 +6538,7 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 5,
-      "text": "getting",
-      "role": "ing"
-    },
-    {
-      "start": 13,
-      "text": "used to",
+      "text": "getting used to",
       "role": "fixedPhrase"
     },
     {
@@ -6570,12 +6550,7 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "I got used to the new schedule in April.": [
     {
       "start": 2,
-      "text": "got",
-      "role": "verb"
-    },
-    {
-      "start": 6,
-      "text": "used to",
+      "text": "got used to",
       "role": "fixedPhrase"
     },
     {
@@ -6954,12 +6929,7 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
     },
     {
       "start": 16,
-      "text": "getting",
-      "role": "ing"
-    },
-    {
-      "start": 24,
-      "text": "used to",
+      "text": "getting used to",
       "role": "fixedPhrase"
     },
     {
@@ -7027,12 +6997,7 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
   "Mai is used to working late.": [
     {
       "start": 4,
-      "text": "is",
-      "role": "linkingVerb"
-    },
-    {
-      "start": 7,
-      "text": "used to",
+      "text": "is used to",
       "role": "fixedPhrase"
     },
     {

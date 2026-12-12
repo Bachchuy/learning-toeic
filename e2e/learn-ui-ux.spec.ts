@@ -119,131 +119,49 @@ test.describe.serial("Learn UI/UX Optimization E2E (360px & 1280px)", () => {
     expect(pageErrors).toEqual([]);
   });
 
-  test("2. /learn/tenses: Workspace 2 cột / Mobile stepper, Ẩn dịch & lưu bài tập localStorage", async ({
-    page,
-    isMobile,
-  }) => {
-    const pageErrors: string[] = [];
-    page.on("pageerror", (err) => pageErrors.push(err.message));
-
+  test("2. Guided grammar: recall, matrix, saved answers and full reference", async ({page})=>{
+    const errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
     await signInViaUi(page);
-    await page.goto("/learn/tenses");
-
-    // Đảm bảo chỉ có duy nhất 1 thẻ <h1> ngoài Suspense
+    await page.goto("/learn/tenses?part=1&step=present_simple-form");
+    const guided=page.locator("[data-guided-study]");
+    const region=guided.getByRole("region",{name:"Nội dung đoạn học"});
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toContainText("Thì động từ");
-    await assertNoHorizontalOverflow(page, "/learn/tenses");
-    await expect(page.getByRole("img",{name:/Một cách dùng/})).toHaveCount(1);
-    await page.getByText("Bản đồ 12 thì · 3 thời điểm × 4 dạng",{exact:true}).click();
-    await expect(page.getByText("Tương lai hoàn thành tiếp diễn",{exact:true}).first()).toBeVisible();
-    const concepts=page.getByRole("group",{name:"Chọn khái niệm"});
-    await concepts.getByRole("button",{name:"Hiện tại tiếp diễn",exact:true}).click();
-    await expect(page.getByRole("region",{name:"Ví dụ minh họa"})).toContainText("The barista");
-    await expect(page.getByRole("img",{name:/hành động đang diễn ra/})).toBeVisible();
-    await concepts.getByRole("button",{name:"Hiện tại đơn",exact:true}).click();
-    await page.getByText("Bản đồ 12 thì · 3 thời điểm × 4 dạng",{exact:true}).click();
-    await assertNoHorizontalOverflow(page,"/learn/tenses concept selector");
-
-    if (isMobile) {
-      // Mobile: Có các nút điều khiển và mở được bảng Tra nhanh 5 giây
-      const cheatBtn = page.getByRole("button", { name: "Tra 5s" });
-      await expect(cheatBtn).toBeVisible();
-      await cheatBtn.click();
-      await expect(
-        page.locator('section[aria-label="Tra nhanh dấu hiệu 5 giây"]').first()
-      ).toBeVisible();
-
-      // Bật chế độ Ẩn dịch trên Mobile
-      await page.getByRole("button", { name: "Ẩn dịch", exact: true }).click();
-    } else {
-      // Desktop: Sticky Rail phải hiển thị Mục lục & Tra nhanh 5 giây
-      const aside = page.locator('aside[aria-label="Mục lục học phần và bảng tra nhanh"]');
-      await expect(aside).toBeVisible();
-      await expect(aside.getByText("Mục lục bài học")).toBeVisible();
-      await expect(aside.getByText(/Tra nhanh 5 giây/)).toBeVisible();
-
-      // Bật chế độ Ẩn dịch trên Desktop
-      await aside.getByRole("button", { name: /Chế độ Ẩn dịch/ }).click();
-    }
-
-    // Kiểm tra Active Recall: bản dịch ví dụ ẩn sau nút Chạm để xem nghĩa
-    const revealViBtn = page
-      .getByRole("button", { name: /Chạm để xem nghĩa tiếng Việt/ })
-      .first();
-    await expect(revealViBtn).toBeVisible();
-    await revealViBtn.click();
-
-    // Làm bài tập đầu tiên (Keycap A/B/C/D) và xác nhận lưu vào localStorage qua reload
-    const firstOptions = page.getByRole("group", { name: "Lựa chọn cho câu 1" });
-    await firstOptions.getByRole("button").first().click();
-    await page.getByRole("button", { name: "Kiểm tra đáp án" }).first().click();
-
-    await expect(page.getByText("Giải thích từng bước").first()).toBeVisible();
+    await expect(region.locator("[data-present-form]")).toBeVisible();
+    await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+    await guided.getByText("Ma trận 12 thì",{exact:true}).click();
+    await expect(guided.getByText("Tương lai hoàn thành tiếp diễn",{exact:true}).first()).toBeVisible();
+    await guided.getByRole("button",{name:"Ẩn bản dịch",exact:true}).click();
+    await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+    await region.getByRole("button",{name:/Chạm để xem nghĩa tiếng Việt/}).first().click();
+    await assertNoHorizontalOverflow(page,"/learn/tenses recall");
+    await page.goto("/learn/tenses?part=1&step=exercise-tenses-ex-1");
+    await expect(region.getByText(/regional sales director .* our branch every Monday/)).toBeVisible();
+    await region.getByRole("button",{name:"B visits",exact:true}).click();
+    await region.getByRole("button",{name:"Kiểm tra đáp án",exact:true}).click();
+    await expect(region.getByText("Giải thích từng bước",{exact:true})).toBeVisible();
     await page.reload();
-
-    // Sau F5, chế độ tập trung có thể mở câu chưa làm; quay lại câu 1 để kiểm tra dữ liệu.
+    await expect(region.getByText("Chính xác",{exact:true})).toBeVisible();
+    await page.goto("/learn/tenses?part=1&step=present_simple-form");
+    await expect(region.getByRole("button",{name:/Chạm để xem nghĩa tiếng Việt/}).first()).toBeVisible();
+    await guided.getByRole("button",{name:"Tra cứu toàn bài",exact:true}).click();
+    await expect(page.getByRole("button",{name:"Trở lại học từng đoạn"})).toBeVisible();
     await expect(page.locator("h1")).toHaveCount(1);
-    await page.getByRole("navigation", { name: "Chọn câu tự luyện" }).getByRole("button").first().click();
-    await expect(page.getByText("Giải thích từng bước").first()).toBeVisible();
-    await expect(
-      page.getByText(/Chế độ Ẩn dịch đang bật/)
-    ).toBeVisible();
-    await assertNoHorizontalOverflow(page, "/learn/tenses (after reload)");
-
-    // Kiểm tra gạch chân / đánh dấu từ khóa + nhiều ví dụ + bài tập điền từ trong /learn/word_form
-    await page.goto("/learn/word_form");
-    await page.getByRole("button",{name:"Xem tất cả khái niệm",exact:true}).click();
-    await expect(
-      page.locator("mark", { hasText: "The recent expansion" })
-    ).toBeVisible();
-    await expect(
-      page.locator("mark", { hasText: "The cancellation clause" })
-    ).toBeVisible();
-    await expect(
-      page.locator("mark", { hasText: "Each employee" })
-    ).toBeVisible();
-    await expect(
-      page.locator("mark", { hasText: "her outstanding performance" })
-    ).toBeVisible();
-
-    // Chế độ tập trung mặc định chỉ hiện một câu; mở danh sách đầy đủ để kiểm tra học liệu.
-    await page.getByRole("button", { name: "Xem tất cả", exact: true }).click();
-    expect(await page.getByText(/Câu \d{2} ·/).count()).toBeGreaterThanOrEqual(
-      3
-    );
-
-    // Thực hành câu Điền từ (AGREE -> agreement) và kiểm tra lưu localStorage qua F5
-    const fillForm = page
-      .locator("form")
-      .filter({ has: page.getByText("AGREE", { exact: true }) });
-    await fillForm.getByRole("textbox").fill("agreement");
-    await fillForm.getByRole("button", { name: "Kiểm tra đáp án" }).click();
-
-    await expect(page.getByText("[✓] Chính xác").first()).toBeVisible();
-    await expect(page.getByText("Đáp án chuẩn: agreement.")).toBeVisible();
+    await assertNoHorizontalOverflow(page,"/learn/tenses reference");
+    await page.getByRole("button",{name:"Trở lại học từng đoạn"}).click();
+    await expect(region.locator("[data-present-form]")).toBeVisible();
+    await page.goto("/learn/word_form?part=5&step=exercise-wf-ex-x1");
+    const fill=region.locator("form");
+    await expect(region.getByText("(AGREE)",{exact:true})).toBeVisible();
+    await fill.getByRole("textbox").fill("agreement");
+    await fill.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+    await expect(region.getByText("Chính xác",{exact:true})).toBeVisible();
     await page.reload();
-
-    await expect(page.locator("h1")).toHaveCount(1);
-    await page.getByRole("button", { name: "Xem tất cả", exact: true }).click();
-    await expect(page.getByText("[✓] Chính xác").first()).toBeVisible();
-    await expect(page.getByText("Đáp án chuẩn: agreement.")).toBeVisible();
-    await assertNoHorizontalOverflow(page, "/learn/word_form (after fill_blank reload)");
-
-    // Kiểm tra thêm ví dụ & gạch chân trong Phối hợp thì (/learn/tenses?part=4)
-    await page.goto("/learn/tenses?part=4");
-    await expect(
-      page.locator("mark", { hasText: "has worked" })
-    ).toBeVisible();
-
-    // Kiểm tra deep link ?part=2 mở thẳng Học phần 2
-    await page.goto("/learn/word_form?part=2");
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toContainText("Từ loại");
-    await expect(
-      page.locator("mark", { hasText: "comprehensive training" })
-    ).toBeVisible();
-    await assertNoHorizontalOverflow(page, "/learn/word_form?part=2");
-
-    expect(pageErrors).toEqual([]);
+    await expect(region.getByText("Chính xác",{exact:true})).toBeVisible();
+    await assertNoHorizontalOverflow(page,"/learn/word_form fill");
+    await page.goto("/learn/word_form?part=2&step=rule-0");
+    await expect(guided).toHaveAttribute("data-guided-part","2");
+    await expect(region.locator("mark[data-grammar-role]").first()).toBeVisible();
+    await assertNoHorizontalOverflow(page,"/learn/word_form part 2");
+    expect(errors).toEqual([]);
   });
 });

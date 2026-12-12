@@ -171,7 +171,7 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
       vi: "Cuốn tài liệu chứa những thông tin tôi cần đã rất hữu ích.",
     },
   ],
-  "subject_verb::Đại từ bất định luôn chia ĐỘNG TỪ SỐ ÍT": [
+  "subject_verb::Each, everyone, somebody và các mẫu chủ ngữ số ít": [
     {
       en: "Every seat in the theatre was taken before the keynote speech began.",
       vi: "Mọi chỗ ngồi trong khán phòng đều đã kín trước khi bài phát biểu chính bắt đầu.",
@@ -225,7 +225,7 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
       vi: "Các kết quả giả định nên được giữ bí mật cho đến khi sản phẩm được kiểm nghiệm lại.",
     },
   ],
-  "passive_voice::Bị động với Động từ 2 tân ngữ (give, send, offer, provide, grant)":
+  "passive_voice::Bị động với Động từ 2 tân ngữ (give, send, offer, grant)":
     [
       {
         en: "I have been offered the job, but I am still reviewing the relocation package.",
@@ -492,7 +492,7 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
   ],
 
   // ================= MODALS =================
-  "modals::May / Might / Could (Có khả năng, không chắc chắn 50/50)": [
+  "modals::May / Might / Could (diễn đạt khả năng)": [
     {
       en: "Take an umbrella with you because it might rain later this afternoon.",
       vi: "Hãy mang theo một chiếc ô vì lát nữa vào buổi chiều trời có thể sẽ mưa đấy.",

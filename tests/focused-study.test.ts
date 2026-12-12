@@ -10,6 +10,10 @@ import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
 import {buildStudyScreens} from "@/features/learn/lib/lesson-flow";
+import {getDiscoveryKey} from "@/features/learn/components/grammar-discovery-study";
+import {DISCOVERY_TRANSFER} from "@/features/learn/lib/discovery-transfer";
+import {getReviewItem} from "@/features/learn/lib/review-bank";
+import type {ReviewVariant} from "@/features/learn/lib/adaptive-review";
 
 const require=createRequire(import.meta.url);
 const tags=getGrammarLessonSummaries().map(l=>l.tagCode);
@@ -21,16 +25,397 @@ describe("RC-07 Focused Study actual page components",()=>{
   const scanner=new Scanner({sources:[{base:path.resolve("src"),pattern:"**/*.{ts,tsx}",negated:false}]});
   const compiled=await tailwindcss.compile(fs.readFileSync("src/app/globals.css","utf8"),{loadStylesheet:async id=>{const f=require.resolve(id==="tailwindcss"?"tailwindcss/index.css":id);return {path:f,base:path.dirname(f),content:fs.readFileSync(f,"utf8")};}});
   css=compiled.build(scanner.scan());
-  script=await bundleBrowserHarness(`import {createRoot} from "react-dom/client";import {useState} from "react";
+  script=await bundleBrowserHarness(`import {createRoot} from "react-dom/client";import {useState,Fragment} from "react";
+import {LearnAccountScope} from "@/features/learn/components/learn-account-scope";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
 import {getRoadmapContextByTag} from "@/core/roadmap";
 import {collectLessonHighlightsMap} from "@/core/lessonHighlights";
 import {LearnIndexView} from "@/features/learn/components/learn-index-view";
 import {LessonDetailView} from "@/features/learn/components/lesson-detail-view";
-function App(){const [tag,setTag]=useState("index");const lesson=getGrammarLessonByCode(tag);return <><label htmlFor="test-route">Test route</label><select id="test-route" value={tag} onChange={e=>setTag(e.target.value)}><option value="index">index</option>{getGrammarLessonSummaries().map(l=><option key={l.tagCode}>{l.tagCode}</option>)}</select><main className="mx-auto max-w-5xl px-3">{lesson?<LessonDetailView key={tag} lesson={lesson} modules={buildLessonMicroModules(lesson)} roadmapContext={getRoadmapContextByTag(tag)} highlightsBySentence={collectLessonHighlightsMap(lesson)}/>:<LearnIndexView lessons={getGrammarLessonSummaries()}/>}</main></>}
+function App(){const [tag,setTag]=useState("index"),[account,setAccount]=useState("legacy");const lesson=getGrammarLessonByCode(tag);const Scope=account==="legacy"?Fragment:LearnAccountScope;return <><label htmlFor="test-account" hidden>Test account</label><select hidden id="test-account" value={account} onChange={e=>setAccount(e.target.value)}><option>legacy</option><option>guest</option><option>account-a</option><option>account-b</option></select><label htmlFor="test-route">Test route</label><select id="test-route" value={tag} onChange={e=>setTag(e.target.value)}><option value="index">index</option>{getGrammarLessonSummaries().map(l=><option key={l.tagCode}>{l.tagCode}</option>)}</select><Scope {...(account==="legacy"?{}:{userId:account==="guest"?null:account})}><main className="mx-auto max-w-5xl px-3">{lesson?<LessonDetailView key={tag} lesson={lesson} modules={buildLessonMicroModules(lesson)} roadmapContext={getRoadmapContextByTag(tag)} highlightsBySentence={collectLessonHighlightsMap(lesson)}/>:<LearnIndexView lessons={getGrammarLessonSummaries()}/>}</main></Scope></>}
 createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=await launchTestChromium();
  },45000);
  afterAll(async()=>{await browser?.close()},30000);
+ it.each([360,1280])("visual polish audit at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:width===360?740:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+   await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   const route=p.getByLabel("Test route");
+   // The harness controls are not part of the production UI.
+   await p.addStyleTag({content:'#test-route,label[for="test-route"]{position:fixed;left:-9999px;top:0}'});
+   const out=path.join(process.env.TEMP??process.cwd(),"toeic-p05");fs.mkdirSync(out,{recursive:true});
+   async function capture(name:string){await p.screenshot({path:path.join(out,name+"-"+width+".jpg"),type:"jpeg",quality:35});}
+   async function goto(tag:string,part:number,step:string){
+    await route.selectOption(tag,{force:true});await p.evaluate(({part,step})=>{history.replaceState(null,"","/?part="+part+"&step="+step);window.dispatchEvent(new PopStateEvent("popstate"));},{part,step});
+    await p.locator(`[data-guided-study][data-guided-topic="${tag}"][data-guided-part="${part}"][data-guided-screen="${step}"]`).waitFor();
+   }
+   await p.locator("#next-roadmap-step-heading").waitFor();await capture("roadmap");
+   const start=await p.getByRole("link",{name:/Bắt đầu học · Bước/}).boundingBox();expect(start).not.toBeNull();expect(start!.y+start!.height).toBeLessThanOrEqual(width===360?740:900);
+   const checks=[];
+   for(const tag of tags){
+    const lesson=getGrammarLessonByCode(tag)!,modules=buildLessonMicroModules(lesson);
+    for(const [i,m] of modules.entries()){
+     const screens=buildStudyScreens(lesson,m,i===modules.length-1);
+     const sample=[screens[0],screens.find(s=>s.kind==="content"&&!!s.formula),screens.find(s=>s.kind==="tutor"),screens.find(s=>s.kind==="exercise"),screens.at(-1)].filter((s,i,a)=>s&&a.indexOf(s)===i);
+     for(const screen of sample){
+      await goto(tag,i+1,screen!.id);
+      await p.getByRole("region",{name:"Nội dung đoạn học"}).getByRole("heading",{level:2}).waitFor();
+      const metrics=await p.evaluate(()=>{
+       const region=document.querySelector('[aria-label="Nội dung đoạn học"]') as HTMLElement;
+       const footer=document.querySelector('[data-guided-study] footer') as HTMLElement;
+       return {height:region.clientHeight,overflow:region.scrollWidth-region.clientWidth,docOverflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,footerBottom:footer.getBoundingClientRect().bottom,viewport:innerHeight};
+      });
+      checks.push({tag,part:i+1,step:screen!.id,...metrics});
+      if(i===0&&["tenses","word_form","conditionals","passive_voice"].includes(tag)&&screen===screens[0])await capture(tag+"-intro");
+      if(i===0&&tag==="word_form"&&screen!.kind==="exercise"){await capture("exercise");const check=await p.getByRole("button",{name:"Kiểm tra đáp án"}).boundingBox();expect(check).not.toBeNull();const region=await p.getByRole("region",{name:"Nội dung đoạn học"}).boundingBox();expect(check!.y+check!.height).toBeLessThanOrEqual(region!.y+region!.height);}
+      if(i===0&&tag==="subject_verb"&&screen!.kind==="tutor")await capture("tutor");
+     }
+    }
+   }
+   fs.writeFileSync(path.join(out,"metrics-"+width+".json"),JSON.stringify(checks,null,2));
+   expect(checks.filter(m=>m.overflow>1||m.docOverflow>1||m.footerBottom-m.viewport>1)).toEqual([]);
+   console.log("P05 sampled "+checks.length+" screens at "+width+"px; min pane "+Math.min(...checks.map(m=>m.height))+"px; max pane overflow "+Math.max(...checks.map(m=>m.overflow))+"px; max document overflow "+Math.max(...checks.map(m=>m.docOverflow))+"px; max footer clipping "+Math.max(...checks.map(m=>m.footerBottom-m.viewport))+"px");
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },180000);
+ it.each([360,1280])("pedagogy primer and immediate practice at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+   await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   const route=p.getByLabel("Test route");
+   for(const tag of tags){
+    await p.evaluate(()=>{history.replaceState(null,"","/");window.dispatchEvent(new PopStateEvent("popstate"));});
+    await route.selectOption(tag);
+    const primer=p.locator('[data-pedagogy-primer="'+tag+'"]');
+    await primer.waitFor();
+    if(await primer.getAttribute("open")===null)await primer.locator(":scope > summary").click();
+    expect(await primer.locator("p[lang=en]").isVisible()).toBe(true);
+    expect(await primer.locator("ol > li").count()).toBe(2);
+    expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),tag).toBe(true);
+   }
+   await p.evaluate(()=>{history.replaceState(null,"","/?part=1&step=rule-0");window.dispatchEvent(new PopStateEvent("popstate"));});
+   await route.selectOption("subject_verb");
+   const guided=p.locator("[data-guided-study]");
+   await guided.getByRole("button",{name:"Tiếp tục",exact:true}).click();
+   const region=guided.getByRole("region",{name:"Nội dung đoạn học"});
+   await region.getByRole("heading",{name:"Vận dụng ngay"}).waitFor();
+   await region.getByRole("button",{name:"B. list",exact:true}).click();
+   expect(await region.getByRole("status").innerText()).toContain("Chính xác");
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },60000);
+ it("isolates scoped progress and restores saved lesson position",async()=>{
+  const ctx=await browser.newContext({viewport:{width:360,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage();
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+   await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   const account=p.locator("#test-account"),route=p.getByLabel("Test route");
+   await p.evaluate(()=>{localStorage.setItem("toeic_learn_progress_v1",JSON.stringify({tenses:{solved:{},recallMode:true}}));window.dispatchEvent(new Event("toeic:learn-progress-changed"));});
+   await account.selectOption("account-a",{force:true});
+   await p.getByRole("button",{name:"Chuyển tiến độ cũ của tôi"}).click();
+   await expect.poll(()=>p.evaluate(()=>localStorage.getItem("toeic_learn_progress_v1"))).toBeNull();
+   await route.selectOption("tenses");
+   await p.evaluate(()=>{history.replaceState(null,"","/?part=1&step=present_simple-negative");window.dispatchEvent(new PopStateEvent("popstate"));});
+   await p.locator('[data-present-form="negative"]').waitFor();
+   await expect.poll(()=>p.evaluate(()=>JSON.parse(localStorage.getItem("toeic_learn_progress_v1:user:account-a")||"{}").tenses?.position?.step)).toBe("present_simple-negative");
+   await route.selectOption("index");await p.getByRole("tab",{name:/16 chủ điểm/}).click();
+   await p.locator('a[href="/learn/tenses?part=1&step=present_simple-negative"]').waitFor();
+   await account.selectOption("account-b",{force:true});
+   expect(await p.locator('a[href="/learn/tenses?part=1&step=present_simple-negative"]').count()).toBe(0);
+   await account.selectOption("guest",{force:true});
+   expect(await p.locator('a[href="/learn/tenses?part=1&step=present_simple-negative"]').count()).toBe(0);
+   await account.selectOption("account-a",{force:true});
+   await p.getByRole("tab",{name:/16 chủ điểm/}).click();
+   await p.locator('a[href="/learn/tenses?part=1&step=present_simple-negative"]').waitFor();
+  }finally{await ctx.close();}
+ },30000);
+ it("restores a legacy present-simple form from its URL at 360px",async()=>{
+  const ctx=await browser.newContext({viewport:{width:360,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage();
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+   await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   await p.getByLabel("Test route").selectOption("tenses");
+   const region=p.getByRole("region",{name:"Nội dung đoạn học"});
+   await region.locator("[data-present-form]").waitFor();
+   await region.getByRole("group",{name:"Loại động từ"}).getByRole("button",{name:"Động từ be",exact:true}).click();
+   await region.getByRole("group",{name:"Dạng câu hiện tại đơn"}).getByRole("button",{name:"Nghi vấn",exact:true}).click();
+   expect(await region.locator("[data-present-form]").getAttribute("data-present-kind")).toBe("be");
+   await p.evaluate(()=>{history.replaceState(null,"","/?part=1&step=present_simple-negative");window.dispatchEvent(new PopStateEvent("popstate"));});
+   await region.locator('[data-present-form="negative"][data-present-kind="verb"]').waitFor({timeout:10000});
+   expect(await region.locator("[data-present-example] p[lang=en]").innerText()).toContain("do not");
+  }finally{await ctx.close();}
+ },30000);
+ it.each([360,1280])("study completion is explicit and reflected on roadmap at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   const route=p.getByLabel("Test route");
+   await route.selectOption("word_form");
+   const mods=buildLessonMicroModules(getGrammarLessonByCode("word_form")!);
+   async function goto(part:number,id:string){await p.evaluate(({part,id})=>{history.replaceState(null,"","/?part="+part+"&step="+id);window.dispatchEvent(new PopStateEvent("popstate"));},{part,id});}
+   const region=p.getByRole("region",{name:"Nội dung đoạn học"});
+   await goto(1,"finish");
+   await region.getByRole("button",{name:"Làm câu còn thiếu"}).waitFor();
+   expect(await region.getByRole("button",{name:"Đánh dấu đã học xong"}).count()).toBe(0);
+   const solved=Object.fromEntries(mods.flatMap(m=>m.exercises.map(e=>[e.id,e.kind==="fill_blank"?{typedAnswer:e.acceptedAnswers[0],isCorrect:true}:{selectedIndex:e.correctIndex,isCorrect:true}])));
+   solved[mods[0].exercises[0].id].isCorrect=false;
+   await p.evaluate(solved=>{localStorage.setItem("toeic_learn_progress_v1",JSON.stringify({word_form:{solved,recallMode:false}}));window.dispatchEvent(new Event("toeic:learn-progress-changed"));},solved);
+   for(let i=0;i<mods.length;i++){
+     await goto(i+1,"finish");await region.getByRole("button",{name:"Đánh dấu đã học xong"}).click();await region.locator("[data-module-complete]").waitFor();
+     if(i===0)expect(await region.locator("[data-module-complete]").innerText()).toContain("Cần củng cố");
+   }
+   expect(await region.locator("[data-topic-completion]").innerText()).toContain("Đã học xong chủ điểm");
+   await route.selectOption("index");
+   const progress=p.getByRole("progressbar",{name:"Tiến độ học lý thuyết 16 chủ điểm"});
+   await progress.waitFor();expect(await progress.getAttribute("aria-valuenow")).toBe("6");
+   expect(await p.getByText(/Đạt chuẩn luyện đề: 0\/16/).count()).toBe(1);
+   await p.getByRole("button",{name:/Chặng 1:/}).click();
+   expect(await p.locator('[data-study-topic="word_form"]').innerText()).toContain("Đã học xong");
+   await route.selectOption("word_form");await goto(1,"finish");await region.locator("[data-module-complete]").waitFor();
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },45000);
+ it.each([360,1280])("practice prerequisites and no answer leak at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   await p.getByLabel("Test route").selectOption("word_form");
+   async function goto(part:number,id:string){await p.evaluate(({part,id})=>{history.replaceState(null,"","/?part="+part+"&step="+id);window.dispatchEvent(new PopStateEvent("popstate"));},{part,id});}
+   const region=p.getByRole("region",{name:"Nội dung đoạn học"});
+   await goto(1,"exercise-wf-position-noun-1");
+   await region.getByText(/The manager announced an/).waitFor();
+   expect(await region.getByText("Danh từ làm trung tâm cụm danh từ",{exact:false}).count()).toBe(0);
+   await region.getByRole("button",{name:/adjustment/}).click();
+   await region.getByRole("button",{name:"Kiểm tra đáp án"}).click();
+   expect(await region.getByText("Danh từ làm trung tâm cụm danh từ",{exact:false}).count()).toBe(1);
+   await goto(5,"word-formation-bridge");
+   await region.getByText(/Nhận diện từ loại và tự tạo dạng từ/).waitFor();
+   await goto(5,"exercise-wf-ex-x1");
+   await region.getByText(/The two companies reached an/).waitFor();
+   expect(await region.getByText("Danh từ đứng sau mạo từ 'an'",{exact:false}).count()).toBe(0);
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },45000);
+ it.each([360,1280])("V2 adaptive review uses four variants and distinguishes assisted retries at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+   await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   await p.evaluate(()=>{const now=Date.now();localStorage.setItem("toeic_learn_progress_v1",JSON.stringify({subject_verb:{solved:{},review:{subject:{level:3,dueAt:now-1000,lastAt:now-86400000,lastWrong:null,lastVariant:2,attempts:3}}}}));window.dispatchEvent(new Event("toeic:learn-progress-changed"));});
+   const panel=p.locator("[data-adaptive-review]");await panel.getByRole("button",{name:"Ôn ngay",exact:true}).click();
+   const review=panel.locator('[data-discovery-transfer="subject"]');
+   const variants=review.locator("[data-review-variant]");await variants.waitFor();
+   expect(await variants.getAttribute("data-review-variant")).toBe("3");
+   const options=review.getByRole("group",{name:"Chọn đáp án vận dụng"}).getByRole("button");
+   await review.getByText("Gợi ý cách suy luận",{exact:true}).click();
+   await options.nth(getReviewItem("subject",3).correct).click();
+   const read=()=>p.evaluate(()=>JSON.parse(localStorage.getItem("toeic_learn_progress_v1")||"{}").subject_verb.review.subject);
+   expect((await read()).level).toBe(1);
+   const previous=await read();
+   await review.getByRole("button",{name:"Làm lại câu vận dụng"}).click();
+   await options.nth(getReviewItem("subject",3).correct).click();
+   expect(await read()).toEqual(previous);
+   const visited=new Set([3]);
+   for(let i=0;i<3;i++){
+    await review.getByRole("button",{name:"Thử câu tương tự"}).click();
+    const v=Number(await variants.getAttribute("data-review-variant")) as ReviewVariant;
+    expect(visited.has(v)).toBe(false);visited.add(v);
+    await options.nth(getReviewItem("subject",v).correct).click();
+    expect(await review.getByRole("status").innerText()).toContain("Chính xác!");
+   }
+   expect(visited.size).toBe(4);
+   expect((await read()).level).toBe(1);
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },45000);
+ it.each([360,1280])("adaptive review follows a missed answer into a new question at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   const route=p.getByLabel("Test route");await route.waitFor();
+   expect(await p.locator("[data-adaptive-review]").count()).toBe(0);
+   const lesson=getGrammarLessonByCode("subject_verb")!,modules=buildLessonMicroModules(lesson);
+   const part=modules.findIndex((m,i)=>buildStudyScreens(lesson,m,i===modules.length-1).some(x=>x.kind==="content"&&getDiscoveryKey("subject_verb",x.formula)==="subject"));
+   const id=buildStudyScreens(lesson,modules[part],part===modules.length-1).find(x=>x.kind==="content"&&getDiscoveryKey("subject_verb",x.formula)==="subject")!.id;
+   await p.evaluate(({part,id})=>{history.replaceState(null,"","/?part="+(part+1)+"&step="+id);window.dispatchEvent(new PopStateEvent("popstate"));},{part,id});
+   await route.selectOption("subject_verb");
+   await p.locator('[data-grammar-discovery="subject"] > summary').click();
+   const transfer=p.locator('[data-discovery-transfer="subject"]');
+   await transfer.locator(":scope > summary").click();
+   await transfer.getByRole("group",{name:"Chọn đáp án vận dụng"}).getByRole("button").first().click();
+   await route.selectOption("index");
+   const panel=p.locator("[data-adaptive-review]");
+   await panel.getByText("1 kỹ năng cần ôn ngay").waitFor();
+   await panel.getByRole("button",{name:"Ôn ngay",exact:true}).click();
+   const review=panel.locator('[data-discovery-transfer="subject"]');
+   await review.getByText(/The manager of the regional offices/).waitFor();
+   expect(await review.getByRole("status").count()).toBe(0);
+   await review.getByText("Xem lại lỗi lần trước (nếu cần)",{exact:true}).click();
+   await review.getByRole("group",{name:"Chọn đáp án vận dụng"}).getByRole("button").nth(1).click();
+   expect(await review.getByRole("status").innerText()).toContain("Chính xác!");
+   await panel.getByText("Chưa có kỹ năng đến hạn").waitFor();
+   await panel.getByRole("button",{name:"Đóng bài ôn"}).click();
+   const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem("toeic_learn_progress_v1")||"{}"));
+   expect(stored.subject_verb.review.subject.level).toBe(1);
+   expect(stored.subject_verb.review.subject.lastVariant).toBe(1);
+   expect(stored.subject_verb.solved).toEqual({});
+   expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },45000);
+ it.each([360,1280])("contextual discovery activities at %dpx",async width=>{
+  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+  try{
+   const p=await ctx.newPage(),errors:string[]=[];p.on("pageerror",e=>errors.push(e.message));
+   await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+   for(const [tag,key] of Object.entries({word_form:"word",subject_verb:"subject",conjunctions_prepositions:"conjunction",gerund_infinitive:"gerund",modals:"modal",comparisons:"comparison",conditionals:"conditional",relative_clauses:"relative",inversion:"inversion",collocations:"collocation",parallel_structure:"parallel",nouns_pronouns:"pronoun",adjectives_adverbs:"adjective"})){
+    const lesson=getGrammarLessonByCode(tag)!;const modules=buildLessonMicroModules(lesson);let part=-1,id="";
+    for(const [i,m] of modules.entries()){const found=buildStudyScreens(lesson,m,i===modules.length-1).find(x=>x.kind==="content"&&getDiscoveryKey(tag,x.formula)===key);if(found){part=i;id=found.id;break}}
+    expect(part,tag).toBeGreaterThanOrEqual(0);
+    await p.evaluate(({part,id})=>{history.replaceState(null,"","/?part="+(part+1)+"&step="+id);window.dispatchEvent(new PopStateEvent("popstate"));},{part,id});
+    await p.getByLabel("Test route").selectOption(tag);
+    const activity=p.locator('[data-grammar-discovery="'+key+'"]');
+    await activity.waitFor({timeout:5000});
+    await activity.locator(":scope > summary").click();
+    expect(await activity.getAttribute("open")).not.toBeNull();
+    if(["subject","conjunction","gerund","modal","collocation","parallel","pronoun","adjective"].includes(key)){
+      const answer=activity.getByRole("group",{name:"Trả lời khám phá"}).getByRole("button");
+      await answer.first().click();await activity.getByRole("status").waitFor();
+    }
+    if(key==="relative"||key==="inversion"){
+      await activity.getByRole("button",{name:key==="relative"?"Ghép hai câu":"Thực hiện đảo ngữ"}).click();
+      await activity.getByRole("group",{name:"Trả lời khám phá"}).getByRole("button").last().click();
+      expect(await activity.getByRole("status").innerText()).toContain("Đúng.");
+    }
+    const transfer=activity.locator("[data-discovery-transfer]");
+    await transfer.locator(":scope > summary").click();
+    const options=transfer.getByRole("group",{name:"Chọn đáp án vận dụng"}).getByRole("button");
+    const question=DISCOVERY_TRANSFER[key];
+    expect(await options.count()).toBe(4);
+    expect(await transfer.getByRole("status").count()).toBe(0);
+    await options.nth((question.correct+1)%4).click();
+    expect(await transfer.getByRole("status").innerText()).toContain("Chưa phù hợp");
+    await options.nth(question.correct).click();
+    expect(await transfer.getByRole("status").innerText()).toContain("Chính xác!");
+    await transfer.getByText("Vì sao các phương án khác không phù hợp?",{exact:true}).click();
+    expect(await transfer.locator("details[open] p").count()).toBe(3);
+    await transfer.getByRole("button",{name:"Làm lại câu vận dụng"}).click();
+    expect(await transfer.getByRole("status").count()).toBe(0);
+    expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),tag).toBe(true);
+   }
+   for(const [tag,key,formulaStart] of [
+     ["conjunctions_prepositions","time","BY +"],
+     ["passive_voice","voice-simple","am/is/are + V3"],
+     ["passive_voice","voice-aspect","have/has/had + been"],
+     ["passive_voice","voice-modal","modal (can"],
+     ["participles","participle-active","V-ing + NOUN"],
+     ["participles","participle-passive","V-ed + NOUN"],
+     ["tenses","tense",""]
+   ]){
+    const lesson=getGrammarLessonByCode(tag)!;const modules=buildLessonMicroModules(lesson);let part=-1,id="";
+    for(const [i,m] of modules.entries()){const found=buildStudyScreens(lesson,m,i===modules.length-1).find(x=>x.kind==="content"&&(key==="tense"?x.id==="present_simple-usage-1":x.formula?.startsWith(formulaStart)));if(found){part=i;id=found.id;break}}
+    expect(part,key).toBeGreaterThanOrEqual(0);
+    await p.getByLabel("Test route").selectOption(tag);
+    await p.evaluate(({part,id})=>{history.replaceState(null,"","/?part="+(part+1)+"&step="+id);window.dispatchEvent(new PopStateEvent("popstate"));},{part,id});
+    if(key==="time")await p.locator('[data-grammar-discovery="time"] > summary').click();
+    const transfer=p.locator('[data-discovery-transfer="'+key+'"]');
+    await transfer.locator(":scope > summary").click();
+    const options=transfer.getByRole("group",{name:"Chọn đáp án vận dụng"}).getByRole("button");
+    const question=DISCOVERY_TRANSFER[key];
+    await options.nth((question.correct+1)%4).click();
+    await transfer.getByRole("button",{name:"Xem đáp án",exact:true}).click();
+    expect(await transfer.getByRole("status").innerText()).toContain("Đáp án mẫu");
+    expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),key).toBe(true);
+   }
+   expect(errors).toEqual([]);
+  }finally{await ctx.close();}
+ },90000);
+ it.each([360,768,1280])("compact roadmap and modal formula at %dpx",async width=>{
+    const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
+    try{
+      const p=await ctx.newPage(),errors:string[]=[];
+      p.on("pageerror",e=>errors.push(e.message));
+      await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));
+      await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
+      await p.locator("#next-roadmap-step-heading").waitFor();
+      const stage=p.getByRole("button",{name:/Chặng 1:/});
+      await stage.waitFor();
+      expect(await stage.getAttribute("aria-expanded")).toBe("false");
+      await stage.click();expect(await stage.getAttribute("aria-expanded")).toBe("true");
+      await stage.click();expect(await stage.getAttribute("aria-expanded")).toBe("false");
+      await p.getByLabel("Test route").selectOption("modals");
+      const lesson=getGrammarLessonByCode("modals")!,parts=buildLessonMicroModules(lesson);
+      const screen=buildStudyScreens(lesson,parts[0],parts.length===1).find(s=>s.kind==="content"&&s.title.includes("Should have"));
+      expect(screen).toBeDefined();
+      const guided=p.locator("[data-guided-study]");
+      await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+      await guided.getByLabel("Đến đoạn",{exact:true}).selectOption(screen!.id);
+      const region=guided.getByRole("region",{name:"Nội dung đoạn học"});
+      const formula=region.locator("[data-grammar-formula]");
+      expect(await formula.locator('[data-formula-role="modal"]').allTextContents()).toEqual(["should have","must have"]);
+      const marks=region.locator("mark[data-grammar-role]");
+      expect(await marks.allTextContents()).toEqual(["should have","checked"]);
+      expect(await marks.first().evaluate(e=>getComputedStyle(e).color)).toBe(await formula.locator('[data-formula-role="modal"]').first().evaluate(e=>getComputedStyle(e).color));
+      expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+      await p.evaluate(()=>{history.replaceState(null,"","/");window.dispatchEvent(new PopStateEvent("popstate"));});
+      await p.getByLabel("Test route").selectOption("conjunctions_prepositions");
+      const intro=guided.getByRole("region",{name:"Nội dung đoạn học"});
+      await intro.getByText(/Hai từ có thể cùng nghĩa tiếng Việt/).waitFor();
+      expect(await intro.getByText(/ba nhóm: tương phản, nguyên nhân và thời gian/).count()).toBe(1);
+      await guided.getByRole("button",{name:"Tiếp tục",exact:true}).click();
+      const comparisons=intro.locator("[data-formula-row]");
+      await expect.poll(()=>comparisons.count()).toBe(2);
+      expect(await comparisons.nth(0).innerText()).toContain("Although");
+      expect(await comparisons.nth(1).innerText()).toContain("Despite");
+      const first=await comparisons.nth(0).boundingBox(),second=await comparisons.nth(1).boundingBox();
+      expect(second!.y).toBeGreaterThanOrEqual(first!.y+first!.height-1);
+      expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+      await p.evaluate(()=>{history.replaceState(null,"","/");window.dispatchEvent(new PopStateEvent("popstate"));});
+      await p.getByLabel("Test route").selectOption("participles");
+      await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+      await guided.getByLabel("Đến đoạn",{exact:true}).selectOption("rule-1");
+      await region.locator("[data-participle-contrast]").waitFor();
+      expect(await region.locator("[data-formula-legend]").count()).toBe(0);
+      expect(await region.getByRole("group",{name:"Chú giải vai trò ngữ pháp"}).count()).toBe(1);
+      await region.getByRole("button",{name:"Ví dụ 2",exact:true}).click();
+      expect(await region.locator("[data-formula-legend]").innerText()).toContain("quá khứ phân từ");
+      const reduced=region.locator("[data-participle-contrast]");
+      await reduced.getByRole("button",{name:"Rút gọn mệnh đề",exact:true}).click();
+      expect(await reduced.getByText("the document attached to the email",{exact:true}).count()).toBe(1);
+      await reduced.getByRole("button",{name:"Chịu tác động",exact:true}).click();
+      expect(await reduced.getByRole("status").innerText()).toContain("được đính kèm");
+      await p.evaluate(()=>{history.replaceState(null,"","/");window.dispatchEvent(new PopStateEvent("popstate"));});
+      await p.getByLabel("Test route").selectOption("passive_voice");
+      await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
+      await guided.getByLabel("Đến đoạn",{exact:true}).selectOption("rule-0");
+      const voice=region.locator("[data-voice-transform]");
+      await voice.waitFor();
+      for(let i=0;i<3;i++)await voice.getByRole("button",{name:"Hiện bước tiếp",exact:true}).click();
+      expect(await voice.getByText("are",{exact:true}).count()).toBe(1);
+      await voice.getByRole("checkbox",{name:"Hiện tác nhân"}).uncheck();
+      expect(await voice.getByText("by the clerk",{exact:true}).count()).toBe(0);
+      await voice.getByRole("button",{name:"Bị động, có thể bỏ by",exact:true}).click();
+      expect(await voice.getByText(/Đúng. Đối tượng chịu tác động/).count()).toBe(1);
+      await voice.getByRole("button",{name:"Tương lai đơn",exact:true}).click();
+      for(let i=0;i<3;i++)await voice.getByRole("button",{name:"Hiện bước tiếp",exact:true}).click();
+      expect(await voice.getByText("will be",{exact:true}).count()).toBe(1);
+      expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
+      expect(errors).toEqual([]);
+    }finally{await ctx.close();}
+  },30000);
  it.each([360,768,1280])("preserves learning functionality and optional controls at %dpx",async width=>{
   const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});try{
    const p=await ctx.newPage(),errors:string[]=[];
@@ -42,6 +427,9 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
    const capture=async(name:string)=>{await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(output,`${name}-${width}.jpg`),type:"jpeg",quality:55});};
    const audit=async(name:string)=>{const a=await new AxeBuilder({page:p}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),`${name} at ${width}px`).toEqual([]);};
    await p.locator("#next-roadmap-step-heading").waitFor();await noOverflow();await capture("roadmap");await audit("roadmap");
+   const stage=p.getByRole("button",{name:/Chặng 1:/});
+   expect(await stage.isVisible()).toBe(true);
+   expect(await stage.getAttribute("aria-expanded")).toBe("false");
    const map=p.locator("details").filter({hasText:"Xem bản đồ hành trình 4 chặng"});
    expect(await map.getAttribute("open")).toBeNull();await map.locator("summary").click();await expect.poll(()=>map.getAttribute("open")).not.toBeNull();await noOverflow();
    await p.getByRole("tab",{name:/16 chủ điểm/}).click();
@@ -92,7 +480,8 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
      }
      await capture("t1-be-question");await audit("t1-be-question");
      await p.evaluate(()=>{history.replaceState(null,"","/?part=1&step=present_simple-negative");window.dispatchEvent(new PopStateEvent("popstate"));});
-     await expect.poll(()=>region.locator("[data-present-form]").getAttribute("data-present-form")).toBe("negative");
+     await region.locator('[data-present-form="negative"][data-present-kind="verb"]').waitFor({timeout:10000});
+     expect(await region.locator("[data-present-form]").getAttribute("data-present-form")).toBe("negative");
      await expect.poll(()=>region.locator("[data-present-form]").getAttribute("data-present-kind")).toBe("verb");
      await capture("t1-verb-negative");await audit("t1-verb-negative");
      const menu=guided.getByText("Mục lục và tùy chọn",{exact:true});

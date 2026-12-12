@@ -288,7 +288,7 @@ export function ProfileView({ initialProfile }: ProfileViewProps) {
             Dữ liệu học tập cá nhân
           </CardTitle>
           <CardDescription className="text-xs text-[#475569]">
-            Xuất bản sao JSON gồm hồ sơ, sổ từ, FSRS, phiên luyện, lịch sử thi, báo lỗi, góp ý và danh mục sự kiện của bạn. Bản xuất không chứa token, kho đáp án hay dữ liệu chỉ lưu trên thiết bị; giới hạn 100.000 bản ghi hoặc 20 MiB.
+            Xuất bản sao JSON gồm hồ sơ, bản tiến độ lý thuyết đã sao lưu lên máy chủ, sổ từ, FSRS, phiên luyện, lịch sử thi, báo lỗi, góp ý và danh mục sự kiện của bạn. Bản xuất không chứa token, kho đáp án hay dữ liệu chỉ lưu trên thiết bị; giới hạn 100.000 bản ghi hoặc 20 MiB.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">

@@ -76,7 +76,7 @@ export const TUTOR_PREREQUISITES:Record<string,readonly [TutorTarget,TutorTarget
  comparisons:[{rule:"So sánh bằng với AS"},{rule:"Tính từ ngắn vs Tính từ dài"}],
  nouns_pronouns:[{rule:"Tính từ sở hữu vs Đại từ sở hữu"},{rule:"Tính từ sở hữu vs Đại từ sở hữu"}],
  adjectives_adverbs:[{rule:"Hard (chăm chỉ"},{summary:true}],
- modals:[{rule:"Must (Bắt buộc"},{rule:"Must (Bắt buộc"}],
+ modals:[{rule:"Must và Have to"},{rule:"Must và Have to"}],
  inversion:[{rule:"Trạng từ bán phủ định"},{rule:"Trạng từ bán phủ định"}],
  collocations:[{rule:"Cụm với deadline"},{rule:"Cụm với deadline"}],
  parallel_structure:[{rule:"Chuỗi liệt kê đồng dạng"},{rule:"Chuỗi liệt kê đồng dạng"}],
@@ -173,6 +173,22 @@ export function getModuleTutorEntries(tagCode:string,mod:LessonMicroModule){
  return entries;
 }
 
+/** Stable screen IDs for contextual practice. Leave summary and tense ordering intact. */
+export function getTutorRuleAnchor(tagCode:string,mod:LessonMicroModule,id:string):string|undefined{
+ if(!mod.section)return;
+ let prefix:string|undefined;
+ if(id==="tutor-noun"&&tagCode==="word_form")prefix="Sau Mạo từ";
+ else if(/^tutor-[01]$/.test(id)){
+  const target=TUTOR_PREREQUISITES[tagCode]?.[Number(id.slice(6))];
+  if(target&&"rule" in target)prefix=target.rule;
+ }else if(tagCode==="word_form"){
+  const spec=[...WORD_FORM_G1_G2,...WORD_FORM_G3_G4].find(e=>e.id===id);
+  if(spec&&"rule" in spec)prefix=spec.rule;
+ }
+ if(!prefix)return;
+ const i=mod.section.rules.findIndex(r=>r.title.startsWith(prefix!));
+ return i<0?undefined:"rule-"+i;
+}
 /** Only explicitly authored scaffolding is visible before answering. */
 export function getTutorPrompt(question:TutorStep){return {sentence:question.sentence,spans:/_{3,}/.test(question.sentence)?[]:resolveTutorSpans(question.sentence,question.promptRoles)};}
 export function getTutorSolution(question:TutorStep):{sentence:string;spans:SemanticSpan[]}{

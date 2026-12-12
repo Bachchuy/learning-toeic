@@ -173,14 +173,14 @@ export function GuidedExercise({exercise,index,attempt,onSolved,onReset}:{
  onSolved:(attempt:StoredExerciseAttempt)=>void;onReset:()=>void;
 }){
  return isFillBlankExercise(exercise)
- ? <SingleFillBlankExerciseCard key={exercise.id} exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(typedAnswer,isCorrect)=>onSolved({typedAnswer,isCorrect})} onReset={onReset}/>
- : <SingleMcqExerciseCard key={exercise.id} exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(selectedIndex,isCorrect)=>onSolved({selectedIndex,isCorrect})} onReset={onReset}/>;
+ ? <SingleFillBlankExerciseCard key={exercise.id} guided exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(typedAnswer,isCorrect)=>onSolved({typedAnswer,isCorrect})} onReset={onReset}/>
+ : <SingleMcqExerciseCard key={exercise.id} guided exercise={exercise} index={index} persistedAttempt={attempt} onSolved={(selectedIndex,isCorrect)=>onSolved({selectedIndex,isCorrect})} onReset={onReset}/>;
 }
 
 function ExerciseStatusBadge({ isCorrect }: { isCorrect: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold border ${
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold border ${
         isCorrect
           ? "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]"
           : "bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]"
@@ -189,12 +189,12 @@ function ExerciseStatusBadge({ isCorrect }: { isCorrect: boolean }) {
       {isCorrect ? (
         <>
           <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>[✓] Chính xác</span>
+          <span>Chính xác</span>
         </>
       ) : (
         <>
           <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>[✗] Chưa đúng</span>
+          <span>Chưa đúng</span>
         </>
       )}
     </span>
@@ -216,7 +216,7 @@ function ExerciseExplanationBox({
       className="p-3.5 sm:p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] border-l-4 border-l-[#2563EB] space-y-2.5"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-[0.06em] text-[#2563EB]">
+        <span className="text-xs font-semibold text-[#2563EB]">
           Giải thích từng bước
         </span>
         <button
@@ -235,7 +235,7 @@ function ExerciseExplanationBox({
             className="flex items-start gap-2.5 text-[14px] text-[#0F172A] leading-[1.65]"
           >
             <span aria-hidden="true" className="shrink-0 rounded bg-white border border-[#E2E8F0] px-2 py-0.5 font-mono text-xs text-[#2563EB]">{sIdx+1}</span>
-            <span className="min-w-0">{tense ? <InlineEnglish text={stepText} enabled="tense"/> : stepText}</span>
+            <span className="min-w-0">{tense ? <InlineEnglish text={stepText} enabled="tense"/> : <InlineEnglish text={stepText.replace(/^Bước\s+\d+\s*:\s*/i,"")} enabled="grammar"/>}</span>
           </li>
         ))}
       </ol>
@@ -250,12 +250,14 @@ function SingleMcqExerciseCard({
   exercise,
   index,
   persistedAttempt,
+  guided=false,
   onSolved,
   onReset,
 }: {
   exercise: LessonMcqExercise;
   index: number;
   persistedAttempt?: StoredExerciseAttempt;
+  guided?:boolean;
   onSolved: (selectedIndex: number, isCorrect: boolean) => void;
   onReset: () => void;
 }) {
@@ -288,14 +290,14 @@ function SingleMcqExerciseCard({
   };
 
   return (
-    <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-3.5">
+    <div className={guided?"space-y-3":"p-4 sm:p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-3.5"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] text-[10px] font-mono font-bold uppercase tracking-wider text-[#475569]">
+          <span className="px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] text-xs font-semibold text-[#475569]">
             Chọn đáp án
           </span>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.06em] text-[#2563EB]">
-            Câu {String(index + 1).padStart(2, "0")} · {exercise.skillFocus}
+          <span className="text-xs font-semibold text-[#2563EB]">
+            {!guided&&<>Câu {String(index + 1).padStart(2, "0")}</>}{isSubmitted&&<>{!guided?" · ":""}{exercise.skillFocus}</>}
           </span>
         </div>
 
@@ -309,7 +311,7 @@ function SingleMcqExerciseCard({
       <div
         role="group"
         aria-label={`Lựa chọn cho câu ${index + 1}`}
-        className="grid sm:grid-cols-2 gap-2.5"
+        className="grid sm:grid-cols-2 gap-2"
       >
         {exercise.options.map((opt, optIdx) => {
           const { keycap, label } = parseOptionParts(opt, optIdx);
@@ -332,7 +334,7 @@ function SingleMcqExerciseCard({
               keycapClass = "bg-[#BE123C] text-white";
             } else {
               cardClass =
-                "bg-[#F8FAFC] border-[#E2E8F0] text-[#475569] opacity-60";
+                "bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]";
               keycapClass =
                 "bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]";
             }
@@ -351,7 +353,7 @@ function SingleMcqExerciseCard({
               onClick={() => {
                 if (!isSubmitted) setDraftSelectedIndex(optIdx);
               }}
-              className={`min-h-[50px] px-3 py-2.5 rounded-lg border flex items-center justify-between gap-2.5 text-left transition-colors ${cardClass}`}
+              className={`min-h-11 px-3 py-2 rounded-lg border flex items-center justify-between gap-2.5 text-left transition-colors ${cardClass}`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
                 <span
@@ -415,12 +417,14 @@ function SingleFillBlankExerciseCard({
   exercise,
   index,
   persistedAttempt,
+  guided=false,
   onSolved,
   onReset,
 }: {
   exercise: LessonFillBlankExercise;
   index: number;
   persistedAttempt?: StoredExerciseAttempt;
+  guided?:boolean;
   onSolved: (typedAnswer: string, isCorrect: boolean) => void;
   onReset: () => void;
 }) {
@@ -455,15 +459,15 @@ function SingleFillBlankExerciseCard({
   const stemParts = exercise.questionStem.split("_______");
 
   return (
-    <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-3.5">
+    <div className={guided?"space-y-3":"p-4 sm:p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-3.5"}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#BFDBFE] text-[10px] font-mono font-bold uppercase tracking-wider text-[#2563EB]">
+          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-semibold text-[#2563EB]">
             <PencilLine className="w-3 h-3" aria-hidden="true" />
             <span>Điền từ</span>
           </span>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-[0.06em] text-[#2563EB]">
-            Câu {String(index + 1).padStart(2, "0")} · {exercise.skillFocus}
+          <span className="text-xs font-semibold text-[#2563EB]">
+            {!guided&&<>Câu {String(index + 1).padStart(2, "0")}</>}{isSubmitted&&<>{!guided?" · ":""}{exercise.skillFocus}</>}
           </span>
         </div>
 
@@ -476,7 +480,7 @@ function SingleFillBlankExerciseCard({
             <span>{part}</span>
             {pIdx < stemParts.length - 1 && (
               <span
-                className={`inline-block mx-1 px-2.5 py-0.5 rounded font-mono text-[14px] font-bold border align-baseline ${
+                className={`inline-block max-w-full break-all mx-1 px-2 py-0.5 rounded font-mono text-[14px] font-bold border align-baseline ${
                   isSubmitted
                     ? isCorrect
                       ? "bg-[#ECFDF5] text-[#047857] border-[#047857]"
@@ -510,11 +514,6 @@ function SingleFillBlankExerciseCard({
             >
               Nhập từ / cụm từ chính xác:
             </label>
-            {exercise.wordCue && !(tense && isCorrect) && (
-              <span className="text-[11px] font-mono text-[#475569]">
-                Gợi ý gốc: <strong className="text-[#0F172A]">{exercise.wordCue}</strong>
-              </span>
-            )}
           </div>
 
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
@@ -523,11 +522,11 @@ function SingleFillBlankExerciseCard({
               type="text"
               value={draftTyped}
               onChange={(e) => setDraftTyped(e.target.value)}
-              placeholder="Gõ đáp án tiếng Anh rồi nhấn Enter..."
+              placeholder="Nhập đáp án tiếng Anh"
               autoCapitalize="none"
               autoCorrect="off"
               spellCheck={false}
-              className="flex-1 min-h-[44px] px-3.5 rounded-lg bg-white border border-[#8190A6] text-base sm:text-[14px] font-mono text-[#0F172A] placeholder:text-[#475569]/65 focus:outline-hidden focus:border-[#2563EB]"
+              className="min-w-0 flex-1 min-h-[44px] px-3.5 rounded-lg bg-white border border-[#8190A6] text-base sm:text-[14px] font-mono text-[#0F172A] placeholder:text-[#475569]/65 focus:outline-hidden focus:border-[#2563EB]"
             />
             <button
               type="submit"
@@ -543,7 +542,7 @@ function SingleFillBlankExerciseCard({
           <div className="flex flex-wrap items-center gap-2 text-[13px]">
             <span className="text-[#475569]">Bạn đã điền:</span>
             <span
-              className={`px-2.5 py-0.5 rounded font-mono font-bold border ${
+              className={`max-w-full break-all px-2.5 py-0.5 rounded font-mono font-bold border ${
                 isCorrect
                   ? "bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]"
                   : "bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]"

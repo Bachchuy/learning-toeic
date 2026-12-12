@@ -15,11 +15,16 @@ import { GrammarSketch } from "./grammar-sketch";
 interface LessonCardProps {
   lesson: GrammarLessonSummary;
   selfPracticeDone?: number;
+  studyCompleted?: boolean;
+  completedParts?:number;
+  nextPart?:number;
+  resumePath?:string;
 }
 
 export function LessonCard({
   lesson,
   selfPracticeDone = 0,
+  studyCompleted=false,completedParts=0,nextPart=-1,resumePath,
 }: LessonCardProps) {
   // Tách tiêu đề tiếng Việt và thuật ngữ tiếng Anh trong ngoặc (nếu có) để cân đối chữ và thị giác
   const titleMatch = lesson.titleVi.match(/^(.*?)\s*\((.*?)\)$/);
@@ -86,6 +91,7 @@ export function LessonCard({
         </div>
       </div>
 
+      <p className="mt-2 text-xs font-semibold">{studyCompleted?"✓ Đã học xong":completedParts+"/"+microSummary.moduleCount+" học phần đã học"}</p>
       {/* Action Footer */}
       <div className="pt-3.5 mt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
         {selfPracticeDone > 0 ? (
@@ -105,11 +111,11 @@ export function LessonCard({
         )}
 
         <Link
-          href={`/learn/${lesson.tagCode}`}
+          href={resumePath??`/learn/${lesson.tagCode}${nextPart>=0?"?part="+(nextPart+1):""}`}
           className="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] transition-colors focus:outline-hidden focus:underline cursor-pointer"
         >
           <span className="after:absolute after:inset-0" aria-hidden="true" />
-          <span>Học lý thuyết</span>
+          <span>{studyCompleted?"Ôn lại":"Học lý thuyết"}</span>
           <ArrowRight
             className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
             aria-hidden="true"

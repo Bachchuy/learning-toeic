@@ -93,11 +93,11 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
         expect(await button.getAttribute("aria-expanded")).toBe("true");
         const panel=page.locator("[id="+JSON.stringify(panelId)+"]");
         await panel.waitFor();
-        const destinations=await panel.getByRole("link").evaluateAll(links=>links.map(a=>a.getAttribute("href")??"").filter(h=>/^\/learn\/[a-z_]+$/.test(h)));
+        const destinations=await panel.getByRole("link").evaluateAll(links=>links.map(a=>new URL(a.getAttribute("href")??"/", "http://test.local")).filter(u=>u.origin==="http://test.local"&&/^\/learn\/[a-z_]+$/.test(u.pathname)).map(u=>u.pathname));
         expect(destinations.length).toBeGreaterThan(0);
         reached.push(...destinations);
       }
-      expect(reached.sort()).toEqual(getGrammarLessonSummaries().map(l=>"/learn/"+l.tagCode).sort());
+      expect([...new Set(reached)].sort()).toEqual(getGrammarLessonSummaries().map(l=>"/learn/"+l.tagCode).sort());
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       if(dir)await page.screenshot({path:path.join(dir,"roadmap-"+width+".jpg"),type:"jpeg",quality:85,animations:"disabled"});
       expect(errors).toEqual([]);
