@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import type { GrammarLessonSummary } from "@/core/grammarLessons";
 import {
   buildLearningRoadmap,
@@ -8,7 +9,10 @@ import {
 } from "@/core/roadmap";
 import { LessonCard } from "@/features/learn/components/lesson-card";
 import { RoadmapView } from "@/features/learn/components/roadmap-view";
-import { useAllLearnProgress } from "@/features/learn/lib/learn-progress-storage";
+import {AdaptiveReviewPanel} from "./adaptive-review-panel";
+import {ProgressSyncPanel} from "./progress-sync-panel";
+import {getStudyStatsByTag,getStudyResumePath} from "../lib/study-completion";
+import { useAllLearnProgress,useLegacyProgressImport } from "@/features/learn/lib/learn-progress-storage";
 import {
   AlertTriangle,
   ArrowUpDown,
@@ -62,6 +66,8 @@ export function LearnIndexView({
     [roadmap]
   );
   const localProgressStore = useAllLearnProgress();
+  const legacy=useLegacyProgressImport();
+  const [importError,setImportError]=useState(false);
 
   // Filter States
   const [searchQuery, setSearchQuery] = useState("");
@@ -182,22 +188,23 @@ export function LearnIndexView({
   ]);
 
   return (
-    <div className="space-y-6 pt-2 pb-16 animate-in fade-in duration-200">
+    <div className="space-y-4 sm:space-y-6 pt-2 pb-16 animate-in fade-in duration-200">
       {/* Header + Chuyển chế độ Lộ trình / 16 chủ điểm */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2E8F0] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-1">
         <div className="space-y-1">
           <div className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569]">
-            Giáo trình TOEIC Part 5
+            NGỮ PHÁP · TOEIC PART 5
           </div>
-          <h1 className="text-2xl sm:text-[28px] font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#0F172A] leading-tight">
             Học lý thuyết theo lộ trình
           </h1>
+          <p className="max-w-xl text-sm leading-relaxed text-text-secondary">Học từng ý, luyện ngay với ví dụ thực tế.</p>
         </div>
 
         <div
           role="tablist"
           aria-label="Chế độ xem bài học ngữ pháp"
-          className="grid grid-cols-2 sm:inline-flex p-1 rounded-lg bg-[#F1F5F9] border border-[#E2E8F0] gap-1"
+          className="grid grid-cols-2 sm:inline-flex p-1 rounded-lg bg-white border border-[#DED5F1] gap-1"
         >
           <button
             type="button"
@@ -205,9 +212,9 @@ export function LearnIndexView({
             id="tab-roadmap"
             aria-selected={viewMode === "roadmap"}
             onClick={() => setViewMode("roadmap")}
-            className={`min-h-[44px] px-3.5 py-2 rounded-md text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-[44px] px-2.5 py-2 rounded-md text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "roadmap"
-                ? "bg-white text-[#0F172A] border border-[#E2E8F0]"
+                ? "bg-[#F3ECFF] text-[#6D28D9] border border-[#DED5F1]"
                 : "text-[#475569] hover:text-[#0F172A]"
             }`}
           >
@@ -222,16 +229,20 @@ export function LearnIndexView({
             onClick={() => setViewMode("all")}
             className={`min-h-[44px] px-3.5 py-2 rounded-md text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               viewMode === "all"
-                ? "bg-white text-[#0F172A] border border-[#E2E8F0]"
+                ? "bg-[#F3ECFF] text-[#6D28D9] border border-[#DED5F1]"
                 : "text-[#475569] hover:text-[#0F172A]"
             }`}
           >
             <LayoutGrid className="w-4 h-4 text-[#475569]" aria-hidden="true" />
-            <span>16 chủ điểm ({filteredLessons.length})</span>
+            <span>16 chủ điểm</span>
           </button>
         </div>
       </div>
 
+
+      {legacy.available&&<section className="space-y-2 rounded-xl border border-border-default bg-white p-4"><h2 className="font-semibold">Khôi phục tiến độ cũ</h2><p className="text-sm text-text-secondary">Trình duyệt này còn dữ liệu học trước khi tách tài khoản. Chỉ chuyển nếu đó là tiến độ của bạn. Dữ liệu sẽ được chuyển vào kho riêng của tài khoản hiện tại trên thiết bị này.</p><button type="button" className="min-h-11 rounded-lg border border-border-input px-3 text-sm font-semibold text-primary" onClick={()=>setImportError(!legacy.importLegacy())}>Chuyển tiến độ cũ của tôi</button>{importError&&<p role="status" className="text-sm">Không thể chuyển dữ liệu. Vui lòng kiểm tra bộ nhớ trình duyệt.</p>}</section>}
+      <AdaptiveReviewPanel/>
+      <ProgressSyncPanel/>
       {viewMode === "roadmap" ? (
         <div role="tabpanel" aria-labelledby="tab-roadmap">
           <RoadmapView
@@ -312,8 +323,10 @@ export function LearnIndexView({
               })}
             </div>
 
-            {/* Hàng 3: Bộ lọc phụ & Sắp xếp */}
-            <div className="flex flex-wrap items-center justify-between gap-2.5 text-[12px]">
+            {/* Advanced controls are optional; search and categories remain visible. */}
+            <details open={onlyTraps || durationFilter !== "all" || sortBy !== "default" || undefined} className="rounded-lg border border-border-default bg-white px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Lọc nâng cao và sắp xếp</summary>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 text-[12px]">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
@@ -331,7 +344,7 @@ export function LearnIndexView({
                     }`}
                     aria-hidden="true"
                   />
-                  <span>Có bẫy ETS</span>
+                  <span>Có lỗi thường gặp</span>
                   <span className="font-mono text-[11px] tabular-nums">
                     ({trapsCount})
                   </span>
@@ -384,10 +397,10 @@ export function LearnIndexView({
                     onChange={(e) => setSortBy(e.target.value as SortOption)}
                     className="bg-transparent text-[#0F172A] font-medium focus:outline-hidden cursor-pointer min-h-[32px]"
                   >
-                    <option value="default">Thứ tự chuẩn ETS</option>
+                    <option value="default">Thứ tự lộ trình</option>
                     <option value="time_asc">Thời lượng: Ngắn → Dài</option>
                     <option value="time_desc">Thời lượng: Dài → Ngắn</option>
-                    <option value="traps_desc">Nhiều bẫy ETS nhất</option>
+                    <option value="traps_desc">Nhiều lỗi thường gặp nhất</option>
                     <option value="tricks_desc">Nhiều mẹo 5s nhất</option>
                   </select>
                 </div>
@@ -405,6 +418,7 @@ export function LearnIndexView({
                 )}
               </div>
             </div>
+            </details>
           </div>
 
           {/* Lesson Cards Grid */}
@@ -434,15 +448,18 @@ export function LearnIndexView({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {filteredLessons.map((lesson) => {
-                const selfPracticeDone = Object.keys(
-                  localProgressStore[lesson.tagCode]?.solved ?? {}
-                ).length;
+                const study=getStudyStatsByTag(lesson.tagCode,localProgressStore[lesson.tagCode]);
+                const selfPracticeDone=study.attempted;
 
                 return (
                   <LessonCard
                     key={lesson.tagCode}
                     lesson={lesson}
                     selfPracticeDone={selfPracticeDone}
+                    studyCompleted={study.isComplete}
+                    completedParts={study.completed}
+                    nextPart={study.firstIncomplete}
+                    resumePath={getStudyResumePath(lesson.tagCode,localProgressStore[lesson.tagCode])}
                   />
                 );
               })}
@@ -450,6 +467,7 @@ export function LearnIndexView({
           )}
         </div>
       )}
+      <footer className="border-t border-border-default pt-3"><Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-text-secondary underline underline-offset-4">Khám phá phòng thực hành ngữ pháp →</Link></footer>
     </div>
   );
 }

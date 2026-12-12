@@ -22,6 +22,13 @@ test.describe("M12 E2E: Xác thực & Điều hướng bảo vệ (Auth & Protec
     await expect(loginTab).toHaveAttribute("aria-selected", "true");
   });
 
+  test("Visual Learning routes require authentication", async ({page}) => {
+    for(const route of ["/vocab/visual","/vocab/visual/journey"]){
+      await page.goto(route);
+      await expect(page).toHaveURL(url=>url.pathname==="/login"&&url.searchParams.get("next")===route);
+    }
+  });
+
   test("Chuyển đổi linh hoạt giữa tab Đăng nhập và Đăng ký", async ({ page }) => {
     await page.goto("/login");
 

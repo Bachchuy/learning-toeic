@@ -2,6 +2,7 @@
 export const PERSONAL_EXPORT_TABLES = [
   ["profiles","id","id","id,display_name,target_score,role,created_at,updated_at"],
   ["notebooks","user_id","id","id,name,description,color,icon,created_at"],
+  ["learn_progress_snapshots","id","id","id,snapshot,revision,updated_at"],
   ["vocab_entries","user_id","id","id,word,lemma,meaning,context_sentence,source_question_id,created_at,part_of_speech,phonetic,context_translation,notebook_id"],
   ["review_cards","user_id","id","id,vocab_entry_id,state,stability,difficulty,due,last_review,reps,lapses,created_at"],
   ["card_reviews","user_id","id","id,card_id,rating,state_before,stability_before,difficulty_before,reviewed_at"],

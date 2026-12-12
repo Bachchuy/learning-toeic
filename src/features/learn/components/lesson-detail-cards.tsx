@@ -3,6 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GrammarFormula } from "./grammar-formula";
+import {DurationStudy,TenseContrast} from "./tense-situations";
+import {TenseMatrixStudy} from "./tense-matrix";
+import {PresentSimpleStudy} from "./present-simple-study";
+import { PresentContinuousNotes } from "./present-continuous-notes";
+import { WordFamilyExample } from "./word-family-example";
+import { getWordFamily,WORD_FAMILY_RULE } from "@/core/wordFamilyExamples";
+import { getRuleFocusSpans } from "@/core/lessonSemanticRoles";
+import { InlineEnglish } from "./inline-english";
+import { ConceptFocus, TenseTimeline } from "./tense-visual";
 import type {
   DetailedTopicSection,
   GrammarLesson,
@@ -11,7 +20,6 @@ import type {
 } from "@/core/grammarLessons";
 import type { getRoadmapContextByTag } from "@/core/roadmap";
 import {
-  AlertTriangle,
   ArrowRight,
   ChevronDown,
   ChevronUp,
@@ -20,6 +28,7 @@ import {
 } from "lucide-react";
 import {
   HighlightedExample,
+  SemanticLegend,
   RecallableTranslation,
 } from "./lesson-highlights-context";
 
@@ -28,14 +37,16 @@ export function DetailedSectionCard({
   partNumber,
   minutes,
   recallMode,
+  focused = false,
 }: {
   sec: DetailedTopicSection;
   partNumber: number;
   minutes: number;
   recallMode: boolean;
+  focused?: boolean;
 }) {
   return (
-    <section className="p-5 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-5">
+    <section className="p-3 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] space-y-4">
       <div className="border-b border-[#F1F5F9] pb-3.5">
         <span className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#2563EB]">
           Học phần {partNumber} · ~{minutes} phút
@@ -50,9 +61,8 @@ export function DetailedSectionCard({
         )}
       </div>
 
-      {/* Bỏ thẻ lồng thẻ 3 lớp: dùng cấu trúc phẳng phân tách bằng đường kẻ mảnh + khối công thức nổi bật */}
-      <div className="divide-y divide-[#E2E8F0]">
-        {sec.rules.map((r, rIdx) => (
+      {(() => {
+        const rules = sec.rules.map((r, rIdx) => (
           <div key={rIdx} className="py-5 first:pt-0 last:pb-0 space-y-3">
             <div className="flex items-start gap-2.5">
               <span className="w-6 h-6 rounded bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] font-mono text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">
@@ -64,38 +74,42 @@ export function DetailedSectionCard({
             </div>
 
             {r.formula && (
-              <div className="p-3 rounded-lg bg-[#F1F5F9] border-l-4 border-l-[#2563EB] font-mono text-[13px] font-bold text-[#0F172A] break-words">
+              <div className="visual-lesson-figure rounded-xl border border-border-default p-3 space-y-2 break-words">
+                <div className="text-xs font-bold uppercase tracking-wide studio-accent">Cấu trúc</div>
                 <GrammarFormula formula={r.formula}/>
               </div>
             )}
 
             <p className="text-[14px] text-[#0F172A] leading-[1.65]">
-              {r.explanation}
+              <InlineEnglish text={r.explanation} enabled={sec.title.startsWith("Vị trí & Dấu hiệu nhận diện Động từ")?"extended":sec.title==="Vị trí & Cách dùng của Tính từ (Adjectives)"||sec.title==="Vị trí & Cách dùng của Trạng từ (Adverbs)"}/>
             </p>
 
             {/* Ví dụ song ngữ sạch, hỗ trợ Ẩn dịch */}
-            <div className="space-y-2.5">
-              {r.examples.map((ex, exIdx) => (
+            {(() => {const examples=r.examples.map((ex, exIdx) => r.title===WORD_FAMILY_RULE&&getWordFamily(ex.en)?<WordFamilyExample key={exIdx} example={ex.en} recallMode={recallMode}/>:(
                 <div
                   key={exIdx}
-                  className="pl-3.5 border-l-2 border-[#E2E8F0] space-y-1.5"
+                  className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2"
                 >
-                  <div className="text-[14px] text-[#0F172A] font-medium leading-[1.75]">
+                  <div className="text-base sm:text-lg text-text-primary font-medium leading-relaxed">
                     &ldquo;
                     <HighlightedExample
                       text={ex.en}
                       explicitHighlight={ex.highlight}
+                      semanticSpans={getRuleFocusSpans(r.title,ex.en)}
                     />
                     &rdquo;
                   </div>
+                  <SemanticLegend text={ex.en} semanticSpans={getRuleFocusSpans(r.title,ex.en)}/>
                   <RecallableTranslation
                     textVi={ex.vi}
                     recallMode={recallMode}
                   />
                 </div>
-              ))}
-            </div>
+              ));return focused?<ConceptFocus compact unit="ví dụ" labels={r.examples.map((_,i)=>String(i+1))} allLabel="Xem mọi ví dụ">{examples}</ConceptFocus>:<div className="space-y-2.5">{examples}</div>;})()}
 
+            {(r.signals?.length || r.tip) ? <details open={!focused || undefined} className="rounded-lg border border-border-default px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Dấu hiệu và lưu ý</summary>
+              <div className="space-y-3 pb-3">
             {r.signals && r.signals.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-[11px] font-semibold text-[#475569] mr-1">
@@ -120,13 +134,16 @@ export function DetailedSectionCard({
                 />
                 <div className="leading-[1.55]">
                   <span className="font-bold text-[#2563EB]">Mẹo Part 5: </span>
-                  <span>{r.tip}</span>
+                  <InlineEnglish text={r.tip} enabled={sec.title.startsWith("Vị trí & Dấu hiệu nhận diện Động từ")?"extended":sec.title==="Vị trí & Cách dùng của Tính từ (Adjectives)"||sec.title==="Vị trí & Cách dùng của Trạng từ (Adverbs)"}/>
                 </div>
               </div>
             )}
+              </div>
+            </details>:null}
           </div>
-        ))}
-      </div>
+        ));
+        return focused ? <ConceptFocus unit="quy tắc" labels={sec.rules.map(r=>r.title)}>{rules}</ConceptFocus> : <div className="divide-y divide-[#E2E8F0]">{rules}</div>;
+      })()}
     </section>
   );
 }
@@ -179,95 +196,7 @@ export function ComparisonCard({
 
       {isOpen && (
         <div className="p-4 pt-2 border-t border-[#E2E8F0] space-y-3.5 bg-white">
-          <p className="text-[13px] sm:text-[14px] text-[#0F172A] leading-[1.6] pt-1">
-            {comp.explanation}
-          </p>
-
-          <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] bg-white">
-            <table className="w-full text-left text-[12.5px]">
-              <thead>
-                <tr className="bg-[#F1F5F9] border-b border-[#E2E8F0] text-[11px] font-mono uppercase tracking-wider text-[#475569]">
-                  <th className="py-2 px-3 font-bold w-1/4">Khía cạnh</th>
-                  <th className="py-2 px-3 font-bold text-[#2563EB] w-[37.5%]">
-                    {comp.pair[0]}
-                  </th>
-                  <th className="py-2 px-3 font-bold text-[#B45309] w-[37.5%]">
-                    {comp.pair[1]}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
-                {comp.table.map((row, rIdx) => (
-                  <tr key={rIdx}>
-                    <td className="py-2 px-3 font-semibold text-[#0F172A] bg-[#F8FAFC]">
-                      {row.aspect}
-                    </td>
-                    <td className="py-2 px-3 text-[#0F172A] leading-relaxed">
-                      {row.tenseA}
-                    </td>
-                    <td className="py-2 px-3 text-[#0F172A] leading-relaxed">
-                      {row.tenseB}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {(comp.examplePairs || []).map((ex, eIdx) => (
-            <div
-              key={eIdx}
-              className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-[12px]"
-            >
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#475569]">
-                {ex.context}
-              </div>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                <div className="p-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] space-y-1.5">
-                  <div className="font-mono font-medium text-[#0F172A] leading-[1.75]">
-                    <HighlightedExample
-                      text={ex.exampleA.en}
-                      tone="invertedPrimary"
-                    />
-                  </div>
-                  <RecallableTranslation
-                    textVi={ex.exampleA.vi}
-                    recallMode={recallMode}
-                    prefix=""
-                  />
-                </div>
-                <div className="p-2.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] space-y-1.5">
-                  <div className="font-mono font-medium text-[#0F172A] leading-[1.75]">
-                    <HighlightedExample text={ex.exampleB.en} tone="warning" />
-                  </div>
-                  <RecallableTranslation
-                    textVi={ex.exampleB.vi}
-                    recallMode={recallMode}
-                    prefix=""
-                  />
-                </div>
-              </div>
-              <div className="text-[#475569] leading-relaxed">
-                <span className="font-semibold text-[#0F172A]">Bản chất: </span>
-                {ex.insight}
-              </div>
-            </div>
-          ))}
-
-          {comp.toeicTrap && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[12px] text-[#0F172A]">
-              <AlertTriangle
-                className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <div>
-                <span className="font-bold text-[#B45309]">
-                  Lưu ý phòng bẫy:{" "}
-                </span>
-                {comp.toeicTrap}
-              </div>
-            </div>
-          )}
+          <TenseContrast comp={comp} recallMode={recallMode}/>
         </div>
       )}
     </div>
@@ -340,16 +269,18 @@ export function PracticeBridgeSection({
 }
 
 /**
- * Component hiển thị chi tiết một Thì động từ theo bố cục phẳng, bảng cấu trúc 3 thể gọn mắt.
+ * Component hiển thị chi tiết một Thì động từ theo bố cục phẳng, bảng c��u trúc 3 thể gọn mắt.
  */
 export function TenseCard({
   tense,
   index,
   recallMode,
+  focused = false,
 }: {
   tense: TenseItem;
   index: number;
   recallMode: boolean;
+  focused?: boolean;
 }) {
   return (
     <div className="space-y-3.5">
@@ -372,47 +303,22 @@ export function TenseCard({
         </span>
       </div>
 
-      {/* Bảng công thức 3 thể gọn 1 khung thay vì 3 thẻ rời */}
-      <div className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-[#F8FAFC] divide-y divide-[#E2E8F0] text-[12px] sm:text-[13px]">
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#047857] bg-[#ECFDF5]">
-            (+) Khẳng định
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.affirmative}/>
-          </span>
-        </div>
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#BE123C] bg-[#FFF1F2]">
-            (-) Phủ định
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.negative}/>
-          </span>
-        </div>
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#2563EB] bg-[#EFF6FF]">
-            (?) Nghi vấn
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.question}/>
-          </span>
-        </div>
-      </div>
-
+      {tense.id==="present_simple"?<PresentSimpleStudy recallMode={recallMode} referenceTimeline={<TenseTimeline tense={tense}/>}/>:<TenseMatrixStudy tense={tense} recallMode={recallMode} reference/>}
       {/* Cách dùng và ví dụ (hỗ trợ Ẩn dịch) */}
-      <div className="space-y-3">
-        {tense.usages.map((usage, idx) => (
+      <details open className="rounded-xl border border-border-default bg-white p-3 sm:p-4">
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold studio-accent">Cách dùng và ví dụ ({tense.usages.length})</summary>
+      <div role="region" aria-label="Ví dụ minh họa" className="space-y-3 pt-2">
+        {(() => {const usages=tense.usages.map((usage, idx) => (
           <div
             key={idx}
-            className="pl-3.5 border-l-2 border-[#E2E8F0] space-y-1 text-[13px]"
+            className="rounded-xl border border-border-default bg-bg-page p-3 sm:p-4 space-y-2 text-sm"
           >
             <div className="font-bold text-[#0F172A]">{usage.context}</div>
             <p className="text-[#475569] text-[13px] leading-[1.6]">
-              {usage.explanation}
+              <InlineEnglish text={usage.explanation} enabled="tense"/>
             </p>
             <div className="pt-1 space-y-1">
-              <div className="font-medium text-[#0F172A] leading-[1.75]">
+              <div className="font-medium text-text-primary text-base sm:text-lg leading-relaxed">
                 &ldquo;
                 <HighlightedExample text={usage.exampleEn} />
                 &rdquo;
@@ -423,9 +329,14 @@ export function TenseCard({
               />
             </div>
           </div>
-        ))}
+        ));return focused?<ConceptFocus unit="cách dùng" labels={tense.usages.map(u=>u.context)} allLabel="Xem mọi cách dùng">{usages}</ConceptFocus>:usages;})()}
       </div>
 
+      </details>
+
+      <details open={!focused || undefined} className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Dấu hiệu và lưu ý khi dùng thì</summary><div className="space-y-3 pb-3">
+      {tense.id==="present_perfect"&&<DurationStudy recallMode={recallMode}/>}
+      {tense.id==="present_continuous"?<PresentContinuousNotes recallMode={recallMode}/>:<>
       {/* Dấu hiệu nhận biết */}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[11px] font-semibold text-[#475569] mr-1">
@@ -436,7 +347,7 @@ export function TenseCard({
             key={sIdx}
             className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
           >
-            {sig}
+            <InlineEnglish text={sig} enabled="tense"/>
           </span>
         ))}
       </div>
@@ -447,7 +358,7 @@ export function TenseCard({
             className="w-4 h-4 shrink-0 text-[#B45309] mt-0.5"
             aria-hidden="true"
           />
-          <span className="leading-relaxed">{tense.stativeVerbNote}</span>
+          <span className="leading-relaxed"><InlineEnglish text={tense.stativeVerbNote} enabled="tense"/></span>
         </div>
       )}
 
@@ -458,9 +369,11 @@ export function TenseCard({
         />
         <div>
           <span className="font-bold text-[#2563EB]">Mẹo Part 5: </span>
-          <span>{tense.toeicTip}</span>
+          <span><InlineEnglish text={tense.toeicTip} enabled="tense"/></span>
         </div>
       </div>
+      </>}
+      </div></details>
     </div>
   );
 }

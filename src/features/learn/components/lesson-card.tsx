@@ -10,14 +10,21 @@ import {
   Zap,
 } from "lucide-react";
 
+import { GrammarSketch } from "./grammar-sketch";
+
 interface LessonCardProps {
   lesson: GrammarLessonSummary;
   selfPracticeDone?: number;
+  studyCompleted?: boolean;
+  completedParts?:number;
+  nextPart?:number;
+  resumePath?:string;
 }
 
 export function LessonCard({
   lesson,
   selfPracticeDone = 0,
+  studyCompleted=false,completedParts=0,nextPart=-1,resumePath,
 }: LessonCardProps) {
   // Tách tiêu đề tiếng Việt và thuật ngữ tiếng Anh trong ngoặc (nếu có) để cân đối chữ và thị giác
   const titleMatch = lesson.titleVi.match(/^(.*?)\s*\((.*?)\)$/);
@@ -29,7 +36,7 @@ export function LessonCard({
     selfPracticeDone >= microSummary.exerciseCount;
 
   return (
-    <div className="relative flex flex-col justify-between p-5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors group">
+    <div className="relative flex flex-col justify-between p-4 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#2563EB] transition-colors group">
       <div className="space-y-3">
         {/* Category & Time */}
         <div className="flex items-center justify-between gap-2">
@@ -45,7 +52,7 @@ export function LessonCard({
 
         {/* Title & Tagline */}
         <div>
-          <h2 className="text-[17px] font-bold text-[#0F172A] leading-snug tracking-tight group-hover:text-[#2563EB] transition-colors min-h-[44px] flex flex-wrap items-baseline content-start gap-x-1">
+          <h2 className="text-[18px] font-bold text-[#0F172A] leading-snug tracking-tight group-hover:text-[#2563EB] transition-colors min-h-[44px] flex flex-wrap items-baseline content-start gap-x-1">
             <span>{mainTitle}</span>
             {englishTitle && (
               <>
@@ -61,7 +68,9 @@ export function LessonCard({
           </p>
         </div>
 
-        {/* Quick Highlights (không dùng emoji, 100% icon đồng nhất & đúng bảng Token) */}
+        <GrammarSketch tagCode={lesson.tagCode} compact/>
+
+        {/* Quick Highlights */}
         <div className="pt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#F1F5F9] text-[#0F172A] font-mono font-medium border border-[#E2E8F0] tabular-nums">
             <Layers className="w-3 h-3 text-[#2563EB]" aria-hidden="true" />
@@ -82,6 +91,7 @@ export function LessonCard({
         </div>
       </div>
 
+      <p className="mt-2 text-xs font-semibold">{studyCompleted?"✓ Đã học xong":completedParts+"/"+microSummary.moduleCount+" học phần đã học"}</p>
       {/* Action Footer */}
       <div className="pt-3.5 mt-4 border-t border-[#F1F5F9] flex items-center justify-between gap-2">
         {selfPracticeDone > 0 ? (
@@ -97,17 +107,15 @@ export function LessonCard({
             </span>
           </span>
         ) : (
-          <span className="text-[12px] font-mono text-[#475569]">
-            #{lesson.tagCode}
-          </span>
+          <span className="text-xs text-text-secondary">Chưa tự luyện</span>
         )}
 
         <Link
-          href={`/learn/${lesson.tagCode}`}
-          className="inline-flex items-center gap-1.5 min-h-[36px] text-[13px] font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] transition-colors focus:outline-hidden focus:underline cursor-pointer"
+          href={resumePath??`/learn/${lesson.tagCode}${nextPart>=0?"?part="+(nextPart+1):""}`}
+          className="inline-flex items-center gap-1.5 min-h-11 text-[13px] font-semibold text-[#2563EB] group-hover:text-[#1D4ED8] transition-colors focus:outline-hidden focus:underline cursor-pointer"
         >
           <span className="after:absolute after:inset-0" aria-hidden="true" />
-          <span>Học lý thuyết</span>
+          <span>{studyCompleted?"Ôn lại":"Học lý thuyết"}</span>
           <ArrowRight
             className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"
             aria-hidden="true"

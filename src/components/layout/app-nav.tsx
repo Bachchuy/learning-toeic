@@ -15,6 +15,26 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
+    name: "Hôm nay",
+    href: "/",
+    icon: (active) => (
+      <svg
+        className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
+        fill="none"
+        stroke="currentColor"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={active ? 2.5 : 2}
+          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+        />
+      </svg>
+    ),
+  },
+  {
     name: "Lý thuyết",
     href: "/learn",
     icon: (active) => (
@@ -36,26 +56,6 @@ const NAV_ITEMS: NavItem[] = [
           strokeLinejoin="round"
           strokeWidth={active ? 2.5 : 2}
           d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: "Hôm nay",
-    href: "/",
-    icon: (active) => (
-      <svg
-        className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={active ? 2.5 : 2}
-          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
         />
       </svg>
     ),
@@ -156,6 +156,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
   const isFocusScreen =
     (pathname.startsWith("/practice/") && pathname !== "/practice/new") ||
     (pathname.startsWith("/exam/") && pathname !== "/exam") ||
+    (/^\/learn\/[^/]+$/.test(pathname) && pathname !== "/learn/playground") ||
     pathname === "/review" ||
     pathname === "/login" ||
     pathname === "/reset-password" ||
@@ -171,14 +172,14 @@ export function AppNav({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div data-learning-area={area} className="learning-shell min-h-dvh w-full flex flex-col md:flex-row">
+    <div data-learning-area={area} className="learning-shell min-h-dvh w-full flex flex-col lg:flex-row">
       {/* ========================================================
-          Desktop Left Sidebar (240px) - chỉ hiện trên màn hình md+ (≥768px/1024px)
+          Desktop Left Sidebar (240px) - chỉ hiện trên màn hình lg+ (≥1024px)
           Sticky theo viewport h-dvh, không giật màn hình
           ======================================================== */}
       <aside
         aria-label="Điều hướng chính"
-        className="learning-sidebar hidden md:flex flex-col w-60 border-r border-[#E2E8F0] bg-white p-5 sticky top-0 h-dvh shrink-0 select-none justify-between overflow-y-auto"
+        className="learning-sidebar hidden lg:flex flex-col w-60 border-r border-[#E2E8F0] bg-white p-5 sticky top-0 h-dvh shrink-0 select-none justify-between overflow-y-auto"
       >
         <div>
           {/* Brand Header */}
@@ -187,7 +188,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Navigation Items */}
-          <nav className="space-y-1">
+          <nav className="space-y-1" aria-label="Các khu học tập">
             {NAV_ITEMS.map((item) => {
               const active =
                 item.href === "/"
@@ -200,7 +201,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   prefetch={true}
                   aria-current={active ? "page" : undefined}
-                  className={`learning-nav-link flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors relative ${
+                  className={`learning-nav-link flex min-h-11 items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors relative ${
                     active
                       ? "bg-[var(--color-primary-subtle)] text-[var(--color-primary-default)] font-semibold"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-text-primary)]"
@@ -247,9 +248,9 @@ export function AppNav({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* Mobile Top Header (h-13 / 52px) - chỉ hiện trên mobile (<768px) */}
-      <header className="learning-mobile-header md:hidden sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 h-13 flex items-center justify-between shrink-0">
-        <BrandLogo variant="horizontal" size="xs" href="/" priority />
+      {/* Mobile Top Header (h-13 / 52px) - hiện trên mobile/tablet (<1024px) */}
+      <header className="learning-mobile-header lg:hidden sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 h-13 flex items-center justify-between shrink-0">
+        <BrandLogo variant="horizontal" size="sm" href="/" priority />
         <button
           type="button"
           onClick={() => setIsFeedbackOpen(true)}
@@ -262,19 +263,19 @@ export function AppNav({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content Area */}
-      <main id="main-content" className="flex-1 min-h-dvh scrollbar-gutter-stable w-full px-4 py-6 md:px-8 md:py-8 pb-28 md:pb-12">
+      <main id="main-content" className="flex-1 min-w-0 min-h-dvh scrollbar-gutter-stable w-full px-4 py-4 sm:px-6 lg:px-8 lg:py-8 pb-24 lg:pb-12">
         <div className="learning-page max-w-5xl mx-auto w-full">
           {children}
         </div>
       </main>
 
       {/* ========================================================
-          Mobile Bottom Navigation Bar (56px + Safe Area) - chỉ hiện trên mobile (<768px)
+          Mobile Bottom Navigation Bar (56px + Safe Area) - hiện trên mobile/tablet (<1024px)
           Vùng chạm chuẩn ≥44px, hỗ trợ iPhone home indicator
           ======================================================== */}
       <nav
         aria-label="Điều hướng di động"
-        className="learning-mobile-nav md:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-6 items-center z-40 px-1 shadow-sm"
+        className="learning-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-6 items-center z-40 px-1 shadow-sm"
       >
         {NAV_ITEMS.map((item) => {
           const active =

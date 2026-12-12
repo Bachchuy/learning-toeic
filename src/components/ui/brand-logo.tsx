@@ -96,7 +96,8 @@ export function BrandLogo({
         width={width}
         height={height}
         priority={priority}
-        className="w-auto h-auto object-contain"
+        className="max-w-full object-contain"
+        style={{ width, height }}
         sizes={`${width}px`}
       />
     </div>

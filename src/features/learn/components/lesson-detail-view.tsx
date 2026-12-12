@@ -5,7 +5,10 @@ import { parseLessonPart, buildLessonPartUrl } from "@/core/lesson-navigation";
 import Link from "next/link";
 import type { GrammarLesson, LessonMicroModule } from "@/core/grammarLessons";
 import type { getRoadmapContextByTag } from "@/core/roadmap";
+import {getExercisePrerequisite,WORD_FORMATION_BRIDGE} from "../lib/exercise-prerequisites";
+import {InlineEnglish} from "./inline-english";
 import { LessonExerciseList } from "@/features/learn/components/lesson-exercise-card";
+import {getStudyModuleStats,moduleKey} from "../lib/study-completion";
 import { useLearnTopicProgress } from "@/features/learn/lib/learn-progress-storage";
 import { LessonHighlightsContext } from "./lesson-highlights-context";
 import {
@@ -17,18 +20,19 @@ import { PracticeBridgeSection } from "./lesson-detail-cards";
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
-  Clock,
-  Compass,
   Eye,
   EyeOff,
-  Layers,
   LayoutList,
   RotateCcw,
   Target,
   Zap,
 } from "lucide-react";
+
+import { GrammarConceptPreview } from "./grammar-concept-preview";
+import { LessonLearningPath, LessonPracticeLab } from "./lesson-practice-lab";
+import { LessonTutor } from "./lesson-tutor";
+import { LessonGuidedFlow } from "./lesson-guided-flow";
 
 interface LessonDetailViewProps {
   lesson: GrammarLesson;
@@ -37,7 +41,24 @@ interface LessonDetailViewProps {
   highlightsBySentence: Record<string, string[]>;
 }
 
-export function LessonDetailView({
+export function LessonDetailView(props:LessonDetailViewProps){
+ const search=useSyncExternalStore(subscribeUrlSearch,getUrlSearchSnapshot,getServerUrlSearchSnapshot);
+ const reference=new URLSearchParams(search).get("view")==="reference";
+ function navigate(part:number,step?:string,mode="guided"){
+  const url=new URL(window.location.href);
+  url.searchParams.set("part",String(part+1));
+  if(step)url.searchParams.set("step",step);else url.searchParams.delete("step");
+  if(mode==="reference")url.searchParams.set("view","reference");else url.searchParams.delete("view");
+  url.hash="";
+  const next=url.pathname+url.search;
+  if(next!==window.location.pathname+window.location.search+window.location.hash){window.history.pushState(null,"",next);window.dispatchEvent(new PopStateEvent("popstate"));}
+ }
+ const part=parseLessonPart(search,props.modules.length),step=new URLSearchParams(search).get("step")??undefined;
+ if(reference)return <div className="mx-auto max-w-6xl px-3 sm:px-6"><div className="sticky top-0 z-20 flex items-center justify-between border-b border-border-default bg-bg-page py-2"><span className="text-sm text-text-secondary">Chế độ tra cứu</span><button type="button" onClick={()=>{navigate(part,step);window.scrollTo(0,0)}} className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white">Trở lại học từng đoạn</button></div><LessonReferenceView {...props}/></div>;
+ return <LessonHighlightsContext.Provider value={props.highlightsBySentence}><LessonGuidedFlow lesson={props.lesson} modules={props.modules} roadmapContext={props.roadmapContext} search={search} onNavigate={navigate} onReference={()=>navigate(part,step,"reference")}/></LessonHighlightsContext.Provider>;
+}
+
+function LessonReferenceView({
   lesson,
   modules,
   roadmapContext,
@@ -50,9 +71,9 @@ export function LessonDetailView({
 
   return (
     <LessonHighlightsContext.Provider value={highlightsBySentence}>
-      <article className="space-y-6 pt-2 pb-20 animate-in fade-in duration-200">
+      <article className="space-y-4 pt-2 pb-20 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200">
       {/* 1. Header & Breadcrumb (luôn nằm ngoài Suspense để DOM luôn chỉ có đúng 1 thẻ <h1>) */}
-      <header className="studio-feature rounded-2xl border border-[#E2E8F0] p-4 sm:p-6 space-y-2.5">
+      <header className="studio-grammar space-y-1 border-b border-border-default pb-3">
         <Link
           href="/learn"
           className="inline-flex items-center gap-1.5 min-h-[44px] pr-2 -ml-1 px-1 rounded-lg text-[13px] font-medium text-[#475569] hover:text-[#0F172A] transition-colors focus:outline-hidden focus:underline"
@@ -61,48 +82,12 @@ export function LessonDetailView({
           <span>Quay lại Lộ trình &amp; Lý thuyết</span>
         </Link>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-semibold tracking-wide uppercase bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
-            <BookOpen className="w-3 h-3" aria-hidden="true" />
-            {lesson.categoryVi}
-          </span>
-          {roadmapContext && (
-            <Link
-              href="/learn"
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-[0.04em] bg-[#FAFAF7] text-[#2563EB] border border-[#E2E8F0] hover:border-[#2563EB] transition-colors"
-            >
-              <Compass className="w-3 h-3" aria-hidden="true" />
-              <span>
-                Bước {roadmapContext.step.order}/16 · Chặng{" "}
-                {roadmapContext.stage.stageNumber}
-              </span>
-            </Link>
-          )}
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#475569] px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] tabular-nums">
-            <Layers className="w-3 h-3" aria-hidden="true" />
-            {modules.length} học phần · {totalExercises} bài tập
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#475569] px-2 py-0.5 rounded bg-[#F1F5F9] border border-[#E2E8F0] tabular-nums">
-            <Clock className="w-3 h-3" aria-hidden="true" />
-            ~{lesson.estimatedMinutes} phút
-          </span>
+        <div className="space-y-2">
+          <p className="text-xs font-semibold text-text-secondary">{lesson.categoryVi}{roadmapContext ? ` · Bước ${roadmapContext.step.order}/16` : ""} · ~{lesson.estimatedMinutes} phút</p>
+          <h1 className="text-2xl font-bold leading-tight tracking-tight text-text-primary sm:text-[32px]">{lesson.titleVi}</h1>
+          <p className="max-w-[68ch] text-sm leading-relaxed text-text-secondary">{lesson.taglineVi}</p>
+          {roadmapContext && <details className="text-sm text-text-secondary"><summary className="min-h-11 cursor-pointer py-2 font-semibold studio-accent">Trọng tâm bài học</summary><p className="leading-relaxed">{roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}</p></details>}
         </div>
-
-        <div className="space-y-1.5">
-          <h1 className="text-[24px] sm:text-[32px] font-bold tracking-[-0.02em] text-[#0F172A] leading-[1.2]">
-            {lesson.titleVi}
-          </h1>
-          <p className="text-[14px] sm:text-[15px] text-[#475569] leading-[1.6] max-w-[68ch]">
-            {lesson.taglineVi}
-          </p>
-        </div>
-
-        {roadmapContext && (
-          <div className="p-3 rounded-lg bg-[#FAFAF7] border border-[#E2E8F0] border-l-4 border-l-[#2563EB] text-[12px] sm:text-[13px] text-[#475569] leading-relaxed">
-            <span className="font-semibold text-[#0F172A]">Trọng tâm: </span>
-            {roadmapContext.step.focusScope} — {roadmapContext.step.studyTip}
-          </div>
-        )}
       </header>
 
       <LessonModulesWorkspace
@@ -150,12 +135,13 @@ function LessonModulesWorkspace({
   );
 
   const activeModuleIndex = parseLessonPart(searchRaw, modules.length);
-  const [viewAll, setViewAll] = useState<boolean>(false);
+  const [viewAll, setViewAll] = useState<boolean>(true);
   const [mobileCheatSheetOpen, setMobileCheatSheetOpen] =
     useState<boolean>(false);
 
   const {
     solved: solvedMap,
+    confirmedModules,confirmModule,
     recallMode,
     recordExerciseResult,
     clearExerciseResult,
@@ -201,25 +187,25 @@ function LessonModulesWorkspace({
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
-  const firstUnsolvedModule = modules.findIndex(mod => mod.exercises.some(ex => !(ex.id in solvedMap)));
+  const firstUnsolvedModule = modules.findIndex(mod => !getStudyModuleStats(mod,{solved:solvedMap,recallMode,confirmedModules}).completed);
   const getModuleStats = (mod: LessonMicroModule) => {
     const done = mod.exercises.filter((ex) => ex.id in solvedMap).length;
     const correct = mod.exercises.filter(
       (ex) => solvedMap[ex.id]?.isCorrect
     ).length;
-    const completed = mod.exercises.length > 0 && done === mod.exercises.length;
+    const completed = getStudyModuleStats(mod,{solved:solvedMap,recallMode,confirmedModules}).completed;
     return { done, correct, total: mod.exercises.length, completed };
   };
 
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_312px] lg:gap-6 lg:items-start space-y-6 lg:space-y-0">
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5 lg:items-start space-y-4 lg:space-y-0">
       {/* CỘT TRÁI: KHU VỰC HỌC TẬP CHÍNH (~65-72 ký tự/dòng trên Desktop) */}
-      <div className="min-w-0 space-y-6">
+      <div className="min-w-0 space-y-4">
         {/* Thanh điều hướng & công cụ gọn cho Mobile/Tablet (<1024px) */}
         <div id="lesson-module-start" tabIndex={-1} className="sr-only">Nội dung học phần {activeModuleIndex + 1}</div>
         <section
           aria-label="Điều hướng các học phần nhỏ trên di động"
-          className="lg:hidden p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-3"
+          className="lg:hidden rounded-xl border border-border-default bg-white p-3 space-y-2"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-[12px] font-mono text-[#475569] tabular-nums">
@@ -239,7 +225,7 @@ function LessonModulesWorkspace({
               <button
                 type="button"
                 onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
-                className="inline-flex items-center gap-1 min-h-[36px] px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 min-h-11 px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
                 <span>Đặt lại</span>
@@ -266,10 +252,10 @@ function LessonModulesWorkspace({
           <div className="space-y-2">
             <label htmlFor="lesson-mobile-part" className="block text-xs font-semibold text-[#475569]">Chọn học phần</label>
             <select id="lesson-mobile-part" value={viewAll ? "all" : String(activeModuleIndex)} onChange={e => e.target.value === "all" ? setViewAll(true) : handleSelectModule(Number(e.target.value))} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white px-3 text-base text-[#0F172A]">
-              {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.shortTitleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
+              {modules.map((mod, idx) => <option key={mod.partNumber} value={idx}>{mod.partNumber}. {mod.titleVi} ({getModuleStats(mod).done}/{mod.exercises.length})</option>)}
               <option value="all">Xem toàn bộ học phần</option>
             </select>
-            {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa làm hết</button>}
+            {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa hoàn thành</button>}
             <p className="text-xs text-[#475569]">Tiến độ tự luyện lưu trên thiết bị này.</p>
           </div>
 
@@ -355,14 +341,28 @@ function LessonModulesWorkspace({
           </div>
         )}
 
+          <details className="px-1"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Các bước học và lối tắt</summary><LessonLearningPath/><Link href="/learn/playground" className="inline-flex min-h-11 items-center text-sm font-semibold text-text-secondary underline underline-offset-4">Phòng thực hành ngữ pháp →</Link></details>
+
+        {!viewAll && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-2">
+          <p className="text-sm font-semibold text-text-primary">Học phần {currentModule.partNumber}/{modules.length}</p>
+          <span className="text-xs tabular-nums text-text-secondary">{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
+          {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
+        </div>}
+        <div id="lesson-observation" tabIndex={-1} className="studio-grammar scroll-mt-24">
+          {viewAll ? <GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact recallMode={recallMode} discoveryId="lesson-discovery"/> :
+            <details key={currentModule.partNumber} className="rounded-xl border border-border-default bg-white px-3">
+              <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem minh họa tổng quan (tùy chọn)</summary>
+              <div className="pb-3"><GrammarConceptPreview key={lesson.tagCode} tagCode={lesson.tagCode} compact recallMode={recallMode} discoveryId="lesson-discovery"/></div>
+            </details>}
+        </div>
         {/* Nội dung chính: Xem toàn bộ hoặc Xem từng Học phần nhỏ */}
         {viewAll ? (
           <div className="space-y-8">
-            <CoreRuleSection
+            <div id="lesson-explanation" tabIndex={-1} className="scroll-mt-24"><CoreRuleSection
               lesson={lesson}
               defaultExpanded={true}
               key={`${lesson.tagCode}-core-all`}
-            />
+            /></div>
             {modules.map((mod) => (
               <div key={mod.partNumber} className="space-y-5">
                 <ModuleTheoryContent
@@ -370,13 +370,17 @@ function LessonModulesWorkspace({
                   mod={mod}
                   recallMode={recallMode}
                 />
-                <LessonExerciseList
+                <PracticePrerequisiteCards tag={lesson.tagCode} mod={mod}/>
+                 <LessonTutor key={lesson.tagCode+"-"+mod.index} tagCode={lesson.tagCode} module={mod}/>
+                {mod === modules[0] && <LessonPracticeLab key={lesson.tagCode+"-all"} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>}
+                <div id={mod === modules[0]?"lesson-practice":undefined} tabIndex={mod === modules[0]?-1:undefined} className="scroll-mt-24"><LessonExerciseList
                   exercises={mod.exercises}
                   solvedMap={solvedMap}
                   onExerciseSolved={recordExerciseResult}
                   onExerciseReset={clearExerciseResult}
-                  title={`Bài tập Phần ${mod.partNumber}: ${mod.shortTitleVi}`}
-                />
+                  title={`Bài tập Phần ${mod.partNumber}: ${mod.titleVi}`}
+                /></div>
+                <ModuleCompletionControl stats={getModuleStats(mod)} onConfirm={()=>confirmModule(moduleKey(mod))}/>
               </div>
             ))}
             <PracticeBridgeSection
@@ -390,29 +394,26 @@ function LessonModulesWorkspace({
         ) : (
           <div className="space-y-6">
             {/* Bản chất cốt lõi: Mở gọn ở Phần 1, thu gọn ở Phần 2+ để không phải cuộn lại */}
-            <div className="rounded-xl border border-[#E2E8F0] bg-white p-4 sm:p-5 space-y-3">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">Học phần {currentModule.partNumber}/{modules.length}</p>
-              <p className="text-xl font-bold tracking-tight text-[#0F172A]">{currentModule.titleVi}</p>
-              <div className="flex flex-wrap items-center gap-3 text-sm text-[#475569]">
-                <span>{getModuleStats(currentModule).done}/{currentModule.exercises.length} câu đã làm</span>
-                {currentModule.exercises.length > 0 && <a href="#lesson-practice" className="min-h-11 inline-flex items-center gap-2 font-semibold text-[#2563EB] underline underline-offset-4">Đến bài tự luyện <ArrowRight className="size-4" aria-hidden="true"/></a>}
-              </div>
-            </div>
-            <CoreRuleSection
+            <div id="lesson-explanation" tabIndex={-1} className="scroll-mt-24"><CoreRuleSection
               lesson={lesson}
-              defaultExpanded={activeModuleIndex === 0}
+              defaultExpanded={false}
               key={`${lesson.tagCode}-core-${activeModuleIndex === 0 ? "open" : "closed"}`}
-            />
+            /></div>
 
             {/* Lý thuyết trọng tâm của học phần hiện tại */}
             <ModuleTheoryContent
               lesson={lesson}
               mod={currentModule}
               recallMode={recallMode}
+              focused
             />
 
+            <PracticePrerequisiteCards tag={lesson.tagCode} mod={currentModule}/>
+            <LessonTutor key={lesson.tagCode+"-"+currentModule.index} tagCode={lesson.tagCode} module={currentModule}/>
+            <LessonPracticeLab key={lesson.tagCode} tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses}/>
+
             {/* Bài tập thực hành ngay cho học phần hiện tại */}
-            <div id="lesson-practice" className="scroll-mt-6">
+            <div id="lesson-practice" tabIndex={-1} className="scroll-mt-24">
             <LessonExerciseList
               key={currentModule.partNumber}
               focused
@@ -427,6 +428,7 @@ function LessonModulesWorkspace({
               }
             />
             </div>
+            <ModuleCompletionControl stats={getModuleStats(currentModule)} onConfirm={()=>confirmModule(moduleKey(currentModule))}/>
 
             {/* Thanh chuyển bước: 1 nút Primary duy nhất + nút Quay lại Secondary */}
             {activeModuleIndex < modules.length - 1 ? (
@@ -449,7 +451,7 @@ function LessonModulesWorkspace({
                 <button
                   type="button"
                   onClick={() => handleSelectModule(activeModuleIndex + 1)}
-                  className="min-h-[48px] px-6 rounded-lg text-[15px] font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className={`min-h-12 px-4 rounded-lg text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${getModuleStats(currentModule).completed || !currentModule.exercises.length ? "bg-primary hover:bg-primary-hover text-white" : "border border-border-input bg-white text-primary hover:bg-primary-subtle"}`}
                 >
                   <span>
                     Tiếp tục Phần {activeModuleIndex + 2}:{" "}
@@ -557,11 +559,11 @@ function LessonModulesWorkspace({
                       )}
                     </span>
                     <span
-                      className={`text-[13px] truncate ${
+                      className={`text-[13px] leading-snug break-words ${
                         isActive ? "font-bold text-[#2563EB]" : "font-medium text-[#0F172A]"
                       }`}
                     >
-                      {mod.shortTitleVi}
+                      {mod.titleVi}
                     </span>
                   </span>
 
@@ -653,7 +655,7 @@ function LessonModulesWorkspace({
         </section>
 
         {/* 2. Ngăn Tra nhanh Dấu hiệu 5 giây (giảm Split-Attention khi đọc & làm bài) */}
-        <QuickCheatSheetPanel items={lesson.cheatSheet} />
+        <QuickCheatSheetPanel items={lesson.cheatSheet} defaultOpen={false} />
 
         {/* 3. Lối tắt luyện đề Part 5 chính thức */}
         <Link
@@ -669,4 +671,13 @@ function LessonModulesWorkspace({
       </aside>
     </div>
   );
+}
+
+function PracticePrerequisiteCards({tag,mod}:{tag:string;mod:import("@/core/grammarLessons").LessonMicroModule}){
+ const items=[tag==="word_form"&&mod.kind==="summary_practice"?WORD_FORMATION_BRIDGE:undefined,getExercisePrerequisite(tag,mod)].filter(x=>x!==undefined);
+ return items.length?<div className="space-y-3">{items.map(item=><section key={item.title} className="space-y-2 rounded-xl border border-border-default bg-white p-4"><h3 className="font-bold">{item.title}</h3>{item.body.split(/\n\s*\n/).map((part,i)=><p className="text-sm leading-relaxed" key={i}><InlineEnglish text={part} enabled="grammar"/></p>)}</section>)}</div>:null;
+}
+
+function ModuleCompletionControl({stats,onConfirm}:{stats:{done:number;correct:number;total:number;completed:boolean};onConfirm:()=>void}){
+ return <div className="rounded-lg border border-border-default bg-white p-3 space-y-2"><p className="text-sm">{stats.completed?"✓ Đã học xong"+(stats.correct<stats.done?" · Cần củng cố":""):stats.done===stats.total?"Nếu đã học lý thuyết và xem lời giải, xác nhận hoàn thành học phần.":"Còn "+(stats.total-stats.done)+" câu chưa làm."}</p>{!stats.completed&&stats.done===stats.total&&<button type="button" className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white" onClick={onConfirm}>Đánh dấu đã học xong</button>}</div>;
 }

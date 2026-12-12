@@ -7,6 +7,7 @@ import type {
   RoadmapStageProgress,
   RoadmapStepProgress,
 } from "@/core/roadmap";
+import {getStudyStatsByTag,getStudyResumePath} from "../lib/study-completion";
 import type { LearnProgressStore } from "@/features/learn/lib/learn-progress-storage";
 import {
   ArrowRight,
@@ -22,6 +23,8 @@ import {
   Target,
   AlertTriangle,
 } from "lucide-react";
+
+import { GrammarSketch } from "./grammar-sketch";
 
 interface RoadmapViewProps {
   roadmap: LearningRoadmapState;
@@ -118,7 +121,7 @@ export function RoadmapView({
   >(() => {
     const initial: Record<string, boolean> = {};
     for (const st of roadmap.stages) {
-      initial[st.stage.id] = st.stage.id === roadmap.activeStage.stage.id;
+      initial[st.stage.id] = false;
     }
     return initial;
   });
@@ -130,20 +133,25 @@ export function RoadmapView({
     }));
   };
 
-  const { nextStep, activeStage } = roadmap;
-  const nextStepSelfDone = Object.keys(
-    localProgressStore[nextStep.tagCode]?.solved ?? {}
-  ).length;
+  const allSteps=roadmap.stages.flatMap(s=>s.steps);
+  const studyStats=Object.fromEntries(allSteps.map(s=>[s.tagCode,getStudyStatsByTag(s.tagCode,localProgressStore[s.tagCode])]));
+  const learnedCount=allSteps.filter(s=>studyStats[s.tagCode].isComplete).length;
+  const nextStep=allSteps.find(s=>!studyStats[s.tagCode].isComplete)??roadmap.nextStep;
+  const activeStage=roadmap.stages.find(s=>s.stage.id===nextStep.stageId)??roadmap.activeStage;
+  const resumePath=getStudyResumePath(nextStep.tagCode,localProgressStore[nextStep.tagCode]);
+  const stageStatus=(st:RoadmapStageProgress):RoadmapStageProgress["status"]=>st.steps.every(s=>studyStats[s.tagCode].isComplete)?"completed":st.stage.id===activeStage.stage.id?"active":"guided_locked";
+  const learnedPct=Math.round(100*learnedCount/Math.max(1,allSteps.length));
+  const nextStepSelfDone = studyStats[nextStep.tagCode].attempted;
 
   return (
     <div className="space-y-5">
       {/* 1. Thanh Tiến Độ Tổng Quan Gọn Nhẹ (Đẩy Hero Bước Tiếp Theo lên ngay đầu tầm mắt) */}
       <section
         aria-label="Tiến độ lộ trình học"
-        className="p-4 rounded-xl bg-[#FAFAF7] border border-[#E2E8F0] space-y-2.5"
+        className="p-3 sm:p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-2.5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-[11px] font-mono font-bold uppercase tracking-[0.08em] text-[#475569] flex items-center gap-1.5">
+          <div className="text-xs font-semibold text-[#475569] flex items-center gap-1.5">
             <Compass className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
             <span>
               Mục tiêu {roadmap.targetScore} (Chặng 1–{roadmap.targetStageCount}:{" "}
@@ -157,12 +165,12 @@ export function RoadmapView({
             </Link>
           </div>
 
-          <div className="text-[12px] font-mono font-bold text-[#0F172A] tabular-nums">
-            <span className="text-[#2563EB]">{roadmap.clearedCount}</span>
-            <span className="text-[#475569]">/{roadmap.totalSteps} chủ điểm</span>
+          <div className="text-sm font-semibold text-[#0F172A] tabular-nums">
+            <span className="text-[#2563EB]">{learnedCount}</span>
+            <span className="text-[#475569]">/{roadmap.totalSteps} chủ điểm đã học</span>
             <span className="text-[#475569] font-normal">
               {" "}
-              ({roadmap.overallProgressPct}%)
+              ({learnedPct}%)
             </span>
           </div>
         </div>
@@ -170,32 +178,33 @@ export function RoadmapView({
         {/* Thanh tiến độ liên tục 8px chuẩn §5.5 */}
         <div
           role="progressbar"
-          aria-label="Tiến độ hoàn thành 16 chủ điểm theo lộ trình"
+          aria-label="Tiến độ học lý thuyết 16 chủ điểm"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={roadmap.overallProgressPct}
+          aria-valuenow={learnedPct}
           className="w-full h-2 bg-[#F1F5F9] rounded-full overflow-hidden border border-[#E2E8F0]"
         >
           <div
             className="h-full bg-[#2563EB] transition-all duration-300"
             style={{
               width: `${Math.max(
-                roadmap.overallProgressPct,
-                roadmap.clearedCount > 0 ? 4 : 0
+                learnedPct,
+                learnedCount > 0 ? 4 : 0
               )}%`,
             }}
           />
         </div>
+        <p className="text-xs text-text-secondary">Đạt chuẩn luyện đề: {roadmap.clearedCount}/{roadmap.totalSteps} chủ điểm</p>
       </section>
 
       {/* 2. Hero Card: Bước Tiếp Theo Khuyên Học (CHỨA NÚT PRIMARY DUY NHẤT CỦA MÀN HÌNH) */}
       <section
         aria-labelledby="next-roadmap-step-heading"
-        className="p-5 sm:p-6 rounded-xl bg-white border border-[#E2E8F0] border-l-4 border-l-[#2563EB] space-y-4"
+        className="p-3 sm:p-5 rounded-xl bg-white border border-[#BFDBFE] space-y-2.5 sm:space-y-3"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]">
               <Play className="w-3 h-3" aria-hidden="true" />
               <span>
                 Bước {nextStep.order}/16 · Chặng {activeStage.stage.stageNumber}
@@ -217,27 +226,25 @@ export function RoadmapView({
             )}
           </div>
 
-          <span className="text-[12px] font-mono text-[#475569] tabular-nums">
+          <span className="text-xs text-[#475569] tabular-nums">
             {nextStep.totalAttempts > 0
               ? `Luyện đề: ${nextStep.correctAttempts}/${nextStep.totalAttempts} câu`
               : "Chưa làm đề"}
           </span>
         </div>
 
-        <div className="space-y-1.5">
+        <div><div className="space-y-1">
           <h2
             id="next-roadmap-step-heading"
-            className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight"
+            className="text-lg sm:text-2xl font-bold text-[#0F172A] tracking-tight"
           >
-            {roadmap.isAllCleared ? "Ôn nâng cao: " : "Bước tiếp theo: "}
+            {learnedCount===allSteps.length ? "Ôn nâng cao: " : "Bước tiếp theo: "}
             {nextStep.fullNameVi}
           </h2>
-          <p className="text-[14px] text-[#475569] leading-relaxed">
-            {nextStep.prerequisiteReason}
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-[12px] font-mono text-[#475569]">
+        </div></div>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
             <Layers className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
             <span>
@@ -253,20 +260,17 @@ export function RoadmapView({
               </span>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
-            <BookOpen className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
-            <span>{nextStep.focusScope}</span>
-          </span>
+
         </div>
 
         {/* Actions: Duy nhất 1 Primary CTA + 1 Secondary */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
           <Link
-            href={`/learn/${nextStep.tagCode}`}
+            href={resumePath}
             className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg text-[15px] font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors focus-visible:outline-2 focus-visible:outline-[#2563EB] focus-visible:outline-offset-2"
           >
             <BookOpen className="w-4 h-4" aria-hidden="true" />
-            <span>Học từng phần · Bước {nextStep.order}</span>
+            <span>{studyStats[nextStep.tagCode].isComplete?"Ôn lại":nextStepSelfDone>0||localProgressStore[nextStep.tagCode]?.position?"Học tiếp":"Bắt đầu học"} · Bước {nextStep.order}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
 
@@ -278,7 +282,27 @@ export function RoadmapView({
             <span>Luyện Part 5 chủ điểm này</span>
           </Link>
         </div>
+        <details className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem nội dung và ví dụ minh họa</summary><div className="space-y-2 pb-3"><p className="text-sm text-text-secondary">{nextStep.prerequisiteReason}</p><p className="text-xs text-text-secondary">{nextStep.focusScope}</p><GrammarSketch tagCode={nextStep.tagCode} compact/></div></details>
       </section>
+
+      <details className="rounded-xl border border-border-default bg-white px-3">
+        <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Xem bản đồ hành trình 4 chặng</summary>
+        <section aria-label="Bản đồ lộ trình" className="space-y-3 pb-3">
+        <p className="text-sm text-text-secondary">Chọn chặng để xem chủ điểm. Bên dưới luôn có danh sách đầy đủ.</p>
+        <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+          {roadmap.stages.map(({stage,steps,totalSteps})=>{
+            const colors=[["#F3ECFF","#6D28D9"],["#E4F7F2","#0F766E"],["#EAF1FF","#1D4ED8"],["#FFF1DB","#92400E"]];
+            const [bg,ink]=colors[(stage.stageNumber-1)%colors.length];
+            return <button key={stage.id} type="button" aria-controls={`roadmap-panel-${stage.id}`} aria-expanded={Boolean(expandedStageIds[stage.id])} onClick={()=>{setExpandedStageIds(old=>({...old,[stage.id]:true}));requestAnimationFrame(()=>document.getElementById(`stage-heading-${stage.id}`)?.scrollIntoView({block:"start",behavior:"instant"}));}} className="min-w-0 rounded-2xl border border-[#E2E8F0] p-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5" style={{background:bg,color:ink}}>
+              <span className="flex items-center justify-between text-xs font-bold"><span>CHẶNG {stage.stageNumber}</span><span>{steps.filter(s=>studyStats[s.tagCode].isComplete).length}/{totalSteps} đã học</span></span>
+              <svg aria-hidden="true" viewBox="0 0 180 60" className="my-2 h-12 w-full"><path d="M18 42Q42 8 68 32T120 20T162 36" stroke="currentColor" strokeWidth="3" strokeDasharray="5 4" fill="none"/>{steps.map((step,i)=>{const x=18+i*144/Math.max(1,steps.length-1),y=[42,22,32,36,24,36][i%6];return <g key={step.tagCode}><circle cx={x} cy={y} r="9" fill={studyStats[step.tagCode].isComplete?ink:"#fff"} stroke={ink} strokeWidth="2"/><text x={x} y={y+3} fontSize="8" fontWeight="700" fill={studyStats[step.tagCode].isComplete?"#fff":ink} textAnchor="middle">{studyStats[step.tagCode].isComplete?"✓":i+1}</text></g>})}</svg>
+              <span className="block text-sm font-bold leading-snug text-[#17233D]">{stage.titleVi}</span>
+              <span className="mt-2 block text-xs font-medium">{getStageStatusMeta(stageStatus(roadmap.stages.find(s=>s.stage.id===stage.id)!)).label}</span>
+            </button>;
+          })}
+        </div>
+      </section>
+      </details>
 
       {/* 3. Trục Lộ Trình 4 Chặng */}
       <div className="space-y-4">
@@ -286,12 +310,10 @@ export function RoadmapView({
           const {
             stage,
             steps,
-            clearedCount,
             totalSteps,
-            progressPct,
-            status,
             isWithinUserTarget,
           } = stageProgress;
+          const status=stageStatus(stageProgress);
           const stageMeta = getStageStatusMeta(status);
           const isExpanded = Boolean(expandedStageIds[stage.id]);
           const panelId = `roadmap-panel-${stage.id}`;
@@ -341,7 +363,7 @@ export function RoadmapView({
 
                     <h2
                       id={`stage-heading-${stage.id}`}
-                      className="text-[16px] sm:text-[18px] font-bold text-[#0F172A] leading-snug break-words"
+                      className="scroll-mt-6 text-[16px] sm:text-[18px] font-bold text-[#0F172A] leading-snug break-words"
                     >
                       {stage.titleVi}
                     </h2>
@@ -351,10 +373,10 @@ export function RoadmapView({
                 <div className="flex items-center gap-3 shrink-0 pt-1 sm:pt-0">
                   <div className="text-right">
                     <div className="text-[13px] font-mono font-bold text-[#0F172A] tabular-nums">
-                      {clearedCount}/{totalSteps}
+                      {stageProgress.steps.filter(s=>studyStats[s.tagCode].isComplete).length}/{totalSteps} đã học
                     </div>
                     <div className="text-[11px] font-mono text-[#475569] tabular-nums">
-                      {progressPct}%
+                      {Math.round(100*stageProgress.steps.filter(s=>studyStats[s.tagCode].isComplete).length/Math.max(1,totalSteps))}%
                     </div>
                   </div>
                   {isExpanded ? (
@@ -412,10 +434,8 @@ export function RoadmapView({
                   <ol className="space-y-3">
                     {steps.map((step) => {
                       const stepMeta = getStepStatusMeta(step);
-                      const isCurrentFocus = step.isRecommendedNext;
-                      const stepSelfDone = Object.keys(
-                        localProgressStore[step.tagCode]?.solved ?? {}
-                      ).length;
+                      const isCurrentFocus = step.tagCode===nextStep.tagCode;
+                      const stepSelfDone = studyStats[step.tagCode].attempted;
 
                       return (
                         <li
@@ -431,7 +451,7 @@ export function RoadmapView({
                               {/* Keycap số thứ tự */}
                               <span
                                 className={`w-8 h-8 rounded-md font-mono text-[12px] font-bold flex items-center justify-center shrink-0 tabular-nums mt-0.5 ${
-                                  step.isGateCleared
+                                  studyStats[step.tagCode].isComplete
                                     ? "bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]"
                                     : isCurrentFocus
                                     ? "bg-[#2563EB] text-white"
@@ -451,10 +471,12 @@ export function RoadmapView({
                                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono font-semibold border ${stepMeta.badgeClass}`}
                                   >
                                     <span aria-hidden="true">{stepMeta.symbol}</span>
-                                    <span>{stepMeta.label}</span>
+                                    <span>Luyện đề: {step.totalAttempts?stepMeta.label:"Chưa luyện"}</span>
                                   </span>
                                 </div>
 
+                                <p className="text-xs font-semibold" data-study-topic={step.tagCode}>{studyStats[step.tagCode].isComplete?"✓ Đã học xong"+(studyStats[step.tagCode].correct<studyStats[step.tagCode].attempted?" · Cần củng cố":""):studyStats[step.tagCode].completed+"/"+studyStats[step.tagCode].totalParts+" học phần đã học"}</p>
+                                <GrammarSketch tagCode={step.tagCode} compact/>
                                 {/* Lý do phụ thuộc kiến thức */}
                                 <p className="text-[13px] text-[#475569] leading-relaxed">
                                   {step.prerequisiteReason}
@@ -500,7 +522,7 @@ export function RoadmapView({
                                         className="inline-flex items-center gap-1 min-h-[36px] px-2.5 py-1 rounded-md text-[11px] font-medium bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#475569] hover:text-[#2563EB] border border-[#E2E8F0] transition-colors"
                                       >
                                         <span className="font-mono font-bold">
-                                          {mIdx + 1}.
+                                          {studyStats[step.tagCode].parts[mIdx]?.completed?"✓":mIdx+1}.
                                         </span>
                                         <span>{mTitle}</span>
                                       </Link>
@@ -513,7 +535,7 @@ export function RoadmapView({
                             {/* Nút hành động (Secondary / Subtle links, touch target >= 44px) */}
                             <div className="flex items-center gap-2 shrink-0 pt-1 md:pt-0">
                               <Link
-                                href={`/learn/${step.tagCode}`}
+                                href={getStudyResumePath(step.tagCode,localProgressStore[step.tagCode])}
                                 className="flex-1 md:flex-none inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 rounded-lg text-[13px] font-semibold bg-[#F8FAFC] hover:bg-[#EFF6FF] text-[#0F172A] hover:text-[#2563EB] border border-[#E2E8F0] transition-colors"
                               >
                                 <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />

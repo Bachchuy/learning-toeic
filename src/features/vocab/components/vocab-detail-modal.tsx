@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { VocabIllustration } from "./vocab-visual";
 import type { VocabEntry, WordFamilyMember } from "@/features/vocab/types";
 import {
   getPosBadgeInfo,
@@ -389,6 +390,8 @@ export function VocabDetailModal({
                     </div>
                   </div>
                 )}
+
+                <VocabIllustration word={entry.word} meaning={entry.meaning}/>
 
                 {/* Diễn giải ngữ nghĩa học thuật */}
                 <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-2xl pt-1">

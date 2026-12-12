@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect,useRef } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertCircle } from "lucide-react";
@@ -23,21 +24,22 @@ export function ExamSubmitModal({
   totalQuestions,
   formattedTimeLeft,
 }: ExamSubmitModalProps) {
-  if (!isOpen) return null;
+  const dialogRef=useRef<HTMLDialogElement>(null);
+  useEffect(()=>{const d=dialogRef.current;if(!d)return;if(isOpen&&!d.open)d.showModal();else if(!isOpen&&d.open)d.close();},[isOpen]);
 
   const unansweredCount = totalQuestions - answeredCount;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in">
-      <Card className="w-full max-w-md p-6 bg-white border border-[#E2E8F0] shadow-xl space-y-4">
+    <dialog ref={dialogRef} aria-labelledby="exam-submit-title" onCancel={e=>{e.preventDefault();onClose();}} className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border-0 bg-transparent p-0 backdrop:bg-black/50">
+      <Card className="w-full max-w-md p-4 sm:p-6 bg-white border border-[#E2E8F0] shadow-xl space-y-4">
         <div className="flex items-start gap-3">
           <div className="p-2.5 rounded-full bg-[#EFF6FF] text-[#2563EB] shrink-0">
             <AlertCircle className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-[#0F172A]">Xác nhận nộp bài thi?</h3>
+            <h3 id="exam-submit-title" className="text-lg font-bold text-[#0F172A]">Xác nhận nộp bài thi?</h3>
             <p className="text-xs text-[#475569] mt-1">
-              Hệ thống sẽ chấm điểm {totalQuestions} câu theo thang điểm chuẩn ETS TOEIC 5–495 điểm.
+              Hệ thống sẽ chấm điểm {totalQuestions} câu và quy đổi điểm mô phỏng 5–495, không phải điểm ETS chính thức.
             </p>
           </div>
         </div>
@@ -59,23 +61,25 @@ export function ExamSubmitModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
           <Button
             variant="secondary"
             onClick={onClose}
-            className="h-10 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
+            autoFocus
+            className="min-h-11 px-4 border-[#E2E8F0] text-[#475569] hover:bg-[#F8FAFC] cursor-pointer"
           >
             Tiếp tục làm bài
           </Button>
           <Button
             onClick={onConfirm}
             disabled={isSubmitting}
-            className="h-10 px-5 bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold cursor-pointer"
+            variant="primary"
+            className="min-h-11 px-4"
           >
             {isSubmitting ? "Đang chấm..." : "Xác nhận nộp bài"}
           </Button>
         </div>
       </Card>
-    </div>
+    </dialog>
   );
 }

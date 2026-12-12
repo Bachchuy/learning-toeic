@@ -15,23 +15,22 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       id: "tenses-ex-x1",
       kind: "fill_blank",
       moduleIndex: 0,
-      skillFocus: "Hiện tại tiếp diễn diễn tả việc tạm thời tuần này",
+      skillFocus: "Một tuần khác thường",
       questionStem:
-        "The customer service manager usually reviews return requests in the morning, but this week she _______ an executive conference.",
+        "The manager usually works here, but this week she _______ a conference. She is in a session right now.",
       wordCue: "attend",
       acceptedAnswers: ["is attending", "'s attending"],
       explanationStepByStep: [
-        "Bước 1: Cụm 'but this week' diễn tả sự việc đang diễn ra tạm thời xung quanh hiện tại (khác thói quen 'usually').",
-        "Bước 2: Chủ ngữ ngôi thứ 3 số ít 'she' + Hiện tại tiếp diễn → chia 'is attending'.",
+        "Hội nghị đang diễn ra và tạm thay thế công việc thường ngày. Kiểm tra trợ động từ theo she.",
         "Đáp án chuẩn: is attending.",
       ],
     },
     {
       id: "tenses-ex-x2",
       moduleIndex: 0,
-      skillFocus: "Hiện tại hoàn thành với trạng từ chỉ tần suất kinh nghiệm",
+      skillFocus: "Thống kê đến hôm nay",
       questionStem:
-        "Our regional marketing team _______ three major trade shows in Europe since January.",
+        "Our marketing team _______ three trade shows since January, and the year is not over yet.",
       options: [
         "A. attends",
         "B. is attending",
@@ -40,8 +39,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Mốc 'since January' + số lượng lần ('three major trade shows') kéo dài từ đầu năm đến hiện tại.",
-        "Bước 2: Thì Hiện tại hoàn thành với chủ ngữ số ít 'team' (khối thống nhất) → 'has attended'.",
+        "Ta đếm số sự kiện đã tham dự trong khoảng còn mở. Trong câu này, team là một đơn vị số ít.",
         "Kết luận: Chọn (C) has attended.",
       ],
     },
@@ -49,38 +47,36 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       id: "tenses-ex-x3",
       kind: "fill_blank",
       moduleIndex: 1,
-      skillFocus: "Quá khứ hoàn thành trước mốc quá khứ",
+      skillFocus: "Nhìn lại kinh nghiệm bằng một trong hai dạng hoàn thành quá khứ",
       questionStem:
-        "Ms. Davis _______ for that accounting firm for five years before she started her own consulting practice.",
+        "Ms. Davis _______ for the firm for five years before she opened her own practice.",
       wordCue: "work",
       acceptedAnswers: ["had worked", "had been working"],
       explanationStepByStep: [
-        "Bước 1: Hành động làm việc 5 năm xảy ra và hoàn tất TRƯỚC một hành động quá khứ khác ('before she started').",
-        "Bước 2: Chia Quá khứ hoàn thành 'had worked' (hoặc nhấn mạnh liên tục 'had been working').",
-        "Đáp án chuẩn: had worked.",
+        "Dùng dạng hoàn thành để nhìn lại. Had worked tóm tắt kinh nghiệm, had been working nhấn quá trình. Worked cũng tự nhiên nếu chỉ kể tuần tự.",
+        "Cả hai cách nhìn đều được chấp nhận.",
       ],
     },
     {
       id: "tenses-ex-x4",
       kind: "fill_blank",
       moduleIndex: 2,
-      skillFocus: "Tương lai hoàn thành với By the end of + mốc tương lai",
+      skillFocus: "Diễn đạt kết quả bằng dạng hoàn thành tại mốc tương lai",
       questionStem:
-        "By the end of next month, our corporate headquarters _______ the annual budget plan for all overseas branches.",
+        "By next Friday, the finance team _______ the annual budget.",
       wordCue: "finalize",
       acceptedAnswers: ["will have finalized"],
       explanationStepByStep: [
-        "Bước 1: Dấu hiệu 'By the end of next month' chỉ một hành động hoàn tất trước mốc thời gian trong tương lai.",
-        "Bước 2: Công thức Tương lai hoàn thành: 'will have + V3/ed' → 'will have finalized'.",
+        "Yêu cầu nhìn lại từ thứ Sáu. Lời hứa với will finalize cũng hợp ngữ pháp nếu chỉ cần nói hạn chót.",
         "Đáp án chuẩn: will have finalized.",
       ],
     },
     {
       id: "tenses-ex-x5",
       moduleIndex: 2,
-      skillFocus: "Phân biệt Be going to (kế hoạch có sẵn) vs Will",
+      skillFocus: "Dự đoán từ tình hình hiện tại",
       questionStem:
-        "Look at those dark storm clouds gathering near the port; the outdoor launch event _______ be postponed.",
+        "Look at the water rising near the entrance. The lobby _______ be under water soon.",
       options: [
         "A. is going to",
         "B. will have",
@@ -89,8 +85,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 0,
       explanationStepByStep: [
-        "Bước 1: Có dấu hiệu trực quan rõ ràng ở hiện tại ('Look at those dark storm clouds').",
-        "Bước 2: Dự đoán có căn cứ ở hiện tại dùng 'be going to + V-inf'. Phía sau đã có 'be postponed' nên điền 'is going to'.",
+        "Nước đang dâng là căn cứ dự đoán. Sau chỗ trống đã có be. Will cũng có thể dự đoán nhưng không nằm trong các lựa chọn dưới dạng đứng riêng.",
         "Kết luận: Chọn (A) is going to.",
       ],
     },
@@ -98,14 +93,13 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       id: "tenses-ex-x6",
       kind: "fill_blank",
       moduleIndex: 3,
-      skillFocus: "Phối hợp Hiện tại hoàn thành + SINCE + Quá khứ đơn (bị động)",
+      skillFocus: "Mốc thay đổi chính sách",
       questionStem:
-        "The logistics department has not received any client complaints since the new shipping policy _______ last spring.",
+        "We have received no complaints since the new shipping policy _______ last spring.",
       wordCue: "implement",
       acceptedAnswers: ["was implemented"],
       explanationStepByStep: [
-        "Bước 1: Vế trước dùng Hiện tại hoàn thành ('has not received'), mệnh đề sau 'since' chia ở Quá khứ đơn.",
-        "Bước 2: 'the new shipping policy' (chính sách giao hàng) là đối tượng được áp dụng → bị động Quá khứ đơn 'was implemented'.",
+        "Chính sách được áp dụng vào mùa xuân trước. Chọn thể bị động, mốc đã qua và chủ ngữ số ít.",
         "Đáp án chuẩn: was implemented.",
       ],
     },
@@ -113,14 +107,13 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       id: "tenses-ex-x7",
       kind: "fill_blank",
       moduleIndex: 3,
-      skillFocus: "Thói quen quá khứ: Used to + V-inf",
+      skillFocus: "Công việc trước khi có phần mềm",
       questionStem:
-        "Before electronic spreadsheets became standard, clerks _______ financial balances completely by hand.",
+        "Before we installed the software, we _______ monthly totals by hand. Now the computer does it.",
       wordCue: "use / calculate",
       acceptedAnswers: ["used to calculate"],
       explanationStepByStep: [
-        "Bước 1: Ngữ cảnh kể về thói quen cũ trong quá khứ ('Before electronic spreadsheets...') nay không còn nữa.",
-        "Bước 2: Cấu trúc 'used to + V-inf' → 'used to calculate'.",
+        "Đây là cách tính thường làm trước kia và nay đã thay đổi. Dùng cả hai động từ gợi ý.",
         "Đáp án chuẩn: used to calculate.",
       ],
     },
@@ -128,28 +121,26 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       id: "tenses-ex-x8",
       kind: "fill_blank",
       moduleIndex: 4,
-      skillFocus: "Phối hợp By the time + Quá khứ đơn -> Quá khứ hoàn thành",
+      skillFocus: "Nhìn lại việc đã xong, đặt trạng từ sau trợ động từ",
       questionStem:
-        "By the time the delivery truck arrived at the loading bay, the warehouse staff _______ for the day.",
+        "The building was empty. By the time I arrived, the warehouse staff _______ for the day.",
       wordCue: "already / leave",
       acceptedAnswers: ["had already left"],
       explanationStepByStep: [
-        "Bước 1: 'By the time + S + V2/ed (arrived)' yêu cầu mệnh đề chính chia ở Quá khứ hoàn thành.",
-        "Bước 2: Trạng từ 'already' đứng giữa 'had' và phân từ 3 'left' → 'had already left'.",
+        "Nhân viên rời đi trước khi tôi tới. Bài này đặt trạng từ giữa trợ động từ và phân từ.",
         "Đáp án chuẩn: had already left.",
       ],
     },
     {
       id: "tenses-ex-x9",
       moduleIndex: 4,
-      skillFocus: "Bẫy Used to + V-inf vs Be/Get used to + V-ing",
+      skillFocus: "Mức độ quen việc",
       questionStem:
-        "Lisa has lived in London for three years, so she is completely used to _______ on the left side of the road.",
+        "After a year on the delivery route, Ali is used to _______ in heavy traffic.",
       options: ["A. drive", "B. drives", "C. driving", "D. drove"],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Trước chỗ trống là cụm 'be used to' (đã quen với việc gì ở hiện tại).",
-        "Bước 2: Chữ 'to' trong 'be/get used to' là giới từ nên đi kèm danh động từ V-ing ('driving').",
+        "Trong nghĩa đã quen, to là giới từ. Dùng danh từ hoặc dạng V-ing sau nó.",
         "Kết luận: Chọn (C) driving.",
       ],
     },
@@ -160,7 +151,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x1",
       kind: "fill_blank",
-      moduleIndex: 0,
+      moduleIndex: 4,
       skillFocus: "Danh từ đứng sau mạo từ 'an'",
       questionStem:
         "The two companies reached an _______ after several days of intense negotiations regarding contract terms.",
@@ -175,7 +166,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x2",
       kind: "fill_blank",
-      moduleIndex: 0,
+      moduleIndex: 4,
       skillFocus: "Danh từ đứng sau tính từ sở hữu 'their'",
       questionStem:
         "Many retail customers expressed their _______ with the sudden price increase on household items.",
@@ -190,7 +181,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x3",
       kind: "fill_blank",
-      moduleIndex: 1,
+      moduleIndex: 4,
       skillFocus: "Tính từ đứng giữa mạo từ 'a' và cụm danh từ",
       questionStem:
         "The director emphasized that clear communication is essential to maintain a _______ working relationship with suppliers.",
@@ -224,7 +215,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x5",
       kind: "fill_blank",
-      moduleIndex: 2,
+      moduleIndex: 4,
       skillFocus: "Trạng từ thể cách bổ nghĩa cho động từ thường",
       questionStem:
         "The human resources associate spoke _______ to the press to avoid misrepresenting the updated pension policy.",
@@ -253,7 +244,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
     {
       id: "wf-ex-x7",
       kind: "fill_blank",
-      moduleIndex: 3,
+      moduleIndex: 4,
       skillFocus: "Động từ nguyên mẫu sau 'be obligated to'",
       questionStem:
         "Under the updated warranty terms, the manufacturer is obligated to _______ any defective components without extra charge.",
@@ -396,12 +387,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 3,
       skillFocus: "Danh từ tập hợp (committee) chia số ít khi thống nhất hành động",
       questionStem:
-        "The executive committee _______ approved the budget allocation for the new research laboratory.",
+        "In formal American English, the executive committee as a single body _______ approved the budget allocation for the new research laboratory.",
       wordCue: "has / have",
       acceptedAnswers: ["has"],
       explanationStepByStep: [
         "Bước 1: 'The executive committee' (ủy ban điều hành) hành động như một tập thể thống nhất ra quyết định.",
-        "Bước 2: Chia động từ số ít → 'has'.",
+        "Bước 2: Trong cách dùng tiếng Anh Mỹ trang trọng được yêu cầu, coi ủy ban là một đơn vị và chọn has. Tiếng Anh Anh cũng có thể dùng have với danh từ tập hợp.",
         "Đáp án chuẩn: has.",
       ],
     },
@@ -416,7 +407,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       acceptedAnswers: ["is"],
       explanationStepByStep: [
         "Bước 1: Trong cấu trúc 'There + be', động từ chia theo danh từ thật đứng ngay sau nó.",
-        "Bước 2: 'a large amount of research data' là cụm danh từ không đếm được → chia số ít 'is'.",
+        "Bước 2: Trung tâm của cụm là amount (số ít), nên chọn is; data nằm trong cụm of.",
         "Đáp án chuẩn: is.",
       ],
     },
@@ -586,12 +577,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 0,
       skillFocus: "Giới từ tương phản Despite + V-ing / Cụm danh từ",
       questionStem:
-        "_______ receiving slightly lower revenues this quarter, the retail brand continued expanding into new cities.",
+        "_______ slightly lower revenues this quarter, the retail brand continued expanding into new cities.",
       wordCue: "Although / Despite",
       acceptedAnswers: ["despite"],
       explanationStepByStep: [
-        "Bước 1: Theo sau chỗ trống là cụm danh động từ 'receiving slightly lower revenues...' (không có chủ ngữ + động từ chia thì).",
-        "Bước 2: 'Although' chỉ đi với mệnh đề (S + V); giới từ 'Despite' đi với cụm danh từ / V-ing.",
+        "Bước 1: Theo sau chỗ trống là cụm danh từ 'slightly lower revenues this quarter'.",
+        "Bước 2: Despite nhận cụm danh từ này. Although thường nhận mệnh đề, đôi khi có mệnh đề rút gọn, nhưng không phù hợp với cụm danh từ đang xét.",
         "Đáp án chuẩn: Despite.",
       ],
     },
@@ -1123,7 +1114,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       acceptedAnswers: ["were"],
       explanationStepByStep: [
         "Bước 1: Câu ước trái với thực tế ở hiện tại dùng Quá khứ giả định.",
-        "Bước 2: Động từ 'to be' trong câu điều kiện loại 2 và câu 'wish' chuẩn dùng 'were' cho mọi ngôi.",
+        "Bước 2: Interest rates là chủ ngữ số nhiều, nên dùng were. Với chủ ngữ số ít trong giả định, were là dạng trang trọng; was cũng có thể gặp.",
         "Đáp án chuẩn: were.",
       ],
     },
@@ -1323,12 +1314,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 2,
       skillFocus: "Lượng từ tích cực 'a few' trước Danh từ đếm được số nhiều",
       questionStem:
-        "The coordinator invited _______ senior engineers to the planning session because their input was essential.",
+        "The coordinator invited _______ senior engineers to the planning session, and was pleased to have several experts available to help.",
       wordCue: "a few / few",
       acceptedAnswers: ["a few"],
       explanationStepByStep: [
         "Bước 1: Sau chỗ trống là danh từ đếm được số nhiều 'senior engineers' nên dùng 'few / a few'.",
-        "Bước 2: Ngữ cảnh mang nghĩa tích cực ('ý kiến của họ rất cần thiết' nên đã mời được một vài người) → chọn 'a few'.",
+        "Bước 2: Người điều phối hài lòng vì có một số chuyên gia hỗ trợ; a few nhấn mạnh sự hiện diện của một vài người.",
         "Đáp án chuẩn: a few.",
       ],
     },
@@ -1352,12 +1343,12 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       moduleIndex: 3,
       skillFocus: "Chia động từ số ít với danh từ không đếm được (luggage)",
       questionStem:
-        "All passenger luggage checked at Terminal 2 _______ screened electronically before boarding.",
+        "As a routine procedure, all passenger luggage checked at Terminal 2 _______ screened electronically before boarding.",
       wordCue: "is / are",
-      acceptedAnswers: ["is", "was"],
+      acceptedAnswers: ["is"],
       explanationStepByStep: [
         "Bước 1: 'luggage' (hành lý) là danh từ không đếm được nên luôn chia động từ số ít.",
-        "Bước 2: Chọn động từ số ít 'is' (hoặc 'was').",
+        "Bước 2: Chọn is để diễn đạt quy trình thường lệ ở hiện tại.",
         "Đáp án chuẩn: is.",
       ],
     },
@@ -1578,7 +1569,7 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       wordCue: "might / must",
       acceptedAnswers: ["might", "may"],
       explanationStepByStep: [
-        "Bước 1: Ngữ cảnh 'if Wi-Fi fails' chỉ tình huống có thể xảy ra (50/50), không chắc chắn.",
+        "Bước 1: Ngữ cảnh 'if Wi-Fi fails' chỉ tình huống có thể xảy ra không chắc chắn; không có tỷ lệ phần trăm cố định.",
         "Bước 2: Dùng 'might' hoặc 'may' diễn tả khả năng không chắc chắn.",
         "Đáp án chuẩn: might.",
       ],
@@ -1589,11 +1580,11 @@ export const EXTRA_PRACTICE_EXERCISES: Record<
       skillFocus: "Suy đoán phủ định ở hiện tại: can't + be",
       questionStem:
         "That invoice figure _______ correct because it shows triple our actual order volume for June.",
-      options: ["A. mustn't be", "B. can't be", "C. shouldn't", "D. needn't be"],
+      options: ["A. must be", "B. can't be", "C. shouldn't", "D. needn't be"],
       correctIndex: 1,
       explanationStepByStep: [
         "Bước 1: Suy luận logic phủ định chắc chắn ở hiện tại ('Không đời nào / chắc chắn không thể đúng').",
-        "Bước 2: Tiếng Anh dùng 'can't + V-inf' (không dùng 'mustn't' để suy đoán).",
+        "Bước 2: Can't be là cách thông dụng để suy luận phủ định mạnh. Mustn't thường biểu thị cấm đoán, nhưng không nên coi mọi cách dùng suy luận với must not là bất khả thi.",
         "Kết luận: Chọn (B) can't be.",
       ],
     },

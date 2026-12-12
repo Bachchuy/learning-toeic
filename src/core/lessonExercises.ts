@@ -23,23 +23,22 @@ export const LESSON_PRACTICE_EXERCISES: Record<
     {
       id: "tenses-ex-1",
       moduleIndex: 0,
-      skillFocus: "Hiện tại đơn diễn tả lịch trình lặp lại",
+      skillFocus: "Lịch làm việc hiện nay",
       questionStem:
-        "The regional sales director usually _______ our branch office on Mondays to review weekly performance figures.",
+        "As part of her regular duties, the regional sales director _______ our branch every Monday.",
       options: ["A. visit", "B. visits", "C. is visiting", "D. visited"],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Trạng từ tần suất 'usually' và mốc lặp lại 'on Mondays' chỉ thói quen, lịch trình đều đặn → dùng Hiện tại đơn.",
-        "Bước 2: Chủ ngữ 'The regional sales director' là ngôi thứ 3 số ít nên động từ thêm -s.",
+        "Đây là trách nhiệm thường kỳ hiện nay. Chọn dạng diễn tả thói quen và kiểm tra chủ ngữ số ít.",
         "Kết luận: Chọn (B) visits.",
       ],
     },
     {
       id: "tenses-ex-2",
-      moduleIndex: 1,
-      skillFocus: "Hiện tại hoàn thành đi với mệnh đề Since",
+      moduleIndex: 3,
+      skillFocus: "Thời gian đảm nhiệm chức vụ",
       questionStem:
-        "Mr. Henderson _______ as the head of the accounting department since the firm opened five years ago.",
+        "Mr. Henderson still holds the post. He _______ as department head since the firm opened five years ago.",
       options: [
         "A. worked",
         "B. works",
@@ -48,36 +47,34 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề sau 'since' chia Quá khứ đơn ('opened'), chỉ mốc bắt đầu trong quá khứ.",
-        "Bước 2: Hành động kéo dài liên tục từ quá khứ đến hiện tại phải chia Hiện tại hoàn thành (have/has + V3/ed).",
+        "Việc mở công ty đặt mốc đầu. Ông ấy vẫn giữ chức nên tính đến hiện tại. Trong các lựa chọn, has worked phù hợp.",
         "Kết luận: Chủ ngữ số ít → Chọn (C) has worked.",
       ],
     },
     {
       id: "tenses-ex-3",
       moduleIndex: 1,
-      skillFocus: "Quá khứ hoàn thành với By the time",
+      skillFocus: "Nhìn lại việc đã xong trước lúc xe tới",
       questionStem:
-        "By the time the delivery truck arrived at the warehouse, the staff _______ for the day.",
+        "Nobody was there to unload the truck. By the time it arrived, the warehouse staff _______ for the day.",
       options: [
-        "A. already left",
+        "A. already leaves",
         "B. had already left",
         "C. have already left",
         "D. were already leaving",
       ],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Cụm 'By the time + Quá khứ đơn (arrived)' đặt ra một mốc thời gian trong quá khứ.",
-        "Bước 2: Việc nhân viên rời đi đã hoàn tất TRƯỚC khi xe tải tới → chia Quá khứ hoàn thành (had + V3).",
+        "Kho đã vắng người. Cần diễn đạt việc rời đi đã hoàn tất trước khi xe tới, thay vì còn đang diễn ra.",
         "Kết luận: Chọn (B) had already left.",
       ],
     },
     {
       id: "tenses-ex-4",
       moduleIndex: 1,
-      skillFocus: "Quá khứ tiếp diễn bị cắt ngang bởi Quá khứ đơn",
+      skillFocus: "Giữa buổi thuyết trình",
       questionStem:
-        "Mr. Vance _______ the quarterly financial presentation when the conference projector suddenly stopped working.",
+        "Mr. Vance was halfway through his talk. He _______ the quarterly presentation when the projector suddenly failed.",
       options: [
         "A. delivered",
         "B. was delivering",
@@ -86,17 +83,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Vế sau 'when' là hành động đột ngột chen ngang ở quá khứ ('suddenly stopped working').",
-        "Bước 2: Hành động đang diễn ra liên tục tại thời điểm đó chia Quá khứ tiếp diễn (was/were + V-ing).",
+        "Bài nói đã bắt đầu và chưa kết thúc lúc máy chiếu hỏng. Đó là quan hệ nền và sự kiện xen vào.",
         "Kết luận: Chọn (B) was delivering.",
       ],
     },
     {
       id: "tenses-ex-5",
-      moduleIndex: 1,
-      skillFocus: "Thói quen quá khứ Used to + V-inf",
+      moduleIndex: 3,
+      skillFocus: "Thói quen đã thay đổi",
       questionStem:
-        "Before modern computer spreadsheets were introduced, accountants _______ financial statements by hand.",
+        "Accountants no longer do this. For decades, they _______ financial statements by hand as a matter of routine.",
       options: [
         "A. used to prepare",
         "B. are used to preparing",
@@ -105,36 +101,34 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 0,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề 'Before modern computer spreadsheets were introduced' nói về giai đoạn đã qua.",
-        "Bước 2: 'used to + V-inf' diễn tả thói quen từng làm trong quá khứ nay không còn nữa; còn 'be used to + V-ing' nghĩa là quen với việc gì ở hiện tại.",
+        "Ta muốn nói một nếp làm việc cũ nay đã thay đổi. Phân biệt với trạng thái quen làm việc gì đó.",
         "Kết luận: Chọn (A) used to prepare.",
       ],
     },
     {
       id: "tenses-ex-6",
       moduleIndex: 2,
-      skillFocus: "Tương lai hoàn thành với By + mốc tương lai",
+      skillFocus: "Nhìn từ cuối tháng tới và nhấn mạnh kết quả đã hoàn tất",
       questionStem:
-        "By the end of next month, the logistics team _______ the construction of the new distribution facility.",
+        "By the end of next month, the construction team _______ the new warehouse. The next phase will then begin.",
       options: [
         "A. completes",
-        "B. will complete",
+        "B. would complete",
         "C. will have completed",
         "D. is completing",
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Cụm 'By the end of next month' đánh dấu thời điểm hoàn tất trong tương lai.",
-        "Bước 2: Hành động hoàn thành trước một mốc tương lai chia Tương lai hoàn thành (will have + V3/ed).",
+        "Bài này yêu cầu nhìn lại kết quả từ một mốc tương lai. Will complete cũng có thể nêu lời hứa đúng hạn nếu không có yêu cầu về góc nhìn.",
         "Kết luận: Chọn (C) will have completed.",
       ],
     },
     {
       id: "tenses-ex-7",
       moduleIndex: 3,
-      skillFocus: "Mệnh đề thời gian tương lai không dùng Will",
+      skillFocus: "Thời điểm chốt đơn",
       questionStem:
-        "The procurement officer will finalize the purchase order as soon as the financial director _______ the budget.",
+        "The buyer will place the order as soon as the director _______ the budget.",
       options: [
         "A. approves",
         "B. will approve",
@@ -143,18 +137,23 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 0,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề sau 'as soon as' là mệnh đề trạng ngữ chỉ thời gian.",
-        "Bước 2: Trong mệnh đề thời gian tương lai, tuyệt đối không dùng 'will', mà mượn Hiện tại đơn để thay thế.",
+        "Vế chỉ thời gian đặt mốc phê duyệt. Dùng hiện tại đơn trong các lựa chọn này. Có thể dùng hiện tại hoàn thành để nhấn mạnh đã duyệt xong.",
         "Kết luận: Chủ ngữ số ít → Chọn (A) approves.",
       ],
     },
   ],
 
   word_form: [
+    {"id":"wf-position-noun-1","moduleIndex":0,"skillFocus":"Danh từ làm trung tâm cụm danh từ","questionStem":"The manager announced an _______ to the schedule.","options":["A. adjust","B. adjustable","C. adjustment","D. adjustably"],"correctIndex":2,"explanationStepByStep":["An mở đầu cụm danh từ làm tân ngữ của announced.","Adjustment là danh từ đếm được, nghĩa là sự điều chỉnh; adjust là động từ, adjustable là tính từ, adjustably là trạng từ."]},
+    {"id":"wf-position-noun-2","moduleIndex":0,"skillFocus":"Danh từ trong cụm sở hữu","questionStem":"The manager appreciated their _______ throughout the project.","options":["A. cooperate","B. cooperative","C. cooperatively","D. cooperation"],"correctIndex":3,"explanationStepByStep":["Their mở đầu cụm danh từ làm tân ngữ của appreciated.","Cooperation là danh từ nghĩa là sự hợp tác."]},
+    {"id":"wf-position-adjective","moduleIndex":1,"skillFocus":"Tính từ bổ nghĩa danh từ","questionStem":"We need a _______ solution to this problem.","options":["A. practically","B. practical","C. practicality","D. practice"],"correctIndex":1,"explanationStepByStep":["Chỗ trống mô tả đặc điểm của solution.","Practical là tính từ, nghĩa là thiết thực."]},
+    {"id":"wf-position-adverb","moduleIndex":2,"skillFocus":"Trạng từ chỉ cách thức","questionStem":"The receptionist answered the question _______.","options":["A. polite","B. politeness","C. politely","D. politest"],"correctIndex":2,"explanationStepByStep":["Câu đã có chủ ngữ, động từ và tân ngữ; chỗ trống mô tả cách trả lời.","Politely là trạng từ, nghĩa là một cách lịch sự."]},
+    {"id":"wf-position-verb","moduleIndex":3,"skillFocus":"Động từ nguyên mẫu sau to","questionStem":"The technician needs to _______ the damaged cable.","options":["A. replacement","B. replace","C. replaceable","D. replaced"],"correctIndex":1,"explanationStepByStep":["Need to + động từ nguyên mẫu diễn đạt việc cần làm.","Replace là động từ nghĩa là thay thế."]},
+
     {
       id: "word-form-ex-1",
       moduleIndex: 0,
-      skillFocus: "Danh từ làm tân ngữ sau ngoại động từ",
+      skillFocus: "Chọn danh từ phù hợp với nghĩa",
       questionStem:
         "The new marketing campaign failed to attract _______ to the downtown store during the holiday season.",
       options: [
@@ -165,7 +164,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Sau ngoại động từ 'attract' (thu hút) cần một danh từ làm tân ngữ.",
+        "Bước 1: Trong câu này, attract cần tân ngữ là một cụm danh từ. Cả consumption và consumers đều là danh từ; phải xét thêm nghĩa.",
         "Bước 2: Xét nghĩa: cửa hàng cần thu hút 'người tiêu dùng' (consumers), không phải 'sự tiêu thụ' (consumption).",
         "Kết luận: Chọn (C) consumers.",
       ],
@@ -358,19 +357,19 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       moduleIndex: 0,
       skillFocus: "Gạch bỏ cụm giới từ chèn giữa Chủ ngữ và Động từ",
       questionStem:
-        "The detailed report on the company's regional sales and expenditures _______ submitted to the accounting office this morning.",
+        "The detailed report on the company's regional sales and expenditures _______ submitted to the accounting office yesterday.",
       options: ["A. was", "B. were", "C. are", "D. have been"],
       correctIndex: 0,
       explanationStepByStep: [
         "Bước 1: Gạch bỏ cụm giới từ 'on the company's regional sales and expenditures'. Chủ ngữ lõi là 'The detailed report' (số ít).",
-        "Bước 2: Cụm 'this morning' chỉ sự việc đã nộp trong quá khứ.",
+        "Bước 2: Yesterday đặt sự việc vào quá khứ đã kết thúc.",
         "Kết luận: Chọn (A) was.",
       ],
     },
     {
       id: "sv-ex-2",
       moduleIndex: 1,
-      skillFocus: "Đại từ bất định luôn chia động từ số ít",
+      skillFocus: "Hòa hợp với everyone",
       questionStem:
         "According to the safety protocol, everyone entering the construction zone _______ required to wear a hard hat.",
       options: ["A. are", "B. is", "C. were", "D. have been"],
@@ -464,12 +463,12 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       moduleIndex: 1,
       skillFocus: "Nghĩa vụ khách quan từ quy định: Have to",
       questionStem:
-        "According to the new tax policy, all corporations _______ submit their annual financial statements by the end of March.",
+        "According to the new tax policy, all corporations will _______ submit their annual financial statements by the end of March.",
       options: ["A. must", "B. have to", "C. should", "D. ought"],
       correctIndex: 1,
       explanationStepByStep: [
         "Bước 1: Cụm 'According to the new tax policy' chỉ quy định bắt buộc từ luật pháp/bên ngoài.",
-        "Bước 2: 'have to' ưu tiên cho nghĩa vụ khách quan do nội quy/luật định; 'ought' thiếu 'to' nên loại.",
+        "Bước 2: Sau will dùng have to để diễn đạt nghĩa vụ tương lai. Không ghép will với must hoặc should; ought cũng không phù hợp.",
         "Kết luận: Chọn (B) have to.",
       ],
     },
@@ -478,7 +477,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       moduleIndex: 2,
       skillFocus: "Suy đoán phủ định chắc chắn: Can't have + V3",
       questionStem:
-        "The package _______ arrived yet because the courier service only picked it up an hour ago.",
+        "The package _______ arrived yet: it is still in our warehouse waiting for pickup.",
       options: [
         "A. must have",
         "B. can't have",
@@ -487,7 +486,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Vế sau đưa bằng chứng kiện hàng mới được nhận đi một giờ trước.",
+        "Bước 1: Vế sau xác nhận kiện hàng vẫn ở kho, chưa được lấy đi.",
         "Bước 2: Suy đoán gần như chắc chắn KHÔNG THỂ đã xảy ra dùng 'can't have + V3'.",
         "Kết luận: Chọn (B) can't have.",
       ],
@@ -1150,7 +1149,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       moduleIndex: 0,
       skillFocus: "Đảo ngữ với trạng từ bán phủ định đầu câu (Rarely)",
       questionStem:
-        "Rarely _______ an applicant demonstrated such exceptional technical and interpersonal skills.",
+        "In all our interviews so far this year, rarely _______ an applicant demonstrated such exceptional technical and interpersonal skills.",
       options: ["A. has", "B. had", "C. is", "D. did"],
       correctIndex: 0,
       explanationStepByStep: [

@@ -104,7 +104,7 @@ export default function PrivacyPage() {
           <section className="space-y-2 text-sm leading-relaxed text-[#475569]">
             <h2 className="text-base font-bold text-[#0F172A]">4. Dịch vụ bên ngoài và xử lý tại thiết bị</h2>
             <p>Đăng nhập và lưu dữ liệu dùng Supabase. Khi tra từ hoặc yêu cầu phát âm qua dịch vụ từ xa, từ/cụm từ hoặc văn bản cần đọc có thể được gửi tới dịch vụ từ điển và tổng hợp giọng nói. Tính năng nhận dạng giọng nói của trình duyệt có thể sử dụng dịch vụ của nhà cung cấp trình duyệt; không nên đọc thông tin riêng tư vào tính năng này.</p>
-            <p>Listening Studio dùng giọng tiếng Anh cục bộ nếu có, không gửi bài chép chính tả lên máy chủ. Nội dung tự giải thích trong gia sư theo quy tắc chỉ tồn tại trong phiên giao diện. Tùy chọn học và tiến độ tự luyện có thể lưu trong cookie hoặc bộ nhớ trình duyệt.</p>
+            <p>Listening Studio dùng giọng tiếng Anh cục bộ nếu có, không gửi bài chép chính tả lên máy chủ. Nội dung tự giải thích trong gia sư theo quy tắc chỉ tồn tại trong phiên giao diện. Tùy chọn học và tiến độ tự luyện lưu trong bộ nhớ trình duyệt. Nếu chủ động sao lưu trong mục Đồng bộ tiến độ, bản tiến độ tự luyện được lưu riêng theo tài khoản trên Supabase, có trong bản xuất dữ liệu và được xóa cùng tài khoản. Bản cục bộ trên thiết bị có thể còn tồn tại.</p>
           </section>
 
           <footer className="pt-4 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3 text-xs text-[#475569]">

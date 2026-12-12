@@ -13,7 +13,6 @@ import {
   RotateCcw,
   Folder,
   Loader2,
-  X,
   FileText,
   Briefcase,
   TrendingUp,
@@ -327,7 +326,7 @@ export function ReviewView({
       : 0;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="flex min-h-dvh flex-col bg-bg-page">
       {/* 1. Header Đa Năng 5 Chế độ kèm Điều hướng */}
       <ReviewHeader
         currentMode={currentMode}
@@ -346,44 +345,16 @@ export function ReviewView({
         onOpenSetup={() => setIsSetupOpen(true)}
       />
 
-      {/* Nút mở danh sách chủ đề trên Mobile */}
-      <div className="lg:hidden bg-white border-b border-[#E2E8F0] px-4 py-2.5 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => setIsMobileTopicsOpen(true)}
-          className="flex items-center gap-2 text-xs font-semibold text-[#0F172A] bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-lg cursor-pointer"
-        >
-          <Folder className="w-3.5 h-3.5 text-blue-600" />
-          <span className="line-clamp-1">Chủ đề: {activeTopic || "Tổng hợp"}</span>
-          <span className="text-[10px] text-slate-500 font-mono">
-            ({completedCardsCount}/{totalUniqueCards} thẻ)
-          </span>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-400 rotate-90" />
-        </button>
-        <span className="text-xs font-mono font-bold text-blue-600">
-          {topics.length} chủ đề
-        </span>
-      </div>
-
-      {/* 2. BỐ CỤC 2 CỘT CHUẨN */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-4 pb-6 w-full flex-1 flex flex-col lg:flex-row gap-4 lg:gap-6 items-start">
-        {/* CỘT TRÁI: DANH SÁCH CHỦ ĐỀ (~30-50 THẺ MỖI CHỦ ĐỀ) */}
-        <aside className="hidden lg:flex w-80 shrink-0 bg-white rounded-2xl border border-[#E2E8F0] shadow-xs p-4 flex-col max-h-[calc(100vh-180px)] sticky top-40">
-          <div className="flex items-center justify-between mb-3 px-1">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#475569]">
-              DANH SÁCH CHỦ ĐỀ
-            </span>
-            <span
-              className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600"
-              title="Tổng số thẻ trong sổ"
-            >
-              {totalCardsCount > 0 ? `${totalCardsCount} thẻ` : `${topics.length} chủ đề`}
-            </span>
-          </div>
-
-          <div className="overflow-y-auto space-y-1 pr-1 flex-1 pb-4 scrollbar-thin scrollbar-thumb-slate-200">
+      {topics.length > 0 && <div className="mx-auto w-full max-w-2xl px-3 pt-3 sm:px-0">
+        <div className="rounded-lg border border-border-default bg-white">
+          <button type="button" aria-expanded={isMobileTopicsOpen} aria-controls="review-topics" onClick={()=>setIsMobileTopicsOpen(v=>!v)} disabled={isPending || isNavigating || isLoadingTopic} className="flex min-h-11 w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm font-semibold text-text-primary">
+            <span className="flex min-w-0 items-center gap-2"><Folder className="size-4 shrink-0 text-primary" aria-hidden="true"/><span className="break-words">Chủ đề: {activeTopic || "Tổng hợp"}</span></span>
+            <span className="flex shrink-0 items-center gap-1 text-xs font-normal text-text-secondary">{topics.length} chủ đề <ChevronRight className={`size-4 ${isMobileTopicsOpen?"rotate-90":""}`} aria-hidden="true"/></span>
+          </button>
+          <div id="review-topics" hidden={!isMobileTopicsOpen} className="border-t border-border-default px-2 pt-2">
+          <div className="max-h-64 overflow-y-auto space-y-1 pb-2">
             {topics.length === 0 ? (
-              <div className="p-4 text-center text-xs text-slate-400">
+              <div className="p-4 text-center text-xs text-text-secondary">
                 Chưa có danh sách chủ đề
               </div>
             ) : (
@@ -400,29 +371,31 @@ export function ReviewView({
                     key={t.name}
                     type="button"
                     onClick={() => handleSelectTopic(t.name)}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-left ${
+                    aria-pressed={isSelected}
+                    disabled={isPending || isNavigating || isLoadingTopic}
+                    className={`w-full min-h-11 flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-left ${
                       isSelected
-                        ? "bg-slate-900 text-white font-medium"
+                        ? "bg-primary-subtle text-primary font-medium"
                         : "text-slate-600 hover:bg-slate-100/80"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <TopicIcon
                         className={`w-4 h-4 shrink-0 ${
-                          isSelected ? "text-white" : "text-slate-400"
+                          isSelected ? "text-primary" : "text-text-secondary"
                         }`}
                       />
                       <div className="min-w-0">
                         <div
-                          className={`text-xs sm:text-[13px] line-clamp-1 ${
-                            isSelected ? "text-white font-semibold" : "text-slate-900 font-medium"
+                          className={`text-xs sm:text-[13px] break-words ${
+                            isSelected ? "text-primary font-semibold" : "text-slate-900 font-medium"
                           }`}
                         >
                           {t.name}
                         </div>
                         <div
                           className={`text-[11px] font-mono mt-0.5 ${
-                            isSelected ? "text-slate-300" : "text-slate-400"
+                            isSelected ? "text-text-secondary" : "text-text-secondary"
                           }`}
                         >
                           {t.learnedCount || 0}/{t.totalCount} thẻ
@@ -438,12 +411,16 @@ export function ReviewView({
               })
             )}
           </div>
-        </aside>
 
+          </div>
+        </div>
+      </div>}
+
+      <div className="mx-auto w-full max-w-2xl flex-1 px-3 py-3 sm:px-0">
         {/* CỘT PHẢI: VÙNG HỌC TẬP CHÍNH CỦA CHỦ ĐỀ */}
         <section aria-label="Nội dung ôn tập" className="min-w-0 flex-1 w-full flex flex-col items-center">
           {ratingError && (
-            <div className="w-full max-w-2xl mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between animate-in fade-in">
+            <div role="alert" className="w-full max-w-2xl mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between">
               <span>{ratingError}</span>
               <button
                 type="button"
@@ -457,7 +434,7 @@ export function ReviewView({
 
           {/* TRẠNG THÁI: Đang nạp thẻ của chủ đề mới */}
           {isLoadingTopic || isNavigating ? (
-            <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-12 text-center space-y-3">
+            <div className="w-full max-w-2xl bg-white rounded-xl border border-[#E2E8F0] p-12 text-center space-y-3">
               <Loader2 className="w-8 h-8 animate-spin text-blue-600 mx-auto" />
               <div className="text-sm font-semibold text-[#0F172A]">
                 {pendingTopicLabel ?? activeTopic
@@ -473,7 +450,7 @@ export function ReviewView({
             </div>
           ) : isSessionComplete ? (
             /* TRẠNG THÁI: Hoàn thành chủ đề */
-            <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-6 sm:p-8 space-y-6 text-center animate-in zoom-in-95 duration-200">
+            <div className="w-full max-w-2xl bg-white rounded-xl border border-[#E2E8F0] p-6 sm:p-8 space-y-6 text-center animate-in zoom-in-95 duration-200">
               <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200/80 mx-auto flex items-center justify-center">
                 <Sparkles className="w-8 h-8" />
               </div>
@@ -488,7 +465,7 @@ export function ReviewView({
               </div>
 
               {/* Bảng phân bổ kết quả chấm điểm */}
-              <div className="grid grid-cols-4 gap-2 pt-2">
+              <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-4">
                 <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 text-center">
                   <div className="text-[11px] font-mono font-semibold text-rose-700">Lại</div>
                   <div className="text-lg font-bold text-rose-900 mt-0.5">
@@ -547,7 +524,7 @@ export function ReviewView({
             </div>
           ) : queue.length === 0 ? (
             /* TRẠNG THÁI: Phiên không có thẻ đến hạn (Phân biệt 2 trường hợp: Đã có thẻ trong sổ vs Chưa nạp sổ nào) */
-            <div className="w-full max-w-2xl bg-white rounded-3xl border border-[#E2E8F0] shadow-xs p-8 sm:p-10 text-center space-y-5">
+            <div className="w-full max-w-2xl bg-white rounded-xl border border-[#E2E8F0] p-8 sm:p-10 text-center space-y-5">
               {totalCardsCount > 0 ? (
                 <>
                   <div className="w-14 h-14 rounded-2xl bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] mx-auto flex items-center justify-center">
@@ -690,79 +667,6 @@ export function ReviewView({
           ) : null}
         </section>
       </div>
-
-      {/* Sheet mở danh sách chủ đề trên thiết bị di động */}
-      {isMobileTopicsOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-900/60 backdrop-blur-sm lg:hidden animate-in fade-in"
-        >
-          <div className="w-full max-w-md bg-white rounded-t-2xl sm:rounded-2xl max-h-[80vh] flex flex-col p-4 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0] mb-3">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0F172A]">
-                DANH SÁCH CHỦ ĐỀ ({topics.length})
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsMobileTopicsOpen(false)}
-                className="p-1 rounded-md text-slate-400 hover:text-slate-700"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="overflow-y-auto space-y-1 flex-1 pr-1 scrollbar-thin scrollbar-thumb-slate-200">
-              {topics.map((t) => {
-                const isSelected = t.name === activeTopic;
-                const isFinished =
-                  t.learnedCount !== undefined &&
-                  t.learnedCount >= t.totalCount &&
-                  t.totalCount > 0;
-                const TopicIcon = getTopicLucideIcon(t.name);
-                return (
-                  <button
-                    key={`mobile-${t.name}`}
-                    type="button"
-                    onClick={() => handleSelectTopic(t.name)}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors cursor-pointer text-left ${
-                      isSelected
-                        ? "bg-slate-900 text-white font-medium"
-                        : "text-slate-600 hover:bg-slate-100/80"
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <TopicIcon
-                        className={`w-4 h-4 shrink-0 ${
-                          isSelected ? "text-white" : "text-slate-400"
-                        }`}
-                      />
-                      <div className="min-w-0">
-                        <div
-                          className={`text-xs line-clamp-1 ${
-                            isSelected ? "text-white font-semibold" : "text-slate-900 font-medium"
-                          }`}
-                        >
-                          {t.name}
-                        </div>
-                        <div
-                          className={`text-[10px] font-mono mt-0.5 ${
-                            isSelected ? "text-slate-300" : "text-slate-400"
-                          }`}
-                        >
-                          {t.learnedCount || 0}/{t.totalCount} thẻ
-                        </div>
-                      </div>
-                    </div>
-                    {isFinished && (
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* 3. Modals */}
       <ShortcutsModal

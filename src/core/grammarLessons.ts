@@ -16,6 +16,8 @@ export interface GrammarTrap {
   title: string;
   trapDescription: string;
   correctRule: string;
+  structure?: string;
+  contrast?: string;
   badExample: string;
   goodExample: string;
 }
@@ -155,17 +157,17 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "category": "verbs",
     "categoryVi": "Động từ & Thời gian",
     "titleVi": "Thì động từ (Tenses)",
-    "taglineVi": "Hệ thống đầy đủ 12 thì chuẩn tiếng Anh, cấu trúc (+ / - / ?), 6 cặp so sánh đối chiếu và quy tắc phối hợp thì",
+    "taglineVi": "12 mẫu thì, 7 cặp đối chiếu và các cách nối hai sự việc trong một câu.",
     "estimatedMinutes": 12,
     "coreRule": {
-      "definition": "Trong đề thi TOEIC Part 5, các câu hỏi về Thì động từ chiếm từ 15-20% (trung bình 4-6 câu mỗi đề). Bản chất của thì là diễn đạt hai thông tin cốt lõi: THỜI ĐIỂM hành động diễn ra (quá khứ, hiện tại, tương lai) và TÍNH CHẤT của hành động (đơn, tiếp diễn, hoàn thành, hoàn thành tiếp diễn).",
+      "definition": "Trong giáo trình này, 12 mẫu thì được tổ chức theo mốc thời gian và cách nhìn hành động (đơn, tiếp diễn, hoàn thành, hoàn thành tiếp diễn). Mốc tham chiếu, nghĩa của động từ và ngữ cảnh cùng quyết định cách dùng; không phải mỗi từ chỉ thời gian chỉ ứng với một thì.",
       "keyFormulas": [
-        "Hiện tại: Diễn tả chân lý tự nhiên, sự thật hiển nhiên, thói quen sinh hoạt hoặc lịch trình cố định.",
-        "Quá khứ: Diễn tả sự việc đã hoàn tất dứt điểm trong quá khứ tại mốc thời gian xác định.",
-        "Tương lai: Diễn tả dự đoán, lời hứa, kế hoạch hoặc sự kiện sắp diễn ra.",
-        "Hoàn thành: Diễn tả hành động diễn ra trước một thời điểm hoặc kéo dài liên tục qua thời gian."
+        "Hiện tại có thể kể thói quen, trạng thái hoặc điều đang diễn ra.",
+        "Quá khứ có thể kể trọn sự việc hoặc nhìn vào lúc việc còn đang diễn ra.",
+        "Tương lai có nhiều cách diễn đạt. Xét dự đoán, ý định, lịch trình và cuộc hẹn.",
+        "Dạng hoàn thành nhìn lại từ một mốc để nói về kết quả, trải nghiệm hoặc quãng thời gian."
       ],
-      "deepInsight": "Bí kíp 3 bước giải nhanh: (1) Quét tìm trạng từ thời gian (since, ago, recently, tomorrow); (2) Nếu không có trạng từ, xét sự phối hợp thì với mệnh đề còn lại; (3) Loại trừ ngay các phương án không phù hợp với ngữ cảnh thời gian và tính chất hành động."
+      "deepInsight": "Xác định mốc tham chiếu, phân biệt thói quen/sự việc, quá trình hoặc quan hệ trước mốc; kiểm tra sự phối hợp với các mệnh đề khác. Từ chỉ thời gian là gợi ý, không phải đáp án tự động."
     },
     "tensesDetail": {
       "tenses": [
@@ -183,27 +185,33 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           "usages": [
             {
               "context": "Chân lý khoa học & sự thật hiển nhiên",
-              "explanation": "Dùng để diễn tả các quy luật tự nhiên, sự thật hiển nhiên hoặc thực tế khách quan không đổi theo thời gian.",
+              "explanation": "Dùng khi nói về sự thật hoặc quy luật nói chung, không chỉ một sự kiện đang xảy ra lúc nói.",
               "exampleEn": "Water boils at 100 degrees Celsius and freezes at 0 degrees.",
-              "exampleVi": "Nước sôi ở 100 độ C và đóng băng ở 0 độ C."
+              "exampleVi": "Ở áp suất khí quyển tiêu chuẩn, nước sôi ở 100 độ C và đóng băng ở 0 độ C."
             },
             {
               "context": "Thói quen sinh hoạt & hành động lặp đi lặp lại",
-              "explanation": "Diễn tả nếp sống thường ngày, sở thích hoặc hành động có tính chu kỳ đều đặn.",
+              "explanation": "Dùng khi nói một việc thường được làm lặp lại. Ví dụ này nói về thói quen chạy bộ mỗi sáng, không khẳng định Sarah đang chạy ngay bây giờ.",
               "exampleEn": "Sarah jogs in the central park every morning before having breakfast.",
               "exampleVi": "Sarah chạy bộ ở công viên trung tâm mỗi buổi sáng trước khi ăn sáng."
             },
             {
               "context": "Lịch trình tàu xe, máy bay, thời gian biểu cố định",
-              "explanation": "Dù sự kiện diễn ra ở tương lai, nếu theo lịch trình cố định của phương tiện giao thông, rạp phim hay sự kiện công cộng thì vẫn dùng Hiện tại đơn.",
+              "explanation": "Hiện tại đơn có thể nói về một sự kiện tương lai khi nó nằm trong thời gian biểu đã định. Chuyến tàu khởi hành ngày mai nhưng giờ khởi hành thuộc lịch tàu.",
               "exampleEn": "The express train to Chicago departs at 8:30 AM tomorrow.",
               "exampleVi": "Chuyến tàu tốc hành đi Chicago khởi hành lúc 8:30 sáng ngày mai."
             },
             {
               "context": "Trạng thái, nhận thức & cảm xúc ở hiện tại",
-              "explanation": "Diễn tả suy nghĩ, cảm nhận, mong muốn hoặc thực tế sẵn có ở thời điểm hiện tại.",
+              "explanation": "Dùng khi nói về trạng thái, suy nghĩ, nhu cầu hoặc thông tin đúng ở hiện tại. Không nhất thiết có một hành động lặp lại.",
               "exampleEn": "The public library offers free Internet access to all registered members.",
               "exampleVi": "Thư viện công cộng cung cấp truy cập Internet miễn phí cho tất cả các hội viên đã đăng ký."
+            },
+            {
+              "context": "Lời hứa, đề nghị hoặc xin lỗi",
+              "explanation": "Một số động từ ở hiện tại đơn thực hiện hành động ngay khi ta nói, như khi hứa hoặc xin lỗi.",
+              "exampleEn": "I promise to send the report today.",
+              "exampleVi": "Tôi hứa sẽ gửi báo cáo hôm nay."
             }
           ],
           "signals": [
@@ -216,7 +224,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "every day/week/month",
             "once a week"
           ],
-          "toeicTip": "Khi thấy câu nói về lịch trình chuyến bay, tàu xe, giờ mở cửa thư viện/bảo tàng hoặc thói quen có trạng từ tần suất (usually, every day), ưu tiên kiểm tra thì Hiện tại đơn trước."
+          "toeicTip": "Hỏi câu đang nói về thói quen, sự thật, trạng thái hay lịch trình. Usually và every day là gợi ý, không tự quyết định đáp án. Kiểm tra chủ ngữ và dạng động từ."
         },
         {
           "id": "present_continuous",
@@ -237,8 +245,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "exampleVi": "Người pha chế hiện đang chuẩn bị cà phê tươi cho những khách hàng đang đợi."
             },
             {
-              "context": "Kế hoạch đã được chuẩn bị cụ thể trong tương lai gần",
-              "explanation": "Diễn tả lịch hẹn, chuyến đi hoặc kế hoạch đã chốt thời gian và địa điểm rõ ràng.",
+              "context": "Cuộc hẹn đã thu xếp",
+              "explanation": "Hai bên đã hẹn ăn tối. Ta dùng dạng tiếp diễn để nói về sắp xếp ấy, dù bữa tối còn ở phía trước.",
               "exampleEn": "We are having dinner with our college friends at an Italian restaurant tonight.",
               "exampleVi": "Tối nay chúng tôi sẽ đi ăn tối với những người bạn đại học tại một nhà hàng Ý."
             },
@@ -247,6 +255,18 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Miêu tả xu hướng mới hoặc sự thay đổi đang diễn ra trong cuộc sống hiện đại.",
               "exampleEn": "More and more consumers are buying groceries through smartphone apps these days.",
               "exampleVi": "Ngày càng có nhiều người tiêu dùng mua hàng tạp hóa qua ứng dụng điện thoại dạo gần đây."
+            },
+            {
+              "context": "Một việc đang làm dở trong giai đoạn này",
+              "explanation": "Lan đang nghỉ trưa. Báo cáo vẫn là việc cô đang làm trong tuần, dù lúc nói cô không ngồi viết.",
+              "exampleEn": "Lan is writing the annual report this week.",
+              "exampleVi": "Tuần này Lan đang viết báo cáo năm."
+            },
+            {
+              "context": "Một thay đổi tạm thời",
+              "explanation": "Bình thường tôi làm ở trụ sở. Trong đợt sửa văn phòng, nơi làm việc của tôi tạm thay đổi.",
+              "exampleEn": "I am working from home while the office is under repair.",
+              "exampleVi": "Tôi tạm làm việc ở nhà trong khi văn phòng được sửa."
             }
           ],
           "signals": [
@@ -257,8 +277,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "at present",
             "these days"
           ],
-          "stativeVerbNote": "LƯU Ý CỰC KỲ QUAN TRỌNG: Các động từ chỉ trạng thái, nhận thức, cảm xúc (Stative Verbs) KHÔNG chia ở tiếp diễn: contain, belong to, own, possess, understand, recognize, believe, know, agree, prefer.",
-          "toeicTip": "Từ 'currently' (hiện tại) và 'now' là dấu hiệu vàng chỉ hành động đang diễn ra hoặc xu hướng đang phát triển trong đề thi."
+          "stativeVerbNote": "Khi diễn tả trạng thái, nhận thức, cảm xúc hoặc sở hữu, các động từ như know, understand, prefer, belong to thường không dùng ở tiếp diễn. Một số động từ có thể dùng tiếp diễn khi mang nghĩa hành động, chẳng hạn think khi có nghĩa là đang cân nhắc.",
+          "toeicTip": "Now và currently là gợi ý thời gian, không quyết định thì. Hãy xét nghĩa: I need help now (trạng thái) và I am checking the report now (hành động đang diễn ra)."
         },
         {
           "id": "present_perfect",
@@ -273,8 +293,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động bắt đầu trong quá khứ kéo dài liên tục đến hiện tại",
-              "explanation": "Rất thường dùng với 'since' (mốc thời gian bắt đầu) hoặc 'for' (khoảng thời gian tích lũy).",
+              "context": "Một trạng thái kéo dài đến nay",
+              "explanation": "Emma bắt đầu sống ở đây hơn tám năm trước và hiện vẫn sống ở đây. Độ dài được tính đến lúc nói.",
               "exampleEn": "Emma has lived in this beautiful coastal town for more than eight years.",
               "exampleVi": "Emma đã sống ở thị trấn ven biển xinh đẹp này trong hơn tám năm qua."
             },
@@ -285,10 +305,22 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "exampleVi": "Tôi đã từng đến Nhật Bản hai lần, nhưng tôi chưa bao giờ leo núi Phú Sĩ."
             },
             {
-              "context": "Hành động vừa mới diễn ra, kết quả còn lưu lại ở hiện tại",
-              "explanation": "Thường đi cùng các phó từ: 'just' (vừa mới), 'already' (đã... rồi), 'recently' (gần đây).",
+              "context": "Việc đã xong có kết quả ngay bây giờ",
+              "explanation": "Kiện hàng vừa được giao nên bây giờ người nhận có thể xuống quầy lấy. Trọng tâm là kết quả hiện tại.",
               "exampleEn": "The delivery courier has just dropped off the package at the front desk.",
               "exampleVi": "Người giao hàng vừa mới gửi kiện hàng tại bàn lễ tân."
+            },
+            {
+              "context": "Đếm kết quả trong khoảng thời gian còn mở",
+              "explanation": "Tuần này chưa hết. Ta đếm số hợp đồng đã ký tính đến lúc nói, số này vẫn có thể tăng.",
+              "exampleEn": "We have signed four contracts so far this week.",
+              "exampleVi": "Tính đến giờ, tuần này chúng tôi đã ký bốn hợp đồng."
+            },
+            {
+              "context": "Trạng thái với một mốc bắt đầu",
+              "explanation": "Tôi biết người này từ tháng Năm và đến giờ vẫn biết. Với nghĩa quen biết, dùng dạng hoàn thành đơn để nói về độ dài.",
+              "exampleEn": "I have known our supplier since May.",
+              "exampleVi": "Tôi quen nhà cung cấp của chúng tôi từ tháng Năm đến nay."
             }
           ],
           "signals": [
@@ -303,7 +335,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "just",
             "over the past/last..."
           ],
-          "toeicTip": "Cụm 'since + mốc' hoặc 'over the past/last + [khoảng thời gian]' LUÔN chia Hiện tại hoàn thành."
+          "toeicTip": "Since và for giúp xác định mốc bắt đầu hoặc độ dài. Xét câu nói về khoảng thời gian đến hiện tại hay một mốc khác; có thể dùng hoàn thành đơn hoặc tiếp diễn tùy nghĩa."
         },
         {
           "id": "present_perfect_continuous",
@@ -318,10 +350,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Nhấn mạnh tính liên tục không ngắt quãng của một hành động từ quá khứ tới nay",
-              "explanation": "Nhấn mạnh vào quá trình nỗ lực, sự kéo dài không ngừng nghỉ của hành động hơn là kết quả.",
+              "context": "Tập trung vào thời gian dành cho hoạt động",
+              "explanation": "Ta quan tâm Lucas đã tập bao lâu. Cậu có thể nghỉ giữa các lượt tập. Câu không cho biết đã tập xong bao nhiêu bài.",
               "exampleEn": "Lucas has been practicing the guitar all afternoon for the upcoming school concert.",
-              "exampleVi": "Lucas đã liên tục tập đàn ghi-ta suốt cả buổi chiều cho buổi hòa nhạc sắp tới của trường."
+              "exampleVi": "Lucas đã tập đàn ghi-ta suốt cả buổi chiều cho buổi hòa nhạc sắp tới của trường."
             }
           ],
           "signals": [
@@ -331,7 +363,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "for hours",
             "since morning"
           ],
-          "toeicTip": "Thường đi kèm từ 'all' (all morning/all day/all afternoon) để nhấn mạnh sự kéo dài không gián đoạn của hành động."
+          "toeicTip": "All morning hay for two hours gợi ý độ dài. Hãy xét quá trình có liên hệ tới hiện tại, không chỉ dựa vào từ chỉ thời gian."
         },
         {
           "id": "past_simple",
@@ -346,8 +378,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động đã xảy ra và chấm dứt hoàn toàn tại thời điểm xác định trong quá khứ",
-              "explanation": "Sự việc đã kết thúc hẳn, không còn dính dáng đến hiện tại và bắt buộc có mốc thời gian quá khứ rõ ràng.",
+              "context": "Kể lại một việc trong quá khứ",
+              "explanation": "Việc đặt vé thuộc một thời điểm đã qua. Thời điểm có thể nêu rõ hoặc đã biết qua câu chuyện.",
               "exampleEn": "We booked our flight tickets to London two days ago.",
               "exampleVi": "Chúng tôi đã đặt vé máy bay đi Luân Đôn cách đây hai ngày."
             },
@@ -356,6 +388,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Kể lại một chuỗi việc đã xảy ra nối tiếp nhau theo trình tự thời gian.",
               "exampleEn": "Daniel finished his homework, packed his backpack, and walked to the bus stop.",
               "exampleVi": "Daniel làm xong bài tập về nhà, xếp ba lô rồi đi bộ ra trạm xe buýt."
+            },
+            {
+              "context": "Miêu tả trạng thái trong quá khứ",
+              "explanation": "Hôm qua là khung thời gian. Phòng họp ở trạng thái trống, nên dùng was trực tiếp, không cần did.",
+              "exampleEn": "The meeting room was empty yesterday.",
+              "exampleVi": "Hôm qua phòng họp trống."
             }
           ],
           "signals": [
@@ -366,7 +404,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "previously",
             "originally"
           ],
-          "toeicTip": "Thấy 'in + năm quá khứ' hoặc 'ago', 'yesterday' thì 100% là Quá khứ đơn, không bao giờ dùng Hiện tại hoàn thành."
+          "toeicTip": "Động từ thường có thể đổi dạng, như send → sent. Khi đã có did hoặc didn’t, dùng nguyên mẫu. Với be, dùng was hoặc were và đảo lên đầu khi hỏi."
         },
         {
           "id": "past_continuous",
@@ -382,13 +420,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           "usages": [
             {
               "context": "Hành động đang xảy ra tại một thời điểm cụ thể trong quá khứ",
-              "explanation": "Có thời điểm chính xác (giờ + ngày trong quá khứ mà sự việc đang diễn biến).",
+              "explanation": "Mốc quá khứ có thể được nêu rõ hoặc hiểu từ ngữ cảnh. Hành động đang diễn ra quanh mốc ấy.",
               "exampleEn": "At 8:00 PM yesterday, our family was watching a comedy film together.",
               "exampleVi": "Lúc 8:00 tối hôm qua, gia đình chúng tôi đang cùng nhau xem một bộ phim hài."
             },
             {
-              "context": "Hành động đang diễn ra thì hành động khác cắt ngang",
-              "explanation": "Hành động đang diễn ra dùng Quá khứ tiếp diễn (sau While), hành động cắt ngang dùng Quá khứ đơn (sau When).",
+              "context": "Một việc làm nền cho sự kiện khác",
+              "explanation": "Trời bắt đầu mưa khi cô ấy đang đi bộ. Câu không cho biết cô ấy có dừng đi hay không.",
               "exampleEn": "While she was walking home from the supermarket, it suddenly started to rain.",
               "exampleVi": "Trong khi cô ấy đang đi bộ từ siêu thị về nhà thì trời đột ngột đổ mưa."
             }
@@ -399,7 +437,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "while",
             "when"
           ],
-          "toeicTip": "Cấu trúc kinh điển: While + was/were V-ing (đang diễn ra), S + V2/V-ed (hành động xen vào)."
+          "toeicTip": "Thử dừng câu chuyện tại một mốc. Điều gì đang diễn ra lúc đó? Cả when lẫn while có thể nối các sự việc khác nhau. Hãy đọc cả hai vế."
         },
         {
           "id": "past_perfect",
@@ -414,8 +452,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động xảy ra và kết thúc TRƯỚC một hành động hoặc mốc thời gian khác trong quá khứ",
-              "explanation": "So sánh hai hành động trong quá khứ: hành động xảy ra trước chia Quá khứ hoàn thành (had + V3); hành động xảy ra sau chia Quá khứ đơn (V2/V-ed).",
+              "context": "Nhìn lại từ một mốc quá khứ",
+              "explanation": "Khi chúng tôi tới, phim đã bắt đầu. Quá khứ hoàn thành làm rõ chuyện xảy ra trước mốc đến rạp, dù vế này đứng sau trong câu.",
               "exampleEn": "By the time we arrived at the cinema, the movie had already started.",
               "exampleVi": "Trước khi chúng tôi đến rạp chiếu phim, bộ phim đã bắt đầu chiếu rồi."
             }
@@ -426,7 +464,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "after + QKHT",
             "by + mốc quá khứ"
           ],
-          "toeicTip": "Công thức vàng: By the time + S + V2/V-ed, S + had + V3/V-ed."
+          "toeicTip": "Hãy tìm mốc nhìn lại. Khi kể tuần tự, có thể dùng hai động từ quá khứ đơn. Với before, thứ tự thường đã rõ. Dùng had + V3 để nhấn mạnh việc đã xong trước mốc."
         },
         {
           "id": "past_perfect_continuous",
@@ -441,14 +479,14 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động kéo dài liên tục vừa kết thúc trước một thời điểm quá khứ, để lại kết quả trong quá khứ",
-              "explanation": "Tình huống kinh điển: Sáng hôm qua thức dậy thấy mặt đất ướt dù trời đã tạnh -> 'It had been raining'. Nhấn mạnh tiến trình hoạt động kéo dài giải thích cho hiện trạng quá khứ.",
+              "context": "Dấu vết tại mốc quá khứ",
+              "explanation": "Lúc về đến nhà Tom rất mệt. Quá trình làm việc trước đó giải thích vì sao lúc ấy anh kiệt sức.",
               "exampleEn": "Tom was completely exhausted when he got home because he had been working hard all day.",
               "exampleVi": "Tom đã kiệt sức khi về đến nhà vì anh ấy đã làm việc cật lực suốt cả ngày."
             },
             {
-              "context": "Hành động đang diễn ra liên tục trước khi một hành động khác xen vào trong quá khứ",
-              "explanation": "Nhấn mạnh khoảng thời gian kéo dài của hành động cho tới khi bị ngắt quãng bởi sự việc quá khứ đơn.",
+              "context": "Đo độ dài đến một mốc đã qua",
+              "explanation": "Lúc quản lý đến, cuộc thảo luận đã kéo dài hơn một giờ. Ta chưa biết cuộc họp có dừng lại lúc ấy hay không.",
               "exampleEn": "We had been discussing the project budget for over an hour when the general manager finally arrived.",
               "exampleVi": "Chúng tôi đã thảo luận về ngân sách dự án hơn một tiếng đồng hồ thì tổng giám đốc mới tới."
             }
@@ -459,8 +497,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "all morning until",
             "how long had you been V-ing"
           ],
-          "stativeVerbNote": "Động từ chỉ trạng thái (know, have, believe, belong to...) KHÔNG chia ở tiếp diễn, phải lùi về Quá khứ hoàn thành đơn: 'We had known each other for years' (không dùng had been knowing).",
-          "toeicTip": "Khi câu giải thích lý do cho một trạng thái quá khứ (was tired, was dirty) hoặc có 'for + khoảng thời gian' trước một hành động quá khứ đơn, hãy cân nhắc Quá khứ hoàn thành tiếp diễn."
+          "stativeVerbNote": "Khi nói về trạng thái quen biết, thường dùng had known, kể cả khi câu nêu số năm.",
+          "toeicTip": "Tìm điều cần giải thích tại mốc quá khứ. Nếu đó là hệ quả của một quá trình, cân nhắc had been + V-ing. Riêng for chỉ cho biết độ dài."
         },
         {
           "id": "future_simple",
@@ -475,16 +513,22 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Quyết định, lời hứa hoặc đề nghị giúp đỡ đưa ra ngay tại thời điểm nói",
-              "explanation": "Quyết định tức thì, không có kế hoạch tính toán từ trước; rất hay gặp trong giao tiếp và phản hồi hỗ trợ khách hàng.",
+              "context": "Vừa quyết định giúp ai đó",
+              "explanation": "Nhìn thấy người kia mang túi nặng, người nói lập tức nhận giúp. Trong hội thoại, I will thường rút gọn thành I’ll.",
               "exampleEn": "Don't worry about those heavy bags; I will carry them upstairs for you.",
               "exampleVi": "Đừng lo về những chiếc túi nặng đó, tôi sẽ xách chúng lên lầu giúp bạn."
             },
             {
-              "context": "Dự đoán tương lai hoặc thông báo sự kiện sắp tới",
-              "explanation": "Dùng để dự đoán theo cảm nhận hoặc thông báo thời gian khai trương, lịch biểu sự kiện.",
+              "context": "Thông báo một sự kiện dự kiến",
+              "explanation": "Đơn vị vận hành thông báo ngày mở cửa. Nếu đọc lịch chính thức, ta cũng có thể dùng hiện tại đơn.",
               "exampleEn": "The newly renovated sports center will open to the community next Monday.",
               "exampleVi": "Trung tâm thể thao mới được tân trang sẽ mở cửa phục vụ người dân vào thứ Hai tới."
+            },
+            {
+              "context": "Dự đoán theo nhận định",
+              "explanation": "Đây là đánh giá của người nói về nhu cầu trong tương lai. Người nói chưa xác nhận kết quả.",
+              "exampleEn": "I think demand will rise next quarter.",
+              "exampleVi": "Tôi nghĩ nhu cầu sẽ tăng trong quý tới."
             }
           ],
           "signals": [
@@ -495,12 +539,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "upcoming",
             "in the future"
           ],
-          "toeicTip": "Hai trạng từ 'shortly' và 'soon' là bạn đồng hành số 1 của 'will + V-inf'."
+          "toeicTip": "Soon và shortly gợi ý thời gian gần. Xét nghĩa dự đoán, quyết định hoặc dự định trước khi chọn cấu trúc."
         },
         {
           "id": "near_future",
-          "nameVi": "Tương lai gần (Be going to)",
-          "nameEn": "Near Future (Be going to)",
+          "nameVi": "Dự định và dự đoán (be going to)",
+          "nameEn": "Be going to",
           "group": "future",
           "groupVi": "Nhóm Tương Lai",
           "formula": {
@@ -510,8 +554,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Kế hoạch hoặc dự định đã được chuẩn bị và quyết định từ trước",
-              "explanation": "Hành động đã được lên kế hoạch, sắp xếp từ trước thời điểm nói.",
+              "context": "Dự định có từ trước",
+              "explanation": "Người nói đã quyết định đi thăm ông bà. Chưa rõ họ đã hẹn giờ hay đặt vé chưa. Dự định này cũng có thể ở tương lai xa.",
               "exampleEn": "We are going to visit our grandparents in the countryside this weekend.",
               "exampleVi": "Chúng tôi dự định sẽ về thăm ông bà ở quê vào cuối tuần này."
             },
@@ -520,6 +564,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Có hiện tượng quan sát được ngay trước mắt chỉ ra sự việc sắp xảy ra.",
               "exampleEn": "Look at those dark clouds in the sky; it is going to rain very soon.",
               "exampleVi": "Hãy nhìn những đám mây đen kịt trên bầu trời kìa; trời sắp sửa mưa rồi."
+            },
+            {
+              "context": "Dự định dài hạn",
+              "explanation": "Ban lãnh đạo đã chọn hướng phát triển cho vài năm tới. Khoảng cách đến ngày thực hiện không quyết định cấu trúc.",
+              "exampleEn": "We are going to open a second office in three years.",
+              "exampleVi": "Chúng tôi dự định mở văn phòng thứ hai sau ba năm nữa."
             }
           ],
           "signals": [
@@ -528,7 +578,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "evidence in present",
             "look at that"
           ],
-          "toeicTip": "Phân biệt với 'will': 'be going to' dùng cho kế hoạch đã có sự chuẩn bị từ trước hoặc dự đoán có bằng chứng cụ thể ngay trước mắt."
+          "toeicTip": "Will và be going to đều có thể dự đoán. Dùng be going to để hướng sự chú ý vào bằng chứng hiện có hoặc dự định từ trước. Không có giới hạn thời gian gần hay xa."
         },
         {
           "id": "future_continuous",
@@ -554,7 +604,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "at this time next week",
             "at + giờ + thời gian tương lai"
           ],
-          "toeicTip": "Thấy cụm 'At this time next...' hoặc 'At this time tomorrow' -> chọn ngay 'will be + V-ing'."
+          "toeicTip": "At this time tomorrow gợi ý mốc tương lai. Nếu câu đặt người nghe vào giữa hoạt động tại mốc đó, dùng will be + V-ing."
         },
         {
           "id": "future_perfect",
@@ -569,14 +619,14 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động sẽ hoàn tất TRƯỚC một thời điểm hoặc hành động khác trong tương lai",
-              "explanation": "ĐIỂM NÓNG PART 5: Luôn đi cùng 'by the time' hoặc 'by + mốc thời gian tương lai'.",
+              "context": "Kết quả dự kiến khi đến hạn",
+              "explanation": "Hãy hình dung lúc học kỳ kết thúc. Khi nhìn lại từ mốc đó, các dự án dự kiến đã xong, sớm hơn hoặc đúng hạn.",
               "exampleEn": "By the end of this semester, students will have completed all their course projects.",
               "exampleVi": "Trước khi kết thúc học kỳ này, các sinh viên sẽ hoàn thành xong tất cả các dự án môn học."
             },
             {
-              "context": "Kết hợp với mệnh đề chỉ thời gian ở hiện tại đơn",
-              "explanation": "By the time + S + V(hiện tại đơn), S + will have + V3/V-ed.",
+              "context": "Dùng một sự kiện làm mốc",
+              "explanation": "Tàu đến là mốc tương lai. Trong vế chỉ thời gian dùng arrives. Vế chính cho biết phòng dự kiến đã sẵn sàng khi ấy.",
               "exampleEn": "By the time your train arrives tomorrow morning, we will have prepared your guest room.",
               "exampleVi": "Trước khi chuyến tàu của bạn đến vào sáng mai, chúng tôi sẽ chuẩn bị xong phòng dành cho bạn."
             }
@@ -587,7 +637,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "by 2028",
             "by Friday"
           ],
-          "toeicTip": "BẤT BIẾN KINH ĐIỂN: By + mốc thời gian tương lai -> Chọn ngay 'will have + V3/V-ed'."
+          "toeicTip": "By Friday có thể chỉ hạn chót với nhiều cấu trúc. Chọn will have + V3 khi người nói nhìn từ mốc tương lai về việc đã hoàn tất."
         },
         {
           "id": "future_perfect_continuous",
@@ -602,10 +652,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Nhấn mạnh tính liên tục của một hành động tính tới một mốc thời gian cụ thể trong tương lai",
-              "explanation": "Hành động đã bắt đầu (trong quá khứ hoặc hiện tại) và tiếp tục kéo dài không ngừng cho tới mốc thời gian tương lai được đề cập.",
+              "context": "Đo một quá trình từ mốc tương lai",
+              "explanation": "Hình dung đã đến cuối năm. Nhìn lại từ đó, ông Henderson sẽ quản lý đội này được mười năm, kể cả những ngày nghỉ.",
               "exampleEn": "By the end of this year, Mr. Henderson will have been managing the regional sales team for a full decade.",
-              "exampleVi": "Tính đến cuối năm nay, ông Henderson sẽ có tròn 10 năm liên tục quản lý đội ngũ kinh doanh khu vực."
+              "exampleVi": "Tính đến cuối năm nay, ông Henderson sẽ có tròn 10 năm quản lý đội ngũ kinh doanh khu vực."
             }
           ],
           "signals": [
@@ -613,335 +663,448 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "by next month ... for 5 years",
             "by the time + S + V(hiện tại) ... for"
           ],
-          "toeicTip": "Công thức phối hợp thì đỉnh cao: 'By + mốc tương lai + FOR [khoảng thời gian]' -> Nhấn mạnh tiến trình liên tục, chọn 'will have been + V-ing'."
+          "toeicTip": "Hãy hỏi hoạt động sẽ kéo dài bao lâu tính đến lúc đó. For chỉ đo độ dài. Với trạng thái, có thể dùng will have known thay vì dạng tiếp diễn."
         }
       ],
       "tenseComparisons": [
         {
           "id": "pres_cont_vs_pres_simp",
-          "title": "Hiện tại tiếp diễn vs Hiện tại đơn",
-          "pair": ["Present Continuous (I am doing)", "Present Simple (I do)"],
+          "title": "Lịch thường lệ hay thay đổi tạm thời?",
+          "pair": [
+            "Present Continuous (I am doing)",
+            "Present Simple (I do)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 3 & 4",
-          "explanation": "Sự đối lập giữa tính chất TẠM THỜI / ĐANG DIỄN BIẾN (chưa xong) và tính chất LÂU DÀI / SỰ THẬT HIỂN NHIÊN / BẢN CHẤT.",
+          "explanation": "Cùng một người, cùng một quầy lễ tân. Hãy đổi phạm vi thời gian.",
           "table": [
             {
-              "aspect": "Bản chất hành động",
-              "tenseA": "Đang diễn ra quanh thời điểm nói, mang tính tạm thời, chưa hoàn tất.",
-              "tenseB": "Sự thật hiển nhiên, thói quen thường nhật, mang tính cố định, lâu dài."
+              "aspect": "Góc nhìn",
+              "tenseA": "Tuần này",
+              "tenseB": "Mỗi thứ Hai"
             },
             {
-              "aspect": "Ví dụ minh họa",
-              "tenseA": "The water is boiling. Be careful! (Nước đang sôi sùng sục ngay lúc này)",
-              "tenseB": "Water boils at 100 degrees Celsius. (Quy luật vật lý bất biến)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Tuần này là một đợt phân công tạm thời. Mai có thể đang nghỉ giữa ca.",
+              "tenseB": "Đây là lịch lặp lại. Câu không cho biết Mai đang ở đâu lúc nói."
             },
             {
-              "aspect": "Động từ trạng thái (Think, Be)",
-              "tenseA": "I'm thinking of quitting my job. (Đang cân nhắc, suy tính)",
-              "tenseB": "I think Mary is Canadian. (Tin rằng, quan điểm cá nhân)"
+              "aspect": "Cụm động từ",
+              "tenseA": "is working",
+              "tenseB": "works"
             }
           ],
           "examplePairs": [
             {
-              "context": "Nơi ở tạm thời vs Nơi cư trú cố định",
+              "context": "Lịch thường lệ hay thay đổi tạm thời?",
               "exampleA": {
-                "en": "I am living with some colleagues until I find an apartment of my own.",
-                "vi": "Tôi đang tạm sống cùng vài đồng nghiệp cho đến khi tìm được căn hộ riêng (tạm thời)."
+                "en": "Mai is working at reception this week.",
+                "vi": "Tuần này Mai đang trực lễ tân."
               },
               "exampleB": {
-                "en": "My parents live in Da Nang and have been there their entire lives.",
-                "vi": "Bố mẹ tôi sống ở Đà Nẵng và đã ở đó cả đời (cố định, lâu dài)."
+                "en": "Mai works at reception every Monday.",
+                "vi": "Thứ Hai hằng tuần Mai trực lễ tân."
               },
-              "insight": "Dùng tiếp diễn khi hành động chỉ diễn ra trong một giai đoạn hữu hạn quanh hiện tại."
+              "insight": "Cùng một người, cùng một quầy lễ tân. Hãy đổi phạm vi thời gian."
             }
           ],
-          "toeicTrap": "Bẫy Stative Verbs: Các động từ nhận thức/sở hữu (belong to, contain, own, know, understand, prefer) KHÔNG BAO GIỜ chia tiếp diễn trong đề thi, dù có từ 'currently' hay 'now'!"
+          "toeicTrap": "Hãy hỏi đây là nếp thường lệ hay một đợt công việc có giới hạn."
         },
         {
           "id": "pres_perf_vs_past_simp",
-          "title": "Hiện tại hoàn thành vs Quá khứ đơn",
-          "pair": ["Present Perfect (I have done)", "Past Simple (I did)"],
+          "title": "Kết quả bây giờ hay chuyện hôm qua?",
+          "pair": [
+            "Present Perfect (I have done)",
+            "Past Simple (I did)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 13 & 14",
-          "explanation": "Phân biệt cốt lõi: Hiện tại hoàn thành có DÂY LIÊN KẾT VỚI HIỆN TẠI (kết quả còn lưu lại hoặc thời gian chưa kết thúc); Quá khứ đơn chỉ sự việc ĐÃ ĐÓNG LẠI tại mốc quá khứ xác định.",
+          "explanation": "Cùng một hóa đơn. Đổi câu hỏi từ “Đã trả chưa?” sang “Trả lúc nào?”.",
           "table": [
             {
-              "aspect": "Mối liên hệ hiện tại",
-              "tenseA": "Có liên hệ hiện tại: Tom has lost his key (bây giờ vẫn chưa có chìa khóa).",
-              "tenseB": "Chỉ kể chuyện quá khứ: Tom lost his key yesterday (không rõ giờ đã tìm thấy chưa)."
+              "aspect": "Góc nhìn",
+              "tenseA": "Đến lúc này",
+              "tenseB": "Hôm qua"
             },
             {
-              "aspect": "Khung thời gian",
-              "tenseA": "Khoảng thời gian chưa kết thúc: today, this week, so far, since 2020.",
-              "tenseB": "Khoảng thời gian đã kết thúc hẳn: yesterday, last year, 5 days ago, in 2018."
+              "aspect": "Điều muốn nói",
+              "tenseA": "Bây giờ hóa đơn không còn nợ. Không nêu một thời điểm quá khứ đã khép lại.",
+              "tenseB": "Đặt việc trả tiền trong ngày hôm qua, một khoảng đã kết thúc."
             },
             {
-              "aspect": "Chuyển đổi hội thoại",
-              "tenseA": "Đưa tin mới: 'Ow! I have burnt myself.' (Vừa bị bỏng)",
-              "tenseB": "Đào sâu chi tiết quá khứ: 'How did you do that? - I picked up a hot dish.'"
+              "aspect": "Cụm động từ",
+              "tenseA": "have paid",
+              "tenseB": "paid"
             }
           ],
           "examplePairs": [
             {
-              "context": "Nhân vật lịch sử vs Tác giả còn sống",
+              "context": "Kết quả bây giờ hay chuyện hôm qua?",
               "exampleA": {
-                "en": "The modern novelist has written over thirty bestselling business books.",
-                "vi": "Nhà văn hiện đại này đã viết hơn 30 cuốn sách kinh doanh bán chạy (vẫn còn sống và có thể viết tiếp)."
+                "en": "We have paid the invoice.",
+                "vi": "Chúng tôi đã thanh toán hóa đơn rồi."
               },
               "exampleB": {
-                "en": "William Shakespeare wrote more than thirty-seven world-famous plays.",
-                "vi": "William Shakespeare đã viết hơn 37 vở kịch nổi tiếng thế giới (đã mất, quá khứ đóng lại)."
+                "en": "We paid the invoice yesterday.",
+                "vi": "Chúng tôi thanh toán hóa đơn hôm qua."
               },
-              "insight": "Quá khứ đơn dùng cho người đã qua đời hoặc sự kiện đã chấm dứt hoàn toàn trong lịch sử."
+              "insight": "Cùng một hóa đơn. Đổi câu hỏi từ “Đã trả chưa?” sang “Trả lúc nào?”."
             }
           ],
-          "toeicTrap": "Khi thấy 'ago', 'yesterday', 'last month', 'in + năm quá khứ' -> 100% chọn Quá khứ đơn, gạch ngay Hiện tại hoàn thành."
+          "toeicTrap": "Trong cùng một ngày, có thể nhìn lại cả ngày đến hiện tại hoặc kể một việc ở thời điểm đã qua."
         },
         {
           "id": "pres_perf_cont_vs_pres_perf",
-          "title": "Hiện tại hoàn thành tiếp diễn vs Hiện tại hoàn thành đơn",
-          "pair": ["Present Perfect Continuous (I have been doing)", "Present Perfect (I have done)"],
+          "title": "Đã kiểm bao lâu hay xong bao nhiêu?",
+          "pair": [
+            "Present Perfect Continuous (I have been doing)",
+            "Present Perfect (I have done)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 10",
-          "explanation": "Hình dung qua tình huống sơn phòng: 'Have been doing' tập trung vào BẢN THÂN TIẾN TRÌNH HOẠT ĐỘNG (chưa chắc đã xong); 'Have done' tập trung vào THÀNH QUẢ / SỰ HOÀN TẤT.",
+          "explanation": "Cùng một ca kiểm hàng. Hãy chọn điều người phụ trách cần biết.",
           "table": [
             {
-              "aspect": "Trọng tâm chú ý",
-              "tenseA": "Tập trung vào TIẾN TRÌNH HOẠT ĐỘNG (Activity): Áo quần dính sơn, việc làm chưa xong.",
-              "tenseB": "Tập trung vào KẾT QUẢ ĐÃ HOÀN TẤT (Result): Căn phòng đã sơn xong từ xanh sang vàng."
+              "aspect": "Góc nhìn",
+              "tenseA": "Thời lượng",
+              "tenseB": "Số kiện xong"
             },
             {
-              "aspect": "Câu hỏi trả lời",
-              "tenseA": "Trả lời cho HOW LONG (Bao lâu): How long have you been reading that report?",
-              "tenseB": "Trả lời cho HOW MUCH / HOW MANY (Bao nhiêu): How many pages have you read?"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Tập trung vào công sức đến nay. Có thể vừa tạm dừng, chưa biết số kiện đã xong.",
+              "tenseB": "Đếm kết quả đã đạt, chưa chắc cả ca đã kết thúc."
             }
           ],
           "examplePairs": [
             {
-              "context": "Sửa chữa xe đạp",
+              "context": "Đã kiểm bao lâu hay xong bao nhiêu?",
               "exampleA": {
-                "en": "My hands are very greasy because I have been repairing my bicycle.",
-                "vi": "Tay tôi dính đầy dầu mỡ vì tôi vừa liên tục sửa xe đạp (nhấn mạnh hoạt động)."
+                "en": "We have been checking parcels for two hours.",
+                "vi": "Chúng tôi kiểm hàng được hai giờ rồi."
               },
               "exampleB": {
-                "en": "My bicycle is running smoothly again because I have repaired it.",
-                "vi": "Xe đạp của tôi chạy êm trở lại rồi vì tôi đã sửa xong xuôi (nhấn mạnh kết quả hoàn tất)."
+                "en": "We have checked forty parcels.",
+                "vi": "Chúng tôi đã kiểm xong 40 kiện hàng."
               },
-              "insight": "Dùng tiếp diễn khi muốn giải thích cho một hiện trạng/dấu vết thấy rõ ở hiện tại."
+              "insight": "Cùng một ca kiểm hàng. Hãy chọn điều người phụ trách cần biết."
             }
           ],
-          "toeicTrap": "Nếu câu hỏi có số lượng cụ thể (3 times, 5 reports, 200 pages) -> BẮT BUỘC dùng Hiện tại hoàn thành đơn (have done), không dùng tiếp diễn!"
+          "toeicTrap": "Cả hai câu có số. Hãy xem số đó đo thời gian hay đếm sản phẩm đã hoàn tất."
         },
         {
           "id": "past_cont_vs_past_simp",
-          "title": "Quá khứ tiếp diễn vs Quá khứ đơn",
-          "pair": ["Past Continuous (I was doing)", "Past Simple (I did)"],
+          "title": "Khi khách đến, ta đang làm gì?",
+          "pair": [
+            "Past Continuous (I was doing)",
+            "Past Simple (I did)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 6",
-          "explanation": "Phân biệt giữa hành động ĐANG DỞ DANG tại một thời điểm quá khứ và hành động ĐÃ TRỌN VẸN từ đầu đến cuối.",
+          "explanation": "Cùng một lần khách đến. Đổi lúc bắt đầu việc in thẻ.",
           "table": [
             {
-              "aspect": "Tiến trình",
-              "tenseA": "Đang ở giữa chừng một hành động (chưa kết thúc lúc đó): was/were V-ing.",
-              "tenseB": "Hành động đã hoàn thành trọn vẹn từ đầu đến cuối: V2/V-ed."
+              "aspect": "Góc nhìn",
+              "tenseA": "Đang in dở",
+              "tenseB": "Sau đó mới in"
             },
             {
-              "aspect": "Hai câu đối chiếu",
-              "tenseA": "When Karen arrived, we were having dinner. (Karen tới khi chúng tôi đang ăn dở bữa tối)",
-              "tenseB": "When Karen arrived, we had dinner. (Karen tới xong xuôi rồi chúng tôi mới bắt đầu ăn tối)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Việc in bắt đầu trước khi khách đến và còn đang diễn ra lúc đó.",
+              "tenseB": "Ở cách kể này, khách đến rồi hành động in mới diễn ra."
             }
           ],
           "examplePairs": [
             {
-              "context": "Sự việc chen ngang",
+              "context": "Khi khách đến, ta đang làm gì?",
               "exampleA": {
-                "en": "Mr. Henderson was reviewing the quarterly budget when the fire alarm suddenly sounded.",
-                "vi": "Ông Henderson đang xem lại ngân sách quý thì chuông báo cháy đột ngột vang lên (đang làm thì bị cắt ngang)."
+                "en": "When the guest arrived, I was printing the badge.",
+                "vi": "Khi khách đến, tôi đang in thẻ."
               },
               "exampleB": {
-                "en": "Mr. Henderson reviewed the budget, signed the contract, and left the office.",
-                "vi": "Ông Henderson duyệt xong ngân sách, ký hợp đồng rồi rời văn phòng (chuỗi hành động nối tiếp)."
+                "en": "When the guest arrived, I printed the badge.",
+                "vi": "Khách đến rồi tôi mới in thẻ."
               },
-              "insight": "While + was/were V-ing (hành động nền đang chạy); When + V2/V-ed (hành động xen ngang)."
+              "insight": "Cùng một lần khách đến. Đổi lúc bắt đầu việc in thẻ."
             }
           ],
-          "toeicTrap": "Phân biệt thứ tự thời gian: Khi 2 mệnh đề nối bằng 'when', nếu cả 2 đều là Quá khứ đơn thì hành động sau 'when' xảy ra TRƯỚC, hành động còn lại xảy ra SAU."
+          "toeicTrap": "Cả hai cách đều có when. Chính quan hệ giữa hai việc quyết định cách kể."
         },
         {
           "id": "past_perf_vs_past_perf_cont",
-          "title": "Quá khứ hoàn thành đơn vs Quá khứ hoàn thành tiếp diễn",
-          "pair": ["Past Perfect (I had done)", "Past Perfect Continuous (I had been doing)"],
+          "title": "Trước cuộc họp, việc kiểm tra đến đâu?",
+          "pair": [
+            "Past Perfect (I had done)",
+            "Past Perfect Continuous (I had been doing)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 16",
-          "explanation": "Cả hai đều xảy ra trước quá khứ, nhưng 'Had done' nhấn mạnh KẾT QUẢ/SỐ LẦN hoàn thành; 'Had been doing' nhấn mạnh QUÁ TRÌNH LIÊN TỤC kéo dài dẫn đến trạng thái quá khứ.",
+          "explanation": "Quay về lúc bắt đầu họp vào trưa hôm ấy rồi nhìn lại công việc trước đó.",
           "table": [
             {
-              "aspect": "Trọng tâm",
-              "tenseA": "Hành động đã kết thúc hẳn trước quá khứ, nhấn mạnh kết quả hoặc kinh nghiệm.",
-              "tenseB": "Hành động diễn ra liên tục kéo dài tới tận một thời điểm quá khứ, giải thích cho hiện trạng."
+              "aspect": "Góc nhìn",
+              "tenseA": "Kết quả",
+              "tenseB": "Quá trình"
             },
             {
-              "aspect": "Ví dụ minh họa",
-              "tenseA": "They couldn't enter the facility because they had lost their key cards. (Mất thẻ - kết quả)",
-              "tenseB": "Anna was exhausted yesterday evening because she had been playing tennis for hours. (Quá trình)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Đến lúc họp vào buổi trưa, toàn bộ hồ sơ đã được kiểm xong.",
+              "tenseB": "Thời gian làm việc trước buổi họp giải thích vì sao cả nhóm mệt. Chưa rõ đã xong hết chưa."
             }
           ],
           "examplePairs": [
             {
-              "context": "Thời gian công tác trước khi thăng chức",
+              "context": "Trước cuộc họp, việc kiểm tra đến đâu?",
               "exampleA": {
-                "en": "Before her promotion to director, she had completed three high-profile international projects.",
-                "vi": "Trước khi được thăng chức giám đốc, cô ấy đã hoàn thành 3 dự án quốc tế lớn (số lần/thành tựu)."
+                "en": "By noon, we had checked all the files.",
+                "vi": "Đến trưa hôm ấy, chúng tôi đã kiểm xong mọi hồ sơ."
               },
               "exampleB": {
-                "en": "Before her promotion to director, she had been working tirelessly for that branch for seven years.",
-                "vi": "Trước khi được thăng chức giám đốc, cô ấy đã làm việc không ngừng nghỉ cho chi nhánh đó suốt 7 năm (quá trình liên tục)."
+                "en": "By noon, we had been checking files for hours.",
+                "vi": "Đến trưa hôm ấy, chúng tôi đã kiểm hồ sơ được nhiều giờ."
               },
-              "insight": "Nhấn mạnh số lượng/số lần -> Past Perfect đơn; Nhấn mạnh thời gian nỗ lực liên tục -> Past Perfect tiếp diễn."
+              "insight": "Quay về lúc bắt đầu họp vào trưa hôm ấy rồi nhìn lại công việc trước đó."
             }
           ],
-          "toeicTrap": "Không bao giờ dùng tiếp diễn với động từ trạng thái: 'had known for years' (đúng) vs 'had been knowing' (SAI)."
+          "toeicTrap": "Với trạng thái như quen biết, có thể dùng had known dù câu nói về thời lượng."
         },
         {
           "id": "will_vs_be_going_to",
-          "title": "Will vs Be going to",
-          "pair": ["Will (I will do)", "Be going to (I am going to do)"],
+          "title": "Vừa quyết định hay đã có dự định?",
+          "pair": [
+            "Will (I will do)",
+            "Be going to (I am going to do)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 20, 21, 23",
-          "explanation": "Phân biệt qua 2 góc độ: (1) Quyết định tức thì tại lúc nói (Will) vs Kế hoạch đã chốt trước (Going to); (2) Dự đoán theo quan điểm cá nhân (Will) vs Dự đoán có bằng chứng hiện tại (Going to).",
+          "explanation": "Cùng là gọi cho khách. Điều thay đổi là lúc người nói quyết định.",
           "table": [
             {
-              "aspect": "Thời điểm quyết định",
-              "tenseA": "Quyết định NGAY TẠI THỜI ĐIỂM NÓI (vừa nảy ra ý định, lời hứa, lời đề nghị giúp).",
-              "tenseB": "Quyết định TỪ TRƯỚC THỜI ĐIỂM NÓI (đã có kế hoạch, chuẩn bị trước)."
+              "aspect": "Góc nhìn",
+              "tenseA": "Vừa nhận lời",
+              "tenseB": "Đã định trước"
             },
             {
-              "aspect": "Cơ sở dự đoán",
-              "tenseA": "Dự đoán dựa trên SUY NGHĨ, NIỀM TIN (I think, I'm sure, probably).",
-              "tenseB": "Dự đoán dựa trên BẰNG CHỨNG THỰC TẾ TRƯỚC MẮT (Look at those dark clouds -> It's going to rain)."
+              "aspect": "Điều muốn nói",
+              "tenseA": "Đồng nghiệp vừa xin giúp đỡ. Tôi nhận lời ngay lúc này.",
+              "tenseB": "Việc gọi khách đã có trong kế hoạch trước lúc nói."
             }
           ],
           "examplePairs": [
             {
-              "context": "Hội thoại tình huống: Gary gọi điện",
+              "context": "Vừa quyết định hay đã có dự định?",
               "exampleA": {
-                "en": "Gary has been trying to contact you. – Really? OK, I'll call him right now.",
-                "vi": "Gary đang tìm cậu đấy. – Thật à? Được rồi, tớ sẽ gọi cho anh ấy ngay (quyết định tức thì)."
+                "en": "I will call the client after lunch.",
+                "vi": "Để tôi gọi cho khách sau bữa trưa."
               },
               "exampleB": {
-                "en": "Gary has been trying to contact you. – Yes, I know. I am going to call him this evening.",
-                "vi": "Gary đang tìm cậu đấy. – Ừ, tớ biết rồi. Tớ định tối nay sẽ gọi cho anh ấy (đã có kế hoạch trước)."
+                "en": "I am going to call the client after lunch.",
+                "vi": "Tôi định gọi cho khách sau bữa trưa."
               },
-              "insight": "Ý định tức thì dùng Will; dự định đã lên lịch trước dùng Be going to."
+              "insight": "Cùng là gọi cho khách. Điều thay đổi là lúc người nói quyết định."
             }
           ],
-          "toeicTrap": "Trong đề thi TOEIC, 'will' rất hay đi kèm các trạng từ chỉ lời hứa hoặc dự đoán: 'shortly', 'soon', 'probably', 'promptly'."
+          "toeicTrap": "Khi dự đoán, cả hai cách có thể phù hợp. Be going to thường nhấn mạnh căn cứ hiện có."
+        },
+        {
+          "id": "future_cont_vs_future_perf",
+          "pair": [
+            "Future Continuous",
+            "Future Perfect"
+          ],
+          "murphyUnit": "Unit 24",
+          "table": [
+            {
+              "aspect": "Góc nhìn",
+              "tenseA": "Đang kiểm",
+              "tenseB": "Đã kiểm xong"
+            },
+            {
+              "aspect": "Điều muốn nói",
+              "tenseA": "Mốc 3 giờ nằm trong quá trình kiểm tra. Chưa nói lúc nào xong.",
+              "tenseB": "Từ mốc 3 giờ nhìn lại, dự kiến đơn hàng đã được kiểm tra xong."
+            }
+          ],
+          "title": "Lúc 3 giờ mai, đang làm hay đã xong?",
+          "explanation": "Giữ nguyên thời điểm báo cáo tiến độ và thay đổi trạng thái dự kiến của công việc.",
+          "examplePairs": [
+            {
+              "context": "Lúc 3 giờ mai, đang làm hay đã xong?",
+              "exampleA": {
+                "en": "At three tomorrow, we will be checking the order.",
+                "vi": "Lúc 3 giờ mai, dự kiến chúng tôi đang kiểm đơn hàng."
+              },
+              "exampleB": {
+                "en": "By three tomorrow, we will have checked the order.",
+                "vi": "Chậm nhất 3 giờ mai, chúng tôi dự kiến đã kiểm xong đơn hàng."
+              },
+              "insight": "Giữ nguyên thời điểm báo cáo tiến độ và thay đổi trạng thái dự kiến của công việc."
+            }
+          ],
+          "toeicTrap": "By nêu hạn cuối. Nếu chỉ hứa làm trước hạn thì will check cũng có thể phù hợp."
         }
       ],
       "sequenceRules": [
         {
-          "pattern": "Mệnh đề trạng ngữ chỉ thời gian (When, As soon as, Once, Before, After)",
-          "ruleVi": "Mệnh đề phụ chỉ thời gian KHÔNG DÙNG WILL, bắt buộc chia Hiện tại đơn; Mệnh đề chính dùng Tương lai đơn.",
-          "exampleEn": "As soon as you confirm your reservation, we will send you the flight tickets.",
-          "exampleVi": "Ngay khi bạn xác nhận đặt chỗ, chúng tôi sẽ gửi vé máy bay cho bạn.",
-          "trapNote": "ETS rất hay cho phương án bẫy 'will confirm' trong mệnh đề sau As soon as / Once / When."
+          "pattern": "Khi nào việc tiếp theo sẽ xảy ra?",
+          "ruleVi": "Vế chỉ thời gian đặt mốc bằng hiện tại đơn, kể cả khi cả hai việc còn ở tương lai. Vế chính nói điều sẽ xảy ra sau mốc đó.",
+          "exampleEn": "As soon as you confirm the booking, we will issue the tickets.",
+          "exampleVi": "Ngay khi bạn xác nhận đặt chỗ, chúng tôi sẽ xuất vé.",
+          "trapNote": "Phân biệt câu hỏi gián tiếp I wonder when it will start. Ở đó, when hỏi thời điểm, không nối hai sự việc."
         },
         {
-          "pattern": "By the time + Hiện tại đơn  →  Tương lai hoàn thành",
-          "ruleVi": "By the time + S + V(hiện tại đơn), S + will have + V3/V-ed.",
-          "exampleEn": "By the time the music concert starts, the venue staff will have arranged all the seats.",
-          "exampleVi": "Trước khi buổi hòa nhạc bắt đầu, nhân viên khán phòng sẽ hoàn tất việc sắp xếp toàn bộ chỗ ngồi."
+          "pattern": "Nhìn lại từ một sự kiện tương lai",
+          "ruleVi": "Hãy hình dung đã đến lúc sự kiện bắt đầu. Khi ấy, việc chuẩn bị dự kiến đã xong. Vế chỉ mốc dùng hiện tại đơn.",
+          "exampleEn": "By the time the conference starts, we will have arranged the chairs.",
+          "exampleVi": "Đến khi hội nghị bắt đầu, chúng tôi dự kiến đã xếp ghế xong.",
+          "trapNote": "Nếu lúc đó công việc còn đang diễn ra, có thể dùng will be arranging."
         },
         {
-          "pattern": "By the time + Quá khứ đơn  →  Quá khứ hoàn thành",
-          "ruleVi": "By the time + S + V2/V-ed, S + had + V3/V-ed.",
-          "exampleEn": "By the time the doctor arrived, the nurse had already checked the patient's temperature.",
-          "exampleVi": "Trước khi bác sĩ đến, y tá đã kịp kiểm tra xong nhiệt độ của bệnh nhân."
+          "pattern": "Nhìn lại từ một sự kiện đã qua",
+          "ruleVi": "Câu nêu mốc quá khứ trước rồi nhìn lại việc đã hoàn tất. Thứ tự kể đảo ngược thứ tự thực tế.",
+          "exampleEn": "By the time the doctor arrived, the nurse had already checked my temperature.",
+          "exampleVi": "Khi bác sĩ đến, y tá đã đo thân nhiệt cho tôi xong.",
+          "trapNote": "Với by the time, hãy xác định điều gì đã xong và điều gì còn đang diễn ra."
         },
         {
-          "pattern": "Hiện tại hoàn thành  +  SINCE  +  Quá khứ đơn",
-          "ruleVi": "S + have/has + V3/V-ed + since + S + V2/V-ed (hoặc mốc thời gian quá khứ).",
-          "exampleEn": "David has played the acoustic guitar since he was in high school.",
-          "exampleVi": "David đã chơi đàn ghi-ta thùng kể từ khi anh ấy còn học trung học."
+          "pattern": "Một mốc bắt đầu, một khoảng kéo dài",
+          "ruleVi": "Việc phục vụ khách hoặc mối quen biết vẫn tiếp tục đến nay. Since dẫn vào sự kiện đánh dấu điểm bắt đầu.",
+          "exampleEn": "We have served local families since the store opened.",
+          "exampleVi": "Chúng tôi phục vụ các gia đình trong vùng từ khi cửa hàng khai trương đến nay.",
+          "trapNote": "Khi kể từ một mốc quá khứ, vế chính có thể dùng had + V3. Hãy xác định điểm cuối trước."
         },
         {
-          "pattern": "While  +  Quá khứ tiếp diễn,  Quá khứ đơn",
-          "ruleVi": "While + S + was/were + V-ing (hành động đang diễn ra), S + V2/V-ed (hành động xen vào).",
-          "exampleEn": "While Laura was reading a novel in the garden, her phone suddenly rang.",
-          "exampleVi": "Trong khi Laura đang đọc tiểu thuyết ngoài vườn thì điện thoại của cô ấy đột ngột reo."
+          "pattern": "Việc đang làm và sự kiện xen vào",
+          "ruleVi": "Việc đang làm là nền. Tiếng chuông hoặc sự xuất hiện của khách là sự kiện xen vào. Ta chưa biết công việc có dừng lại hay không.",
+          "exampleEn": "While Mai was reading the file, her phone rang.",
+          "exampleVi": "Khi Mai đang đọc hồ sơ thì điện thoại reo.",
+          "trapNote": "Có thể nói Mai was reading the file when her phone rang. Hãy nhận ra việc làm nền dù đổi vị trí từ nối."
         },
         {
-          "pattern": "Used to + V-inf  VS  Be/Get used to + V-ing",
-          "ruleVi": "'used to + V-inf' chỉ thói quen trong quá khứ đã chấm dứt; 'be/get used to + V-ing/Noun' chỉ việc đã quen hoặc dần quen với điều gì ở hiện tại.",
-          "exampleEn": "He used to commute by train, but now he is used to driving to the office every morning.",
-          "exampleVi": "Anh ấy từng đi làm bằng tàu hỏa (thói quen quá khứ), nhưng giờ anh ấy đã quen với việc tự lái xe đến công ty mỗi sáng.",
-          "trapNote": "Sau 'used to' là V nguyên mẫu; nhưng sau 'be used to' hoặc 'get used to' thì BẮT BUỘC là V-ing hoặc Danh từ."
+          "pattern": "Used to · Từng làm, đã quen hay đang làm quen?",
+          "ruleVi": "Used to + V nói về thói quen hoặc trạng thái trước kia, nay đã đổi. Be used to là đã quen. Get used to là dần quen. Hai mẫu sau nhận danh từ hoặc V-ing vì to là giới từ.",
+          "exampleEn": "I used to work nights, but now I work mornings.",
+          "exampleVi": "Trước kia tôi làm ca đêm, giờ tôi làm ca sáng.",
+          "trapNote": "Có thể chia be và get theo thời gian. Khi hỏi về thói quen cũ, dùng Did + S + use to + V?"
+        },
+        {
+          "pattern": "Hai việc nối tiếp",
+          "ruleVi": "Kể việc làm trước rồi kể việc làm sau. Hai động từ quá khứ đơn đã cho biết trình tự, không cần thêm had.",
+          "exampleEn": "We checked the order and then shipped it.",
+          "exampleVi": "Chúng tôi kiểm tra đơn hàng rồi gửi đi.",
+          "trapNote": ""
+        },
+        {
+          "pattern": "Hai việc diễn ra song song",
+          "ruleVi": "Đặt mình vào giữa hai việc đang diễn ra cùng lúc. Hai việc có thể bắt đầu và kết thúc vào những thời điểm khác nhau.",
+          "exampleEn": "While I was greeting visitors, Linh was printing badges.",
+          "exampleVi": "Trong lúc tôi đón khách, Linh đang in thẻ.",
+          "trapNote": "While cũng nối được hai trạng thái hoặc thói quen. Chọn dạng động từ theo ý từng vế."
+        },
+        {
+          "pattern": "Chờ xong việc thứ nhất rồi mới làm tiếp",
+          "ruleVi": "Chỉ gửi sau khi kiểm tra xong. Trong vế thời gian, hiện tại hoàn thành nhấn mạnh đã xong. Hiện tại đơn cũng có thể dùng khi thứ tự đã rõ.",
+          "exampleEn": "Once we have checked the figures, we will send the report.",
+          "exampleVi": "Sau khi kiểm tra xong số liệu, chúng tôi sẽ gửi báo cáo.",
+          "trapNote": "Khi hai hành động xảy ra cùng lúc, đừng dùng dạng hoàn thành để ép một việc xong trước."
+        },
+        {
+          "pattern": "Khi chủ ngữ nhận tác động",
+          "ruleVi": "Hệ thống được cài, máy quét được thay. Khi chủ ngữ nhận tác động, dùng was hoặc were + V3 để kể việc đã qua. Việc đó là mốc bắt đầu.",
+          "exampleEn": "We have saved time since the system was installed.",
+          "exampleVi": "Chúng tôi tiết kiệm được thời gian kể từ khi hệ thống được cài đặt.",
+          "trapNote": "Chọn was cho một hệ thống, were cho nhiều máy quét. Vế chính tính từ lần thay đổi ấy đến nay."
         }
       ]
     },
     "cheatSheet": [
       {
-        "signal": "since + mốc / for + khoảng / recently / so far",
-        "rule": "Chia Hiện tại hoàn thành (have/has + V3/V-ed)",
-        "example": "Emma has lived in this coastal town for eight years."
+        "signal": "since / for",
+        "rule": "Mốc bắt đầu hay độ dài? Nếu trạng thái còn đúng đến nay, có thể dùng hiện tại hoàn thành đơn. Một giai đoạn đã khép lại có thể đi với quá khứ đơn.",
+        "example": "We have owned this building for ten years."
       },
       {
-        "signal": "yesterday / ago / last week / in 2023",
-        "rule": "Chia Quá khứ đơn (V-ed / V2)",
-        "example": "We booked our flight tickets to London two days ago."
+        "signal": "yesterday / ago / last week",
+        "rule": "Việc thuộc quá khứ. Kể trọn việc thì dùng quá khứ đơn. Đang làm dở tại mốc đó thì cân nhắc quá khứ tiếp diễn.",
+        "example": "At noon yesterday, we were unloading a truck."
       },
       {
-        "signal": "next week / upcoming / soon / shortly",
-        "rule": "Chia Tương lai đơn (will + V-inf)",
-        "example": "The new community center will open to visitors tomorrow morning."
+        "signal": "next week / soon",
+        "rule": "Lịch công bố có thể dùng hiện tại đơn. Cuộc hẹn đã thu xếp thường dùng hiện tại tiếp diễn. Dự đoán có thể dùng will hoặc be going to.",
+        "example": "We are meeting the auditor next week."
       },
       {
-        "signal": "currently / right now / at present",
-        "rule": "Chia Hiện tại tiếp diễn (am/is/are + V-ing)",
-        "example": "The barista is currently preparing fresh beverages."
+        "signal": "currently / right now",
+        "rule": "Hỏi xem đây là trạng thái hay hành động đang làm. Trạng thái như cần hoặc biết thường dùng dạng đơn.",
+        "example": "We need a replacement right now."
       },
       {
-        "signal": "by the end of next month / by next year",
-        "rule": "Chia Tương lai hoàn thành (will have + V3/V-ed)",
-        "example": "By next Friday, the repair crew will have finished the road renovations."
+        "signal": "by Friday",
+        "rule": "Đó là hạn cuối. Lời hứa có thể dùng will + V. Nếu nhìn từ thứ Sáu về kết quả dự kiến, dùng will have + V3.",
+        "example": "I will reply by Friday."
       },
       {
-        "signal": "by the time + S + V2/V-ed",
-        "rule": "Chia Quá khứ hoàn thành (had + V3/V-ed)",
-        "example": "By the time the guests arrived, we had set up the dinner table."
+        "signal": "by the time",
+        "rule": "Tìm mốc trong vế phụ. Nếu nhìn lại một việc đã xong trước mốc quá khứ, dùng had + V3.",
+        "example": "By the time I called, the shop had closed."
       },
       {
-        "signal": "be/get used to + _______",
-        "rule": "Chia V-ING hoặc Danh từ (đã quen với việc gì)",
-        "example": "Our support agents are used to handling urgent technical queries promptly."
+        "signal": "be / get used to",
+        "rule": "Đã quen hay dần quen? Sau to ở đây là danh từ hoặc V-ing. Thói quen cũ dùng used to + V.",
+        "example": "Our interns are getting used to the new schedule."
       }
     ],
     "traps": [
       {
-        "title": "Bẫy mệnh đề trạng ngữ chỉ thời gian (When / As soon as / Once / Before / After)",
-        "trapDescription": "ETS thường đặt chỗ trống trong mệnh đề phụ bắt đầu bằng When/As soon as/Once đi cùng một hành động tương lai ở mệnh đề chính. Học viên hay chọn 'will + V' theo quán tính.",
-        "correctRule": "Trong mệnh đề trạng ngữ chỉ thời gian/điều kiện, TUYỆT ĐỐI KHÔNG dùng 'will'. Phải dùng Hiện tại đơn hoặc Hiện tại hoàn thành để thay thế tương lai.",
-        "badExample": "As soon as Mr. Gomez will arrive, the movie will begin. (SAI)",
-        "goodExample": "As soon as Mr. Gomez arrives, the movie will begin. (ĐÚNG)"
+        "title": "Cả hai việc đều ở tương lai",
+        "trapDescription": "Ta dễ thêm will vào cả hai vế vì cả hai việc đều chưa xảy ra.",
+        "correctRule": "Xác định vế đặt mốc. Nếu muốn nhấn mạnh xong hẳn, vế này còn có thể dùng hiện tại hoàn thành.",
+        "badExample": "Once the courier will arrive, I will sign.",
+        "goodExample": "Once the courier arrives, I will sign.",
+        "structure": "Once + hiện tại đơn, mệnh đề chính dùng will + V.",
+        "contrast": "Tài xế đến là mốc cho việc ký. Vế này dùng arrives."
       },
       {
-        "title": "Bẫy từ 'since' - Mệnh đề đi sau vs Mệnh đề chính",
-        "trapDescription": "Mệnh đề sau 'since' chia quá khứ đơn, nhưng mệnh đề chính phải chia hiện tại hoàn thành. Thí sinh hay chia đảo ngược hai vế.",
-        "correctRule": "S + have/has + V3/V-ed + SINCE + S + V2/V-ed (mốc bắt đầu).",
-        "badExample": "Since he has moved to this city, he made many friends. (SAI)",
-        "goodExample": "He has made many friends since he moved to this city. (ĐÚNG)"
+        "title": "Mốc bắt đầu nằm ở vế nào?",
+        "trapDescription": "Thấy since dễ khiến ta chia cả hai vế giống nhau.",
+        "correctRule": "Đọc riêng từng vế, tìm điểm đầu và điểm cuối rồi mới chọn dạng động từ.",
+        "badExample": "I know the manager since she joined us.",
+        "goodExample": "I have known the manager since she joined us.",
+        "structure": "Khoảng đến nay + since + sự kiện đã qua.",
+        "contrast": "Việc gia nhập xảy ra một lần. Trạng thái quen biết kéo dài đến giờ."
       },
       {
-        "title": "Bẫy 'over the past/last + thời gian' tưởng là quá khứ đơn",
-        "trapDescription": "Thấy từ 'past' hoặc 'last' liền vội vàng chọn quá khứ đơn (V-ed). Tuy nhiên cụm 'over the past 5 years' có nghĩa là 'xuyên suốt 5 năm qua tính đến nay', hành động vẫn chưa kết thúc.",
-        "correctRule": "Over/In/During the past/last + [khoảng thời gian] LUÔN chia Hiện tại hoàn thành (have/has + V3).",
-        "badExample": "Over the last two years, consumer interest dropped. (SAI)",
-        "goodExample": "Over the last two years, consumer interest has increased steadily. (ĐÚNG)"
+        "title": "Khoảng đo còn mở hay đã khép?",
+        "trapDescription": "Từ last có thể khiến ta bỏ qua điểm cuối của khoảng đo.",
+        "correctRule": "Vẽ điểm cuối trước. Phân biệt last year với in the last year.",
+        "badExample": "We have opened two stores last year.",
+        "goodExample": "We opened two stores last year.",
+        "structure": "Quá khứ đã khép lại khác với tổng số tính đến nay.",
+        "contrast": "Năm ngoái đã kết thúc. Nếu đếm trong 12 tháng tính đến bây giờ, có thể nói We have opened two stores in the last year."
       },
       {
-        "title": "Bẫy 'Used to + V-inf' vs 'Be/Get used to + V-ing'",
-        "trapDescription": "Thí sinh hay nhầm lẫn giữa thói quen quá khứ đã chấm dứt (used to + V) và trạng thái đã quen thuộc với việc gì ở hiện tại (be/get used to + V-ing). Đề thi TOEIC thường gài chỗ trống sau 'is used to' để bẫy thí sinh chọn V nguyên mẫu.",
-        "correctRule": "S + used to + V-inf (từng làm gì trong quá khứ) VS S + be/get used to + V-ing/Noun (đã quen với việc gì ở hiện tại).",
-        "badExample": "Ms. Patel is used to work late during the peak audit season. (SAI)",
-        "goodExample": "Ms. Patel is used to working late during the peak audit season. (ĐÚNG)"
+        "title": "Used to · Thói quen cũ hay sự quen thuộc?",
+        "trapDescription": "Ta dễ coi to là dấu hiệu của nguyên mẫu trong cả hai mẫu.",
+        "correctRule": "Thử thay phần sau to bằng một danh từ. Nếu vẫn đúng nghĩa quen với điều gì, chọn danh từ hoặc V-ing.",
+        "badExample": "Mai is used to work late.",
+        "goodExample": "Mai is used to working late.",
+        "structure": "Be used to + danh từ hoặc V-ing.",
+        "contrast": "Có is nên câu nói Mai đã quen. Mai used to work late kể một thói quen cũ."
+      },
+      {
+        "title": "Hạn chót và góc nhìn",
+        "trapDescription": "Thấy by, ta dễ ghép have với nguyên mẫu hoặc ép mọi lời hứa sang dạng hoàn thành.",
+        "correctRule": "Tìm ý định của người nói trước khi chọn cấu trúc.",
+        "badExample": "By noon, we will have send the files.",
+        "goodExample": "By noon, we will have sent the files.",
+        "structure": "Will + V để hứa. Will have + V3 để nhìn lại kết quả.",
+        "contrast": "Sau will have cần V3. Nếu chỉ hứa gửi đúng hạn, We will send the files by noon cũng tự nhiên."
+      },
+      {
+        "title": "Đo thời lượng của một trạng thái",
+        "trapDescription": "Thấy for, ta dễ chọn tiếp diễn mà chưa xét nghĩa của động từ.",
+        "correctRule": "Xét động từ diễn tả trạng thái hay hoạt động rồi mới xét độ dài.",
+        "badExample": "We have been owning this office for a year.",
+        "goodExample": "We have owned this office for a year.",
+        "structure": "Trạng thái sở hữu đến nay dùng have hoặc has + V3.",
+        "contrast": "Sở hữu là trạng thái. Sửa văn phòng là hoạt động, có thể dùng have been renovating."
       }
     ],
     "workedExample": {
-      "questionStem": "The airline _______ the updated international flight schedule to passengers by the end of this week.",
+      "questionStem": "The airline plans to notify passengers soon. It _______ the new flight schedule by Friday.",
       "options": [
         "A. announce",
         "B. will announce",
@@ -951,10 +1114,9 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "correctIndex": 1,
       "correctOption": "B. will announce",
       "explanationStepByStep": [
-        "Bước 1: Quét nhanh tìm trạng từ thời gian -> Thấy cụm 'by the end of this week' (vào cuối tuần này) -> Chỉ một sự việc sẽ xảy ra trong tương lai.",
-        "Bước 2: Loại trừ (C) 'announced' (quá khứ) và (A) 'announce' (chủ ngữ số ít 'The airline' không thể đi với động từ nguyên mẫu số nhiều).",
-        "Bước 3: Xem xét thể chủ động / bị động -> Hãng hàng không tự thông báo lịch bay đến hành khách (chủ động), loại (D) thể bị động.",
-        "Kết luận: Chọn (B) will announce."
+        "Hãng là bên thông báo. Việc dự kiến diễn ra trong tương lai.",
+        "Chủ ngữ It số ít. Dạng nguyên mẫu đứng riêng không phù hợp, dạng quá khứ không hợp kế hoạch sắp tới.",
+        "Will announce nêu điều dự kiến làm trước hạn. By Friday không bắt buộc dùng tương lai hoàn thành."
       ]
     }
   },
@@ -966,14 +1128,14 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Quy tắc xác định vị trí Danh - Động - Tính - Trạng siêu tốc",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Dạng bài Từ loại (Word Form) là dạng xuất hiện nhiều nhất trong TOEIC Part 5 (8-10 câu). 4 đáp án sẽ có cùng một gốc từ nhưng khác đuôi (hậu tố). Nhiệm vụ không phải dịch nghĩa mà là nhìn trước và sau chỗ trống để xác định từ loại còn thiếu.",
+      "definition": "Bài từ loại thường yêu cầu xác định chức năng của chỗ trống trong câu rồi chọn dạng từ phù hợp về cấu trúc và nghĩa. Các lựa chọn có thể cùng họ từ, nhưng không phải lúc nào cũng chỉ khác hậu tố.",
       "keyFormulas": [
         "Cụm Danh từ: (a/an/the/tính từ sở hữu) + (Trạng từ) + (Tính từ) + DANH TỪ",
         "Vị trí Tính từ: Be/Linking Verb + TÍNH TỪ hoặc đứng trước bổ nghĩa cho Danh từ",
         "Vị trí Trạng từ: Đứng đầu câu trước dấu phẩy, đứng giữa Trợ động từ và Động từ chính (have + ADV + V3), hoặc đứng sau bổ nghĩa cho động từ thường",
         "Sau Giới từ (in/on/at/with/for...): GIỚI TỪ + V-ing / Danh từ"
       ],
-      "deepInsight": "Ghi nhớ thần chú: 'Danh từ làm lõi, Tính từ đứng trước bổ trợ, Trạng từ linh hoạt đứng cạnh Động từ hoặc Tính từ'. Chỗ trống đứng sau mạo từ/sở hữu cách mà chưa có danh từ -> Chắc chắn cần Danh từ."
+      "deepInsight": "Tìm chủ ngữ và động từ chính; xác định từ cần bổ nghĩa hoặc trung tâm cụm từ. Kiểm tra cả nghĩa, số và cách kết hợp. Sau mạo từ có thể là tính từ hoặc danh từ tùy vị trí danh từ trung tâm."
     },
     "detailedSections": [
       {
@@ -983,7 +1145,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Sau Mạo từ (a, an, the) hoặc Từ chỉ số lượng",
             "formula": "a/an/the/many/several + (Adj) + NOUN",
-            "explanation": "Nếu sau mạo từ đã có tính từ nhưng chưa có danh từ thì chỗ trống bắt buộc là danh từ.",
+            "explanation": "Trong cụm a/an/the + (tính từ) + danh từ, danh từ là trung tâm. Cụm danh từ cũng có thể làm tân ngữ của động từ như attract customers (thu hút khách hàng).",
             "examples": [
               {
                 "en": "The recent expansion has created several job opportunities.",
@@ -1000,24 +1162,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "every",
               "all"
             ],
-            "tip": "Nếu chỗ trống đứng ngay sau mạo từ/tính từ và chưa có danh từ kết thúc cụm, 100% chọn Danh từ."
+            "tip": "Nếu chỗ trống là trung tâm cụm danh từ sau mạo từ/tính từ, xét danh từ phù hợp; xác định toàn bộ cấu trúc và nghĩa trước khi chọn."
           },
           {
             "title": "Sau Tính từ sở hữu hoặc Sở hữu cách ('s)",
             "formula": "my / your / our / their / his / her / company's + NOUN",
-            "explanation": "Tính từ sở hữu không bao giờ đứng một mình, phải có danh từ đi kèm.",
+            "explanation": "Tính từ sở hữu (my, her, their…) đứng trước cụm danh từ; giữa chúng và danh từ trung tâm có thể có tính từ. Sở hữu cách (\u0027s) cũng có thể bổ nghĩa cho danh từ, hoặc đứng độc lập khi danh từ đã rõ trong ngữ cảnh.",
             "examples": [
               {
                 "en": "The supervisor commended her outstanding performance.",
                 "vi": "Người giám sát đã khen ngợi hiệu suất làm việc xuất sắc của cô ấy."
               }
             ],
-            "tip": "Đuôi sở hữu cách ('s) luôn kéo theo một Danh từ làm trung tâm."
+            "tip": "Sở hữu cách ('s) thường bổ nghĩa cho cụm danh từ; danh từ trung tâm có thể được lược khi đã rõ (This is John's)."
           },
           {
             "title": "Sau Giới từ",
             "formula": "Preposition (in, on, at, for, with, about...) + NOUN / V-ing",
-            "explanation": "Sau giới từ chỉ có thể là Danh từ hoặc Danh động từ (V-ing).",
+            "explanation": "Trong các mẫu thường gặp, giới từ có thể đi với cụm danh từ, đại từ hoặc cụm V-ing. Nếu dùng động từ làm bổ ngữ trực tiếp cho giới từ, thường chọn dạng V-ing.",
             "examples": [
               {
                 "en": "Thank you for your warm hospitality during our visit.",
@@ -1034,19 +1196,19 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Đứng trước Danh từ để bổ nghĩa",
             "formula": "Adj + NOUN",
-            "explanation": "Vị trí phổ biến nhất trong đề thi Part 5.",
+            "explanation": "Tính từ đứng trước danh từ để mô tả đặc điểm của danh từ; ví dụ a great success: great bổ nghĩa cho success.",
             "examples": [
               {
                 "en": "We offer comprehensive training for new recruits.",
                 "vi": "Chúng tôi cung cấp chương trình đào tạo toàn diện cho nhân viên mới."
               }
             ],
-            "tip": "Nếu trước chỗ trống là mạo từ và sau chỗ trống là danh từ, chỗ trống chắc chắn là Tính từ."
+            "tip": "Tính từ thường đứng giữa mạo từ và danh từ; danh từ làm bổ nghĩa (a business plan) cũng có thể đứng ở vị trí này."
           },
           {
             "title": "Đứng sau Động từ nối (Linking Verbs)",
-            "formula": "be / remain / stay / seem / appear / become + ADJECTIVE",
-            "explanation": "Không chia trạng từ sau các động từ nối này.",
+            "formula": "be / remain / stay / seem / appear / become / look + ADJECTIVE",
+            "explanation": "Động từ nối kết nối chủ ngữ với tính từ mô tả trạng thái. Ví dụ: remains available, are agreeable. Be (am/is/are) là động từ nối trong mẫu này, không phải trợ động từ.",
             "examples": [
               {
                 "en": "The conference room remains available for today's seminar.",
@@ -1061,7 +1223,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "become",
               "look"
             ],
-            "tip": "Gặp 'remain' hoặc 'become' thì loại ngay trạng từ (-ly), chọn Tính từ."
+            "tip": "Xét chức năng của chỗ trống: The room remains quiet (quiet mô tả room), nhưng remains remarkably quiet cũng đúng (remarkably bổ nghĩa cho quiet)."
           },
           {
             "title": "Cấu trúc: Make / Keep / Find + Tân ngữ + Tính từ",
@@ -1073,7 +1235,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Vui lòng giữ bảo mật tất cả các thông tin định danh cá nhân."
               }
             ],
-            "tip": "Mặc dù dịch sang tiếng Việt có nghĩa 'một cách...', nhưng công thức bắt buộc dùng Tính từ."
+            "tip": "Khi chỗ trống mô tả trạng thái của tân ngữ trong mẫu này, dùng tính từ. Ví dụ keep records secure; không áp dụng máy móc cho mọi cấu trúc sau make, keep hoặc find."
           }
         ]
       },
@@ -1083,20 +1245,20 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "rules": [
           {
             "title": "Đứng giữa Trợ động từ và Động từ chính",
-            "formula": "have/has + ADV + V3 / be + ADV + V-ing / modal + ADV + V-inf",
-            "explanation": "Vị trí độc quyền của trạng từ trong câu.",
+            "formula": "have/has + ADV + V3 / be + ADV + V-ing / modal + ADV + V-inf / be + ADV + V3",
+            "explanation": "Trạng từ có thể đứng giữa trợ động từ và động từ chính, như has successfully completed. Xác định vai trò của chỗ trống và nghĩa; không coi đây là vị trí độc quyền.",
             "examples": [
               {
                 "en": "The software has successfully completed the data migration.",
                 "vi": "Phần mềm đã hoàn tất thành công quá trình di chuyển dữ liệu."
               }
             ],
-            "tip": "Giữa 2 thành phần động từ (have ... V3) LUÔN LUÔN điền Trạng từ."
+            "tip": "Trong mẫu have + V3, trạng từ như already có thể đứng giữa; xác định cả mẫu động từ và nghĩa."
           },
           {
             "title": "Đứng trước Tính từ hoặc Trạng từ khác để nhấn mạnh",
             "formula": "ADV + Adj / ADV + Adv",
-            "explanation": "Trạng từ chỉ mức độ bổ nghĩa cho tính từ.",
+            "explanation": "Trạng từ chỉ mức độ có thể bổ nghĩa cho tính từ (extremely useful) hoặc trạng từ khác (very quickly). Từ được bổ nghĩa vẫn giữ chức năng của nó.",
             "examples": [
               {
                 "en": "The head chef has remarkably extensive culinary experience.",
@@ -1106,27 +1268,29 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Đứng đầu câu trước dấu phẩy hoặc cuối câu hoàn chỉnh",
-            "formula": "ADV, S + V + O  hoặc  S + V + O + ADV",
-            "explanation": "Bổ nghĩa cho toàn bộ mệnh đề của câu.",
+            "formula": "ADV, S + V + (O)  hoặc  S + V + (O) + ADV",
+            "explanation": "Đầu câu: unfortunately bổ nghĩa cho toàn mệnh đề. Cuối câu: carefully hoặc patiently mô tả cách thực hiện hành động. Tân ngữ (O) có thể không có.",
             "examples": [
               {
                 "en": "Unfortunately, the flight was delayed due to heavy fog.",
                 "vi": "Thật không may, chuyến bay đã bị hoãn do sương mù dày đặc."
               }
             ],
-            "tip": "Chỗ trống đứng đầu câu trước dấu phẩy -> 95% là Trạng từ (-ly)."
+            "tip": "Đầu câu trước dấu phẩy có thể là trạng từ, cụm giới từ hoặc mệnh đề phụ. Xét vai trò và nghĩa của phần cần điền."
           }
         ]
       },
       {
         "title": "Vị trí & Dấu hiệu nhận diện Động từ (Verbs) và Word Families",
-        "description": "Động từ là trái tim của câu. Part 5 kiểm tra cả vị trí động từ chính lẫn các hậu tố tạo động từ.",
+        "description": "Nhận diện động từ trong mệnh đề, phân biệt dạng chia thì và nguyên mẫu, sau đó học các họ từ thường gặp.",
         "rules": [
           {
             "title": "Vị trí chuẩn của Động từ chính (Main Verb)",
-            "formula": "Subject + (Adverb) + MAIN VERB + (Object / Prepositional phrase)",
-            "explanation": "Mỗi câu tiếng Anh hoàn chỉnh bắt buộc phải có ít nhất một động từ chính được chia thì.",
+            "formula": "S + (ADV) + V + ... / S + modal + V-inf + ...",
+            "explanation": "Động từ chính cho biết chủ ngữ làm gì hoặc ở trạng thái nào. Ví dụ: operates (vận hành). Khi có must, can, should hoặc will, động từ chính theo sau giữ nguyên mẫu: must replace (phải thay thế).",
             "examples": [
+              {"en":"The machine operates reliably.","vi":"Máy vận hành đáng tin cậy."},
+              {"en":"The technician must replace the filter.","vi":"Kỹ thuật viên phải thay bộ lọc."},
               {
                 "en": "The executive steering committee unanimously approved the proposed merger.",
                 "vi": "Hội đồng điều hành đã nhất trí thông qua đề xuất sáp nhập."
@@ -1138,12 +1302,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "successfully",
               "recently"
             ],
-            "tip": "Nếu câu có Chủ ngữ nhưng chưa có Động từ chia thì, chỗ trống 100% là Động từ chính, không chọn V-ing trơ trọi."
+            "tip": "Tìm chủ ngữ trước, rồi tìm động từ chỉ hành động hoặc trạng thái. Trạng từ có thể xen giữa chủ ngữ và động từ. Trong câu kể thông thường, nếu không có trợ động từ, cần chọn dạng động từ phù hợp với chủ ngữ và thì."
           },
           {
             "title": "Hậu tố Động từ thông dụng (-ize, -en, -ate, -ify)",
             "formula": "-ize / -ise (finalize), -en (widen, strengthen), -ate (participate), -ify (notify, simplify)",
-            "explanation": "Các đuôi này biến tính từ hoặc danh từ thành động từ hành động.",
+            "explanation": "Các hậu tố -ize/-ise, -en, -ate, -ify thường gặp ở động từ, nhưng không phải dấu hiệu tuyệt đối. Kiểm tra chức năng và nghĩa trong câu.",
             "examples": [
               {
                 "en": "The project manager will notify all stakeholders once the inspection is completed.",
@@ -1152,13 +1316,17 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               {
                 "en": "We need to widen our distribution network to reach rural consumers.",
                 "vi": "Chúng tôi cần mở rộng mạng lưới phân phối để tiếp cận người tiêu dùng nông thôn."
-              }
+              },
+              {"en":"We will finalize the contract tomorrow.","vi":"Chúng tôi sẽ hoàn tất hợp đồng ngày mai."},
+              {"en":"All employees participate in the training.","vi":"Tất cả nhân viên tham gia khóa đào tạo."},
+              {"en":"The new system will simplify the process.","vi":"Hệ thống mới sẽ đơn giản hóa quy trình."},
+              {"en":"The team will organise the event.","vi":"Nhóm sẽ tổ chức sự kiện."}
             ]
           },
           {
             "title": "Họ từ vựng (Word Families) kinh điển trong đề thi TOEIC",
-            "formula": "Verb -> Noun -> Adjective -> Adverb (Chuỗi họ từ vựng 4 từ loại)",
-            "explanation": "Nắm vững chuỗi biến đổi gốc từ giúp giải nhanh mọi câu hỏi từ loại mà không cần đoán mò.",
+            "formula": "Verb / Noun / Adjective / Adverb (Word Families)",
+            "explanation": "Một họ từ gồm các từ có nghĩa liên quan nhưng dùng ở những vị trí khác nhau. Khi làm TOEIC, hãy xác định chỗ trống cần động từ, danh từ, tính từ hay trạng từ; sau đó chọn từ có nghĩa phù hợp. Không cần biến đổi các từ theo một thứ tự cố định.",
             "examples": [
               {
                 "en": "decide (v) -> decision (n) -> decisive (adj) -> decisively (adv)",
@@ -1171,7 +1339,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               {
                 "en": "rely (v) -> reliance (n) -> reliable (adj) -> reliably (adv)",
                 "vi": "dựa vào -> sự phụ thuộc/tin cậy -> đáng tin cậy -> một cách đáng tin cậy"
-              }
+              },
+              {"en":"succeed (v) -> success (n) -> successful (adj) -> successfully (adv)","vi":"thành công (động từ) → sự thành công → thành công (tính từ) → một cách thành công"}
             ]
           }
         ]
@@ -1180,51 +1349,51 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "cheatSheet": [
       {
         "signal": "Đuôi Danh từ phổ biến",
-        "rule": "-tion, -sion, -ment, -ance, -ence, -ity, -ness, -er/or (chỉ người)",
+        "rule": "-tion, -sion, -ment, -ance, -ence, -ity, -ness; -er/-or thường chỉ người hoặc vật thực hiện hành động. Kiểm tra cả vị trí và nghĩa.",
         "example": "production, improvement, convenience, reliability, supervisor"
       },
       {
         "signal": "Đuôi Tính từ phổ biến",
-        "rule": "-able, -ible, -ive, -al, -ous, -ful, -ic, -ent",
+        "rule": "-able, -ible, -ive, -al, -ous, -ful, -ic, -ent thường gặp ở tính từ; không phải dấu hiệu tuyệt đối.",
         "example": "profitable, responsive, financial, continuous, successful"
       },
       {
         "signal": "Đuôi Trạng từ",
-        "rule": "Tính từ + ly = Trạng từ chỉ cách thức",
+        "rule": "Nhiều trạng từ thể cách tạo từ tính từ + -ly; không phải mọi từ -ly đều là trạng từ.",
         "example": "efficient + ly = efficiently, prompt + ly = promptly"
       },
       {
         "signal": "Be / Trợ động từ + _______ + V-ed/V-ing",
-        "rule": "Chỗ trống giữa 2 thành phần động từ LUÔN là TRẠNG TỪ (Adv)",
+        "rule": "Trạng từ có thể xen giữa trợ động từ và động từ chính; kiểm tra cấu trúc cụ thể",
         "example": "The system is currently operating at full capacity."
       },
       {
         "signal": "Đuôi Động từ phổ biến",
-        "rule": "-ize / -ise, -ate, -en, -ify (hành động)",
+        "rule": "-ize/-ise, -ate, -en, -ify thường gặp ở động từ. Xác định chức năng trong câu trước khi chọn.",
         "example": "finalize, participate, strengthen, clarify"
       }
     ],
     "traps": [
       {
         "title": "Bẫy Danh từ chỉ Người (-er, -or, -ant) vs Danh từ chỉ Vật (-tion, -ment)",
-        "trapDescription": "Khi 4 đáp án có 2 danh từ (một chỉ người, một chỉ sự vật/khái niệm), học viên hay chọn bừa. Cần nhớ: Danh từ đếm được chỉ người KHÔNG ĐƯỢC đứng trơ trọi một mình mà phải có mạo từ (a/the) hoặc số nhiều (-s).",
-        "correctRule": "Nếu trước chỗ trống không có 'a/an' và không có 's' ở đuôi, thường là danh từ không đếm được chỉ sự việc. Nếu chỉ người cần có 'a/the' hoặc đuôi 's'.",
-        "badExample": "We need to hire an additional _______ (application / applicant). -> Chọn nhầm application.",
-        "goodExample": "We need to hire an additional applicant. (Người xin việc - có an)."
+        "trapDescription": "Hai danh từ cùng họ có thể khác nghĩa: applicant chỉ người xin việc, application chỉ đơn hoặc quá trình nộp đơn. Xét cả nghĩa và khả năng đếm.",
+        "correctRule": "Danh từ đếm được số ít thông thường cần từ hạn định như a/an, the, my, each; danh từ số nhiều và không đếm được có quy tắc riêng. Xét nghĩa và khả năng đếm, không chỉ hậu tố.",
+        "badExample": "We need to hire an additional application.",
+        "goodExample": "We need to hire an additional applicant."
       },
       {
         "title": "Bẫy Đuôi -ly của Tính từ (friendly, costly, timely, orderly)",
-        "trapDescription": "Học viên mặc định từ có đuôi -ly là trạng từ. Tuy nhiên: Danh từ + ly = TÍNH TỪ (costly = đắt đỏ, timely = kịp thời).",
+        "trapDescription": "Không phải mọi từ có đuôi -ly đều là trạng từ. Friendly, costly, timely, orderly thường là tính từ; cần kiểm tra chức năng trong câu.",
         "correctRule": "Trong cụm 'in a timely manner', 'timely' là tính từ bổ nghĩa cho 'manner'.",
-        "badExample": "The report was delivered in a timely efficiently. (SAI)",
-        "goodExample": "The report was delivered in a timely manner. (ĐÚNG)"
+        "badExample": "The report was delivered in a timely efficiently.",
+        "goodExample": "The report was delivered in a timely manner."
       },
       {
-        "title": "Bẫy Động từ có đuôi -ate, -en dễ nhầm với Tính từ",
+        "title": "Bẫy một từ có thể là Động từ hoặc Tính từ",
         "trapDescription": "Một số từ có đuôi -ate vừa là động từ vừa là tính từ (e.g., appropriate, separate, duplicate). Cần dựa vào vị trí ngữ pháp trong câu để xác định chức năng.",
-        "correctRule": "Sau Chủ ngữ cần Động từ hành động chia thì: 'Please duplicate this key'. Trước Danh từ cần Tính từ: 'a duplicate copy'.",
-        "badExample": "The board will separate decision tomorrow. (SAI vì separate ở đây cần tân ngữ danh từ rõ ràng)",
-        "goodExample": "The board will separate the budget into two independent funds. (ĐÚNG: động từ phân tách)."
+        "correctRule": "Trong Please duplicate this key, duplicate là động từ nguyên mẫu của câu mệnh lệnh. Trong a duplicate copy, duplicate là tính từ bổ nghĩa cho copy.",
+        "badExample": "Please duplication this key.",
+        "goodExample": "Please duplicate this key."
       }
     ],
     "workedExample": {
@@ -1239,7 +1408,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "correctOption": "B. satisfaction",
       "explanationStepByStep": [
         "Bước 1: Quan sát trước và sau chỗ trống -> Trước là tính từ 'complete', sau là giới từ 'with'.",
-        "Bước 2: Áp dụng công thức: Tính từ đứng trước để bổ nghĩa cho DANH TỪ -> Vị trí này bắt buộc là Danh từ.",
+        "Bước 2: Trong cụm complete _______ with the proposed expansion plan, complete mô tả danh từ chỉ cảm xúc hoặc đánh giá. Câu cần danh từ làm trung tâm của tân ngữ sau expressed.",
         "Bước 3: Nhận diện đuôi từ loại: (A) satisfy: động từ; (B) satisfaction: danh từ (đuôi -tion); (C) satisfactory: tính từ (đuôi -ory); (D) satisfactorily: trạng từ (đuôi -ly).",
         "Kết luận: Chọn (B) satisfaction."
       ]
@@ -1253,24 +1422,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Quy tắc triệt tiêu thành phần phụ để tìm đúng chủ ngữ lõi",
     "estimatedMinutes": 9,
     "coreRule": {
-      "definition": "Động từ trong câu luôn phải chia tương ứng theo số ít hay số nhiều của Chủ ngữ chính. Điểm cốt lõi trong TOEIC là đề thi cố tình kéo dài chủ ngữ bằng các cụm giới từ, mệnh đề quan hệ hoặc cụm phân từ để làm thí sinh quên mất chủ ngữ gốc là gì.",
+      "definition": "Động từ chia thì thường hòa hợp với chủ ngữ về ngôi và số; đặc biệt cần phân biệt ngôi ba số ít với số nhiều ở hiện tại đơn. Một cụm danh từ dài có thể chứa những danh từ không phải trung tâm chủ ngữ.",
       "keyFormulas": [
         "Chủ ngữ số ít / Danh từ không đếm được -> Động từ số ít (V-s/es, is, was, has)",
         "Chủ ngữ số nhiều -> Động từ số nhiều (V-inf, are, were, have)",
         "Quy tắc tách cụm giới từ: S + [preposition + noun] + V -> Động từ chia theo S đầu tiên",
         "Either A or B / Neither A nor B / Not only A but also B -> Động từ chia theo B (chủ ngữ gần nhất)"
       ],
-      "deepInsight": "Hãy đóng mở ngoặc toàn bộ cụm giới từ (ví dụ: 'in the warehouse', 'of our customers'). Động từ CHỈ hòa hợp với danh từ đứng trước giới từ đầu tiên!"
+      "deepInsight": "Tìm danh từ trung tâm hoặc cấu trúc làm chủ ngữ; không lấy danh từ gần động từ nhất một cách máy móc. Kiểm tra các cấu trúc đặc biệt như each, a number of, the number of, either...or và danh từ tập hợp."
     },
     "detailedSections": [
       {
-        "title": "1. Kỹ thuật triệt tiêu thành phần chèn giữa Chủ ngữ và Động từ",
-        "description": "ETS luôn tìm cách làm dài chủ ngữ bằng cách chèn thêm các cụm từ bổ nghĩa.",
+        "title": "1. Tìm chủ ngữ chính trong câu dài",
+        "description": "Khi chủ ngữ có nhiều từ bổ nghĩa, danh từ gần động từ chưa chắc là chủ ngữ chính. Ví dụ, trong the shipment of electronic components, shipment là danh từ trung tâm. Học cách tìm trung tâm của chủ ngữ rồi mới chọn động từ số ít hay số nhiều.",
         "rules": [
           {
             "title": "Cụm giới từ chèn giữa (Prepositional Phrases)",
             "formula": "S (chính) + [giới từ + N phụ] + VERB",
-            "explanation": "Động từ luôn chia theo danh từ đứng trước giới từ đầu tiên. Bỏ qua toàn bộ phần trong ngoặc vuông.",
+            "explanation": "Trong mẫu này, động từ hòa hợp với danh từ trung tâm của chủ ngữ, không phải danh từ nằm trong cụm giới từ bổ nghĩa. Ví dụ, the shipment of components có chủ ngữ trung tâm là shipment.",
             "examples": [
               {
                 "en": "The shipment of electronic components has arrived at the warehouse.",
@@ -1303,12 +1472,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Quy tắc Đại từ bất định & Cụm từ chỉ lượng",
-        "description": "Các chủ ngữ đặc biệt luôn chia số ít hoặc số nhiều cố định.",
+        "description": "Each of the participants và a number of participants đều nói về người tham gia, nhưng cách chia động từ khác nhau. Hãy nhận diện từ hoặc cụm từ quyết định số của chủ ngữ.",
         "rules": [
           {
-            "title": "Đại từ bất định luôn chia ĐỘNG TỪ SỐ ÍT",
+            "title": "Each, everyone, somebody và các mẫu chủ ngữ số ít",
             "formula": "Each / Every / Anyone / Everyone / Somebody / Nobody / Either of / Neither of + V(số ít)",
-            "explanation": "Dù dịch nghĩa có thể là 'mọi người' nhưng về mặt ngữ pháp luôn đi với động từ số ít.",
+            "explanation": "Các mẫu each of, everyone và somebody trong bài này thường lấy động từ số ít. Không áp dụng quy tắc này cho mọi đại từ bất định, chẳng hạn several hoặc many.",
             "examples": [
               {
                 "en": "Each of the participants receives a certificate upon completion.",
@@ -1346,12 +1515,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Quy tắc Liên từ nối kép & Cụm nối đặc biệt",
-        "description": "Chia động từ theo chủ ngữ gần nhất hoặc chủ ngữ đứng trước.",
+        "description": "So sánh hai nhóm: neither A nor B thường hòa hợp với thành phần gần động từ, còn A along with B vẫn lấy A làm chủ ngữ chính. Nhận diện cụm nối trước khi chia động từ.",
         "rules": [
           {
             "title": "Either... or, Neither... nor, Not only... but also (Chia theo B gần nhất)",
-            "formula": "Either A or B / Neither A nor B / Not only A but also B + VERB (chia theo B)",
-            "explanation": "Động từ chia theo danh từ đứng gần nó nhất.",
+            "formula": "Either A or B + VERB (chia theo B)  |  Neither A nor B + VERB (chia theo B)  |  Not only A but also B + VERB (chia theo B)",
+            "explanation": "Trong ba mẫu liên từ tương quan đang xét, thường hòa hợp với chủ ngữ gần động từ hơn. Khi hai chủ ngữ khác số gây câu gượng, nên viết lại câu.",
             "examples": [
               {
                 "en": "Neither the director nor his assistants were aware of the regulation change.",
@@ -1375,12 +1544,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "4. Danh từ Tập hợp (Collective Nouns) & Cấu trúc Chủ ngữ giả",
-        "description": "Quy tắc hòa hợp trong ngữ cảnh thông báo và báo cáo doanh nghiệp.",
+        "description": "Khi nói về một tập thể như committee, cần xét tập thể được xem là một đơn vị hay các thành viên. Với there is/are, hãy nhìn cụm danh từ theo sau để chọn dạng động từ.",
         "rules": [
           {
             "title": "Danh từ Tập hợp doanh nghiệp (staff, committee, board, management)",
             "formula": "The committee / board / management / staff + V(số ít khi coi là một thể thống nhất)",
-            "explanation": "Trong đề thi TOEIC chuẩn ETS, các danh từ tập hợp doanh nghiệp chỉ một tổ chức thống nhất thường đi với động từ số ít.",
+            "explanation": "Danh từ tập hợp thường đi với động từ số ít khi coi nhóm là một đơn vị. Tiếng Anh Anh cũng cho phép số nhiều khi nhấn mạnh các thành viên; staff có thể dùng số nhiều. Không coi đây là quy định riêng của ETS.",
             "examples": [
               {
                 "en": "The executive committee has decided to postpone the annual conference until October.",
@@ -1477,24 +1646,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt Thể Chủ động vs Bị động không cần dịch nghĩa",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Câu bị động dùng khi chủ ngữ là đối tượng tiếp nhận hành động thay vì trực tiếp thực hiện hành động. Cấu trúc chuẩn mực của câu bị động luôn luôn là: BE + V3/V-ed.",
+      "definition": "Câu bị động thường đưa đối tượng chịu tác động lên làm chủ ngữ. Dạng bị động với be dùng be + quá khứ phân từ (V3/V-ed); be thay đổi theo thì và chủ ngữ. Tác nhân có thể được nêu bằng by hoặc lược bỏ.",
       "keyFormulas": [
         "Công thức nền tảng: be + V3/V-ed (is/are/was/were/been/being + V3)",
         "Ngoại động từ chủ động: S + V(chủ động) + TÂN NGỮ (O)",
-        "Ngoại động từ bị động: S + be + V3 (KHÔNG có tân ngữ phía sau, hoặc đi kèm by + O)",
+        "Mẫu bị động cơ bản: S + be + V3 (+ by + tác nhân). Với động từ hai tân ngữ, có thể giữ một tân ngữ.",
         "Thể truyền khiến: Have/Get something + V3/V-ed (nhờ/thuê ai làm việc gì)"
       ],
-      "deepInsight": "Bí kíp 3 giây nhận biết: Nhìn ngay sau chỗ trống! Nếu sau chỗ trống KHÔNG CÓ TÂN NGỮ (chỉ có giới từ, trạng từ hoặc hết câu) -> 90% động từ đó phải chia ở thể BỊ ĐỘNG (be + V3)."
+      "deepInsight": "Trước hết xác định động từ có thể dùng với tân ngữ và chủ ngữ là tác nhân hay đối tượng. Không có tân ngữ không đủ để kết luận bị động: The parcel arrived là chủ động. Một số câu bị động vẫn có tân ngữ: She was offered a job."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng công thức Bị động chuẩn 8 thì trong TOEIC",
-        "description": "Nguyên tắc bất biến: Mọi câu bị động đều phải có dạng Động từ BE + V3/V-ed.",
+        "title": "1. Cấu trúc bị động theo các nhóm thì",
+        "description": "Khi muốn nhấn mạnh đối tượng chịu tác động thay vì người thực hiện, ta thường dùng bị động với be + V3. V3 giữ nguyên, còn dạng be thay đổi theo thì và chủ ngữ. Học phần này so sánh các thì đơn, hoàn thành, tiếp diễn và mẫu có modal.",
         "rules": [
           {
             "title": "Bị động các thì đơn (Hiện tại đơn, Quá khứ đơn, Tương lai đơn)",
             "formula": "am/is/are + V3  |  was/were + V3  |  will be + V3",
-            "explanation": "Diễn tả hành động diễn ra thường xuyên, đã xong trong quá khứ hoặc sẽ diễn ra.",
+            "explanation": "Dạng be + V3 diễn đạt bị động ở các mốc thời gian tương ứng. Chủ ngữ chịu tác động; cụm by + tác nhân cho biết ai thực hiện hành động, nếu cần nêu.",
             "examples": [
               {
                 "en": "All invoices are processed electronically by the finance division.",
@@ -1509,7 +1678,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động các thì hoàn thành & tiếp diễn",
             "formula": "have/has/had + been + V3  |  am/is/are/was/were + being + V3",
-            "explanation": "Bị động hoàn thành luôn có 'been', bị động tiếp diễn luôn có 'being'.",
+            "explanation": "Trong các mẫu với be đang học, bị động hoàn thành dùng been và bị động tiếp diễn dùng being. Dạng will have been + V3 cũng tồn tại; dạng hoàn thành tiếp diễn bị động hiếm gặp và thường được diễn đạt lại.",
             "examples": [
               {
                 "en": "The hotel policy has been revised to provide complimentary breakfast for all guests.",
@@ -1525,7 +1694,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động với Động từ khuyết thiếu (Modal Verbs)",
             "formula": "modal (can, must, should, may) + be + V3/V-ed",
-            "explanation": "Theo sau modal verb luôn là 'be' nguyên mẫu kết hợp với V3.",
+            "explanation": "Trong mẫu bị động đơn với modal, dùng modal + be + V3. Be giữ nguyên mẫu sau modal; V3 biểu thị hành động mà chủ ngữ chịu tác động.",
             "examples": [
               {
                 "en": "Safety helmets must be worn at all times inside the construction site.",
@@ -1537,11 +1706,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Bị động với Động từ 2 Tân ngữ & Thể truyền khiến",
-        "description": "Các dạng bị động nâng cao thường xuyên xuất hiện ở các câu 120-130 của Part 5.",
+        "description": "Có những câu bị động vẫn còn tân ngữ sau động từ, chẳng hạn khi ai đó được cấp quyền truy cập. Ta cũng học mẫu have/get + vật + V3 để diễn đạt việc nhờ người khác làm một dịch vụ.",
         "rules": [
           {
-            "title": "Bị động với Động từ 2 tân ngữ (give, send, offer, provide, grant)",
-            "formula": "S(người) + be + V3 + Object(vật)  hoặc  S(vật) + be + V3 + to/for + Object(người)",
+            "title": "Bị động với Động từ 2 tân ngữ (give, send, offer, grant)",
+            "formula": "S(người) + be + V3 + Object(vật)  |  S(vật) + be + V3 + to/for + Object(người)",
             "explanation": "Khi chuyển bị động với chủ ngữ chỉ người, phía sau V3 vẫn có thể còn 1 tân ngữ chỉ vật.",
             "examples": [
               {
@@ -1554,7 +1723,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Thể truyền khiến bị động (Causative Form)",
             "formula": "have / get + Something + V3/V-ed",
-            "explanation": "Nhờ vả hoặc thuê chuyên gia làm dịch vụ cho mình.",
+            "explanation": "Thường diễn tả việc sắp xếp cho người khác làm một việc; have something done còn có thể diễn tả trải nghiệm ngoài ý muốn, như have a bag stolen.",
             "examples": [
               {
                 "en": "The manager had the promotional brochures reprinted before the convention.",
@@ -1565,8 +1734,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "3. Bị động Khách quan / Bị động Tường thuật & Thể Sai khiến",
-        "description": "Dạng bị động đặc thù trong các bản tin kinh tế, báo cáo thị trường và thông báo văn phòng.",
+        "title": "3. Bị động trong câu tường thuật và thông báo",
+        "description": "Khi muốn nói một điều được báo cáo, kỳ vọng hoặc lên lịch mà không cần nêu người báo cáo, ta có thể dùng It is reported that... hoặc S + be expected to... Học cách phân biệt hai mẫu theo thành phần đứng sau.",
         "rules": [
           {
             "title": "Bị động Khách quan với Mệnh đề That",
@@ -1586,7 +1755,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Bị động với Động từ Tường thuật dạng Cá nhân (S + be expected to + V-inf)",
             "formula": "S + is/are/was/were + expected / scheduled / supposed / said + TO + V-inf",
-            "explanation": "Chủ ngữ là đối tượng được lên lịch trình hoặc được kỳ vọng sẽ thực hiện hành động.",
+            "explanation": "Chủ ngữ là đối tượng được nói đến. Sau to có thể dùng động từ chủ động (to finish) hoặc bị động (to be finished), tùy vai trò và nghĩa.",
             "examples": [
               {
                 "en": "Dr. Aris Thorne is scheduled to deliver the keynote address at the technology symposium.",
@@ -1633,7 +1802,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy nội động từ (Intransitive Verbs) KHÔNG BAO GIỜ có bị động",
         "trapDescription": "Các nội động từ như happen, occur, arrive, rise, exist, remain không bao giờ nhận tân ngữ nên TUYỆT ĐỐI KHÔNG chia bị động. Thí sinh hay chọn 'was occurred' vì dịch nghĩa tiếng Việt thấy hợp.",
-        "correctRule": "Nội động từ luôn chia ở thể chủ động.",
+        "correctRule": "Động từ dùng nội động trong nghĩa đang xét không có tân ngữ trực tiếp để chuyển thành chủ ngữ bị động thông thường. Một số động từ có cả cách dùng nội động và ngoại động; một số cụm động từ + giới từ có thể tạo bị động.",
         "badExample": "The incident was happened during the night shift. (SAI)",
         "goodExample": "The incident happened during the night shift. (ĐÚNG)"
       },
@@ -1671,24 +1840,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt Cặp Sinh Đôi: Liên từ nối Mệnh đề vs Giới từ nối Cụm từ",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Dạng bài Liên từ và Giới từ thường kiểm tra khả năng phân biệt thành phần đi sau chỗ trống. Dù cùng mang nghĩa (như 'mặc dù' hoặc 'bởi vì'), nhưng Liên từ bắt buộc phải nối một MỆNH ĐỀ (S + V), còn Giới từ chỉ được phép đi với CỤM DANH TỪ hoặc V-ING.",
+      "definition": "Trong các cặp thường gặp như because/because of và although/despite, liên từ phụ thuộc giới thiệu mệnh đề còn giới từ đi với cụm danh từ hoặc bổ ngữ thích hợp. Liên từ kết hợp có thể nối từ/cụm từ, và một số cấu trúc có mệnh đề rút gọn.",
       "keyFormulas": [
-        "LIÊN TỪ (Conjunction) + Mệnh đề (S + V + O)",
+        "Liên từ phụ thuộc trong các cặp đang học + mệnh đề (S + V, có thể không có O)",
         "GIỚI TỪ (Preposition) + Cụm Danh từ (Noun Phrase) / V-ing",
         "Nhóm 'Mặc dù': Although / Even though / While (+ S + V) VS Despite / In spite of (+ Noun/V-ing)",
         "Nhóm 'Bởi vì': Because / Since / As (+ S + V) VS Because of / Due to / Owing to (+ Noun/V-ing)"
       ],
-      "deepInsight": "Mẹo vàng kiểm tra: Nhìn ngay sau chỗ trống và tìm ĐỘNG TỪ CHIA THÌ. Có động từ chia thì -> Chọn Liên từ. Không có động từ chia thì (chỉ có cụm danh từ) -> Chọn Giới từ."
+      "deepInsight": "Kiểm tra cấu trúc theo sau, nghĩa và quan hệ với mệnh đề chính. Because it rained / because of the rain là một cặp đối chiếu; không áp dụng quy tắc có S+V cho mọi từ nối."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng đối chiếu Cặp Sinh Đôi theo 4 nhóm nghĩa lớn",
-        "description": "Tuyệt đối không dịch nghĩa đơn thuần! Hãy xem vế sau có S+V hay chỉ là Cụm danh từ.",
+        "title": "1. Phân biệt liên từ và giới từ cùng nghĩa",
+        "description": "Hai từ có thể cùng nghĩa tiếng Việt nhưng không dùng chung một cấu trúc. Ví dụ, although và despite đều có nghĩa là mặc dù.\n\nSau although thường là một mệnh đề (có chủ ngữ và động từ), còn sau despite là danh từ, cụm danh từ hoặc V-ing.\n\nTrong học phần này, ta sẽ luyện cách phân biệt ba nhóm: tương phản, nguyên nhân và thời gian. Khi làm TOEIC, hãy nhìn cả nghĩa của câu lẫn cấu trúc ngay sau chỗ trống.",
         "rules": [
           {
             "title": "Nhóm Tương phản ('Mặc dù')",
-            "formula": "LIÊN TỪ: Although / Even though / Though (+ S + V)  |  GIỚI TỪ: Despite / In spite of (+ Noun/V-ing)",
-            "explanation": "Dù cùng mang nghĩa tương phản nhưng cấu trúc ngữ pháp hoàn toàn trái ngược.",
+            "formula": "LIÊN TỪ: Although / Even though / Though + S + V  |  GIỚI TỪ: Despite / In spite of + Noun / V-ing",
+            "explanation": "Cả hai nhóm đều diễn tả sự tương phản: một việc vẫn xảy ra mặc dù có trở ngại. Khác biệt nằm ở phần theo sau: liên từ đi với mệnh đề, còn giới từ đi với danh từ, cụm danh từ hoặc V-ing.",
             "examples": [
               {
                 "en": "Although the budget was severely constrained, the campaign succeeded.",
@@ -1699,12 +1868,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Mặc dù gặp hạn chế ngân sách nghiêm trọng, chiến dịch tiếp thị vẫn thành công. (Sau Despite là Cụm danh từ: 'severe budget constraints')."
               }
             ],
-            "tip": "Thấy 'Despite' hoặc 'In spite of' mà có động từ chia thì phía sau là đáp án sai."
+            "tip": "Không đặt trực tiếp một mệnh đề có chủ ngữ và động từ chia thì sau despite hoặc in spite of. Có thể dùng despite the fact that + S + V nếu cần một mệnh đề đầy đủ."
           },
           {
             "title": "Nhóm Nguyên nhân ('Bởi vì')",
-            "formula": "LIÊN TỪ: Because / Since / As / Now that (+ S + V)  |  GIỚI TỪ: Because of / Due to / Owing to (+ Noun/V-ing)",
-            "explanation": "Diễn tả nguyên nhân dẫn tới kết quả ở mệnh đề chính.",
+            "formula": "LIÊN TỪ: Because / Since / As / Now that + S + V  |  GIỚI TỪ: Because of / Due to / Owing to + Noun / V-ing",
+            "explanation": "Cả hai nhóm đều giải thích vì sao một việc xảy ra. Dùng because, since, as hoặc now that trước mệnh đề chỉ nguyên nhân; dùng because of, due to hoặc owing to trước danh từ, cụm danh từ hoặc V-ing.",
             "examples": [
               {
                 "en": "The flight was delayed because severe storms struck the coast.",
@@ -1730,13 +1899,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Trong khi diễn giả đang thuyết trình, các khán giả đã ghi chép chi tiết."
               }
             ],
-            "tip": "CẤM dùng 'During + S + V'. Chỉ có 'While + S + V'."
+            "tip": "During đi với cụm danh từ chỉ sự kiện hoặc thời kỳ; while thường đi với mệnh đề và cũng có thể đi với mệnh đề rút gọn dạng V-ing."
           }
         ]
       },
       {
         "title": "2. Phân biệt Giới từ Thời gian kinh điển: By vs Until, During vs For",
-        "description": "Điểm bẫy ngữ nghĩa cực kỳ tinh vi trong các câu hỏi giao việc, hạn chót và lịch trình.",
+        "description": "Học phần này giúp phân biệt hạn chót hoàn thành (by) với việc kéo dài đến một mốc (until), và thời gian diễn ra sự kiện (during) với độ dài của một khoảng thời gian (for).",
         "rules": [
           {
             "title": "By (Hạn chót hoàn tất) vs Until (Duy trì liên tục đến mốc)",
@@ -1781,12 +1950,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Liên từ Điều kiện & Giả thiết: Unless, Provided that, In case",
-        "description": "Nhóm liên từ kiểm tra tư duy logic và tính mạch lạc của câu.",
+        "description": "Học cách diễn đạt điều kiện và sự chuẩn bị: unless nói về trường hợp ngoại lệ, provided that và as long as nêu điều kiện, còn in case nói về việc chuẩn bị trước để phòng một tình huống có thể xảy ra.",
         "rules": [
           {
             "title": "Unless (= If not: Trừ phi, nếu không)",
-            "formula": "Unless + S + V(khẳng định), S + will / can...",
-            "explanation": "Vì bản thân 'Unless' đã mang nghĩa phủ định, mệnh đề đi kèm 'Unless' luôn ở thể khẳng định.",
+            "formula": "Unless + mệnh đề điều kiện, mệnh đề chính (ví dụ will / can...)",
+            "explanation": "Unless thường có nghĩa là nếu không hoặc trừ khi. Không tự động thêm not chỉ vì bản dịch tiếng Việt có chữ không; hãy xét nghĩa của điều kiện trong cả câu.",
             "examples": [
               {
                 "en": "Unless we receive formal authorization by noon, the product shipment will be withheld.",
@@ -1888,24 +2057,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Bản chất mục đích vs trải nghiệm & Bảng động từ To-V / V-ing chuẩn quốc tế",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Khi một hành động đóng vai trò là chủ ngữ, tân ngữ hoặc đứng sau một động từ khác, nó phải ở dạng Danh động từ (V-ing) hoặc Động từ nguyên mẫu có 'to' (To-V). TOEIC kiểm tra danh sách các động từ chỉ đi với To-V hoặc chỉ đi với V-ing.",
+      "definition": "Nhiều động từ nhận bổ ngữ V-ing hoặc to-infinitive. Mẫu phụ thuộc vào động từ chính và ngữ cảnh; một số động từ dùng được cả hai, đôi khi đổi nghĩa. Cũng có các mẫu nguyên mẫu không to và mệnh đề.",
       "keyFormulas": [
         "Chỉ đi với To-V: decide, plan, promise, agree, refuse, offer, intend, attempt, afford",
         "Chỉ đi với V-ing: consider, suggest, avoid, postpone, mind, enjoy, delay, practice",
         "To-V chỉ mục đích: 'in order to / so as to / to + V-inf' (để làm gì)",
         "Giới từ + V-ing: in / on / about / without / after / before / instead of + V-ing"
       ],
-      "deepInsight": "Hầu hết các động từ hướng về tương lai, kế hoạch hoặc mục tiêu (plan, expect, hope, want, decide) đều đi với TO-V. Các động từ liên quan đến sự trì hoãn hoặc cân nhắc (delay, postpone, consider) đi với V-ING."
+      "deepInsight": "Học cả mẫu động từ + bổ ngữ, ví dụ enjoy doing, plan to do. Với stop, remember, try... cần kiểm tra nghĩa của từng cấu trúc; không suy luận chỉ từ ý nghĩa tương lai/quá khứ."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng 15 Động từ thông dụng bắt buộc đi với TO-V",
-        "description": "Hầu hết các động từ hướng về mục tiêu, kế hoạch hoặc dự định tương lai.",
+        "title": "1. Các động từ thường đi với to + V",
+        "description": "Sau plan, decide hoặc agree, ta thường dùng to + động từ nguyên mẫu để nói về hành động dự định, quyết định hoặc đồng ý thực hiện. Ví dụ: decide to leave. Hãy học mẫu đi kèm từng động từ, không chỉ đoán theo nghĩa tương lai.",
         "rules": [
           {
             "title": "Nhóm động từ dự định, quyết định, cam kết",
             "formula": "decide / plan / intend / agree / refuse / promise / offer / afford / manage + TO-V",
-            "explanation": "Sau các động từ này không bao giờ dùng V-ing.",
+            "explanation": "Khi dùng các động từ trong danh sách để diễn đạt hành động dự định hoặc quyết định như các ví dụ, mẫu cần học là động từ + to + V.",
             "examples": [
               {
                 "en": "The student club decided to organize a charity book drive this weekend.",
@@ -1921,13 +2090,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "2. Bảng 15 Động từ thông dụng bắt buộc đi với V-ING",
-        "description": "Nhóm động từ liên quan đến sự cân nhắc, đề xuất, trì hoãn hoặc hoàn thành.",
+        "title": "2. Các động từ thường đi với V-ing",
+        "description": "Một số động từ nhận V-ing làm bổ ngữ, chẳng hạn consider traveling và enjoy reading. Học cách nhận diện mẫu của động từ chính để phân biệt với plan to travel.",
         "rules": [
           {
             "title": "Nhóm động từ cân nhắc & trì hoãn",
-            "formula": "consider / suggest / recommend / postpone / delay / avoid / finish / appreciate + V-ING",
-            "explanation": "Đóng vai trò là danh động từ làm tân ngữ trực tiếp.",
+            "formula": "consider / suggest / recommend / postpone / delay / avoid / finish / appreciate / enjoy + V-ING",
+            "explanation": "Các động từ này có thể nhận bổ ngữ V-ing, ví dụ enjoy reading. Khác với plan to read đã học: chọn dạng bổ ngữ theo mẫu của động từ chính.",
             "examples": [
               {
                 "en": "My family is currently considering traveling to Da Nang for our summer vacation.",
@@ -1952,8 +2121,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "3. Các cụm từ mà 'TO' là GIỚI TỪ (Đi với V-ing, cấm dùng V-inf)",
-        "description": "Điểm bẫy kinh điển nhất trong đề thi Part 5.",
+        "title": "3. Khi to là giới từ, không phải dấu hiệu nguyên mẫu",
+        "description": "To không phải lúc nào cũng đứng trước động từ nguyên mẫu. Trong look forward to, to là giới từ, nên có thể theo sau bằng danh từ hoặc V-ing. Ví dụ: look forward to meeting you.",
         "rules": [
           {
             "title": "Cụm thành ngữ thông dụng với giới từ 'To'",
@@ -1969,18 +2138,18 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
                 "vi": "Tổ chức của chúng tôi cam kết mạnh mẽ trong việc giảm thiểu rác thải nhựa trong cộng đồng."
               }
             ],
-            "tip": "Thấy 'look forward to' hay 'committed to' -> 100% chọn đáp án đuôi V-ing."
+            "tip": "Sau look forward to hoặc be committed to, to là giới từ; nếu bổ ngữ là động từ, dùng V-ing. Cụm danh từ cũng có thể là bổ ngữ."
           }
         ]
       },
       {
-        "title": "4. Động từ đi với cả TO-V và V-ING nhưng KHÁC BIỆT HOÀN TOÀN về nghĩa",
-        "description": "Nhóm động từ kiểm tra sự hiểu biết sâu sắc về ngữ cảnh quá khứ vs tương lai.",
+        "title": "4. Động từ đổi nghĩa khi đi với to + V hoặc V-ing",
+        "description": "Một số động từ chấp nhận cả hai dạng nhưng diễn đạt ý khác nhau. Ví dụ, stop working là ngừng làm việc, còn stop to work là dừng một việc khác để làm việc. Học cách phân biệt remember, regret, stop và try theo nghĩa của cả câu.",
         "rules": [
           {
             "title": "Remember & Forget: To-V (bổn phận tương lai) vs V-ing (hồi tưởng quá khứ)",
             "formula": "remember to do (nhớ phải làm gì)  |  remember doing (nhớ là đã từng làm gì)",
-            "explanation": "To-V hướng tới hành động cần thực hiện trong tương lai; V-ing hướng về kỷ niệm hoặc sự việc đã hoàn tất trong quá khứ.",
+            "explanation": "Với remember/forget, to-V nói về việc cần nhớ để thực hiện, còn V-ing nói về ký ức của trải nghiệm đã có. Mốc thời gian tương đối so với hành động nhớ, không phải luôn tương lai hoặc quá khứ so với hiện tại.",
             "examples": [
               {
                 "en": "Please remember to submit your receipts to the accounting department before the 25th.",
@@ -1995,7 +2164,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Regret: To-V (tiếc phải thông báo tin xấu) vs V-ing (hối tiếc vì điều đã làm)",
             "formula": "regret to inform/say (lấy làm tiếc phải thông báo)  |  regret doing (hối tiếc vì đã làm gì)",
-            "explanation": "Rất thường xuất hiện trong thư từ chối tuyển dụng hoặc thông báo hoãn chuyến bay của TOEIC.",
+            "explanation": "Regret to inform dùng khi tiếc phải thông báo một điều; regret doing dùng khi hối tiếc về việc mình đã làm. Hãy xác định người nói đang thông báo hay nhìn lại một hành động.",
             "examples": [
               {
                 "en": "We regret to inform you that your application was not selected for the final round.",
@@ -2010,7 +2179,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Stop: To-V (dừng lại ĐỂ làm việc khác) vs V-ing (chấm dứt hẳn hành động)",
             "formula": "stop to do (tạm dừng việc đang làm để làm việc khác)  |  stop doing (dừng hẳn việc đó)",
-            "explanation": "'stop to do' mang tính mục đích (in order to do); 'stop doing' mang nghĩa từ bỏ hoặc kết thúc.",
+            "explanation": "'stop to do' mang tính mục đích (in order to do); 'stop doing' nghĩa là ngừng hoạt động đó, có thể tạm thời hoặc lâu dài.",
             "examples": [
               {
                 "en": "The inspection team stopped to examine the emergency exit on the fourth floor.",
@@ -2041,12 +2210,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "5. Các Thành ngữ đặc biệt bắt buộc đi kèm V-ING",
-        "description": "Các cấu trúc cố định không thể phân tích theo logic thông thường.",
+        "description": "Các cụm như have difficulty doing và spend time doing diễn đạt khó khăn hoặc thời gian dành cho một hoạt động. Hãy học nguyên mẫu cấu trúc và cách dùng V-ing sau mỗi cụm.",
         "rules": [
           {
             "title": "Cụm 'There is no point in' / 'It's no use' / 'It's worth'",
             "formula": "there is no point in / it's no use / it's not worth + V-ING",
-            "explanation": "Sau các cụm từ này luôn luôn là danh động từ (V-ing).",
+            "explanation": "Khi dùng một hành động làm bổ ngữ trong các mẫu này, chọn V-ing. Một số mẫu cũng nhận cụm danh từ, như worth the effort hoặc no point in another meeting.",
             "examples": [
               {
                 "en": "There is no point in disputing the vendor invoice without valid supporting documentation.",
@@ -2092,7 +2261,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "traps": [
       {
         "title": "Bẫy từ 'To' là Giới từ chứ không phải To-infinitive",
-        "trapDescription": "Thí sinh thấy chữ 'to' là tự động chọn động từ nguyên thể (V-inf). Trong các cụm: 'look forward to', 'committed to', 'prior to', chữ 'to' là giới từ nên bắt buộc đi với V-ing.",
+        "trapDescription": "Thí sinh thấy chữ 'to' là tự động chọn động từ nguyên thể (V-inf). Trong các cụm: 'look forward to', 'committed to', 'prior to', chữ 'to' là giới từ, nên có thể theo sau bằng cụm danh từ hoặc V-ing, không dùng nguyên mẫu trực tiếp.",
         "correctRule": "Look forward to + V-ing; Prior to + V-ing/Noun.",
         "badExample": "We look forward to meet you. (SAI)",
         "goodExample": "We look forward to meeting you. (ĐÚNG)"
@@ -2131,19 +2300,19 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt V-ing (chủ động) vs V-ed (bị động) trong 3 bước",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Phân từ có 2 dạng: Hiện tại phân từ (V-ing) và Quá khứ phân từ (V-ed/V3). Chúng thường đóng vai trò như một tính từ bổ nghĩa cho danh từ hoặc dùng để rút gọn mệnh đề quan hệ / mệnh đề trạng ngữ có cùng chủ ngữ.",
+      "definition": "Hiện tại phân từ có dạng -ing; quá khứ phân từ có dạng V3/V-ed. Chúng có thể tạo dạng động từ, bổ nghĩa cho danh từ hoặc tham gia mệnh đề phân từ. Trong nhiều cặp tính từ cảm xúc, -ing chỉ điều gây cảm xúc còn -ed chỉ sự trải nghiệm.",
       "keyFormulas": [
         "Phân từ chủ động: V-ing + Tân ngữ (noun) -> thực hiện hành động",
-        "Phân từ bị động: V-ed (không có tân ngữ phía sau) -> chịu tác động của hành động",
+        "Quá khứ phân từ: V3/V-ed thường biểu thị bị động hoặc kết quả/trạng thái; không xác định chỉ bằng sự có mặt của tân ngữ.",
         "Rút gọn mệnh đề quan hệ: The man [who is speaking] -> The man speaking; The document [which was signed] -> The document signed",
         "Rút gọn mệnh đề trạng ngữ đầu câu: [V-ing/V-ed]..., S + V + O"
       ],
-      "deepInsight": "Nếu sau phân từ có tân ngữ là danh từ -> Chọn V-ing. Nếu sau phân từ là giới từ hoặc hết vế -> Chọn V-ed."
+      "deepInsight": "Xét danh từ được bổ nghĩa và quan hệ tác động hoặc trạng thái, không chỉ nhìn có tân ngữ sau chỗ trống. Ví dụ a broken window, a growing company, an interested employee, an interesting speaker."
     },
     "detailedSections": [
       {
         "title": "1. Tính từ phân từ (Participle Adjectives): V-ing vs V-ed",
-        "description": "Cách phân biệt tính từ chỉ tính chất chủ động (-ing) và tính từ chỉ trạng thái bị động (-ed).",
+        "description": "Một phân từ có thể bổ nghĩa cho danh từ. Với cặp tính từ cảm xúc như interesting và interested, dạng -ing thường mô tả điều gây hứng thú, còn -ed mô tả người cảm thấy hứng thú. Với các phân từ khác, hãy xét nghĩa chủ động, bị động hoặc trạng thái kết quả.",
         "rules": [
           {
             "title": "Hiện tại phân từ (V-ing) làm Tính từ",
@@ -2171,7 +2340,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Quá khứ phân từ (V-ed) làm Tính từ",
             "formula": "V-ed + NOUN (Trạng thái đã hoàn tất hoặc chịu tác động)",
-            "explanation": "Diễn tả đối tượng đã nhận tác động từ người khác.",
+            "explanation": "V-ed có thể mô tả trạng thái chịu tác động hoặc kết quả. Với cặp tính từ cảm xúc, interesting mô tả điều/người gây hứng thú, còn interested mô tả người cảm thấy hứng thú; excited là người cảm thấy hào hứng.",
             "examples": [
               {
                 "en": "Please review the attached document before tomorrow's conference call.",
@@ -2196,12 +2365,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Rút gọn mệnh đề quan hệ & Mệnh đề trạng ngữ",
-        "description": "Kỹ thuật lược bỏ đại từ quan hệ và to-be để câu văn súc tích.",
+        "description": "So sánh mệnh đề quan hệ đầy đủ với cụm phân từ ngắn hơn: người thực hiện hành động thường được mô tả bằng V-ing, đối tượng chịu tác động thường bằng V3. Ta cũng học Having + V3 để diễn đạt một việc xảy ra trước việc khác.",
         "rules": [
           {
             "title": "Rút gọn Mệnh đề quan hệ thành Cụm phân từ",
             "formula": "N + [who/which is + V-ing] -> N + V-ING  |  N + [which is + V-ed] -> N + V-ED",
-            "explanation": "Nếu mang nghĩa chủ động thì rút thành V-ing; nếu mang nghĩa bị động thì rút thành V-ed/V3.",
+            "explanation": "Có thể dùng cụm V-ing để bổ nghĩa mang nghĩa chủ động, và V3 cho nhiều nghĩa bị động. Không phải mệnh đề quan hệ nào cũng rút gọn được mà vẫn giữ nguyên thời gian và nghĩa.",
             "examples": [
               {
                 "en": "Anyone requesting special travel accommodations should notify HR immediately.",
@@ -2215,8 +2384,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Mệnh đề Phân từ hoàn thành: Having + V3/V-ed",
-            "formula": "Having + V3/V-ed + (Object), S + V(quá khứ đơn)",
-            "explanation": "Nhấn mạnh hành động thứ nhất đã hoàn tất trọn vẹn TRƯỚC KHI hành động thứ hai trong quá khứ diễn ra.",
+            "formula": "Having + V3/V-ed + (Object), S + V (theo ngữ cảnh)",
+            "explanation": "Having + V3 thường diễn đạt hành động xảy ra trước hành động của mệnh đề chính; mệnh đề chính không bắt buộc ở quá khứ. Hai mệnh đề thường có cùng chủ ngữ.",
             "examples": [
               {
                 "en": "Having finalized the comprehensive market audit, the consultants presented their recommendations.",
@@ -2242,7 +2411,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "traps": [
       {
         "title": "Bẫy phân từ đứng đầu câu (Dangling Participle)",
-        "trapDescription": "Khi câu bắt đầu bằng V-ing hoặc V-ed trước dấu phẩy, chủ ngữ sau dấu phẩy phải là người/vật thực hiện hành động đó.",
+        "trapDescription": "Trong mẫu mệnh đề phân từ không có chủ ngữ riêng đang học, chủ ngữ mệnh đề chính phải là đối tượng được mô tả: thực hiện hành động với V-ing hoặc chịu tác động với V3.",
         "correctRule": "Chủ ngữ của mệnh đề chính quyết định dạng V-ing hay V-ed đứng đầu câu.",
         "badExample": "Walking through the office, the lights were turned off. (SAI vì the lights không thể tự walk)",
         "goodExample": "Walking through the office, the guard turned off the lights. (ĐÚNG)"
@@ -2274,7 +2443,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt Who, Whom, Which, That, Whose trong 5 giây",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Mệnh đề quan hệ dùng để bổ nghĩa cho danh từ đứng trước nó. Đại từ quan hệ thay thế cho danh từ chỉ người, vật, hoặc quan hệ sở hữu.",
+      "definition": "Mệnh đề quan hệ bổ sung hoặc xác định thông tin về danh từ/cụm danh từ. Chọn who, whom, which, that, whose hoặc trạng từ quan hệ theo vai trò, đối tượng tham chiếu và loại mệnh đề.",
       "keyFormulas": [
         "Chỉ Người làm chủ ngữ: N(người) + WHO + V",
         "Chỉ Người làm tân ngữ: N(người) + WHOM/WHO + S + V",
@@ -2282,17 +2451,17 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "Chỉ Sở hữu: N + WHOSE + Noun (không có mạo từ a/the)",
         "Đại từ thay thế chung: THAT (thay cho Who/Which trong mệnh đề xác định, KHÔNG đứng sau dấu phẩy và giới từ)"
       ],
-      "deepInsight": "Nhìn từ liền trước và liền sau chỗ trống: Trước là Người + Sau là Động từ -> WHO. Trước là Người + Sau là S+V -> WHOM. Trước và sau đều là Danh từ không có 'the' -> WHOSE."
+      "deepInsight": "Xác định thành phần thiếu trong mệnh đề quan hệ. Who có thể làm chủ ngữ hoặc tân ngữ; whom là dạng tân ngữ trang trọng. Whose biểu thị sở hữu, có thể dùng cả với vật; that không dùng trong mệnh đề không xác định."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng tra cứu Đại từ quan hệ theo Chức năng",
-        "description": "Xác định nhanh đại từ quan hệ dựa vào danh từ phía trước và thành phần phía sau.",
+        "title": "1. Chọn đại từ quan hệ theo chức năng",
+        "description": "Mệnh đề quan hệ bổ sung thông tin về một danh từ. Ví dụ, who có thể làm chủ ngữ, whom làm tân ngữ trong văn phong trang trọng, còn whose chỉ sở hữu. Hãy xem phần sau đại từ còn thiếu thành phần nào.",
         "rules": [
           {
             "title": "Đại từ chỉ người: WHO vs WHOM",
-            "formula": "N(người) + WHO + VERB  |  N(người) + WHOM + S + V",
-            "explanation": "'Who' đóng vai trò chủ ngữ nên theo sau là Động từ; 'Whom' đóng vai trò tân ngữ nên theo sau là một Mệnh đề (S+V).",
+            "formula": "N(người) + WHO + VERB  |  N(người) + WHOM/WHO + S + V",
+            "explanation": "Who có thể làm chủ ngữ mệnh đề quan hệ; whom làm tân ngữ trong văn phong trang trọng. Mệnh đề quan hệ bổ nghĩa cho danh từ, không thay thế vị ngữ chính. Trong The engineer who designed the system received an award, designed thuộc mệnh đề quan hệ, received thuộc mệnh đề chính.",
             "examples": [
               {
                 "en": "The engineer who designed the automated sorting system received an award.",
@@ -2320,8 +2489,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         ]
       },
       {
-        "title": "2. Hai quy tắc CẤM KỴ tuyệt đối với 'THAT'",
-        "description": "Điểm bẫy phổ biến nhất trong đề thi Part 5.",
+        "title": "2. Khi không dùng đại từ quan hệ that",
+        "description": "Trong mệnh đề quan hệ, không dùng that ngay sau giới từ hoặc để mở đầu mệnh đề không xác định. Hãy chọn which hoặc whom sau giới từ, và chọn đại từ phù hợp khi có dấu phẩy.",
         "rules": [
           {
             "title": "Không dùng 'THAT' sau dấu phẩy và sau Giới từ",
@@ -2338,7 +2507,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Mệnh đề Quan hệ Không Xác định (Non-defining) & Giới từ trước Đại từ",
-        "description": "Hai dạng bài câu hỏi mệnh đề quan hệ phân hóa thí sinh đạt 800+ điểm.",
+        "description": "Một mệnh đề quan hệ có thể chỉ bổ sung thông tin không cần thiết để nhận diện danh từ, thường được ngăn bằng dấu phẩy. Ta cũng học cách đặt giới từ trước whom hoặc which trong văn phong trang trọng.",
         "rules": [
           {
             "title": "Mệnh đề Không Xác định (Extra Information Clauses with Commas)",
@@ -2353,7 +2522,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Giới từ đi trước Đại từ Quan hệ (Preposition + Whom / Which)",
-            "formula": "Giới từ (in, to, with, for, about) + WHOM (cho người) / WHICH (cho vật)",
+            "formula": "Giới từ (in, to, with, for, about) + WHOM (cho người)  |  Giới từ (in, to, with, for, about) + WHICH (cho vật)",
             "explanation": "Giới từ có thể đảo lên trước đại từ quan hệ để câu văn mang tính học thuật, trang trọng. Tuyệt đối không dùng That hoặc Who sau giới từ.",
             "examples": [
               {
@@ -2397,13 +2566,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy dùng 'THAT' sau dấu phẩy hoặc giới từ",
         "trapDescription": "Học viên có thói quen chọn 'that' vì thấy tiện dụng. Nhưng trong tiếng Anh chuẩn, 'that' cấm đứng sau dấu phẩy và giới từ.",
-        "correctRule": "Sau giới từ: in which / to whom. Không có in that.",
+        "correctRule": "Sau giới từ: in which / to whom. Không dùng in that với that là đại từ quan hệ. In that vẫn có cách dùng liên từ mang nghĩa 'ở chỗ rằng'.",
         "badExample": "The project in that we invested was successful. (SAI)",
         "goodExample": "The project in which we invested was successful. (ĐÚNG)"
       },
       {
         "title": "Bẫy Lược bỏ Đại từ Quan hệ: Chỉ được lược bỏ khi làm Tân ngữ",
-        "trapDescription": "Thí sinh hay nhầm lẫn quy tắc lược bỏ đại từ. Bạn CHỈ ĐƯỢC lược bỏ đại từ quan hệ khi sau nó là một Mệnh đề (S+V). Nếu sau đại từ là Động từ (đại từ làm chủ ngữ), KHÔNG ĐƯỢC tự ý bỏ đại từ trừ khi rút gọn thành V-ing/V-ed.",
+        "trapDescription": "Thí sinh hay nhầm lẫn quy tắc lược bỏ đại từ. Trong mệnh đề quan hệ xác định, có thể lược bỏ đại từ quan hệ làm tân ngữ (khi giới từ không đứng trước đại từ). Không lược bỏ trong mệnh đề không xác định. Nếu sau đại từ là Động từ (đại từ làm chủ ngữ), KHÔNG ĐƯỢC tự ý bỏ đại từ trừ khi rút gọn thành V-ing/V-ed.",
         "correctRule": "The report (that) you wrote -> ĐÚNG (làm tân ngữ). The woman who works here -> CẤM bỏ 'who' thành 'The woman works here'.",
         "badExample": "The technician fixed the server was praised. (SAI vì thiếu who hoặc phải rút gọn thành fixing/having fixed)",
         "goodExample": "The technician who fixed the server was praised. (ĐÚNG)"
@@ -2435,26 +2604,26 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Bộ công thức 3 loại câu điều kiện & mẹo Đảo ngữ kinh điển ETS",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Câu điều kiện diễn tả một giả định và kết quả tương ứng. Trong TOEIC, ngoài 3 loại câu điều kiện cơ bản, đề thi cực kỳ chuộng dạng ĐẢO NGỮ (lược bỏ If) để tạo văn phong trang trọng, lịch sự trong thư từ và giao tiếp quốc tế.",
+      "definition": "Câu điều kiện diễn đạt điều kiện và kết quả. Các mẫu loại 0–3 là những mẫu giảng dạy phổ biến, ngoài ra có điều kiện hỗn hợp và đảo ngữ với should, were, had.",
       "keyFormulas": [
         "Loại 1 (có thể xảy ra ở hiện tại/tương lai): If + S + V(hiện tại đơn), S + will/can + V-inf",
         "Loại 2 (trái thực tế hiện tại): If + S + V2/were, S + would/could + V-inf",
         "Loại 3 (trái thực tế quá khứ): If + S + had + V3/V-ed, S + would/could have + V3",
-        "Đảo ngữ Loại 1: SHOULD + S + V-inf, S + will/can + V-inf (thay cho If S + V)",
+        "Đảo ngữ Loại 1: SHOULD + S + V-inf, S + will/can + V-inf (tương ứng với If + S + should + V, mang sắc thái trang trọng/khả năng)",
         "Đảo ngữ Loại 2: WERE + S + to-V / Were + S..., S + would + V-inf",
         "Đảo ngữ Loại 3: HAD + S + V3/V-ed, S + would have + V3"
       ],
-      "deepInsight": "Nếu đầu câu có chỗ trống mà cuối vế có dấu phẩy, vế sau có 'will + V-inf' hoặc mệnh đề mệnh lệnh -> 95% là đảo ngữ câu điều kiện loại 1 với 'SHOULD'."
+      "deepInsight": "Xác định thời gian và mức độ giả định của cả hai vế. Chỉ dùng đảo ngữ should khi phù hợp với nghĩa điều kiện; dấu phẩy hoặc will ở vế sau không đủ để xác định đáp án."
     },
     "detailedSections": [
       {
-        "title": "1. Đảo ngữ Câu điều kiện (Đặc sản đề thi TOEIC)",
-        "description": "Văn phong trang trọng thường lược bỏ chữ 'IF' và đảo trợ động từ lên đầu câu.",
+        "title": "1. Đảo ngữ trong câu điều kiện",
+        "description": "Trong thư từ trang trọng, một số câu điều kiện có thể bỏ if và đảo should hoặc had lên trước chủ ngữ. Ví dụ, Should you need help tương ứng với If you should need help. Hãy nhận diện điều kiện và kết quả trước khi đổi trật tự từ.",
         "rules": [
           {
             "title": "Đảo ngữ Câu điều kiện Loại 1 với SHOULD",
             "formula": "SHOULD + S + V-inf, S + will/can + V-inf (hoặc Câu mệnh lệnh: Please + V-inf)",
-            "explanation": "Thường dùng trong các thông báo hỗ trợ khách hàng hoặc thư từ trang trọng.",
+            "explanation": "Should + S + V có thể thay cho một mẫu điều kiện với if trong văn phong trang trọng. Phần sau dấu phẩy nêu điều cần làm hoặc kết quả nếu điều kiện xảy ra.",
             "examples": [
               {
                 "en": "Should you have any inquiries regarding your booking, please contact customer support.",
@@ -2483,12 +2652,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Thể giả định thức (Subjunctive Mood) - Yêu cầu & Khuyến nghị",
-        "description": "Dùng sau các động từ hoặc tính từ thể hiện sự khẩn cấp, yêu cầu, khuyến nghị.",
+        "description": "Khi dùng động từ như recommend hoặc require để nêu đề nghị, ta có thể dùng that + chủ ngữ + động từ nguyên mẫu không to. Học cách nhận ra mẫu giả định này thay vì tự động thêm -s theo chủ ngữ.",
         "rules": [
           {
             "title": "Cấu trúc với Động từ Khuyến nghị / Yêu cầu",
             "formula": "S1 + (suggest / recommend / request / require / insist / mandate) + that + S2 + (should) + V-INF",
-            "explanation": "Động từ của mệnh đề sau 'that' LUÔN ở dạng nguyên mẫu không chia (V-inf), bất kể S2 là số ít hay số nhiều.",
+            "explanation": "Trong mẫu giả định chỉ yêu cầu hoặc khuyến nghị, động từ sau that ở dạng nguyên mẫu không to, kể cả khi chủ ngữ số ít. Một biến thể là should + nguyên mẫu.",
             "examples": [
               {
                 "en": "The doctor strongly recommended that the patient take adequate rest and drink plenty of fluids.",
@@ -2508,7 +2677,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Hệ thống 3 Loại Câu Điều kiện Căn bản & Cấu trúc WISH",
-        "description": "Quy tắc phối hợp thì nền tảng trước khi bước vào các dạng biến thể đảo ngữ.",
+        "description": "Mỗi câu điều kiện có một phần nêu điều kiện và một phần nêu kết quả. Phân biệt khả năng thực tế ở hiện tại hoặc tương lai, giả định trái thực tế hiện tại và giả định trái thực tế quá khứ; sau đó đối chiếu với wish.",
         "rules": [
           {
             "title": "Loại 1: Có thật ở hiện tại hoặc tương lai (Real Condition)",
@@ -2523,8 +2692,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Loại 2: Trái ngược với thực tế ở hiện tại (Unreal Present)",
-            "formula": "If + S + V2/were (dùng WERE cho mọi ngôi), S + would / could + V-inf",
-            "explanation": "Giả định một tình huống không có thật hoặc không thể xảy ra ở hiện tại.",
+            "formula": "If + S + V2/were (were dùng được cho mọi ngôi trong giả định; was cũng gặp trong cách dùng ít trang trọng), S + would / could + V-inf",
+            "explanation": "Loại 2 diễn đạt một tình huống giả định trái thực tế hoặc ít có khả năng xảy ra ở hiện tại hoặc tương lai.",
             "examples": [
               {
                 "en": "If we had additional warehouse space, we could store more bulk inventory.",
@@ -2578,9 +2747,9 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "goodExample": "Should Mr. Smith need help... (ĐÚNG)"
       },
       {
-        "title": "Bẫy 'Unless' mang sẵn nghĩa phủ định (= If not), không thêm 'not'",
-        "trapDescription": "Trong mệnh đề theo sau 'Unless', tuyệt đối không chia động từ ở thể phủ định (do not / cannot) vì sẽ tạo ra phủ định kép sai ngữ pháp.",
-        "correctRule": "Unless + S + V(khẳng định), S + will / can...",
+        "title": "Unless và phủ định: xét nghĩa của cả điều kiện",
+        "trapDescription": "Unless thường có nghĩa if not, nên không thêm phủ định nếu làm đổi nghĩa dự định. Mệnh đề phủ định sau unless vẫn có thể đúng khi ngữ cảnh yêu cầu.",
+        "correctRule": "Unless + mệnh đề điều kiện, mệnh đề chính (ví dụ will / can...)",
         "badExample": "Unless you do not submit the warranty card, repairs are not covered. (SAI)",
         "goodExample": "Unless you submit the warranty card, repairs are not covered. (ĐÚNG)"
       }
@@ -2611,7 +2780,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt so sánh bằng, hơn, nhất và các từ nhấn mạnh so sánh",
     "estimatedMinutes": 7,
     "coreRule": {
-      "definition": "Dạng bài so sánh kiểm tra dạng thức của Tính từ / Trạng từ (ngắn vs dài), các cấu trúc so sánh đặc biệt (the more... the more...), và từ nhấn mạnh so sánh hơn.",
+      "definition": "So sánh diễn đạt quan hệ hơn, bằng hoặc nhất, cùng các mẫu đặc biệt. Dạng của tính từ/trạng từ phụ thuộc cấu trúc, gồm cả dạng bất quy tắc.",
       "keyFormulas": [
         "So sánh bằng: as + adj/adv + as (ở giữa LUÔN là dạng nguyên thể)",
         "So sánh hơn: adj-er / more + adj/adv + THAN",
@@ -2619,17 +2788,17 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "So sánh kép: The + so sánh hơn..., the + so sánh hơn...",
         "Từ nhấn mạnh so sánh hơn: much, far, significantly, substantially + MORE / adj-er (KHÔNG dùng very)"
       ],
-      "deepInsight": "Thấy chữ 'THAN' trong câu -> Tìm ngay phương án có đuôi '-er' hoặc 'more'. Thấy 'as... as' -> Chọn tính từ/trạng từ dạng nguyên bản, tuyệt đối không chọn dạng có 'more' hay '-er'."
+      "deepInsight": "Xác định đối tượng và quan hệ so sánh. Với than thường xét dạng so sánh hơn, gồm better/worse; trong as + adj/adv + as dùng dạng cơ bản. Kiểm tra nghĩa và các cấu trúc đặc biệt."
     },
     "detailedSections": [
       {
-        "title": "1. Các Trạng từ nhấn mạnh So sánh hơn (Điểm nóng đề thi)",
-        "description": "ETS rất hay kiểm tra từ đứng trước dạng so sánh hơn để tăng mức độ.",
+        "title": "1. Từ chỉ mức độ trong so sánh hơn",
+        "description": "Faster cho biết nhanh hơn; much faster cho biết nhanh hơn nhiều. Học các từ có thể bổ nghĩa cho dạng so sánh hơn, như much, far và significantly.",
         "rules": [
           {
             "title": "Trạng từ chỉ mức độ đi với So sánh hơn",
             "formula": "much / far / significantly / considerably / substantially + MORE / Adj-er",
-            "explanation": "Các từ này mang nghĩa 'nhiều hơn đáng kể'. TUYỆT ĐỐI KHÔNG dùng 'very' trước so sánh hơn.",
+            "explanation": "Much, far và significantly nhấn mạnh mức chênh lệch trong so sánh hơn. Trong mẫu thông thường, dùng much faster thay vì very faster.",
             "examples": [
               {
                 "en": "The upgraded server system is significantly faster than the old setup.",
@@ -2643,13 +2812,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "considerably",
               "substantially"
             ],
-            "tip": "Thấy 'than' mà trước chỗ trống có 'faster/more expensive', đáp án luôn là 'much / significantly'."
+            "tip": "Much, far, significantly, slightly, a little... có thể bổ nghĩa cho so sánh hơn tùy mức độ và ngữ cảnh; xác định vị trí từ cần điền."
           }
         ]
       },
       {
         "title": "2. So sánh bằng & So sánh kép",
-        "description": "Cấu trúc đồng đẳng và cấu trúc 'càng... càng...'.",
+        "description": "So sánh bằng cho biết hai đối tượng ngang nhau về một đặc điểm, thường dùng as ... as. So sánh kép diễn đạt hai sự thay đổi có liên hệ, như càng luyện nhiều thì càng tiến bộ.",
         "rules": [
           {
             "title": "So sánh bằng với AS... AS",
@@ -2677,11 +2846,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Quy tắc Biến đổi Tính từ/Trạng từ Ngắn vs Dài và So sánh Bội số",
-        "description": "Nắm vững nguyên tắc hình thành dạng so sánh và so sánh gấp nhiều lần.",
+        "description": "Ta sẽ chọn giữa dạng -er/-est và more/most, nhận diện các dạng bất quy tắc, rồi học mẫu twice as ... as để so sánh gấp hai lần.",
         "rules": [
           {
             "title": "Tính từ ngắn vs Tính từ dài & Bất quy tắc",
-            "formula": "1 âm tiết: adj-er / adj-est  |  2 âm tiết tận cùng -y: -ier / -iest  |  >=2 âm tiết: more / most",
+            "formula": "1 âm tiết: thường dùng -er / -est  |  2 âm tiết tận cùng -y: -ier / -iest  |  Nhiều tính từ 2 âm tiết và từ 3 âm tiết trở lên: more / most",
             "explanation": "Bất quy tắc: good/well -> better -> best; bad/badly -> worse -> worst; far -> further/farther -> furthest/farthest.",
             "examples": [
               {
@@ -2767,7 +2936,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Quy tắc Đại từ phản thân, Đại từ sở hữu và Danh từ không đếm được",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Đại từ thay thế cho danh từ để tránh lặp lại. Trong TOEIC, câu hỏi đại từ phản thân (myself, himself, themselves) và đại từ sở hữu (mine, theirs) xuất hiện đều đặn trong mỗi đề thi.",
+      "definition": "Danh từ có thể làm trung tâm cụm danh từ; đại từ thay thế hoặc quy chiếu đến đối tượng đã biết. Chọn đại từ theo chức năng chủ ngữ, tân ngữ, sở hữu hoặc phản thân.",
       "keyFormulas": [
         "Đại từ nhân xưng: I/He/She/They (làm S); Me/Him/Her/Them (làm O)",
         "Tính từ sở hữu: My/His/Her/Their + DANH TỪ",
@@ -2775,17 +2944,17 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
         "Đại từ phản thân: -self/-selves (nhấn mạnh chủ ngữ hoặc dùng khi S và O cùng là một đối tượng)",
         "Cụm 'by oneself' = on one's own = alone (tự mình làm)"
       ],
-      "deepInsight": "Đứng trước Danh từ -> Chọn Tính từ sở hữu (their/our/his). Đứng cuối câu sau mệnh đề hoàn chỉnh hoặc sau giới từ 'by' -> Chọn Đại từ phản thân (themselves/himself)."
+      "deepInsight": "Xác định vai trò trong câu và đối tượng quy chiếu. Their book khác theirs; by themselves có thể chỉ tự mình, nhưng by them cũng đúng khi chỉ tác nhân của câu bị động."
     },
     "detailedSections": [
       {
-        "title": "1. Bảng phân biệt các dạng Đại từ",
-        "description": "Nắm vững chức năng của từng dạng đại từ để điền đúng vào chỗ trống.",
+        "title": "1. Dạng sở hữu và đại từ phản thân",
+        "description": "Their report có their đứng trước danh từ, còn theirs có thể thay cho cả cụm danh từ sở hữu. Học cách phân biệt hai dạng này và cách dùng đại từ phản thân như himself.",
         "rules": [
           {
             "title": "Tính từ sở hữu vs Đại từ sở hữu",
             "formula": "Tính từ sở hữu + NOUN  |  Đại từ sở hữu = Tính từ sở hữu + Noun (đứng độc lập)",
-            "explanation": "Tính từ sở hữu (their, our, his, her) bắt buộc phải có danh từ theo sau; Đại từ sở hữu (theirs, ours, hers) đứng một mình.",
+            "explanation": "Đại từ chủ ngữ they thay cho đối tượng số nhiều đã nhắc đến. Tính từ sở hữu (their, our, his, her) đứng trước cụm danh từ; đại từ sở hữu (theirs, ours, hers) đứng độc lập thay cho cụm danh từ sở hữu.",
             "examples": [
               {
                 "en": "Our sales figures exceeded their expectations.",
@@ -2800,7 +2969,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Đại từ phản thân (-self, -selves)",
             "formula": "by + oneself = on one's own (tự thân làm)  |  S + V + O + oneself (nhấn mạnh)",
-            "explanation": "Dùng để nhấn mạnh chủ ngữ tự làm việc mà không cần ai giúp đỡ.",
+            "explanation": "Đại từ phản thân dùng khi tân ngữ quy chiếu cùng đối tượng với chủ ngữ, hoặc để nhấn mạnh. By oneself thường nghĩa là một mình hoặc không cần giúp đỡ.",
             "examples": [
               {
                 "en": "The software engineer resolved the complex network glitch by himself.",
@@ -2818,7 +2987,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Danh từ không đếm được phổ biến trong đời sống & đề thi",
-        "description": "Các danh từ này KHÔNG BAO GIỜ có đuôi -s/es và KHÔNG đi với mạo từ a/an.",
+        "description": "Những danh từ như information, advice và equipment thường không đếm trực tiếp bằng a/an hoặc dạng số nhiều trong các nghĩa đang học. Muốn đếm từng đơn vị, có thể dùng cụm như a piece of advice.",
         "rules": [
           {
             "title": "Danh sách Danh từ không đếm được kinh điển",
@@ -2840,7 +3009,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Lượng từ & Từ Hạn định theo Loại Danh từ (Quantifiers & Determiners)",
-        "description": "Phân biệt chính xác từ chỉ số lượng đi với danh từ đếm được số nhiều vs không đếm được.",
+        "description": "Many đi với danh từ đếm được số nhiều, còn much đi với danh từ không đếm được. Ta cũng phân biệt few/a few và little/a little để hiểu người nói muốn nhấn mạnh sự thiếu hụt hay lượng hiện có.",
         "rules": [
           {
             "title": "Lượng từ đi với Danh từ Không đếm được",
@@ -2867,7 +3036,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Sắc thái khác biệt: Few vs A few & Little vs A little",
             "formula": "few / little (rất ít, hầu như không có - tiêu cực)  VS  a few / a little (một vài, một chút - tích cực)",
-            "explanation": "'Few' và 'little' mang hàm ý thiếu thốn; 'A few' và 'A little' mang hàm ý vẫn đủ dùng.",
+            "explanation": "'Few' và 'little' mang hàm ý thiếu thốn; 'A few' và 'A little' nhấn mạnh có một số/một ít; có đủ hay không phụ thuộc ngữ cảnh.",
             "examples": [
               {
                 "en": "We had a little time before the flight, so we reviewed the contract draft.",
@@ -2905,7 +3074,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       {
         "title": "Bẫy Phân biệt 'Few / Little' (tiêu cực) vs 'A few / A little' (tích cực)",
         "trapDescription": "Trong các câu có từ chỉ thái độ tiêu cực như 'hardly, unfortunately, difficult', đề thi thường kiểm tra sắc thái 'few / little' (không có mạo từ 'a').",
-        "correctRule": "few/little = hầu như không có (negative); a few/a little = một vài/một ít đủ dùng (positive).",
+        "correctRule": "few/little = hầu như không có (negative); a few/a little = một vài/một ít (thường nhấn mạnh sự hiện diện, không nhất thiết đủ dùng).",
         "badExample": "Because there was a little interest in the workshop, it was canceled. (SAI vì canceled chứng tỏ không có ai)",
         "goodExample": "Because there was little interest in the workshop, it was canceled. (ĐÚNG)"
       }
@@ -2936,24 +3105,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Phân biệt Tính từ chỉ cảm xúc vs Tính từ chỉ tính chất, vị trí trạng từ",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Tính từ bổ nghĩa cho Danh từ hoặc đi sau Động từ nối (Linking Verbs: be, remain, seem, appear, become). Trạng từ bổ nghĩa cho Động từ, Tính từ, hoặc một Trạng từ khác.",
+      "definition": "Tính từ thường bổ nghĩa cho danh từ hoặc làm bổ ngữ sau động từ nối; trạng từ có thể bổ nghĩa cho động từ, tính từ, trạng từ khác hoặc cả mệnh đề.",
       "keyFormulas": [
         "Linking Verb + TÍNH TỪ: remain / become / seem / appear / feel + ADJ",
         "Cấu trúc Find/Keep/Make + O + TÍNH TỪ (giữ/khiến cho ai/cái gì như thế nào)",
-        "Tính từ đuôi -ed: Diễn tả cảm xúc của con người (interested, excited, pleased)",
-        "Tính từ đuôi -ing: Diễn tả tính chất của sự vật, sự việc (interesting, exciting, pleasing)"
+        "Tính từ cảm xúc -ed: mô tả đối tượng trải nghiệm cảm xúc (interested, excited, pleased)",
+        "Tính từ cảm xúc -ing: mô tả người/vật/sự việc gây cảm xúc (interesting, exciting, pleasing)"
       ],
-      "deepInsight": "Nhớ câu thần chú: 'Người cảm nhận (-ed), Vật tạo nên (-ing)'. Đứng sau Keep / Make / Find + Tân ngữ luôn là TÍNH TỪ (không chọn Trạng từ)."
+      "deepInsight": "Tìm chính xác thành phần cần bổ nghĩa. Với keep/make/find + O, xét mẫu bổ ngữ và nghĩa: keep it safe, make him work, find it easily. Không mặc định mọi chỗ sau tân ngữ đều là tính từ."
     },
     "detailedSections": [
       {
         "title": "1. Vị trí & Cấu trúc đặc biệt của Tính từ",
-        "description": "Các cấu trúc tính từ hay bẫy trong đề thi TOEIC.",
+        "description": "Tính từ không chỉ đứng trước danh từ mà còn có thể mô tả trạng thái của tân ngữ, như keep the room clean. Học mẫu này và cách phân biệt tính từ cảm xúc dạng -ed/-ing.",
         "rules": [
           {
             "title": "Cấu trúc Keep / Make / Find + Tân ngữ + Tính từ",
             "formula": "keep / make / find / leave + Object + ADJECTIVE",
-            "explanation": "Dù dịch sang tiếng Việt có từ 'một cách...', cấu trúc ngữ pháp bắt buộc dùng Tính từ.",
+            "explanation": "Khi bổ ngữ mô tả trạng thái của tân ngữ trong mẫu này, dùng tính từ. Các động từ này cũng có mẫu khác, ví dụ find the file quickly (trạng từ bổ nghĩa hành động).",
             "examples": [
               {
                 "en": "The automated security system keeps customer credentials completely secure.",
@@ -2964,7 +3133,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Phân biệt Tính từ đuôi -ed (cảm xúc) vs -ing (bản chất)",
             "formula": "Người + feel + V-ed  |  Vật/Sự việc + is + V-ing",
-            "explanation": "-ed diễn tả cảm nhận của con người; -ing diễn tả tính chất của đối tượng.",
+            "explanation": "Trong các cặp tính từ cảm xúc, -ed mô tả người hoặc đối tượng trải nghiệm cảm xúc; -ing mô tả điều hoặc người gây cảm xúc. Ví dụ an interesting person và an interested person đều đúng nhưng khác nghĩa.",
             "examples": [
               {
                 "en": "The employees were satisfied with the annual bonus package.",
@@ -2980,12 +3149,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Các Cặp Tính từ & Trạng từ Dễ Gây Nhầm Lẫn Kinh Điển",
-        "description": "Các cặp từ có hình thức bề ngoài rất giống nhau nhưng ngữ nghĩa và ngữ pháp trái ngược hoàn toàn.",
+        "description": "Thêm -ly không phải lúc nào cũng chỉ tạo ra trạng từ cùng nghĩa. Work hard là làm việc chăm chỉ, nhưng hardly work là hầu như không làm việc. Học bốn cặp hard/hardly, late/lately, near/nearly và high/highly.",
         "rules": [
           {
             "title": "Hard (chăm chỉ / vất vả / cứng) vs Hardly (hầu như không)",
             "formula": "work / study + HARD (trạng từ)  |  HARDLY + verb (trạng từ bán phủ định)",
-            "explanation": "'Hard' vừa là tính từ vừa là trạng từ; 'Hardly' có nghĩa là hầu như không (mang nghĩa phủ định).",
+            "explanation": "Trạng từ thể cách bổ nghĩa cho động từ, ví dụ drive carefully. Hard vừa là tính từ vừa là trạng từ (work hard); hardly có nghĩa là hầu như không.",
             "examples": [
               {
                 "en": "The development team worked extraordinarily hard to meet the quarterly milestone.",
@@ -3000,7 +3169,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Late (muộn, trễ) vs Lately (gần đây = recently)",
             "formula": "arrive / submit + LATE  |  have done something + LATELY",
-            "explanation": "'Late' chỉ thời gian trễ; 'Lately' là trạng từ thời gian đi với thì hiện tại hoàn thành.",
+            "explanation": "Late chỉ sự muộn hoặc trễ; lately có nghĩa là gần đây và thường gặp với dạng hoàn thành, nhưng không phải dấu hiệu bắt buộc của một thì.",
             "examples": [
               {
                 "en": "Due to flight delays, the guest speaker arrived late to the conference.",
@@ -3038,7 +3207,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Vị trí Chuẩn của Trạng từ trong Câu",
-        "description": "Quy tắc định vị trạng từ trong các cấu trúc câu phức tạp.",
+        "description": "Trạng từ chỉ tần suất như usually thường đứng trước động từ thường, nhưng sau be hoặc trợ động từ đầu tiên. So sánh vị trí của chúng trong câu để chọn đúng chỗ đặt.",
         "rules": [
           {
             "title": "Trạng từ tần suất (always, often, usually, rarely, never)",
@@ -3066,7 +3235,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "signal": "remain / become + _______",
-        "rule": "Linking verb đi với TÍNH TỪ",
+        "rule": "Khi remain, become hoặc seem là động từ nối, tính từ có thể làm bổ ngữ mô tả chủ ngữ (seem clear).",
         "example": "Fuel prices remain volatile due to global shortages."
       }
     ],
@@ -3112,24 +3281,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Quy tắc Động từ khuyết thiếu & Cấu trúc giả định thức diễn đạt nguyện vọng",
     "estimatedMinutes": 7,
     "coreRule": {
-      "definition": "Động từ khuyết thiếu (can, could, should, must, may, might) dùng để bổ trợ ý nghĩa về khả năng, sự bắt buộc hoặc lời khuyên. Theo sau động từ khuyết thiếu LUÔN là ĐỘNG TỪ NGUYÊN MẪU (V-inf).",
+      "definition": "Modal chính như can, could, may, might, must, should, will, would diễn đạt khả năng, nghĩa vụ, lời khuyên hoặc ý nghĩa khác theo ngữ cảnh. Sau modal chính dùng dạng nguyên mẫu không to.",
       "keyFormulas": [
         "Modal verb + V-inf (không chia số ít/số nhiều, không to, không V-ing)",
-        "Must / Have to: Bắt buộc (Must = bắt buộc theo quy định nội tại, Have to = hoàn cảnh ép buộc)",
+        "Must / Have to: đều diễn đạt nghĩa vụ; khác biệt về nguồn nghĩa vụ chỉ là xu hướng, không phải quy tắc tuyệt đối.",
         "Should / Ought to / Had better: Lời khuyên, khuyến nghị",
-        "Should have + V3: Đáng lẽ ra nên làm trong quá khứ nhưng đã không làm"
+        "Should have + V3: có thể chỉ việc đáng lẽ nên làm hoặc kỳ vọng về việc đã hoàn tất, tùy ngữ cảnh."
       ],
-      "deepInsight": "Sau can/could/will/would/must/should -> 100% chọn động từ nguyên mẫu không 'to' (V-inf). Nếu có 'be' phía sau -> chọn V3/V-ed (bị động)."
+      "deepInsight": "Phân biệt modal + V, modal + be + tính từ/cụm danh từ, modal + be + V-ing (tiếp diễn), modal + be + V3 (bị động) và modal + have + V3 (hoàn thành). Có be không đồng nghĩa bị động."
     },
     "detailedSections": [
       {
         "title": "1. Cấu trúc Động từ khuyết thiếu trong Quá khứ",
-        "description": "Diễn tả sự suy đoán hoặc nuối tiếc về một việc đã xảy ra.",
+        "description": "Should have + V3 thường nói về điều đáng lẽ nên làm, còn must have + V3 diễn đạt suy luận mạnh về quá khứ. Hai mẫu có dạng gần giống nhau nhưng khác mục đích giao tiếp.",
         "rules": [
           {
             "title": "Should have + V3/V-ed vs Must have + V3/V-ed",
             "formula": "should have + V3 (đáng lẽ nên làm)  |  must have + V3 (chắc hẳn đã xảy ra)",
-            "explanation": "Thường gặp trong các đoạn hội thoại giải trình công việc hoặc báo cáo sự cố.",
+            "explanation": "Should have + V3 thường diễn đạt lời nhận xét về việc đáng lẽ nên làm trong quá khứ. Must have + V3 là suy luận mạnh về một việc trong quá khứ dựa trên dấu hiệu hoặc thông tin đã biết.",
             "examples": [
               {
                 "en": "The technician should have checked the wiring before activating the machine.",
@@ -3145,12 +3314,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Mức độ Bắt buộc, Cấm đoán & Miễn trừ: Must vs Have to vs Mustn't vs Don't have to",
-        "description": "Các sắc thái nghĩa quyết định độ chính xác trong các quy định và thông báo nội bộ.",
+        "description": "Khi đọc nội quy, cần phân biệt việc bắt buộc làm, việc bị cấm và việc không bắt buộc. Must/have to diễn đạt nghĩa vụ, mustn't diễn đạt cấm đoán, còn don't have to nói rằng không cần làm.",
         "rules": [
           {
-            "title": "Must (Bắt buộc theo luật/quy định nội bộ) vs Have to (Bắt buộc do ngoại cảnh)",
+            "title": "Must và Have to: Hai cách diễn đạt nghĩa vụ",
             "formula": "must + V-inf  |  have/has to + V-inf",
-            "explanation": "Must thể hiện quy định pháp lý, yêu cầu gắt gao; Have to nhấn mạnh tình thế bắt buộc do hoàn cảnh bên ngoài.",
+            "explanation": "Must và have to đều có thể diễn đạt nghĩa vụ, kể cả quy định bên ngoài. Với nghĩa vụ tương lai, will have to là một lựa chọn phổ biến. Sau must dùng động từ nguyên mẫu. Must be + tính từ (must be ready) mô tả trạng thái; must be + V3 (must be signed) là bị động, chủ ngữ chịu tác động.",
             "examples": [
               {
                 "en": "All visitors must display their security passes prominently while on the corporate premises.",
@@ -3165,7 +3334,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           {
             "title": "Must not (Mustn't) = CẤM TUYỆT ĐỐI  VS  Don't have to / Needn't = KHÔNG CẦN THIẾT",
             "formula": "must not + V-inf (cấm làm, sai luật)  |  don't have to / needn't + V-inf (không bắt buộc, tùy chọn)",
-            "explanation": "Điểm phân hóa cực lớn trong đề thi Part 5: 'Mustn't' là sự cấm đoán; 'Don't have to' chỉ sự không bắt buộc, ai muốn làm thì vẫn được.",
+            "explanation": "Mustn't nghĩa là không được phép làm; don't have to nghĩa là không bắt buộc làm. Ví dụ, một quy định cấm vào phòng và một thông báo không bắt buộc tham dự là hai tình huống khác nhau.",
             "examples": [
               {
                 "en": "Unauthorized personnel must not enter the high-voltage electrical facility.",
@@ -3181,10 +3350,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Suy luận Logic & Khả năng ở Hiện tại: Must vs Can't vs May/Might",
-        "description": "Đánh giá mức độ chắc chắn của sự việc dựa trên các bằng chứng hiện có.",
+        "description": "Dựa vào thông tin đang có, ta có thể suy luận mạnh rằng điều gì đúng (must), không thể đúng (can't), hoặc chỉ có khả năng xảy ra (may/might/could). Không gán tỷ lệ phần trăm cố định cho các từ này.",
         "rules": [
           {
-            "title": "Must (Chắc chắn 99% là đúng) vs Can't (Chắc chắn 99% không thể xảy ra)",
+            "title": "Must (suy luận mạnh là đúng) và Can't (suy luận mạnh là không thể đúng)",
             "formula": "must + V-inf (suy đoán chắc chắn khẳng định)  |  can't + V-inf (suy đoán chắc chắn phủ định)",
             "explanation": "Dựa vào chứng cứ hiển nhiên để đưa ra kết luận logic.",
             "examples": [
@@ -3199,7 +3368,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             ]
           },
           {
-            "title": "May / Might / Could (Có khả năng, không chắc chắn 50/50)",
+            "title": "May / Might / Could (diễn đạt khả năng)",
             "formula": "may / might / could + V-inf",
             "explanation": "Diễn tả một khả năng có thể xảy ra trong tương lai hoặc hiện tại.",
             "examples": [
@@ -3220,7 +3389,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "signal": "suggest / recommend / require that + S + (should) + V-inf",
-        "rule": "Thể giả định: Động từ mệnh đề sau 'that' luôn ở dạng nguyên mẫu",
+        "rule": "Trong mệnh đề giả định mandative sau một số động từ/tính từ yêu cầu, có thể dùng dạng nguyên mẫu; that không tự động kích hoạt thể giả định",
         "example": "The doctor recommended that the patient get plenty of rest."
       }
     ],
@@ -3266,23 +3435,23 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Nhận diện cấu trúc đảo ngữ với từ phủ định và Only",
     "estimatedMinutes": 7,
     "coreRule": {
-      "definition": "Đảo ngữ là hiện tượng đưa trợ động từ hoặc động từ to-be lên trước chủ ngữ nhằm mục đích nhấn mạnh. Trong TOEIC, đảo ngữ hay xuất hiện khi đầu câu có các trạng từ phủ định hoặc bán phủ định.",
+      "definition": "Đảo ngữ trong các mẫu nhấn mạnh thường đưa trợ động từ hoặc be lên trước chủ ngữ. Một số trạng từ phủ định/hạn định đặt đầu mệnh đề kích hoạt đảo ngữ; cũng có đảo ngữ điều kiện.",
       "keyFormulas": [
-        "Từ phủ định + Trợ động từ + S + V-inf (Never, Rarely, Seldom, Little, Hardly)",
+        "Từ phủ định + trợ động từ + S + dạng động từ phù hợp (V sau do/modal, V3 sau have; be có thể tự đảo)",
         "Only when / Only after / Only by + Mệnh đề/Cụm từ + Trợ động từ + S + V-inf",
         "Under no circumstances / At no time + Trợ động từ + S + V",
         "Not only + Trợ động từ + S + V..., but also..."
       ],
-      "deepInsight": "Thấy trạng từ phủ định (Rarely, Never, Seldom) hoặc 'Under no circumstances' đứng đầu câu -> Ngay lập tức tìm cấu trúc ĐẢO NGỮ (Trợ động từ + S + V-inf)."
+      "deepInsight": "Với Never have I seen it, have lên trước I và seen vẫn là V3. Nếu chưa có trợ động từ ở thì đơn, dùng do/does/did khi thích hợp. Không mặc định động từ sau chủ ngữ luôn là V nguyên mẫu."
     },
     "detailedSections": [
       {
         "title": "1. Đảo ngữ với Trạng từ phủ định đứng đầu câu",
-        "description": "Khi các từ phủ định đứng đầu câu, trợ động từ được đưa lên trước chủ ngữ.",
+        "description": "Trong các mẫu đảo ngữ nhấn mạnh, khi never, rarely hoặc under no circumstances đứng đầu mệnh đề, trợ động từ đứng trước chủ ngữ. So sánh trật tự thông thường với trật tự đảo ngữ.",
         "rules": [
           {
             "title": "Trạng từ bán phủ định: Seldom, Rarely, Never, Hardly",
-            "formula": "Seldom / Rarely / Never + Trợ động từ (do/does/did/has/have) + S + V-inf",
+            "formula": "Seldom / Rarely / Never + do/does/did + S + V-inf  |  Seldom / Rarely / Never + has/have + S + V3",
             "explanation": "Dùng để nhấn mạnh mức độ hiếm hoi, bất ngờ hoặc thành tích đặc biệt.",
             "examples": [
               {
@@ -3312,11 +3481,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Đảo ngữ với Cụm 'ONLY' và Đảo ngữ Đồng tình 'SO / NEITHER'",
-        "description": "Cấu trúc nhấn mạnh điều kiện độc tôn và sự đồng thuận trong đối thoại thương mại.",
+        "description": "Only after hoặc only when có thể nhấn mạnh điều kiện hay thời điểm; khi đó đảo ngữ ở mệnh đề chính. So và neither cũng có thể dùng với trợ động từ để nói rằng một đối tượng khác cũng vậy hoặc cũng không.",
         "rules": [
           {
             "title": "Đảo ngữ với ONLY (Only after, Only when, Only by, Only if)",
-            "formula": "Only after / Only when / Only by + Mệnh đề/Cụm từ, TRỢ ĐỘNG TỪ + S + V-inf",
+            "formula": "Only after / Only when / Only by + Mệnh đề/Cụm từ, TRỢ ĐỘNG TỪ + S + dạng động từ phù hợp",
             "explanation": "Lưu ý quan trọng: Đảo ngữ diễn ra ở MỆNH ĐỀ CHÍNH, mệnh đề phụ ngay sau Only giữ nguyên trật tự thông thường.",
             "examples": [
               {
@@ -3407,24 +3576,24 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Bảng vàng các cụm từ cố định tự nhiên ETS thường xuyên ra đề",
     "estimatedMinutes": 8,
     "coreRule": {
-      "definition": "Collocations là các cụm từ thường đi liền với nhau theo thói quen tự nhiên của người bản xứ trong đời sống và giao tiếp quốc tế. Dạng bài này không dựa vào ngữ pháp máy móc mà dựa vào vốn từ và sự tích lũy cụm từ tự nhiên.",
+      "definition": "Collocation là sự kết hợp từ thường gặp và tự nhiên trong một ngữ cảnh. Cần học cả cụm, nghĩa và ví dụ sử dụng; một danh từ có thể kết hợp với nhiều động từ khác nhau.",
       "keyFormulas": [
         "Động từ + Danh từ: meet the deadline / satisfy requirements / conduct a survey / address concerns",
         "Tính từ + Danh từ: mutual benefit / competitive price / tentative schedule / substantial growth",
         "Trạng từ + Tính từ: highly qualified / conveniently located / readily available",
         "Cụm giới từ: in compliance with / on behalf of / in accordance with"
       ],
-      "deepInsight": "Đừng học từ đơn lẻ! Luôn học cả cụm: Ví dụ thấy 'deadline' -> nhớ ngay động từ 'meet' (kịp hạn) hoặc 'extend' (gia hạn); thấy 'conduct' -> nhớ ngay 'survey / research / inspection'."
+      "deepInsight": "Học meet a deadline (kịp hạn), extend a deadline (gia hạn), miss a deadline (lỡ hạn). Chọn cụm phù hợp nghĩa câu, không chỉ ghi nhớ một cặp duy nhất."
     },
     "detailedSections": [
       {
         "title": "1. Các Cụm Động từ + Danh từ thông dụng nhất",
-        "description": "Học trọn cụm để xử lý câu hỏi từ vựng trong 3 giây.",
+        "description": "Một số từ thường kết hợp với nhau trong những ngữ cảnh nhất định. Ví dụ, meet a deadline là kịp hạn, không phải gặp hạn chót. Học cả cụm và nghĩa để chọn động từ tự nhiên trong câu.",
         "rules": [
           {
             "title": "Cụm với deadline, demand, requirements, survey",
-            "formula": "meet the deadline / satisfy demand / conduct a survey / address concerns",
-            "explanation": "Các động từ này đi kèm tân ngữ cố định theo quy ước thương mại quốc tế.",
+            "formula": "meet the deadline  |  satisfy demand  |  conduct a survey  |  address concerns",
+            "explanation": "Học cụm theo nghĩa: meet a deadline = kịp hạn; extend a deadline = gia hạn; miss a deadline = lỡ hạn. Một danh từ có thể kết hợp với nhiều động từ tùy ngữ cảnh.",
             "examples": [
               {
                 "en": "The development team worked overtime to meet the tight deadline.",
@@ -3446,11 +3615,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Cụm Trạng từ + Tính từ & Cụm Giới từ cố định",
-        "description": "Các cụm từ cố định kiểm tra độ nhạy ngôn ngữ của thí sinh.",
+        "description": "Học các cụm như conveniently located (ở vị trí thuận tiện) và in compliance with (tuân thủ). Chú ý nghĩa cả cụm thay vì dịch riêng từng từ.",
         "rules": [
           {
             "title": "Trạng từ + Tính từ thông dụng",
-            "formula": "conveniently located / highly qualified / readily available / strictly prohibited",
+            "formula": "conveniently located  |  highly qualified  |  readily available  |  strictly prohibited",
             "explanation": "Thường miêu tả vị trí khách sạn/chi nhánh hoặc bằng cấp của ứng viên.",
             "examples": [
               {
@@ -3461,7 +3630,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           {
             "title": "Cụm Giới từ cố định",
-            "formula": "in compliance with (tuân thủ) / on behalf of (thay mặt) / in accordance with (phù hợp với)",
+            "formula": "in compliance with (tuân thủ)  |  on behalf of (thay mặt)  |  in accordance with (phù hợp với)",
             "explanation": "Thường xuất hiện trong các thông báo pháp lý và thư từ kinh doanh.",
             "examples": [
               {
@@ -3474,11 +3643,11 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Cụm Động từ Thương mại (Business Phrasal Verbs)",
-        "description": "Các cụm động từ thường gặp nhất trong trao đổi công việc, lịch trình và đàm phán hợp đồng.",
+        "description": "Phrasal verb gồm động từ kết hợp với tiểu từ, thường có nghĩa riêng. Ví dụ, call off là hủy và put off là hoãn. Học nghĩa theo tình huống công việc và lịch trình.",
         "rules": [
           {
             "title": "Các Cụm Động từ cốt lõi trong đề thi TOEIC",
-            "formula": "call off (hủy) / put off (hoãn) / carry out (tiến hành) / set up (thiết lập) / turn down (từ chối)",
+            "formula": "call off (hủy)  |  put off (hoãn)  |  carry out (tiến hành)  |  set up (thiết lập)  |  turn down (từ chối)",
             "explanation": "Nắm vững nghĩa của từng tiểu từ (in, out, off, up, down) kết hợp với động từ gốc.",
             "examples": [
               {
@@ -3571,23 +3740,23 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "taglineVi": "Quy tắc đồng dạng giữa các vế nối bởi liên từ kết hợp",
     "estimatedMinutes": 7,
     "coreRule": {
-      "definition": "Cấu trúc song hành yêu cầu các từ hoặc cụm từ được nối bởi liên từ kết hợp (and, but, or, as well as) hoặc liên từ tương quan (both... and, either... or, neither... nor, not only... but also) phải cùng một dạng ngữ pháp.",
+      "definition": "Cấu trúc song hành tổ chức các thành phần có chức năng ngữ pháp tương ứng. Các thành phần nối bằng and, or hoặc liên từ tương quan cần nhất quán về cấu trúc và ý nghĩa.",
       "keyFormulas": [
         "A and/or/but B: Nếu A là Danh từ thì B phải là Danh từ; A là V-ing thì B là V-ing",
         "Both A and B / Either A or B / Neither A nor B: A và B phải hoàn toàn đồng dạng",
         "Not only A but also B: Đồng dạng về mặt cấu trúc ngữ pháp"
       ],
-      "deepInsight": "Tìm liên từ kết hợp (AND, OR, BUT). Nhìn vế trước liên từ để xem nó là dạng gì (Noun, Adj, V-ing, hay To-V). Chỗ trống ở vế sau bắt buộc phải có dạng tương ứng hệt như vậy!"
+      "deepInsight": "Xác định các đơn vị thực sự được nối với nhau. Ví dụ can read, write and speak; enjoy reading, writing and speaking. Không đòi hỏi các từ có hậu tố giống nhau nếu chúng giữ chức năng tương ứng."
     },
     "detailedSections": [
       {
         "title": "1. Song hành với Liên từ kết hợp (And, Or, But)",
-        "description": "Các thành phần nối với nhau phải đồng đẳng về mặt từ loại và cấu trúc.",
+        "description": "Khi liệt kê các ý có cùng chức năng, hãy dùng các thành phần có dạng ngữ pháp tương ứng. Ví dụ, clear, concise, and persuasive gồm ba tính từ cùng mô tả một đối tượng.",
         "rules": [
           {
             "title": "Chuỗi liệt kê đồng dạng",
             "formula": "Noun, Noun, and NOUN  |  Adj, Adj, and ADJECTIVE  |  V-ing, V-ing, and V-ING",
-            "explanation": "Nếu hai vế đầu là tính từ thì vế thứ ba cũng bắt buộc là tính từ.",
+            "explanation": "Trong bài liệt kê tính từ đang xét, chọn tính từ thứ ba để giữ chức năng tương ứng. Song hành không bắt buộc mọi thành phần có cùng từ loại trong mọi cấu trúc.",
             "examples": [
               {
                 "en": "The candidate's presentation was clear, concise, and persuasive.",
@@ -3609,12 +3778,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "2. Song hành với Liên từ tương quan (Correlative Conjunctions)",
-        "description": "Các cặp liên từ luôn đi đôi với nhau.",
+        "description": "Both ... and, either ... or và neither ... nor nối hai thành phần tương ứng. Xác định hai phần được nối để chọn dạng từ hoặc cụm từ song hành.",
         "rules": [
           {
             "title": "Cặp liên từ tương quan chuẩn",
             "formula": "Both A and B  |  Not only A but also B  |  Either A or B  |  Neither A nor B",
-            "explanation": "Thành phần sau A và sau B phải hoàn toàn cùng dạng ngữ pháp.",
+            "explanation": "Hai thành phần A và B cần có chức năng tương ứng và được đặt cân đối quanh cặp liên từ.",
             "examples": [
               {
                 "en": "The initiative aimed both to expand market share and to enhance brand loyalty.",
@@ -3632,12 +3801,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       },
       {
         "title": "3. Song hành với Cặp So sánh & Cấu trúc Lựa chọn",
-        "description": "Quy tắc đồng dạng trong các cấu trúc bày tỏ sự ưa thích và so sánh ngang hàng.",
+        "description": "Khi so sánh hai lựa chọn bằng prefer hoặc would rather, hãy nhìn dạng động từ ở cả hai vế: prefer doing X to doing Y hoặc would rather do X than do Y.",
         "rules": [
           {
             "title": "Prefer doing X to doing Y & Would rather do X than do Y",
             "formula": "prefer + V-ing + TO + V-ing  |  would rather + V-inf + THAN + V-inf",
-            "explanation": "Hai vế so sánh sự ưa thích bắt buộc phải cùng chung một dạng thức ngữ pháp.",
+            "explanation": "Trong hai mẫu đang học, prefer nối hai cụm V-ing bằng to; would rather nối hai động từ nguyên mẫu không to bằng than. Giữ hai lựa chọn tương ứng về cấu trúc.",
             "examples": [
               {
                 "en": "Many modern professionals prefer working remotely to commuting long distances daily.",
@@ -3828,7 +3997,7 @@ export function buildLessonMicroModules(
         tensesGroup: "present",
       },
       {
-        titleVi: "Nhóm thì Quá khứ & Thói quen Used to",
+        titleVi: "Nhóm thì Quá khứ & Cách phân biệt",
         shortTitleVi: "Thì Quá khứ (4)",
         estimatedMinutes: 3,
         kind: "tenses_past",
@@ -3836,21 +4005,21 @@ export function buildLessonMicroModules(
       },
       {
         titleVi: "Nhóm thì Tương lai & Dự định",
-        shortTitleVi: "Thì Tương lai (5)",
+        shortTitleVi: "Tương lai (4 + dự định)",
         estimatedMinutes: 2,
         kind: "tenses_future",
         tensesGroup: "future",
       },
       {
-        titleVi: "Quy tắc Phối hợp thì trong câu phức",
+        titleVi: "Phối hợp thì & Used to",
         shortTitleVi: "Phối hợp thì",
         estimatedMinutes: 2,
         kind: "tenses_sequence",
         tensesGroup: "sequence",
       },
       {
-        titleVi: "Mẹo 5 giây, Bẫy ETS & Tổng hợp thực chiến",
-        shortTitleVi: "Mẹo, Bẫy & Tổng hợp",
+        titleVi: "Suy luận theo ngữ cảnh và bẫy TOEIC",
+        shortTitleVi: "Tổng hợp và bẫy TOEIC",
         estimatedMinutes: 2,
         kind: "summary_practice",
       },
@@ -3904,8 +4073,8 @@ export function buildLessonMicroModules(
   sectionModules.push({
     index: summaryIdx,
     partNumber: summaryIdx + 1,
-    titleVi: "Mẹo 5 giây, Bẫy ETS & Tổng hợp thực chiến",
-    shortTitleVi: "Mẹo, Bẫy & Tổng hợp",
+    titleVi: lesson.tagCode === "word_form" ? "Biến đổi dạng từ & Vận dụng tổng hợp" : "Mẹo, lỗi thường gặp & Vận dụng tổng hợp",
+    shortTitleVi: lesson.tagCode === "word_form" ? "Biến đổi từ & Tổng hợp" : "Mẹo, Bẫy & Tổng hợp",
     estimatedMinutes: 2,
     kind: "summary_practice",
     exercises: summaryExercises,

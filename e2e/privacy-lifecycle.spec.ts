@@ -4,7 +4,8 @@ import {readFile} from "node:fs/promises";
 import {randomUUID} from "node:crypto";
 const url=process.env.NEXT_PUBLIC_SUPABASE_URL??"";
 const key=process.env.SUPABASE_SERVICE_ROLE_KEY??"";
-const local=/^http:\/\/(127\.0\.0\.1|localhost):54321$/.test(url)&&!!key;
+// Only the standard local CLI port and the explicitly approved isolated QA port.
+const local=/^http:\/\/(127\.0\.0\.1|localhost):(?:54321|56421)$/.test(url)&&!!key;
 
 test("Personal export exceeds 1000 rows, isolates users, logout and confirmed deletion cascade",async({page})=>{
   test.skip(!local,"Local synthetic accounts only");
@@ -43,6 +44,7 @@ test("Personal export exceeds 1000 rows, isolates users, logout and confirmed de
     expect((await admin.from("exam_attempts").insert({user_id:a.id,exam_set_id:examId,status:"completed",user_answers:{"synthetic-1":1},score_reading:100,detailed_results:{private_marker:"NOT-EXPORT-ME"}})).error).toBeNull();
     expect((await admin.from("events").insert({user_id:a.id,event_name:"review_started",metadata:{private_marker:"NOT-EXPORT-ME"}})).error).toBeNull();
     expect((await admin.from("user_feedback").insert({user_id:a.id,category:"other",message:"RC02 synthetic feedback"})).error).toBeNull();
+    expect((await admin.from("learn_progress_snapshots").insert([{id:a.id,snapshot:{word_form:{solved:{},recallMode:true}}},{id:b.id,snapshot:{word_form:{solved:{},recallMode:false,position:{part:0,step:"B-private-marker"}}}}])).error).toBeNull();
     await signIn(a.email);
     await page.goto("/profile");
     const downloaded=page.waitForEvent("download");
@@ -53,6 +55,8 @@ test("Personal export exceeds 1000 rows, isolates users, logout and confirmed de
     expect(payload.version).toBe("2.0");
     expect(payload.account.id).toBe(a.id);
     expect(payload.counts.attempts).toBe(1203);
+    expect(payload.datasets.learn_progress_snapshots).toHaveLength(1);
+    expect(payload.datasets.learn_progress_snapshots[0].snapshot.word_form.recallMode).toBe(true);
     expect(payload.datasets.session_questions).toEqual([{session_id:s!.id,question_id:q!.id,order_index:1}]);
     expect(payload.counts.notebooks).toBeGreaterThan(0);
     expect(payload.datasets.vocab_entries.some((v:{word:string})=>v.word==="rcfixture")).toBe(true);
@@ -73,7 +77,7 @@ test("Personal export exceeds 1000 rows, isolates users, logout and confirmed de
     await confirm.click();
     await page.waitForURL(u=>u.pathname==="/login",{timeout:15000});
     await page.goto("/profile");await expect(page).toHaveURL(/\/login\?next=/);
-    for(const [table,column] of [["profiles","id"],["attempts","user_id"],["notebooks","user_id"],["vocab_entries","user_id"],["review_cards","user_id"],["practice_sessions","user_id"],["exam_attempts","user_id"],["events","user_id"],["user_feedback","user_id"],["card_reviews","user_id"],["question_reports","user_id"]]){
+    for(const [table,column] of [["profiles","id"],["learn_progress_snapshots","id"],["attempts","user_id"],["notebooks","user_id"],["vocab_entries","user_id"],["review_cards","user_id"],["practice_sessions","user_id"],["exam_attempts","user_id"],["events","user_id"],["user_feedback","user_id"],["card_reviews","user_id"],["question_reports","user_id"]]){
       const {count,error}=await admin.from(table).select("*",{count:"exact",head:true}).eq(column,a.id);
       expect(error,table).toBeNull();expect(count,table).toBe(0);
     }

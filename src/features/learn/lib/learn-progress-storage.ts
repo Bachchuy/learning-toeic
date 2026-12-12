@@ -1,92 +1,19 @@
 "use client";
 
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { createContext, useContext, useCallback, useMemo, useSyncExternalStore } from "react";
+import {advanceReview,REVIEW_TOPICS,type ReviewKey,type ReviewOutcome,type ReviewVariant} from "./adaptive-review";
 
 export const LEARN_PROGRESS_STORAGE_KEY = "toeic_learn_progress_v1";
+export const LearnProgressScope = createContext<string>(LEARN_PROGRESS_STORAGE_KEY);
+export function learnProgressStorageKey(userId:string|null):string{
+ return LEARN_PROGRESS_STORAGE_KEY+(userId?":user:"+userId:":guest");
+}
+export function useLearnProgressScope(){return useContext(LearnProgressScope)}
+import {parseLearnProgressStore,parsePosition,EMPTY_TOPIC_PROGRESS,type StudyPosition,type StoredExerciseAttempt,type LearnProgressStore} from "./learn-progress-schema";
+export {parseLearnProgressStore} from "./learn-progress-schema";
+export type {StudyPosition,StoredExerciseAttempt,TopicLearnProgress,LearnProgressStore} from "./learn-progress-schema";
 const LEARN_PROGRESS_CHANGE_EVENT = "toeic:learn-progress-changed";
 const EMPTY_RAW_SNAPSHOT = "{}";
-
-export interface StoredExerciseAttempt {
-  isCorrect: boolean;
-  selectedIndex?: number;
-  typedAnswer?: string;
-}
-
-export interface TopicLearnProgress {
-  solved: Record<string, StoredExerciseAttempt>;
-  recallMode: boolean;
-}
-
-export type LearnProgressStore = Record<string, TopicLearnProgress>;
-
-const EMPTY_TOPIC_PROGRESS: TopicLearnProgress = {
-  solved: {},
-  recallMode: false,
-};
-
-function isValidAttempt(value: unknown): value is StoredExerciseAttempt {
-  if (!value || typeof value !== "object") return false;
-  const record = value as Record<string, unknown>;
-  if (typeof record.isCorrect !== "boolean") return false;
-
-  const hasValidMcq =
-    typeof record.selectedIndex === "number" &&
-    Number.isInteger(record.selectedIndex) &&
-    record.selectedIndex >= 0 &&
-    record.selectedIndex <= 3;
-
-  const hasValidTyped =
-    typeof record.typedAnswer === "string" &&
-    record.typedAnswer.trim().length > 0;
-
-  return hasValidMcq || hasValidTyped;
-}
-
-/**
- * Giải mã chuỗi JSON từ localStorage thành LearnProgressStore an toàn.
- * Không bao giờ ném lỗi ngay cả khi dữ liệu trình duyệt bị hỏng hoặc sai schema.
- */
-export function parseLearnProgressStore(raw: string): LearnProgressStore {
-  if (!raw || raw === EMPTY_RAW_SNAPSHOT) return {};
-  try {
-    const parsed: unknown = JSON.parse(raw);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return {};
-    }
-
-    const result: LearnProgressStore = {};
-    for (const [tagCode, entry] of Object.entries(
-      parsed as Record<string, unknown>
-    )) {
-      if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-        continue;
-      }
-      const entryObj = entry as Record<string, unknown>;
-      const solved: Record<string, StoredExerciseAttempt> = {};
-      if (
-        entryObj.solved &&
-        typeof entryObj.solved === "object" &&
-        !Array.isArray(entryObj.solved)
-      ) {
-        for (const [exId, attempt] of Object.entries(
-          entryObj.solved as Record<string, unknown>
-        )) {
-          if (isValidAttempt(attempt)) {
-            solved[exId] = attempt;
-          }
-        }
-      }
-      result[tagCode] = {
-        solved,
-        recallMode: Boolean(entryObj.recallMode),
-      };
-    }
-    return result;
-  } catch {
-    return {};
-  }
-}
-
 export function applyExerciseResultToStore(
   store: LearnProgressStore,
   tagCode: string,
@@ -152,24 +79,27 @@ export function resetTopicProgressInStore(
     [tagCode]: {
       ...prevTopic,
       solved: {},
+      review: undefined,
+      confirmedModules: undefined,
+      position: undefined,
     },
   };
 }
 
-function readRawSnapshot(): string {
+function readRawSnapshot(key=LEARN_PROGRESS_STORAGE_KEY): string {
   if (typeof window === "undefined") return EMPTY_RAW_SNAPSHOT;
   try {
-    return window.localStorage.getItem(LEARN_PROGRESS_STORAGE_KEY) || EMPTY_RAW_SNAPSHOT;
+    return window.localStorage.getItem(key) || EMPTY_RAW_SNAPSHOT;
   } catch {
     return EMPTY_RAW_SNAPSHOT;
   }
 }
 
-function writeStore(nextStore: LearnProgressStore): void {
+function writeStore(nextStore: LearnProgressStore,key=LEARN_PROGRESS_STORAGE_KEY): void {
   if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(
-      LEARN_PROGRESS_STORAGE_KEY,
+      key,
       JSON.stringify(nextStore)
     );
     window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));
@@ -178,10 +108,10 @@ function writeStore(nextStore: LearnProgressStore): void {
   }
 }
 
-function subscribeToLearnProgress(onStoreChange: () => void): () => void {
+function subscribeToLearnProgress(onStoreChange: () => void,key=LEARN_PROGRESS_STORAGE_KEY): () => void {
   if (typeof window === "undefined") return () => {};
   const handleStorage = (event: StorageEvent) => {
-    if (event.key === null || event.key === LEARN_PROGRESS_STORAGE_KEY) {
+    if (event.key === null || event.key === key) {
       onStoreChange();
     }
   };
@@ -202,9 +132,12 @@ function getServerSnapshot(): string {
  * tách biệt hoàn toàn với bảng attempts và Mastery trên DB).
  */
 export function useAllLearnProgress(): LearnProgressStore {
+  const key=useLearnProgressScope();
+  const subscribe=useCallback((fn:()=>void)=>subscribeToLearnProgress(fn,key),[key]);
+  const snapshot=useCallback(()=>readRawSnapshot(key),[key]);
   const raw = useSyncExternalStore(
-    subscribeToLearnProgress,
-    readRawSnapshot,
+    subscribe,
+    snapshot,
     getServerSnapshot
   );
   return useMemo(() => parseLearnProgressStore(raw), [raw]);
@@ -214,41 +147,55 @@ export function useAllLearnProgress(): LearnProgressStore {
  * Hook quản lý tiến độ và chế độ Ẩn dịch cho một chủ điểm cụ thể.
  */
 export function useLearnTopicProgress(tagCode: string) {
+  const key=useLearnProgressScope();
   const store = useAllLearnProgress();
   const topicProgress = store[tagCode] ?? EMPTY_TOPIC_PROGRESS;
 
   const recordExerciseResult = useCallback(
     (exerciseId: string, attempt: StoredExerciseAttempt) => {
-      const current = parseLearnProgressStore(readRawSnapshot());
+      const current = parseLearnProgressStore(readRawSnapshot(key));
       writeStore(
-        applyExerciseResultToStore(current, tagCode, exerciseId, attempt)
+        applyExerciseResultToStore(current, tagCode, exerciseId, attempt),key
       );
     },
-    [tagCode]
+    [tagCode,key]
   );
 
   const clearExerciseResult = useCallback(
     (exerciseId: string) => {
-      const current = parseLearnProgressStore(readRawSnapshot());
-      writeStore(clearExerciseResultFromStore(current, tagCode, exerciseId));
+      const current = parseLearnProgressStore(readRawSnapshot(key));
+      writeStore(clearExerciseResultFromStore(current, tagCode, exerciseId),key);
     },
-    [tagCode]
+    [tagCode,key]
   );
 
   const setRecallMode = useCallback(
     (enabled: boolean) => {
-      const current = parseLearnProgressStore(readRawSnapshot());
-      writeStore(setTopicRecallModeInStore(current, tagCode, enabled));
+      const current = parseLearnProgressStore(readRawSnapshot(key));
+      writeStore(setTopicRecallModeInStore(current, tagCode, enabled),key);
     },
-    [tagCode]
+    [tagCode,key]
   );
 
   const resetProgress = useCallback(() => {
-    const current = parseLearnProgressStore(readRawSnapshot());
-    writeStore(resetTopicProgressInStore(current, tagCode));
-  }, [tagCode]);
+    const current = parseLearnProgressStore(readRawSnapshot(key));
+    writeStore(resetTopicProgressInStore(current, tagCode),key);
+  }, [tagCode,key]);
 
+  const confirmModule = useCallback((module:string)=>{
+    const current=parseLearnProgressStore(readRawSnapshot(key));
+    writeStore(confirmModuleInStore(current,tagCode,module),key);
+  },[tagCode,key]);
+  const savePosition=useCallback((position:StudyPosition)=>{
+    const current=parseLearnProgressStore(readRawSnapshot(key));
+    const next=savePositionInStore(current,tagCode,position);
+    if(next!==current)writeStore(next,key);
+  },[tagCode,key]);
   return {
+    position:topicProgress.position,
+    savePosition,
+    confirmedModules:topicProgress.confirmedModules,
+    confirmModule,
     solved: topicProgress.solved,
     recallMode: topicProgress.recallMode,
     recordExerciseResult,
@@ -256,4 +203,58 @@ export function useLearnTopicProgress(tagCode: string) {
     setRecallMode,
     resetProgress,
   };
+}
+
+export function applyReviewResult(store:LearnProgressStore,key:ReviewKey,outcome:ReviewOutcome,now:number,variant:ReviewVariant,wrong:number|null):LearnProgressStore{
+ const tag=REVIEW_TOPICS[key],topic=store[tag]??EMPTY_TOPIC_PROGRESS;
+ return {...store,[tag]:{...topic,review:{...topic.review,[key]:advanceReview(topic.review?.[key],outcome,now,variant,wrong)}}};
+}
+export function useRecordReviewResult(){
+ const scope=useLearnProgressScope();
+ return useCallback((key:ReviewKey,outcome:ReviewOutcome,variant:ReviewVariant,wrong:number|null)=>{
+  writeStore(applyReviewResult(parseLearnProgressStore(readRawSnapshot(scope)),key,outcome,Date.now(),variant,wrong),scope);
+ },[scope]);
+}
+export function useReviewRecord(key:ReviewKey){
+ const store=useAllLearnProgress();
+ return store[REVIEW_TOPICS[key]]?.review?.[key];
+}
+
+export function confirmModuleInStore(store:LearnProgressStore,tagCode:string,key:string):LearnProgressStore{
+ if(!/^part-\d+$/.test(key))return store;
+ const topic=store[tagCode]??EMPTY_TOPIC_PROGRESS;
+ return {...store,[tagCode]:{...topic,confirmedModules:{...topic.confirmedModules,[key]:true}}};
+}
+
+export function savePositionInStore(store:LearnProgressStore,tag:string,position:StudyPosition):LearnProgressStore{
+ const value=parsePosition(position);if(!value)return store;
+ const topic=store[tag]??EMPTY_TOPIC_PROGRESS;
+ if(topic.position?.part===value.part&&topic.position.step===value.step)return store;
+ return {...store,[tag]:{...topic,position:value}};
+}
+export function useLegacyProgressImport(){
+ const scope=useLearnProgressScope();
+ const current=useAllLearnProgress();
+ const raw=useSyncExternalStore(subscribeToLearnProgress,readRawSnapshot,getServerSnapshot);
+ const available=scope.includes(":user:")&&Object.keys(current).length===0&&Object.keys(parseLearnProgressStore(raw)).length>0;
+ const importLegacy=()=>{
+  if(!scope.includes(":user:")||Object.keys(parseLearnProgressStore(readRawSnapshot(scope))).length)return false;
+  const previous=parseLearnProgressStore(readRawSnapshot());
+  if(!Object.keys(previous).length)return false;
+  try {
+   const serialized=JSON.stringify(previous);
+   window.localStorage.setItem(scope,serialized);
+   if(window.localStorage.getItem(scope)!==serialized)return false;
+   window.localStorage.removeItem(LEARN_PROGRESS_STORAGE_KEY);
+   window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));
+   return true;
+  }catch{return false;}
+ };
+ return {available,importLegacy};
+}
+
+export function readScopedProgress(scope:string){return parseLearnProgressStore(readRawSnapshot(scope));}
+export function replaceScopedProgress(scope:string,expected:string,next:LearnProgressStore):boolean{
+ if(typeof window==="undefined")return false;
+ try{if(JSON.stringify(readScopedProgress(scope))!==expected)return false;const data=JSON.stringify(next);window.localStorage.setItem(scope,data);if(window.localStorage.getItem(scope)!==data)return false;window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));return true;}catch{return false;}
 }

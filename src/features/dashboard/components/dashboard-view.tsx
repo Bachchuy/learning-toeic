@@ -6,6 +6,7 @@ import { StreakFlame } from "@/components/ui/streak-flame";
 import type { DashboardSummaryResult } from "@/features/stats/actions";
 import { DAILY_REVIEW_BUDGET, type LearningTask } from "@/core/daily-learning";
 import { reviewScopeSuffix } from "@/core/review-scope";
+import { GrammarSketch } from "@/features/learn/components/grammar-sketch";
 
 const TASK_ICONS = {
   review: Layers,
@@ -42,18 +43,17 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
   const maxCount = Math.max(1, ...recentActivity.map(day => day.count));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 pb-20 pt-2 sm:space-y-8">
-      <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto max-w-5xl space-y-5 pb-8 pt-2 sm:space-y-6">
+      <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">Góc học tập · TOEIC</p>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Hôm nay học gì?</h1>
-          <p className="mt-2 text-sm leading-relaxed text-text-secondary">Một bước nhỏ mỗi ngày, tiến gần hơn đến mục tiêu.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">Hôm nay học gì?</h1>
+          <p className="mt-2 text-sm leading-relaxed text-text-secondary">Tiếp tục học theo mục tiêu của bạn.</p>
         </div>
-        <div className="studio-listening studio-metric flex items-center gap-3 self-start rounded-2xl border border-border-default px-4 py-3 sm:self-auto">
-          {summary.streakAvailable && <StreakFlame streak={streakDays} size="lg" isLitToday={hasStudiedToday} animate={false} />}
+        <div className="flex items-center gap-2 rounded-lg px-1 py-1">
+          {summary.streakAvailable && <StreakFlame streak={streakDays} size="md" isLitToday={hasStudiedToday} animate={false} />}
           <div>
-            <p className="font-mono text-xs font-semibold uppercase tracking-wide text-text-secondary">Chuỗi ngày học</p>
-            <p className="mt-1 font-mono text-xl font-bold tabular-nums text-text-primary">{summary.streakAvailable ? `${streakDays >= 365 ? "≥" : ""}${streakDays} ngày` : "Chưa rõ"}</p>
+            <p className="text-xs font-medium text-text-secondary">Chuỗi ngày học</p>
+            <p className="font-mono text-lg font-bold tabular-nums text-text-primary">{summary.streakAvailable ? `${streakDays >= 365 ? "≥" : ""}${streakDays} ngày` : "Chưa rõ"}</p>
             {!summary.streakAvailable ? <p role="status" className="mt-1 text-xs text-text-secondary">Chưa tải được chuỗi ngày học.</p> : hasStudiedToday ? (
               <div className="mt-1 text-xs font-semibold text-[#047857]">
                 <span className="block">Đã giữ lửa</span>
@@ -66,14 +66,15 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
         </div>
       </header>
 
-      <section aria-label="Đề xuất học tập" className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-        <Card variant="question" className="studio-feature flex min-w-0 flex-col justify-between gap-5 p-5 sm:p-7">
+      <section aria-label="Đề xuất học tập" className="space-y-3">
+        <Card variant="question" className="grid min-w-0 gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+          <div className="min-w-0 space-y-5">
           <div className="space-y-4">
             <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-primary">
               <PrimaryIcon className="size-5 shrink-0" aria-hidden="true" />
-              Việc nên làm tiếp theo
+              Đề xuất cho bạn
             </div>
-            <h2 className="break-words text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">{primary.title}</h2>
+            <h2 className="break-words text-2xl font-bold tracking-tight text-text-primary sm:text-[28px]">{primary.title}</h2>
             <p className="text-sm font-medium text-text-secondary">{primary.detail}</p>
             <p className="max-w-prose text-sm leading-relaxed text-text-secondary">{primary.reason}</p>
             {primary.kind === "review" && reviewedToday !== null && (
@@ -86,27 +87,30 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
             </Link>
             <p className="mt-3 text-xs text-text-secondary">Bạn luôn có thể chọn một hoạt động khác.</p>
           </div>
+          </div>
+          {(primary.kind === "learn" || primary.kind === "practice") && <div className="hidden w-72 max-w-full lg:block"><GrammarSketch tagCode={roadmap.nextStep.tagCode} compact /></div>}
         </Card>
 
-        <Card className="min-w-0 p-4 sm:p-5">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-base font-bold text-text-primary">Học tiếp theo cách của bạn</h2>
-          </div>
+        <details className="rounded-lg border border-border-default bg-bg-surface px-4">
+          <summary className="min-h-12 cursor-pointer py-3 text-sm font-semibold text-text-primary">Chọn hoạt động khác</summary>
           <ul className="mt-2 divide-y divide-border-default">
             {dailyPlan.alternatives.map(task => <TaskRow key={task.href} task={task} />)}
             {(!reviewQueueAvailable || dueCardsCount === 0) && (
               <TaskRow task={{ kind: "review", title: "Sổ từ vựng", action: "Mở", detail: reviewQueueAvailable ? "Lưu từ mới hoặc chọn bộ thẻ" : "Kiểm tra lịch ôn và bộ thẻ", reason: "", href: "/vocab" }} />
             )}
           </ul>
-          {!masteryAvailable && <p role="status" className="mt-3 text-sm text-[#B45309]">Chưa tải được dữ liệu ngữ pháp. Đề xuất cá nhân hóa tạm thời bị hạn chế.</p>}
-        </Card>
+          <Link href="/listening" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-2">Luyện nghe <ArrowRight className="ml-1 size-4" aria-hidden="true"/></Link>
+        </details>
+        {!masteryAvailable && <p role="status" className="text-sm text-[var(--status-warning-text)]">Chưa tải được dữ liệu ngữ pháp. Đề xuất cá nhân hóa tạm thời bị hạn chế.</p>}
       </section>
 
-      <section aria-label="Tiến độ học tập" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Card className="studio-grammar studio-metric min-w-0 space-y-4">
+      <section aria-labelledby="dashboard-progress-title" className="space-y-3">
+        <h2 id="dashboard-progress-title" className="text-lg font-bold text-text-primary">Tiến độ của bạn</h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <Card className="min-w-0 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="studio-accent text-base font-bold">Lộ trình ngữ pháp</h2>
+              <h3 className="text-text-primary text-base font-semibold">Lộ trình ngữ pháp</h3>
               <p className="mt-1 text-xs text-text-secondary">Mục tiêu TOEIC {roadmap.targetScore} · 4 chặng</p>
             </div>
             <Link href="/learn" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary underline underline-offset-2">Chi tiết</Link>
@@ -126,10 +130,10 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
           ) : <p className="text-sm text-text-secondary">Tiến độ chưa xác định.</p>}
         </Card>
 
-        <Card className="studio-vocabulary studio-metric min-w-0 space-y-4">
+        <Card className="min-w-0 space-y-3">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="studio-accent text-base font-bold">Ôn tập từ vựng</h2>
+              <h3 className="text-text-primary text-base font-semibold">Ôn tập từ vựng</h3>
               <p className="mt-1 text-xs text-text-secondary">Lịch ôn FSRS · {summary.includeItVocab ? "gồm sổ IT" : "không gồm sổ IT"}</p>
             </div>
             <Link href="/vocab" className="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-primary underline underline-offset-2">Sổ từ</Link>
@@ -141,7 +145,9 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
                 <span className="text-sm text-text-secondary">thẻ đến hạn hiện tại</span>
               </div>
               {reviewedToday !== null && <p className="text-sm text-text-secondary">{reviewedToday} lượt ôn đã ghi nhận hôm nay</p>}
-              {dueCardsCount > 0 ? (
+              {dueCardsCount > 0 && primary.kind === "review" ? (
+                <p className="text-sm text-text-secondary">Đề xuất ôn tập ở đầu trang.</p>
+              ) : dueCardsCount > 0 ? (
                 <Link href={`/review?limit=15${reviewScopeSuffix(summary.includeItVocab)}`} className={buttonVariants({variant:"secondary", size:"default", className:"w-full"})}><Brain className="size-4" aria-hidden="true"/> Ôn tập (tối đa 15 thẻ)</Link>
               ) : (summary.totalReviewCardsCount ?? 0) > 0 ? (
                 <div className="space-y-2">
@@ -152,9 +158,13 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
             </>
           ) : <p role="status" className="text-sm text-text-secondary">Chưa tải được lịch ôn. Hãy thử mở Sổ từ.</p>}
         </Card>
+        </div>
+        {masteryAvailable && <p className="text-sm text-text-secondary">Đã hoàn thành: {totalQuestionsAnswered} câu có chủ điểm</p>}
       </section>
 
-      <section aria-label="Thống kê và chủ điểm" className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+      <details className="rounded-lg border border-border-default bg-bg-surface px-4">
+        <summary className="min-h-12 cursor-pointer py-3 text-sm font-semibold text-text-primary">Xem phân tích học tập</summary>
+      <section aria-label="Thống kê và chủ điểm" className="grid grid-cols-1 items-start gap-3 pb-4 xl:grid-cols-2">
         <Card className="min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-bold text-text-primary"><TrendingUp className="size-4 shrink-0 text-primary" aria-hidden="true"/> {totalQuestionsAnswered === 0 ? "Gợi ý luyện thêm" : "Chủ điểm cần chú ý"}</h2>
@@ -182,9 +192,9 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
         <Card className="min-w-0 space-y-4">
           <h2 className="text-base font-bold text-text-primary">Nhịp luyện tập · 14 ngày</h2>
           {!summary.activityAvailable && <p role="status" className="text-sm text-text-secondary">Chưa tải được hoạt động 14 ngày.</p>}
-          {summary.activityAvailable && <div className="grid grid-cols-7 gap-2" aria-label="Số câu luyện mỗi ngày trong 14 ngày">
+          {summary.activityAvailable && <div role="group" className="grid grid-cols-7 gap-2" aria-label="Số câu luyện mỗi ngày trong 14 ngày">
             {recentActivity.map(day => (
-              <div key={day.date} className={`flex min-w-0 flex-col items-center justify-end gap-1 rounded-md border p-1.5 ${day.isToday ? "border-primary bg-primary-subtle" : "border-border-default bg-bg-page"}`} aria-label={`${day.fullDateFormatted}: ${day.count} câu`}>
+              <div role="group" key={day.date} className={`flex min-w-0 flex-col items-center justify-end gap-1 rounded-md border p-1.5 ${day.isToday ? "border-primary bg-primary-subtle" : "border-border-default bg-bg-page"}`} aria-label={`${day.fullDateFormatted}: ${day.count} câu`}>
                 <div aria-hidden="true" className="flex h-7 w-full items-end justify-center">
                   <div className="w-2 rounded-t-sm bg-primary" style={{height: `${day.count === 0 ? 0 : Math.max(12, day.count/maxCount*100)}%`}}/>
                 </div>
@@ -195,12 +205,13 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
           </div>}
           <p className="text-xs text-text-secondary">Biểu đồ chỉ đếm lượt trả lời, không cộng lượt ôn thẻ.</p>
           {masteryAvailable && <div className="flex flex-wrap justify-between gap-2 border-t border-border-default pt-3 text-xs text-text-secondary">
-            <span>Đã hoàn thành: {totalQuestionsAnswered} câu có chủ điểm</span>
+
             {averageMasteryScore > 0 && <span>ARM trung bình: {averageMasteryScore}%</span>}
           </div>}
           <Link href="/exam#history" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-2">Lịch sử thi thử <ArrowRight className="ml-1 size-4" aria-hidden="true"/></Link>
         </Card>
       </section>
+      </details>
     </div>
   );
 }

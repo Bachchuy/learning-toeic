@@ -322,6 +322,10 @@ RC-02 / RC-03 — vòng đời dữ liệu, kiểm thử phát hành local và b
 RC1 — Colorful Learning Studio · Figma reference + visual refinement
   └─► RC_UI_COLOR_MOTION.md
 
+Focused Learning System — approved master plan and P0/P1 evidence
+  └─► FOCUSED_LEARNING_SYSTEM.md
+  └─► RC07_FOCUSED_STUDY.md
+
 Kế hoạch phục hồi sau kiểm toán (APPROVED — Batch 0 → Batch 8 & chỉ mục bằng chứng)
   └─► RECOVERY_PLAN.md
 
@@ -452,3 +456,24 @@ task-execution     Quy trình làm việc chuẩn SOP 5 bước (Analyze → Pla
 ---
 
 *INDEX tạo: 25/10/2026 · Cập nhật khi có quyết định mới trong `03-decisions/`*
+
+Visual Learning V2 — visual-first grammar workspace
+  └─► VISUAL_LEARNING_V2.md
+
+Visual Learning V3 — multimodal study pass
+  └─► VISUAL_LEARNING_V3.md
+
+Visual Asset Factory — original vocabulary illustrations
+  └─► VISUAL_ASSET_FACTORY.md
+
+Visual Learning Engine — VL-01–04
+  └─► VISUAL_LEARNING_ENGINE.md
+
+Visual Learning Experience V2 — scene, grammar and guided journey
+  └─► VISUAL_LEARNING_EXPERIENCE_V2.md
+
+Grammar Golden Reference — Word Form đã duyệt, chuẩn tương tác và nghiệm thu
+  └─► GRAMMAR_GOLDEN_REFERENCE.md
+
+Tenses Golden Reference — kiểm toán T0 và lộ trình cải tiến
+  └─► TENSES_GOLDEN_REFERENCE_PLAN.md
