@@ -6005,6 +6005,9 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
       "role": "noun"
     }
   ],
+  "I promise to send the report today.": [
+    {"start":2,"text":"promise","role":"verb"}
+  ],
   "Please duplicate this key.": [
     {
       "start": 7,
@@ -6015,6 +6018,1132 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
       "start": 17,
       "text": "this key",
       "role": "object"
+    }
+  ],
+  "Lan is writing the annual report this week.": [
+    {
+      "start": 4,
+      "text": "is",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "writing",
+      "role": "ing"
+    },
+    {
+      "start": 33,
+      "text": "this week",
+      "role": "time"
+    }
+  ],
+  "I am working from home while the office is under repair.": [
+    {
+      "start": 2,
+      "text": "am",
+      "role": "auxiliary"
+    },
+    {
+      "start": 5,
+      "text": "working",
+      "role": "ing"
+    },
+    {
+      "start": 23,
+      "text": "while",
+      "role": "connector"
+    }
+  ],
+  "We have signed four contracts so far this week.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "signed",
+      "role": "participle"
+    },
+    {
+      "start": 30,
+      "text": "so far this week",
+      "role": "time"
+    }
+  ],
+  "I have known our supplier since May.": [
+    {
+      "start": 2,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "known",
+      "role": "participle"
+    },
+    {
+      "start": 26,
+      "text": "since May",
+      "role": "time"
+    }
+  ],
+  "We have been training new staff twice a week for a month.": [
+    {
+      "start": 3,
+      "text": "have been",
+      "role": "auxiliary"
+    },
+    {
+      "start": 13,
+      "text": "training",
+      "role": "ing"
+    },
+    {
+      "start": 45,
+      "text": "for a month",
+      "role": "time"
+    }
+  ],
+  "The meeting room was empty yesterday.": [
+    {
+      "start": 17,
+      "text": "was",
+      "role": "linkingVerb"
+    },
+    {
+      "start": 27,
+      "text": "yesterday",
+      "role": "time"
+    }
+  ],
+  "I think demand will rise next quarter.": [
+    {
+      "start": 15,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 20,
+      "text": "rise",
+      "role": "verb"
+    },
+    {
+      "start": 25,
+      "text": "next quarter",
+      "role": "time"
+    }
+  ],
+  "We are going to open a second office in three years.": [
+    {
+      "start": 3,
+      "text": "are",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "going to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 16,
+      "text": "open",
+      "role": "verb"
+    },
+    {
+      "start": 37,
+      "text": "in three years",
+      "role": "time"
+    }
+  ],
+  "As soon as you confirm the booking, we will issue the tickets.": [
+    {
+      "start": 0,
+      "text": "As soon as",
+      "role": "connector"
+    },
+    {
+      "start": 15,
+      "text": "confirm",
+      "role": "verb"
+    },
+    {
+      "start": 39,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 44,
+      "text": "issue",
+      "role": "verb"
+    }
+  ],
+  "By the time the conference starts, we will have arranged the chairs.": [
+    {
+      "start": 0,
+      "text": "By the time",
+      "role": "connector"
+    },
+    {
+      "start": 27,
+      "text": "starts",
+      "role": "verb"
+    },
+    {
+      "start": 38,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 43,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 48,
+      "text": "arranged",
+      "role": "participle"
+    }
+  ],
+  "By the time the doctor arrived, the nurse had already checked my temperature.": [
+    {
+      "start": 0,
+      "text": "By the time",
+      "role": "connector"
+    },
+    {
+      "start": 23,
+      "text": "arrived",
+      "role": "verb"
+    },
+    {
+      "start": 42,
+      "text": "had",
+      "role": "auxiliary"
+    },
+    {
+      "start": 54,
+      "text": "checked",
+      "role": "participle"
+    }
+  ],
+  "We have served local families since the store opened.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "served",
+      "role": "participle"
+    },
+    {
+      "start": 30,
+      "text": "since",
+      "role": "connector"
+    },
+    {
+      "start": 46,
+      "text": "opened",
+      "role": "verb"
+    }
+  ],
+  "While Mai was reading the file, her phone rang.": [
+    {
+      "start": 0,
+      "text": "While",
+      "role": "connector"
+    },
+    {
+      "start": 10,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 14,
+      "text": "reading",
+      "role": "ing"
+    },
+    {
+      "start": 42,
+      "text": "rang",
+      "role": "verb"
+    }
+  ],
+  "I used to work nights, but now I work mornings.": [
+    {
+      "start": 2,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 10,
+      "text": "work",
+      "role": "verb"
+    },
+    {
+      "start": 27,
+      "text": "now",
+      "role": "time"
+    },
+    {
+      "start": 33,
+      "text": "work",
+      "role": "verb"
+    }
+  ],
+  "We checked the order and then shipped it.": [
+    {
+      "start": 3,
+      "text": "checked",
+      "role": "verb"
+    },
+    {
+      "start": 21,
+      "text": "and then",
+      "role": "connector"
+    },
+    {
+      "start": 30,
+      "text": "shipped",
+      "role": "verb"
+    }
+  ],
+  "While I was greeting visitors, Linh was printing badges.": [
+    {
+      "start": 0,
+      "text": "While",
+      "role": "connector"
+    },
+    {
+      "start": 8,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 12,
+      "text": "greeting",
+      "role": "ing"
+    },
+    {
+      "start": 36,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 40,
+      "text": "printing",
+      "role": "ing"
+    }
+  ],
+  "Once we have checked the figures, we will send the report.": [
+    {
+      "start": 0,
+      "text": "Once",
+      "role": "connector"
+    },
+    {
+      "start": 8,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 13,
+      "text": "checked",
+      "role": "participle"
+    },
+    {
+      "start": 37,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 42,
+      "text": "send",
+      "role": "verb"
+    }
+  ],
+  "We have saved time since the system was installed.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "saved",
+      "role": "participle"
+    },
+    {
+      "start": 19,
+      "text": "since",
+      "role": "connector"
+    },
+    {
+      "start": 36,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 40,
+      "text": "installed",
+      "role": "participle"
+    }
+  ],
+  "We will call once the driver arrives.": [
+    {
+      "start": 3,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 8,
+      "text": "call",
+      "role": "verb"
+    },
+    {
+      "start": 13,
+      "text": "once",
+      "role": "connector"
+    },
+    {
+      "start": 29,
+      "text": "arrives",
+      "role": "verb"
+    }
+  ],
+  "I will print the labels after you approve the design.": [
+    {
+      "start": 2,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 7,
+      "text": "print",
+      "role": "verb"
+    },
+    {
+      "start": 24,
+      "text": "after",
+      "role": "connector"
+    },
+    {
+      "start": 34,
+      "text": "approve",
+      "role": "verb"
+    }
+  ],
+  "By the time the guests arrive, we will have prepared the room.": [
+    {
+      "start": 0,
+      "text": "By the time",
+      "role": "connector"
+    },
+    {
+      "start": 23,
+      "text": "arrive",
+      "role": "verb"
+    },
+    {
+      "start": 34,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 39,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 44,
+      "text": "prepared",
+      "role": "participle"
+    }
+  ],
+  "By the time we reached the station, the train had left.": [
+    {
+      "start": 0,
+      "text": "By the time",
+      "role": "connector"
+    },
+    {
+      "start": 15,
+      "text": "reached",
+      "role": "verb"
+    },
+    {
+      "start": 46,
+      "text": "had",
+      "role": "auxiliary"
+    },
+    {
+      "start": 50,
+      "text": "left",
+      "role": "participle"
+    }
+  ],
+  "I have known Linh since we joined the company.": [
+    {
+      "start": 2,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "known",
+      "role": "participle"
+    },
+    {
+      "start": 18,
+      "text": "since",
+      "role": "connector"
+    },
+    {
+      "start": 27,
+      "text": "joined",
+      "role": "verb"
+    }
+  ],
+  "A visitor arrived while I was printing the agenda.": [
+    {
+      "start": 10,
+      "text": "arrived",
+      "role": "verb"
+    },
+    {
+      "start": 18,
+      "text": "while",
+      "role": "connector"
+    },
+    {
+      "start": 26,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 30,
+      "text": "printing",
+      "role": "ing"
+    }
+  ],
+  "I am used to working mornings now.": [
+    {
+      "start": 2,
+      "text": "am",
+      "role": "linkingVerb"
+    },
+    {
+      "start": 5,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 13,
+      "text": "working",
+      "role": "ing"
+    }
+  ],
+  "I am getting used to working mornings.": [
+    {
+      "start": 2,
+      "text": "am",
+      "role": "auxiliary"
+    },
+    {
+      "start": 5,
+      "text": "getting",
+      "role": "ing"
+    },
+    {
+      "start": 13,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 21,
+      "text": "working",
+      "role": "ing"
+    }
+  ],
+  "I got used to the new schedule in April.": [
+    {
+      "start": 2,
+      "text": "got",
+      "role": "verb"
+    },
+    {
+      "start": 6,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 14,
+      "text": "the new schedule",
+      "role": "noun"
+    }
+  ],
+  "Once we check the figures, we will send the report.": [
+    {
+      "start": 0,
+      "text": "Once",
+      "role": "connector"
+    },
+    {
+      "start": 8,
+      "text": "check",
+      "role": "verb"
+    },
+    {
+      "start": 30,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 35,
+      "text": "send",
+      "role": "verb"
+    }
+  ],
+  "Mai is working at reception this week.": [
+    {
+      "start": 4,
+      "text": "is",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "working",
+      "role": "ing"
+    },
+    {
+      "start": 28,
+      "text": "this week",
+      "role": "time"
+    }
+  ],
+  "Mai works at reception every Monday.": [
+    {
+      "start": 4,
+      "text": "works",
+      "role": "verb"
+    },
+    {
+      "start": 23,
+      "text": "every Monday",
+      "role": "time"
+    }
+  ],
+  "We have paid the invoice.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "paid",
+      "role": "participle"
+    }
+  ],
+  "We paid the invoice yesterday.": [
+    {
+      "start": 3,
+      "text": "paid",
+      "role": "verb"
+    },
+    {
+      "start": 20,
+      "text": "yesterday",
+      "role": "time"
+    }
+  ],
+  "We have been checking parcels for two hours.": [
+    {
+      "start": 3,
+      "text": "have been",
+      "role": "auxiliary"
+    },
+    {
+      "start": 13,
+      "text": "checking",
+      "role": "ing"
+    },
+    {
+      "start": 30,
+      "text": "for two hours",
+      "role": "time"
+    }
+  ],
+  "We have checked forty parcels.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "checked",
+      "role": "participle"
+    },
+    {
+      "start": 16,
+      "text": "forty",
+      "role": "quantifier"
+    }
+  ],
+  "When the guest arrived, I was printing the badge.": [
+    {
+      "start": 15,
+      "text": "arrived",
+      "role": "verb"
+    },
+    {
+      "start": 26,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 30,
+      "text": "printing",
+      "role": "ing"
+    }
+  ],
+  "When the guest arrived, I printed the badge.": [
+    {
+      "start": 15,
+      "text": "arrived",
+      "role": "verb"
+    },
+    {
+      "start": 26,
+      "text": "printed",
+      "role": "verb"
+    }
+  ],
+  "By noon, we had checked all the files.": [
+    {
+      "start": 0,
+      "text": "By noon",
+      "role": "time"
+    },
+    {
+      "start": 12,
+      "text": "had",
+      "role": "auxiliary"
+    },
+    {
+      "start": 16,
+      "text": "checked",
+      "role": "participle"
+    }
+  ],
+  "By noon, we had been checking files for hours.": [
+    {
+      "start": 0,
+      "text": "By noon",
+      "role": "time"
+    },
+    {
+      "start": 12,
+      "text": "had been",
+      "role": "auxiliary"
+    },
+    {
+      "start": 21,
+      "text": "checking",
+      "role": "ing"
+    },
+    {
+      "start": 36,
+      "text": "for hours",
+      "role": "time"
+    }
+  ],
+  "I will call the client after lunch.": [
+    {
+      "start": 2,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 7,
+      "text": "call",
+      "role": "verb"
+    },
+    {
+      "start": 23,
+      "text": "after lunch",
+      "role": "time"
+    }
+  ],
+  "I am going to call the client after lunch.": [
+    {
+      "start": 2,
+      "text": "am",
+      "role": "auxiliary"
+    },
+    {
+      "start": 5,
+      "text": "going to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 14,
+      "text": "call",
+      "role": "verb"
+    },
+    {
+      "start": 30,
+      "text": "after lunch",
+      "role": "time"
+    }
+  ],
+  "At three tomorrow, we will be checking the order.": [
+    {
+      "start": 0,
+      "text": "At three tomorrow",
+      "role": "time"
+    },
+    {
+      "start": 22,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 27,
+      "text": "be",
+      "role": "auxiliary"
+    },
+    {
+      "start": 30,
+      "text": "checking",
+      "role": "ing"
+    }
+  ],
+  "By three tomorrow, we will have checked the order.": [
+    {
+      "start": 0,
+      "text": "By three tomorrow",
+      "role": "time"
+    },
+    {
+      "start": 22,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 27,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 32,
+      "text": "checked",
+      "role": "participle"
+    }
+  ],
+  "We have owned this building for ten years.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "owned",
+      "role": "participle"
+    },
+    {
+      "start": 28,
+      "text": "for ten years",
+      "role": "time"
+    }
+  ],
+  "At noon yesterday, we were unloading a truck.": [
+    {
+      "start": 0,
+      "text": "At noon yesterday",
+      "role": "time"
+    },
+    {
+      "start": 22,
+      "text": "were",
+      "role": "auxiliary"
+    },
+    {
+      "start": 27,
+      "text": "unloading",
+      "role": "ing"
+    }
+  ],
+  "We are meeting the auditor next week.": [
+    {
+      "start": 3,
+      "text": "are",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "meeting",
+      "role": "ing"
+    },
+    {
+      "start": 27,
+      "text": "next week",
+      "role": "time"
+    }
+  ],
+  "We need a replacement right now.": [
+    {
+      "start": 3,
+      "text": "need",
+      "role": "verb"
+    },
+    {
+      "start": 22,
+      "text": "right now",
+      "role": "time"
+    }
+  ],
+  "I will reply by Friday.": [
+    {
+      "start": 2,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 7,
+      "text": "reply",
+      "role": "verb"
+    },
+    {
+      "start": 13,
+      "text": "by Friday",
+      "role": "time"
+    }
+  ],
+  "By the time I called, the shop had closed.": [
+    {
+      "start": 0,
+      "text": "By the time",
+      "role": "connector"
+    },
+    {
+      "start": 14,
+      "text": "called",
+      "role": "verb"
+    },
+    {
+      "start": 31,
+      "text": "had",
+      "role": "auxiliary"
+    },
+    {
+      "start": 35,
+      "text": "closed",
+      "role": "participle"
+    }
+  ],
+  "Our interns are getting used to the new schedule.": [
+    {
+      "start": 12,
+      "text": "are",
+      "role": "auxiliary"
+    },
+    {
+      "start": 16,
+      "text": "getting",
+      "role": "ing"
+    },
+    {
+      "start": 24,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 32,
+      "text": "the new schedule",
+      "role": "noun"
+    }
+  ],
+  "Once the courier arrives, I will sign.": [
+    {
+      "start": 0,
+      "text": "Once",
+      "role": "connector"
+    },
+    {
+      "start": 17,
+      "text": "arrives",
+      "role": "verb"
+    },
+    {
+      "start": 28,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 33,
+      "text": "sign",
+      "role": "verb"
+    }
+  ],
+  "I have known the manager since she joined us.": [
+    {
+      "start": 2,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 7,
+      "text": "known",
+      "role": "participle"
+    },
+    {
+      "start": 25,
+      "text": "since",
+      "role": "connector"
+    },
+    {
+      "start": 35,
+      "text": "joined",
+      "role": "verb"
+    }
+  ],
+  "We opened two stores last year.": [
+    {
+      "start": 3,
+      "text": "opened",
+      "role": "verb"
+    },
+    {
+      "start": 21,
+      "text": "last year",
+      "role": "time"
+    }
+  ],
+  "Mai is used to working late.": [
+    {
+      "start": 4,
+      "text": "is",
+      "role": "linkingVerb"
+    },
+    {
+      "start": 7,
+      "text": "used to",
+      "role": "fixedPhrase"
+    },
+    {
+      "start": 15,
+      "text": "working",
+      "role": "ing"
+    }
+  ],
+  "By noon, we will have sent the files.": [
+    {
+      "start": 12,
+      "text": "will",
+      "role": "modal"
+    },
+    {
+      "start": 17,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 22,
+      "text": "sent",
+      "role": "participle"
+    }
+  ],
+  "We have owned this office for a year.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "owned",
+      "role": "participle"
+    },
+    {
+      "start": 26,
+      "text": "for a year",
+      "role": "time"
+    }
+  ],
+  "Mai signed the form and then filed it.": [
+    {
+      "start": 4,
+      "text": "signed",
+      "role": "verb"
+    },
+    {
+      "start": 24,
+      "text": "then",
+      "role": "time"
+    },
+    {
+      "start": 29,
+      "text": "filed",
+      "role": "verb"
+    }
+  ],
+  "While we were packing orders, Huy was printing labels.": [
+    {
+      "start": 0,
+      "text": "While",
+      "role": "connector"
+    },
+    {
+      "start": 9,
+      "text": "were",
+      "role": "auxiliary"
+    },
+    {
+      "start": 14,
+      "text": "packing",
+      "role": "ing"
+    },
+    {
+      "start": 34,
+      "text": "was",
+      "role": "auxiliary"
+    },
+    {
+      "start": 38,
+      "text": "printing",
+      "role": "ing"
+    }
+  ],
+  "We have had fewer delays since the scanners were replaced.": [
+    {
+      "start": 3,
+      "text": "have",
+      "role": "auxiliary"
+    },
+    {
+      "start": 8,
+      "text": "had",
+      "role": "participle"
+    },
+    {
+      "start": 25,
+      "text": "since",
+      "role": "connector"
+    },
+    {
+      "start": 44,
+      "text": "were",
+      "role": "auxiliary"
+    },
+    {
+      "start": 49,
+      "text": "replaced",
+      "role": "participle"
     }
   ]
 };

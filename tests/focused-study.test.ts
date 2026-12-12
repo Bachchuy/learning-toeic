@@ -9,7 +9,6 @@ import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
-import {getTenseDemo} from "@/features/learn/lib/playground";
 import {buildStudyScreens} from "@/features/learn/lib/lesson-flow";
 
 const require=createRequire(import.meta.url);
@@ -73,6 +72,80 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
     await guided.getByRole("button",{name:"Quay lại",exact:true}).click();
     await expect.poll(()=>new URL(p.url()).searchParams.get("step")).toBe(screens[0].id);
     if(["word_form","tenses","passive_voice"].includes(tag)){await capture("guided-"+tag);await audit("guided-"+tag);}
+    if(tag==="tenses"){
+     const formPicker=region.getByRole("group",{name:"Dạng câu hiện tại đơn"});
+     const kindPicker=region.getByRole("group",{name:"Loại động từ"});
+     for(const [kind,label,count] of [["verb","Động từ thường",2],["be","Động từ be",3]] as const){
+      await kindPicker.getByRole("button",{name:label,exact:true}).click();
+      for(const [form,caption] of [["affirmative","Khẳng định"],["negative","Phủ định"],["question","Nghi vấn"]] as const){
+       await formPicker.getByRole("button",{name:caption,exact:true}).click();
+       const block=region.locator("[data-present-form]");
+       expect(await block.getAttribute("data-present-form")).toBe(form);expect(await block.getAttribute("data-present-kind")).toBe(kind);
+       const examples=block.getByRole("group",{name:"Chọn chủ ngữ minh họa"}).getByRole("button");
+       expect(await examples.count()).toBe(count);
+       const seen=new Set<string>();
+       for(let i=0;i<count;i++){await examples.nth(i).click();seen.add(await block.locator("[data-present-example] p[lang=en]").innerText());expect(await block.getByRole("group",{name:"Chú giải vai trò ngữ pháp"}).count()).toBe(1);}
+       expect(seen.size).toBe(count);
+       expect(await block.locator("[data-formula-role]").count()).toBeGreaterThan(1);
+       await noOverflow();expect((await next.boundingBox())!.y+(await next.boundingBox())!.height).toBeLessThanOrEqual(900);
+      }
+     }
+     await capture("t1-be-question");await audit("t1-be-question");
+     await p.evaluate(()=>{history.replaceState(null,"","/?part=1&step=present_simple-negative");window.dispatchEvent(new PopStateEvent("popstate"));});
+     await expect.poll(()=>region.locator("[data-present-form]").getAttribute("data-present-form")).toBe("negative");
+     await expect.poll(()=>region.locator("[data-present-form]").getAttribute("data-present-kind")).toBe("verb");
+     await capture("t1-verb-negative");await audit("t1-verb-negative");
+     const menu=guided.getByText("Mục lục và tùy chọn",{exact:true});
+     for(const id of ["tutor-0","tutor-present-simple-does","tutor-present-simple-be"]){
+      if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+      await guided.getByLabel("Đến đoạn",{exact:true}).selectOption(id);
+      const screen=screens.find(s=>s.id===id);if(screen?.kind!=="tutor")throw Error(id);
+      const sentence=region.locator("[data-tutor-sentence]"),choices=region.getByRole("group",{name:"Câu trả lời của bạn"}).getByRole("button");
+      expect(await sentence.locator("mark").count()).toBe(0);
+      await choices.nth((screen.question.correct+1)%3).click();expect(await region.getByRole("status").getAttribute("data-result")).toBe("retry");
+      expect(await sentence.locator("mark").count()).toBe(0);
+      await choices.nth(screen.question.correct).click();expect(await region.getByRole("status").getAttribute("data-result")).toBe("correct");
+      expect(await sentence.locator("mark").count()).toBe(screen.question.solutionRoles?.length??0);
+      await noOverflow();
+     }
+     await capture("t1-tutor-be");await audit("t1-tutor-be");
+     if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+     await guided.getByLabel("Đến đoạn",{exact:true}).selectOption("present_continuous-notes");
+     const notes=region.locator("[data-present-continuous-notes]");
+     await notes.getByRole("button",{name:"Đổi nghĩa",exact:true}).click();
+     expect(await notes.getByText("I am thinking about the plan.",{exact:true}).count()).toBe(1);
+     await notes.getByRole("button",{name:"Dấu hiệu",exact:true}).click();
+     expect(await notes.getByText("I need help now.",{exact:true}).count()).toBe(1);
+     await noOverflow();await audit("t2-continuous-notes");
+     if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+     await guided.getByLabel("Đến đoạn",{exact:true}).selectOption("present_continuous-form");
+     const matrix=region.locator("[data-tense-form-matrix]");
+     expect(await matrix.locator("tbody tr").count()).toBe(3);
+     await matrix.getByRole("button",{name:"Nghi vấn",exact:true}).click();
+     expect(await region.locator("[data-matrix-example] p[lang=en]").innerText()).toBe("Is the clerk checking the invoices now?");
+     await noOverflow();await capture("t2-continuous-matrix");await audit("t2-continuous-matrix");
+     const subjects=region.getByRole("group",{name:"Chọn chủ ngữ minh họa"});
+     await subjects.getByRole("button",{name:"I",exact:true}).click();
+     expect(await region.locator("[data-matrix-example] p[lang=en]").innerText()).toBe("Am I checking the invoices now?");
+     await subjects.getByRole("button",{name:"You / we / they",exact:true}).click();
+     expect(await region.locator("[data-matrix-example] p[lang=en]").innerText()).toBe("Are they checking the invoices now?");
+     await matrix.getByRole("button",{name:"Phủ định",exact:true}).click();
+     expect(await region.locator("[data-matrix-example] p[lang=en]").innerText()).toBe("They are not checking the invoices now.");
+     await noOverflow();
+     if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+     await guided.getByText("Ma trận 12 thì",{exact:true}).click();
+     const overview=guided.locator("[data-tense-overview-matrix]");
+     expect(await overview.locator("tbody button").count()).toBe(12);
+     await overview.getByRole("button",{name:"Quá khứ đơn",exact:true}).click();
+     await expect.poll(()=>region.locator("[data-tense-matrix-study]").getAttribute("data-tense-matrix-study")).toBe("past_simple");
+     await region.getByRole("button",{name:"Động từ be",exact:true}).click();
+     await region.locator("[data-tense-form-matrix]").getByRole("button",{name:"Phủ định",exact:true}).click();
+     expect(await region.locator("[data-matrix-example] p[lang=en]").innerText()).toBe("The office was not quiet yesterday.");
+     if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+     await guided.getByLabel("Chọn học phần",{exact:true}).selectOption("0");
+     if(!await guided.getByLabel("Đến đoạn",{exact:true}).isVisible())await menu.click();
+     await guided.getByLabel("Đến đoạn",{exact:true}).selectOption("present_simple-form");
+    }
     if(tag==="word_form"){
      const menu=guided.getByText("Mục lục và tùy chọn",{exact:true});
      const possessive=screens.find(s=>s.kind==="content"&&s.title.startsWith("Sau Tính từ sở hữu"))!;
@@ -278,12 +351,10 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
     await noOverflow();if(["tenses","passive_voice","word_form"].includes(tag)){await capture(tag);await audit(tag);}
     expect(await p.locator("#lesson-observation details").first().getAttribute("open")).toBeNull();
     if(tag==="tenses"){
-     const form=p.getByRole("combobox",{name:"Chọn dạng câu",exact:true});
-     const tense=getGrammarLessonByCode(tag)!.tensesDetail!.tenses.find(t=>t.group==="present")!;
-     await form.selectOption("1");await p.getByText(getTenseDemo(tense.id,"negative")!.en,{exact:true}).waitFor();
-     expect(await p.getByText(getTenseDemo(tense.id,"question")!.en,{exact:true}).count()).toBe(0);
-     await form.selectOption("2");await p.getByText(getTenseDemo(tense.id,"question")!.en,{exact:true}).waitFor();
-     await form.selectOption("0");await noOverflow();
+     const form=p.getByRole("group",{name:"Dạng câu hiện tại đơn",exact:true});
+     await form.getByRole("button",{name:"Phủ định",exact:true}).click();await p.locator("[data-present-example]").getByText("They do not check invoices on Sundays.",{exact:true}).waitFor();
+     await form.getByRole("button",{name:"Nghi vấn",exact:true}).click();await p.locator("[data-present-example]").getByText("Do they check invoices every morning?",{exact:true}).waitFor();
+     await form.getByRole("button",{name:"Khẳng định",exact:true}).click();await noOverflow();
     }
     if(tag==="word_form"){
      const selectPart=async(index:number)=>{if(width<1024)await p.getByLabel("Chọn học phần",{exact:true}).selectOption(String(index));else await p.getByRole("navigation",{name:"Danh sách các học phần nhỏ"}).getByRole("button").nth(index).click();};

@@ -8,9 +8,12 @@ const extraFragments=["approved","will notify","will","notify","must/can/should"
 const escape=(value:string)=>value.replace(/[.*+?^$${}()|[\]\\]/g,"\\$&");
 const makePattern=(words:string[])=>new RegExp("(?<![\\p{L}\\p{N}])("+[...words].sort((a,b)=>b.length-a.length).map(escape).join("|")+")(?![\\p{L}\\p{N}])","giu");
 const pattern=makePattern(fragments),extendedPattern=makePattern([...fragments,...extraFragments,"operates","must replace","simplification","simple","delivers","applications","applicants","friend","friendship","welcome","duplicate the invoice","invoice","figures","carefully checks","major","a major success","advertising campaign","campaign","installed","additional applicant","an additional applicant","a timely","efficiently","please","Please","Keep a duplicate copy"]);
-export function splitInlineEnglish(text:string,extended=false){
+const presentSimplePattern=makePattern(["I, you, we, they","he, she, it","do not (don't)","does not (doesn't)","am/is/are","do/does","do hoặc does","does","not","be","I","am","is","are","review","reviews","reviewing","the manager","the meeting rooms","every afternoon","usually","every day","Sarah","-s","-es","-ing","-ies"]);
+const tensePattern=makePattern("I wonder when it will start|Mai was reading the file when her phone rang|We have opened two stores in the last year|Mai used to work late|We will send the files by noon|in the last year|last year|last|never|after|it|all day|these days|right now|please wait|this week|every afternoon|she|by noon|will finalize|have been working|will have been working|as soon as|by the time|by Friday|will be arranging|will have known|have been renovating|have been|had known|had been|be used to|get used to|used to|is used to|was installed|been|I will|I’ll|going to|be going to|he|she|it|you|we|they|was|were|be|am|is|are|has|have|had|will|didn’t|did|V-ing|V3|V2|V|since|before|once|while|when|for|to|by|now|already|soon|shortly|probably|currently|arrives|know|think|need|send|sent|checking|check|checks|will check|will complete|will finalize|has worked|had worked|had been working|worked|team|at this time tomorrow|all morning|for two hours|two hours|earlier|work|working|confirmed|confirming|confirm|inspected|inspect|processing|processed|process|started|starting|test|tested|testing|finish|finished|finishing|moving|moved|move|help|helps|helped|open|opened|opening|been checking|is checking|has sent|will have finished|will have been working|have known|has been|will be|working|am understanding|was checking|are checking|will send|checked|has checked|will have checked|has been checking|have checked|worked|had checked|had been checking|was printing|printed|have shipped|shipped|were packing|had shipped|will be reviewing|will have reviewed|will review|was reviewing|has arrived|arrive|use|used|drive|driving|working|always|usually|every day|yesterday|ago|for an hour|will have|know|believe|belong to|understand|prefer|these days|not|am/is/are|was/were|have/has|am thinking|will announce|had already left|is attending|has attended|was implemented|used to calculate|will have finalized|visits|was delivering|used to prepare|will have completed|approves|is going to|driving|thought".split("|"));
+export type InlineEnglishMode=boolean|"extended"|"present-simple"|"tense";
+export function splitInlineEnglish(text:string,extended:boolean|"present-simple"|"tense"=false){
  const segments:{text:string;english:boolean}[]=[];let cursor=0;
- for(const m of text.matchAll(extended?extendedPattern:pattern)){
+ for(const m of text.matchAll(extended==="tense"?tensePattern:extended==="present-simple"?presentSimplePattern:extended?extendedPattern:pattern)){
   const i=m.index!;
   if(i>cursor)segments.push({text:text.slice(cursor,i),english:false});
   segments.push({text:m[0],english:true});cursor=i+m[0].length;
@@ -18,7 +21,7 @@ export function splitInlineEnglish(text:string,extended=false){
  if(cursor<text.length)segments.push({text:text.slice(cursor),english:false});
  return segments;
 }
-export function InlineEnglish({text,enabled=true}:{text:string;enabled?:boolean|"extended"}){
+export function InlineEnglish({text,enabled=true}:{text:string;enabled?:InlineEnglishMode}){
  if(!enabled)return <>{text}</>;
- return <>{splitInlineEnglish(text,enabled==="extended").map((s,i)=>s.english?<span key={i} lang="en" data-inline-english className="rounded-sm bg-[#E0E7FF] px-0.5 font-semibold italic text-[#3730A3] box-decoration-clone">{s.text}</span>:s.text)}</>;
+ return <>{splitInlineEnglish(text,enabled==="tense"?"tense":enabled==="present-simple"?"present-simple":enabled==="extended").map((s,i)=>s.english?<span key={i} lang="en" data-inline-english className="rounded-sm bg-[#E0E7FF] px-0.5 font-semibold italic text-[#3730A3] box-decoration-clone">{s.text}</span>:s.text)}</>;
 }

@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { GrammarFormula } from "./grammar-formula";
+import {DurationStudy,TenseContrast} from "./tense-situations";
+import {TenseMatrixStudy} from "./tense-matrix";
+import {PresentSimpleStudy} from "./present-simple-study";
+import { PresentContinuousNotes } from "./present-continuous-notes";
 import { WordFamilyExample } from "./word-family-example";
 import { getWordFamily,WORD_FAMILY_RULE } from "@/core/wordFamilyExamples";
 import { getRuleFocusSpans } from "@/core/lessonSemanticRoles";
 import { InlineEnglish } from "./inline-english";
 import { ConceptFocus, TenseTimeline } from "./tense-visual";
-import { getTenseDemo } from "../lib/playground";
 import type {
   DetailedTopicSection,
   GrammarLesson,
@@ -17,13 +20,11 @@ import type {
 } from "@/core/grammarLessons";
 import type { getRoadmapContextByTag } from "@/core/roadmap";
 import {
-  AlertTriangle,
   ArrowRight,
   ChevronDown,
   ChevronUp,
   Info,
   Lightbulb,
-  Footprints, Coffee, House, Music, Plane, Film, Clapperboard, Briefcase, ShoppingBag, Umbrella, GraduationCap, Users,
 } from "lucide-react";
 import {
   HighlightedExample,
@@ -195,95 +196,7 @@ export function ComparisonCard({
 
       {isOpen && (
         <div className="p-4 pt-2 border-t border-[#E2E8F0] space-y-3.5 bg-white">
-          <p className="text-[13px] sm:text-[14px] text-[#0F172A] leading-[1.6] pt-1">
-            {comp.explanation}
-          </p>
-
-          <div className="overflow-x-auto rounded-lg border border-[#E2E8F0] bg-white">
-            <table className="w-full text-left text-[12.5px]">
-              <thead>
-                <tr className="bg-[#F1F5F9] border-b border-[#E2E8F0] text-[11px] font-mono uppercase tracking-wider text-[#475569]">
-                  <th className="py-2 px-3 font-bold w-1/4">Khía cạnh</th>
-                  <th className="py-2 px-3 font-bold text-[#2563EB] w-[37.5%]">
-                    {comp.pair[0]}
-                  </th>
-                  <th className="py-2 px-3 font-bold text-[#B45309] w-[37.5%]">
-                    {comp.pair[1]}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#E2E8F0]">
-                {comp.table.map((row, rIdx) => (
-                  <tr key={rIdx}>
-                    <td className="py-2 px-3 font-semibold text-[#0F172A] bg-[#F8FAFC]">
-                      {row.aspect}
-                    </td>
-                    <td className="py-2 px-3 text-[#0F172A] leading-relaxed">
-                      {row.tenseA}
-                    </td>
-                    <td className="py-2 px-3 text-[#0F172A] leading-relaxed">
-                      {row.tenseB}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {(comp.examplePairs || []).map((ex, eIdx) => (
-            <div
-              key={eIdx}
-              className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2 text-[12px]"
-            >
-              <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#475569]">
-                {ex.context}
-              </div>
-              <div className="grid sm:grid-cols-2 gap-2.5">
-                <div className="p-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] space-y-1.5">
-                  <div className="font-mono font-medium text-[#0F172A] leading-[1.75]">
-                    <HighlightedExample
-                      text={ex.exampleA.en}
-                      tone="invertedPrimary"
-                    />
-                  </div>
-                  <RecallableTranslation
-                    textVi={ex.exampleA.vi}
-                    recallMode={recallMode}
-                    prefix=""
-                  />
-                </div>
-                <div className="p-2.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] space-y-1.5">
-                  <div className="font-mono font-medium text-[#0F172A] leading-[1.75]">
-                    <HighlightedExample text={ex.exampleB.en} tone="warning" />
-                  </div>
-                  <RecallableTranslation
-                    textVi={ex.exampleB.vi}
-                    recallMode={recallMode}
-                    prefix=""
-                  />
-                </div>
-              </div>
-              <div className="text-[#475569] leading-relaxed">
-                <span className="font-semibold text-[#0F172A]">Bản chất: </span>
-                {ex.insight}
-              </div>
-            </div>
-          ))}
-
-          {comp.toeicTrap && (
-            <div className="flex items-start gap-2 p-3 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[12px] text-[#0F172A]">
-              <AlertTriangle
-                className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <div>
-                <span className="font-bold text-[#B45309]">
-                  Lưu ý phòng bẫy:{" "}
-                </span>
-                {comp.toeicTrap}
-              </div>
-            </div>
-          )}
+          <TenseContrast comp={comp} recallMode={recallMode}/>
         </div>
       )}
     </div>
@@ -356,23 +269,8 @@ export function PracticeBridgeSection({
 }
 
 /**
- * Component hiển thị chi tiết một Thì động từ theo bố cục phẳng, bảng cấu trúc 3 thể gọn mắt.
+ * Component hiển thị chi tiết một Thì động từ theo bố cục phẳng, bảng c��u trúc 3 thể gọn mắt.
  */
-const TENSE_SCENES = {
-  present_simple: { Icon: Footprints, match: "jogs" },
-  present_continuous: { Icon: Coffee, match: "coffee" },
-  present_perfect: { Icon: House, match: "coastal town" },
-  present_perfect_continuous: { Icon: Music, match: "guitar" },
-  past_simple: { Icon: Plane, match: "flight tickets" },
-  past_continuous: { Icon: Film, match: "comedy film" },
-  past_perfect: { Icon: Clapperboard, match: "movie" },
-  past_perfect_continuous: { Icon: Briefcase, match: "working hard" },
-  future_simple: { Icon: ShoppingBag, match: "heavy bags" },
-  future_continuous: { Icon: Umbrella, match: "beach" },
-  future_perfect: { Icon: GraduationCap, match: "course projects" },
-  future_perfect_continuous: { Icon: Users, match: "sales team" },
-} as const;
-
 export function TenseCard({
   tense,
   index,
@@ -384,11 +282,6 @@ export function TenseCard({
   recallMode: boolean;
   focused?: boolean;
 }) {
-  const scene = TENSE_SCENES[tense.id as keyof typeof TENSE_SCENES];
-  const sceneIndex = scene ? tense.usages.findIndex(u=>u.exampleEn.includes(scene.match)) : -1;
-  const featuredIndex = sceneIndex >= 0 ? sceneIndex : 0;
-  const usage = tense.usages[featuredIndex];
-  const SceneIcon = sceneIndex >= 0 ? scene?.Icon : undefined;
   return (
     <div className="space-y-3.5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -410,59 +303,11 @@ export function TenseCard({
         </span>
       </div>
 
-      {focused?<ConceptFocus unit="dạng câu" labels={["Khẳng định","Phủ định","Nghi vấn"]} allLabel="Xem cả ba công thức">{[
-        <div key="affirmative" className="space-y-3">
-          <TenseTimeline tense={tense}/>
-          {usage && <section aria-label="Ví dụ minh họa" className="studio-vocabulary rounded-2xl border border-border-default bg-[var(--studio-tint)] p-4 sm:p-5 space-y-3">
-        <div className="flex flex-wrap items-center gap-3">
-          {SceneIcon && <div aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded-2xl bg-white studio-accent"><SceneIcon className="size-10" strokeWidth={1.5}/></div>}
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold uppercase tracking-wide studio-accent">Nhìn ngữ cảnh</p>
-            <p className="mt-1 text-sm font-medium text-text-primary">{usage.context}</p>
-          </div>
-        </div>
-        <p lang="en" className="text-lg font-semibold leading-relaxed text-text-primary sm:text-xl"><HighlightedExample text={usage.exampleEn}/></p>
-        <SemanticLegend text={usage.exampleEn}/><RecallableTranslation textVi={usage.exampleVi} recallMode={recallMode}/>
-      </section>}
-          <div className="rounded-lg border border-border-default bg-bg-page p-3 space-y-1"><p className="text-xs font-semibold text-text-secondary">Khẳng định</p><GrammarFormula formula={tense.formula.affirmative}/></div>
-        </div>,
-        ...(["negative","question"] as const).map((form,i)=>{const demo=getTenseDemo(tense.id,form);return <div key={form} className="rounded-lg border border-border-default bg-bg-page p-3 space-y-3"><p className="text-sm font-semibold">{i===0?"Phủ định":"Nghi vấn"}</p><GrammarFormula formula={tense.formula[form]}/>{demo&&<><p lang="en" className="text-lg font-semibold leading-relaxed"><HighlightedExample text={demo.en}/></p><SemanticLegend text={demo.en}/><RecallableTranslation textVi={demo.vi} recallMode={recallMode}/><p className="text-sm text-text-secondary">{demo.context}</p></>}</div>;})
-      ]}</ConceptFocus>:<>
-      <TenseTimeline tense={tense}/>
-      {/* Bảng công thức 3 thể gọn 1 khung thay vì 3 thẻ rời */}
-      <div className="rounded-lg border border-[#E2E8F0] overflow-hidden bg-[#F8FAFC] divide-y divide-[#E2E8F0] text-[12px] sm:text-[13px]">
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#047857] bg-[#ECFDF5]">
-            (+) Khẳng định
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.affirmative}/>
-          </span>
-        </div>
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#BE123C] bg-[#FFF1F2]">
-            (-) Phủ định
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.negative}/>
-          </span>
-        </div>
-        <div className="grid grid-cols-[96px_minmax(0,1fr)] items-baseline">
-          <span className="px-3 py-2 font-sans text-[11px] font-bold uppercase text-[#2563EB] bg-[#EFF6FF]">
-            (?) Nghi vấn
-          </span>
-          <span className="px-3 py-2 font-mono font-semibold text-[#0F172A] break-words bg-white">
-            <GrammarFormula formula={tense.formula.question}/>
-          </span>
-        </div>
-      </div>
-
-
-      </>}
+      {tense.id==="present_simple"?<PresentSimpleStudy recallMode={recallMode} referenceTimeline={<TenseTimeline tense={tense}/>}/>:<TenseMatrixStudy tense={tense} recallMode={recallMode} reference/>}
       {/* Cách dùng và ví dụ (hỗ trợ Ẩn dịch) */}
-      <details open={!focused || undefined} className="rounded-xl border border-border-default bg-white p-3 sm:p-4">
-        <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold studio-accent">Tất cả cách dùng và ví dụ ({tense.usages.length})</summary>
-      <div className="space-y-3 pt-2">
+      <details open className="rounded-xl border border-border-default bg-white p-3 sm:p-4">
+        <summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold studio-accent">Cách dùng và ví dụ ({tense.usages.length})</summary>
+      <div role="region" aria-label="Ví dụ minh họa" className="space-y-3 pt-2">
         {(() => {const usages=tense.usages.map((usage, idx) => (
           <div
             key={idx}
@@ -470,7 +315,7 @@ export function TenseCard({
           >
             <div className="font-bold text-[#0F172A]">{usage.context}</div>
             <p className="text-[#475569] text-[13px] leading-[1.6]">
-              {usage.explanation}
+              <InlineEnglish text={usage.explanation} enabled="tense"/>
             </p>
             <div className="pt-1 space-y-1">
               <div className="font-medium text-text-primary text-base sm:text-lg leading-relaxed">
@@ -490,6 +335,8 @@ export function TenseCard({
       </details>
 
       <details open={!focused || undefined} className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Dấu hiệu và lưu ý khi dùng thì</summary><div className="space-y-3 pb-3">
+      {tense.id==="present_perfect"&&<DurationStudy recallMode={recallMode}/>}
+      {tense.id==="present_continuous"?<PresentContinuousNotes recallMode={recallMode}/>:<>
       {/* Dấu hiệu nhận biết */}
       <div className="flex flex-wrap items-center gap-1.5">
         <span className="text-[11px] font-semibold text-[#475569] mr-1">
@@ -500,7 +347,7 @@ export function TenseCard({
             key={sIdx}
             className="px-2 py-0.5 rounded text-[11px] font-mono bg-[#EFF6FF] text-[#2563EB] border border-[#BFDBFE]"
           >
-            {sig}
+            <InlineEnglish text={sig} enabled="tense"/>
           </span>
         ))}
       </div>
@@ -511,7 +358,7 @@ export function TenseCard({
             className="w-4 h-4 shrink-0 text-[#B45309] mt-0.5"
             aria-hidden="true"
           />
-          <span className="leading-relaxed">{tense.stativeVerbNote}</span>
+          <span className="leading-relaxed"><InlineEnglish text={tense.stativeVerbNote} enabled="tense"/></span>
         </div>
       )}
 
@@ -522,9 +369,10 @@ export function TenseCard({
         />
         <div>
           <span className="font-bold text-[#2563EB]">Mẹo Part 5: </span>
-          <span>{tense.toeicTip}</span>
+          <span><InlineEnglish text={tense.toeicTip} enabled="tense"/></span>
         </div>
       </div>
+      </>}
       </div></details>
     </div>
   );

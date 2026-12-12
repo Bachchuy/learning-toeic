@@ -23,23 +23,22 @@ export const LESSON_PRACTICE_EXERCISES: Record<
     {
       id: "tenses-ex-1",
       moduleIndex: 0,
-      skillFocus: "Hiện tại đơn diễn tả lịch trình lặp lại",
+      skillFocus: "Lịch làm việc hiện nay",
       questionStem:
-        "The regional sales director usually _______ our branch office on Mondays to review weekly performance figures.",
+        "As part of her regular duties, the regional sales director _______ our branch every Monday.",
       options: ["A. visit", "B. visits", "C. is visiting", "D. visited"],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Trạng từ tần suất 'usually' và mốc lặp lại 'on Mondays' chỉ thói quen, lịch trình đều đặn → dùng Hiện tại đơn.",
-        "Bước 2: Chủ ngữ 'The regional sales director' là ngôi thứ 3 số ít nên động từ thêm -s.",
+        "Đây là trách nhiệm thường kỳ hiện nay. Chọn dạng diễn tả thói quen và kiểm tra chủ ngữ số ít.",
         "Kết luận: Chọn (B) visits.",
       ],
     },
     {
       id: "tenses-ex-2",
       moduleIndex: 3,
-      skillFocus: "Hiện tại hoàn thành đi với mệnh đề Since",
+      skillFocus: "Thời gian đảm nhiệm chức vụ",
       questionStem:
-        "Mr. Henderson _______ as the head of the accounting department since the firm opened five years ago.",
+        "Mr. Henderson still holds the post. He _______ as department head since the firm opened five years ago.",
       options: [
         "A. worked",
         "B. works",
@@ -48,17 +47,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề sau 'since' chia Quá khứ đơn ('opened'), chỉ mốc bắt đầu trong quá khứ.",
-        "Bước 2: Hành động kéo dài liên tục từ quá khứ đến hiện tại phải chia Hiện tại hoàn thành (have/has + V3/ed).",
+        "Việc mở công ty đặt mốc đầu. Ông ấy vẫn giữ chức nên tính đến hiện tại. Trong các lựa chọn, has worked phù hợp.",
         "Kết luận: Chủ ngữ số ít → Chọn (C) has worked.",
       ],
     },
     {
       id: "tenses-ex-3",
       moduleIndex: 1,
-      skillFocus: "Quá khứ hoàn thành với By the time",
+      skillFocus: "Nhìn lại việc đã xong trước lúc xe tới",
       questionStem:
-        "By the time the delivery truck arrived at the warehouse, the staff _______ for the day.",
+        "Nobody was there to unload the truck. By the time it arrived, the warehouse staff _______ for the day.",
       options: [
         "A. already left",
         "B. had already left",
@@ -67,17 +65,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Cụm 'By the time + Quá khứ đơn (arrived)' đặt ra một mốc thời gian trong quá khứ.",
-        "Bước 2: Việc nhân viên rời đi đã hoàn tất TRƯỚC khi xe tải tới → chia Quá khứ hoàn thành (had + V3).",
+        "Kho đã vắng người. Cần diễn đạt việc rời đi đã hoàn tất trước khi xe tới, thay vì còn đang diễn ra.",
         "Kết luận: Chọn (B) had already left.",
       ],
     },
     {
       id: "tenses-ex-4",
       moduleIndex: 1,
-      skillFocus: "Quá khứ tiếp diễn bị cắt ngang bởi Quá khứ đơn",
+      skillFocus: "Giữa buổi thuyết trình",
       questionStem:
-        "Mr. Vance _______ the quarterly financial presentation when the conference projector suddenly stopped working.",
+        "Mr. Vance was halfway through his talk. He _______ the quarterly presentation when the projector suddenly failed.",
       options: [
         "A. delivered",
         "B. was delivering",
@@ -86,17 +83,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 1,
       explanationStepByStep: [
-        "Bước 1: Vế sau 'when' là hành động đột ngột chen ngang ở quá khứ ('suddenly stopped working').",
-        "Bước 2: Hành động đang diễn ra liên tục tại thời điểm đó chia Quá khứ tiếp diễn (was/were + V-ing).",
+        "Bài nói đã bắt đầu và chưa kết thúc lúc máy chiếu hỏng. Đó là quan hệ nền và sự kiện xen vào.",
         "Kết luận: Chọn (B) was delivering.",
       ],
     },
     {
       id: "tenses-ex-5",
       moduleIndex: 3,
-      skillFocus: "Thói quen quá khứ Used to + V-inf",
+      skillFocus: "Thói quen đã thay đổi",
       questionStem:
-        "Before modern computer spreadsheets were introduced, accountants _______ financial statements by hand.",
+        "Accountants no longer do this. For decades, they _______ financial statements by hand as a matter of routine.",
       options: [
         "A. used to prepare",
         "B. are used to preparing",
@@ -105,17 +101,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 0,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề 'Before modern computer spreadsheets were introduced' nói về giai đoạn đã qua.",
-        "Bước 2: 'used to + V-inf' diễn tả thói quen từng làm trong quá khứ nay không còn nữa; còn 'be used to + V-ing' nghĩa là quen với việc gì ở hiện tại.",
+        "Ta muốn nói một nếp làm việc cũ nay đã thay đổi. Phân biệt với trạng thái quen làm việc gì đó.",
         "Kết luận: Chọn (A) used to prepare.",
       ],
     },
     {
       id: "tenses-ex-6",
       moduleIndex: 2,
-      skillFocus: "Tương lai hoàn thành với By + mốc tương lai",
+      skillFocus: "Nhìn từ cuối tháng tới và nhấn mạnh kết quả đã hoàn tất",
       questionStem:
-        "By the end of next month, the logistics team _______ the construction of the new distribution facility.",
+        "By the end of next month, the construction team _______ the new warehouse. The next phase will then begin.",
       options: [
         "A. completes",
         "B. will complete",
@@ -124,17 +119,16 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 2,
       explanationStepByStep: [
-        "Bước 1: Cụm 'By the end of next month' đánh dấu thời điểm hoàn tất trong tương lai.",
-        "Bước 2: Hành động hoàn thành trước một mốc tương lai chia Tương lai hoàn thành (will have + V3/ed).",
+        "Bài này yêu cầu nhìn lại kết quả từ một mốc tương lai. Will complete cũng có thể nêu lời hứa đúng hạn nếu không có yêu cầu về góc nhìn.",
         "Kết luận: Chọn (C) will have completed.",
       ],
     },
     {
       id: "tenses-ex-7",
       moduleIndex: 3,
-      skillFocus: "Mệnh đề thời gian tương lai không dùng Will",
+      skillFocus: "Thời điểm chốt đơn",
       questionStem:
-        "The procurement officer will finalize the purchase order as soon as the financial director _______ the budget.",
+        "The buyer will place the order as soon as the director _______ the budget.",
       options: [
         "A. approves",
         "B. will approve",
@@ -143,8 +137,7 @@ export const LESSON_PRACTICE_EXERCISES: Record<
       ],
       correctIndex: 0,
       explanationStepByStep: [
-        "Bước 1: Mệnh đề sau 'as soon as' là mệnh đề trạng ngữ chỉ thời gian.",
-        "Bước 2: Trong mệnh đề thời gian tương lai, tuyệt đối không dùng 'will', mà mượn Hiện tại đơn để thay thế.",
+        "Vế chỉ thời gian đặt mốc phê duyệt. Dùng hiện tại đơn trong các lựa chọn này. Có thể dùng hiện tại hoàn thành để nhấn mạnh đã duyệt xong.",
         "Kết luận: Chủ ngữ số ít → Chọn (A) approves.",
       ],
     },

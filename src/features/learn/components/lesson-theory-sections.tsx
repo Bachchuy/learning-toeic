@@ -20,7 +20,6 @@ import {
 } from "lucide-react";
 import {
   HighlightedExample,
-  RecallableTranslation,
 } from "./lesson-highlights-context";
 import {
   ComparisonCard,
@@ -28,18 +27,9 @@ import {
   TenseCard,
 } from "./lesson-detail-cards";
 
-const TENSE_COMPARISON_BY_GROUP: Record<
-  "present" | "past" | "future",
-  string[]
-> = {
-  present: ["pres_cont_vs_pres_simp", "pres_perf_cont_vs_pres_perf"],
-  past: [
-    "pres_perf_vs_past_simp",
-    "past_cont_vs_past_simp",
-    "past_perf_vs_past_perf_cont",
-  ],
-  future: ["will_vs_be_going_to"],
-};
+import { comparisonGroups } from "../lib/lesson-flow";
+import { SequenceStudy, TenseTrap } from "./tense-situations";
+import { InlineEnglish } from "./inline-english";
 
 /**
  * Ngăn tra nhanh Dấu hiệu 5 giây ở Rail phải (Desktop) hoặc Drawer inline (Mobile).
@@ -254,7 +244,7 @@ export function ModuleTheoryContent({
                     {item.signal}
                   </span>
                   <span className="text-[13px] font-semibold text-[#047857]">
-                    → {item.rule}
+                    → {lesson.tensesDetail?<InlineEnglish text={item.rule} enabled="tense"/>:item.rule}
                   </span>
                 </div>
                 {getSuffixRecap(item.signal,item.example)?<WordFormSuffixRecap signal={item.signal} example={item.example}/>:<div className="text-[13px] text-[#475569] italic pl-1">
@@ -289,7 +279,7 @@ export function ModuleTheoryContent({
               </div>
             </div>
 
-            {(() => {const items=lesson.traps.map((trap, idx) => getWordFormTrap(trap.badExample,trap.goodExample)?<div key={idx} className="space-y-3"><h3 className="font-semibold">{trap.title}</h3><WordFormTrap bad={trap.badExample} good={trap.goodExample}/></div>:(
+            {(() => {const items=lesson.traps.map((trap, idx) => lesson.tensesDetail?<div key={idx} className="space-y-3"><h3 className="font-semibold">{trap.title}</h3><TenseTrap trap={trap}/></div>:getWordFormTrap(trap.badExample,trap.goodExample)?<div key={idx} className="space-y-3"><h3 className="font-semibold">{trap.title}</h3><WordFormTrap bad={trap.badExample} good={trap.goodExample}/></div>:(
                 <div
                   key={idx}
                   className="p-4 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] space-y-2.5 text-[13px]"
@@ -371,53 +361,7 @@ export function ModuleTheoryContent({
                   </div>
                 </div>
 
-                <p className="text-[14px] text-[#0F172A] leading-[1.6]">
-                  {rule.ruleVi}
-                </p>
-
-                <div className="space-y-2.5">
-                  <div className="pl-3.5 border-l-2 border-[#2563EB]/40 space-y-1.5 text-[13px]">
-                    <div className="font-medium text-[#0F172A] leading-[1.75]">
-                      &ldquo;
-                      <HighlightedExample text={rule.exampleEn} />
-                      &rdquo;
-                    </div>
-                    <RecallableTranslation
-                      textVi={rule.exampleVi}
-                      recallMode={recallMode}
-                    />
-                  </div>
-
-                  {rule.extraExamples?.map((extra, eIdx) => (
-                    <div
-                      key={eIdx}
-                      className="pl-3.5 border-l-2 border-[#E2E8F0] space-y-1.5 text-[13px]"
-                    >
-                      <div className="font-medium text-[#0F172A] leading-[1.75]">
-                        &ldquo;
-                        <HighlightedExample
-                          text={extra.en}
-                          explicitHighlight={extra.highlight}
-                        />
-                        &rdquo;
-                      </div>
-                      <RecallableTranslation
-                        textVi={extra.vi}
-                        recallMode={recallMode}
-                      />
-                    </div>
-                  ))}
-                </div>
-
-                {rule.trapNote && (
-                  <div className="flex items-start gap-1.5 text-[12px] text-[#B45309] bg-[#FFFBEB] p-2.5 rounded-md border border-[#FDE68A]">
-                    <AlertTriangle
-                      className="w-3.5 h-3.5 shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{rule.trapNote}</span>
-                  </div>
-                )}
+                <SequenceStudy rule={rule} index={idx} recallMode={recallMode}/>
               </div>
             ));return focused?<ConceptFocus unit="quy tắc" labels={sequenceRules.map(rule=>rule.pattern)}>{rules}</ConceptFocus>:<div className="divide-y divide-[#E2E8F0]">{rules}</div>;})()}
         </section>
@@ -426,7 +370,7 @@ export function ModuleTheoryContent({
 
     const group = mod.tensesGroup as "present" | "past" | "future";
     const groupTenses = tenses.filter((t) => t.group === group);
-    const compIds = TENSE_COMPARISON_BY_GROUP[group] ?? [];
+    const compIds = comparisonGroups[group] ?? [];
     const groupComparisons = tenseComparisons.filter((c) =>
       compIds.includes(c.id)
     );

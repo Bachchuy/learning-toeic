@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
-import {getLessonTutorSteps,getModuleTutorEntries,TUTOR_PREREQUISITES,getTutorSolution,getTutorPrompt,WORD_FORM_G1_G2,WORD_FORM_G3_G4,WORD_FORM_MIXED} from "@/features/learn/lib/lesson-tutor";
+import {getLessonTutorSteps,getModuleTutorEntries,TUTOR_PREREQUISITES,getTutorSolution,getTutorPrompt,WORD_FORM_G1_G2,WORD_FORM_G3_G4,WORD_FORM_MIXED,PRESENT_SIMPLE_TUTORS,TENSE_MATRIX_TUTORS,TENSE_TRANSFER} from "@/features/learn/lib/lesson-tutor";
 import {buildStudyScreens} from "@/features/learn/lib/lesson-flow";
 describe("Tutor curriculum alignment",()=>{
  it("completes concrete answers and preserves precise semantic roles",()=>{
@@ -16,9 +16,16 @@ describe("Tutor curriculum alignment",()=>{
     const screens=buildStudyScreens(lesson,m,i===modules.length-1);
     const entries=getModuleTutorEntries(tagCode,m);
     const first=screens.findIndex(s=>s.kind==="tutor");
-    if(first>=0){expect(screens.slice(0,first).some(s=>s.kind==="content")).toBe(true);expect(screens.slice(first).some(s=>s.kind==="content")).toBe(false);}
+    if(first>=0){expect(screens.slice(0,first).some(s=>s.kind==="content")).toBe(true);if(tagCode!=="tenses")expect(screens.slice(first).some(s=>s.kind==="content")).toBe(false);}
     expect(screens.filter(s=>s.kind==="lab"||s.kind==="overview").length).toBe(i===modules.length-1?2:0);
-    for(const e of entries){if(e.id==="tutor-noun")continue;const extra=WORD_FORM_G1_G2.find(x=>x.id===e.id);if(extra){expect(m.section!.rules.some(r=>r.title===extra.rule)).toBe(true);continue;}const late=WORD_FORM_G3_G4.find(x=>x.id===e.id);if(late){if("rule" in late)expect(m.section!.rules.some(r=>r.title===late.rule)).toBe(true);else expect(m.kind).toBe("summary_practice");continue;}if(WORD_FORM_MIXED.some(x=>x.id===e.id)){expect(tagCode).toBe("word_form");expect(m.kind).toBe("summary_practice");continue;}const target=TUTOR_PREREQUISITES[tagCode][Number(e.id.slice(6))];if("rule" in target)expect(m.section!.rules.some(r=>r.title.startsWith(target.rule))).toBe(true);else if("group" in target)expect(m.tensesGroup).toBe(target.group);else expect(m.kind).toBe("summary_practice");}
+    for(const e of entries){if(e.id==="tutor-noun")continue;const transfer=TENSE_TRANSFER.find(t=>t.id===e.id);if(transfer){
+      const prerequisite=screens.findIndex(s=>s.id===transfer.after);
+      expect(prerequisite).toBeGreaterThanOrEqual(0);
+      expect(prerequisite).toBeLessThan(screens.findIndex(s=>s.id===e.id));
+      expect(getTutorPrompt(e.question).spans).toEqual([]);
+      expect(getTutorSolution(e.question).spans.length).toBe(e.question.solutionRoles?.length);
+      continue;
+    }const tenseTutor=TENSE_MATRIX_TUTORS.find(t=>t.id===e.id);if(tenseTutor){expect(screens.findIndex(s=>s.id===tenseTutor.tense+"-notes")).toBeGreaterThanOrEqual(0);expect(screens.findIndex(s=>s.id===tenseTutor.tense+"-notes")).toBeLessThan(screens.findIndex(s=>s.id===e.id));continue;}if(PRESENT_SIMPLE_TUTORS.some(x=>x.id===e.id)){expect(m.tensesGroup).toBe("present");expect(screens.findIndex(s=>s.id==="present_simple-notes")).toBeLessThan(screens.findIndex(s=>s.id===e.id));continue;}const extra=WORD_FORM_G1_G2.find(x=>x.id===e.id);if(extra){expect(m.section!.rules.some(r=>r.title===extra.rule)).toBe(true);continue;}const late=WORD_FORM_G3_G4.find(x=>x.id===e.id);if(late){if("rule" in late)expect(m.section!.rules.some(r=>r.title===late.rule)).toBe(true);else expect(m.kind).toBe("summary_practice");continue;}if(WORD_FORM_MIXED.some(x=>x.id===e.id)){expect(tagCode).toBe("word_form");expect(m.kind).toBe("summary_practice");continue;}const target=TUTOR_PREREQUISITES[tagCode][Number(e.id.slice(6))];if("rule" in target)expect(m.section!.rules.some(r=>r.title.startsWith(target.rule))).toBe(true);else if("group" in target)expect(m.tensesGroup).toBe(target.group);else expect(m.kind).toBe("summary_practice");}
     return entries;
    });
    expect(all.filter(e=>/^tutor-[01]$/.test(e.id)).map(e=>e.id).sort()).toEqual(["tutor-0","tutor-1"]);

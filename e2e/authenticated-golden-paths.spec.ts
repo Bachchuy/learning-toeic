@@ -244,7 +244,7 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     const region=guided.getByRole("region",{name:"Nội dung đoạn học"});
     await expect(guided.getByRole("button",{name:"Tiếp tục",exact:true})).toBeInViewport();
     await guided.getByRole("button",{name:"Tiếp tục",exact:true}).click();
-    await expect(page).toHaveURL(/step=present_simple-negative/);
+    await expect(page).toHaveURL(/step=present_simple-usage-0/);
     await guided.getByText("Mục lục và tùy chọn",{exact:true}).click();
     const picker=guided.getByLabel("Đến đoạn",{exact:true});
     const first=await picker.locator('option[value^="exercise-"]').first().getAttribute("value");

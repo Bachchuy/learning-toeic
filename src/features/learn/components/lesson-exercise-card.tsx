@@ -1,5 +1,7 @@
 "use client";
 
+import { InlineEnglish } from "./inline-english";
+import { TenseAnswer, tenseHint } from "./tense-answer";
 import { useId, useState } from "react";
 import {
   checkFillBlankAnswer,
@@ -200,9 +202,11 @@ function ExerciseStatusBadge({ isCorrect }: { isCorrect: boolean }) {
 }
 
 function ExerciseExplanationBox({
+  tense,
   steps,
   onReset,
 }: {
+  tense?: boolean;
   steps: string[];
   onReset: () => void;
 }) {
@@ -231,7 +235,7 @@ function ExerciseExplanationBox({
             className="flex items-start gap-2.5 text-[14px] text-[#0F172A] leading-[1.65]"
           >
             <span aria-hidden="true" className="shrink-0 rounded bg-white border border-[#E2E8F0] px-2 py-0.5 font-mono text-xs text-[#2563EB]">{sIdx+1}</span>
-            <span className="min-w-0">{stepText}</span>
+            <span className="min-w-0">{tense ? <InlineEnglish text={stepText} enabled="tense"/> : stepText}</span>
           </li>
         ))}
       </ol>
@@ -259,6 +263,7 @@ function SingleMcqExerciseCard({
     null
   );
 
+  const tense = exercise.id.startsWith("tenses-");
   const isSubmitted =
     persistedAttempt !== undefined &&
     typeof persistedAttempt.selectedIndex === "number";
@@ -298,7 +303,7 @@ function SingleMcqExerciseCard({
       </div>
 
       <p className="text-[15px] sm:text-[16px] font-medium text-[#0F172A] leading-[1.6]">
-        {exercise.questionStem}
+        {tense && isSubmitted && isCorrect ? <TenseAnswer exercise={exercise}/> : exercise.questionStem}
       </p>
 
       <div
@@ -317,7 +322,7 @@ function SingleMcqExerciseCard({
             "bg-[#F1F5F9] text-[#0F172A] border border-[#E2E8F0]";
 
           if (isSubmitted) {
-            if (isOptionCorrect) {
+            if (isOptionCorrect && (!tense || isCorrect)) {
               cardClass =
                 "bg-[#ECFDF5] border-[#047857] text-[#047857] font-semibold";
               keycapClass = "bg-[#047857] text-white";
@@ -359,7 +364,7 @@ function SingleMcqExerciseCard({
                 </span>
               </span>
 
-              {isSubmitted && isOptionCorrect && (
+              {isSubmitted && isOptionCorrect && (!tense || isCorrect) && (
                 <span className="text-[11px] font-mono font-bold shrink-0">
                   [✓] Đúng
                 </span>
@@ -393,7 +398,8 @@ function SingleMcqExerciseCard({
           </div>
         ) : (
           <ExerciseExplanationBox
-            steps={exercise.explanationStepByStep}
+            tense={tense}
+            steps={tense && !isCorrect ? [tenseHint(exercise.id,selectedIndex)] : exercise.explanationStepByStep}
             onReset={handleReset}
           />
         )}
@@ -421,6 +427,7 @@ function SingleFillBlankExerciseCard({
   const inputId = useId();
   const [draftTyped, setDraftTyped] = useState("");
 
+  const tense = exercise.id.startsWith("tenses-");
   const isSubmitted =
     persistedAttempt !== undefined &&
     typeof persistedAttempt.typedAnswer === "string";
@@ -464,7 +471,7 @@ function SingleFillBlankExerciseCard({
       </div>
 
       <p className="text-[15px] sm:text-[16px] font-medium text-[#0F172A] leading-[1.7]">
-        {stemParts.map((part, pIdx) => (
+        {tense && isSubmitted && isCorrect ? <TenseAnswer exercise={exercise} typed={displayedAnswer}/> : stemParts.map((part, pIdx) => (
           <span key={pIdx}>
             <span>{part}</span>
             {pIdx < stemParts.length - 1 && (
@@ -484,7 +491,7 @@ function SingleFillBlankExerciseCard({
             )}
           </span>
         ))}
-        {exercise.wordCue && (
+        {exercise.wordCue && !(tense && isCorrect) && (
           <span className="inline-flex items-center ml-1.5 px-2 py-0.5 rounded bg-[#FFFBEB] border border-[#FDE68A] text-[12px] font-mono font-semibold text-[#B45309]">
             ({exercise.wordCue})
           </span>
@@ -503,7 +510,7 @@ function SingleFillBlankExerciseCard({
             >
               Nhập từ / cụm từ chính xác:
             </label>
-            {exercise.wordCue && (
+            {exercise.wordCue && !(tense && isCorrect) && (
               <span className="text-[11px] font-mono text-[#475569]">
                 Gợi ý gốc: <strong className="text-[#0F172A]">{exercise.wordCue}</strong>
               </span>
@@ -544,7 +551,7 @@ function SingleFillBlankExerciseCard({
             >
               {displayedAnswer}
             </span>
-            {!isCorrect && (
+            {!isCorrect && !tense && (
               <>
                 <span className="text-[#475569]">· Đáp án chuẩn:</span>
                 <span className="px-2.5 py-0.5 rounded font-mono font-bold bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0]">
@@ -555,7 +562,8 @@ function SingleFillBlankExerciseCard({
           </div>
 
           <ExerciseExplanationBox
-            steps={exercise.explanationStepByStep}
+            tense={tense}
+            steps={tense && !isCorrect ? [tenseHint(exercise.id)] : exercise.explanationStepByStep}
             onReset={handleReset}
           />
         </div>

@@ -10,9 +10,13 @@ import {useLearnTopicProgress} from "../lib/learn-progress-storage";
 import {buildStudyScreens,parseStudyStep,type StudyScreen,type StudyExample} from "../lib/lesson-flow";
 import type {TutorStep} from "../lib/lesson-tutor";
 import {TutorSentence} from "./tutor-sentence";
-import {InlineEnglish} from "./inline-english";
+import {InlineEnglish,type InlineEnglishMode} from "./inline-english";
 import {SEMANTIC_ROLES,getRuleFocusSpans} from "@/core/lessonSemanticRoles";
 import {GrammarFormula} from "./grammar-formula";
+import {PresentSimpleStudy,PresentSimpleHabitTimeline} from "./present-simple-study";
+import {PresentContinuousNotes} from "./present-continuous-notes";
+import {DurationStudy,SequenceStudy,TenseContrast,TenseTrap} from "./tense-situations";
+import {TenseMatrixStudy,TenseOverviewMatrix} from "./tense-matrix";
 import {WordFamilyExample} from "./word-family-example";
 import {WordFormSuffixRecap,WordFormTrap} from "./word-form-recap";
 import {getSuffixRecap,getWordFormTrap} from "@/core/wordFormRecap";
@@ -71,7 +75,7 @@ function ExampleStudy({examples,recallMode,initialIndex=0,rule}:{examples:StudyE
 
 type TutorResponse={choice:number|null;hint:boolean;revealed:boolean};
 const emptyResponse:TutorResponse={choice:null,hint:false,revealed:false};
-function TutorQuestion({question,response,onChange,inlineEnglish=false}:{question:TutorStep;response:TutorResponse;onChange:(r:TutorResponse)=>void;inlineEnglish?:boolean|"extended"}){
+function TutorQuestion({question,response,onChange,inlineEnglish=false}:{question:TutorStep;response:TutorResponse;onChange:(r:TutorResponse)=>void;inlineEnglish?:InlineEnglishMode}){
  const {choice,hint,revealed}=response;
  const done=choice===question.correct||revealed;
  return <div className="space-y-3">
@@ -84,13 +88,17 @@ function TutorQuestion({question,response,onChange,inlineEnglish=false}:{questio
   <p className="text-xs text-text-secondary">Hỏi đáp bổ trợ · Không tính điểm.</p>
  </div>;
 }
-function TheoryScreen({screen,recallMode,legacyStep,inlineEnglish=false}:{screen:Extract<StudyScreen,{kind:"content"|"comparison"|"pair"}>;recallMode:boolean;legacyStep?:string|null;inlineEnglish?:boolean|"extended"}){
+function TheoryScreen({screen,recallMode,legacyStep,inlineEnglish=false}:{screen:Extract<StudyScreen,{kind:"content"|"comparison"|"pair"}>;recallMode:boolean;legacyStep?:string|null;inlineEnglish?:InlineEnglishMode}){
+ if(screen.kind==="content"&&screen.contrast)return <TenseContrast comp={screen.contrast} recallMode={recallMode}/>;
+ if(screen.kind==="content"&&screen.id==="duration")return <DurationStudy recallMode={recallMode}/>;
+ if(screen.kind==="content"&&screen.id==="present_continuous-notes")return <PresentContinuousNotes recallMode={recallMode}/>;
+ if(screen.kind==="content"&&screen.id==="present_simple-form")return <PresentSimpleStudy key={legacyStep??"default"} recallMode={recallMode} legacyStep={legacyStep}/>;
  if(screen.kind==="comparison")return <div className="space-y-3"><p className="font-semibold">{screen.row.aspect}</p><div className="grid gap-3 sm:grid-cols-2">{[screen.row.tenseA,screen.row.tenseB].map((v,i)=><div key={i} className="space-y-2 rounded-lg border border-border-default bg-bg-page p-3"><p className="text-sm font-semibold text-primary">{screen.pair[i]}</p><p className="text-sm leading-relaxed">{v}</p></div>)}</div></div>;
  if(screen.kind==="pair"&&getWordFormTrap(screen.a.en,screen.b.en))return <WordFormTrap bad={screen.a.en} good={screen.b.en}/>;
  if(screen.kind==="pair")return <div className="space-y-3"><div className="grid gap-2 sm:grid-cols-2">{[screen.a,screen.b].map((ex,i)=><div key={i} className="space-y-1"><p className="text-xs font-semibold text-text-secondary">{screen.pair[i]}</p><Example example={ex} recallMode={recallMode}/></div>)}</div><p className="text-sm leading-relaxed"><InlineEnglish text={screen.body} enabled={inlineEnglish}/></p></div>;
- return <div className="space-y-4">{screen.body&&<p className="text-base leading-relaxed"><InlineEnglish text={screen.body} enabled={inlineEnglish}/></p>}{screen.formula&&!screen.examples?.every(e=>Object.hasOwn(prepositionExamples,e.en))&&<div className="space-y-2 rounded-lg border border-border-default bg-bg-page p-3"><p className="text-xs font-semibold text-text-secondary">{screen.title===WORD_FAMILY_RULE?"Bốn nhóm từ":"Cấu trúc"}</p><GrammarFormula formula={screen.formula}/></div>}{screen.example&&(getSuffixRecap(screen.title,screen.example.en)?<WordFormSuffixRecap signal={screen.title} example={screen.example.en}/>:<Example example={screen.example} recallMode={recallMode}/>)}
+ return <div className="space-y-4">{screen.body&&<p className="text-base leading-relaxed"><InlineEnglish text={screen.body} enabled={inlineEnglish}/></p>}{screen.formula&&!screen.examples?.every(e=>Object.hasOwn(prepositionExamples,e.en))&&<div className="space-y-2 rounded-lg border border-border-default bg-bg-page p-3"><p className="text-xs font-semibold text-text-secondary">{screen.title===WORD_FAMILY_RULE?"Bốn nhóm từ":"Cấu trúc"}</p><GrammarFormula formula={screen.formula}/></div>}{screen.id==="present_simple-usage-1"&&<PresentSimpleHabitTimeline/>}{screen.example&&(getSuffixRecap(screen.title,screen.example.en)?<WordFormSuffixRecap signal={screen.title} example={screen.example.en}/>:<Example example={screen.example} recallMode={recallMode}/>)}
  {screen.examples?.length?<ExampleStudy examples={screen.examples} rule={screen.title} recallMode={recallMode} initialIndex={legacyStep?.includes("-example-")?Number(legacyStep.split("-example-").at(-1))+1:0}/>:null}
- {screen.notes?.length||screen.tip?<details className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Dấu hiệu và lưu ý</summary><div className="space-y-2 pb-3">{screen.tip&&<p className="text-sm leading-relaxed"><InlineEnglish text={screen.tip} enabled={inlineEnglish}/></p>}<div className="flex flex-wrap gap-2">{screen.notes?.map((n,i)=><span key={i} className="rounded-md border border-border-default bg-bg-page px-2 py-1 text-sm">{n}</span>)}</div></div></details>:null}</div>;
+ {screen.notes?.length||screen.tip?<details className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Dấu hiệu và lưu ý</summary><div className="space-y-2 pb-3">{screen.tip&&<p className="text-sm leading-relaxed"><InlineEnglish text={screen.tip} enabled={inlineEnglish}/></p>}<div className="flex flex-wrap gap-2">{screen.notes?.map((n,i)=><span key={i} className="rounded-md border border-border-default bg-bg-page px-2 py-1 text-sm"><InlineEnglish text={n} enabled={inlineEnglish==="tense"?"tense":false}/></span>)}</div></div></details>:null}</div>;
 }
 
 export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigate,onReference}:{
@@ -100,6 +108,11 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
  const part=parseLessonPart(search,modules.length),mod=modules[part]??modules[0];
  const screens=useMemo(()=>buildStudyScreens(lesson,mod,part===modules.length-1),[lesson,mod,part,modules.length]);
  const index=parseStudyStep(search,screens),screen=screens[index];
+ const step=new URLSearchParams(search).get("step");
+ const sequenceIndex=screen.kind==="content"?screen.sequenceIndex:undefined;
+ const rule=sequenceIndex!==undefined?lesson.tensesDetail?.sequenceRules[sequenceIndex]:undefined;
+ const trap=screen.kind==="content"&&screen.trapIndex!==undefined?lesson.traps[screen.trapIndex]:undefined;
+ const matrixTense=screen.kind==="content"&&screen.id!=="present_simple-form"?lesson.tensesDetail?.tenses.find(t=>screen.id===t.id+"-form"):undefined;
  const {solved,recallMode,setRecallMode,recordExerciseResult,clearExerciseResult}=useLearnTopicProgress(lesson.tagCode);
  const title=useRef<HTMLHeadingElement>(null),pane=useRef<HTMLDivElement>(null);
  const [responses,setResponses]=useState<Record<string,TutorResponse>>({});
@@ -130,15 +143,19 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
    <details ref={menu} className="relative text-sm"><summary className="min-h-11 cursor-pointer py-2 font-semibold text-text-secondary">Mục lục và tùy chọn</summary><div className="absolute z-10 max-h-[55dvh] w-full space-y-2 overflow-y-auto rounded-xl border border-border-input bg-white p-3 shadow-sm">
     <label className="block text-xs font-semibold text-text-secondary">Chọn học phần<select aria-label="Chọn học phần" value={part} onChange={e=>onNavigate(Number(e.target.value))} className="mt-1 min-h-11 w-full rounded-lg border border-border-input bg-white px-2 text-base">{modules.map((m,i)=><option key={i} value={i}>{m.partNumber}. {m.titleVi}</option>)}</select></label>
     <label className="block text-xs font-semibold text-text-secondary">Đến đoạn<select aria-label="Đến đoạn" value={screen.id} onChange={e=>onNavigate(part,e.target.value)} className="mt-1 min-h-11 w-full rounded-lg border border-border-input bg-white px-2 text-base">{screens.map((s,i)=><option key={s.id} value={s.id}>{i+1}. {s.label}: {s.title}</option>)}</select></label>
+    {lesson.tensesDetail&&<details className="rounded-lg border border-border-default px-2"><summary className="min-h-11 cursor-pointer py-3 font-semibold text-primary">Ma trận 12 thì</summary><TenseOverviewMatrix tenses={lesson.tensesDetail.tenses} current={screen.id} onSelect={(p,s)=>{if(menu.current)menu.current.open=false;onNavigate(p,s)}}/></details>}
     <button type="button" aria-pressed={recallMode} className={secondary} onClick={()=>setRecallMode(!recallMode)}>{recallMode?"Hiện bản dịch":"Ẩn bản dịch"}</button>
    </div></details>
   </header>
   <div ref={pane} tabIndex={0} role="region" aria-label="Nội dung đoạn học" className="min-h-0 flex-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:outline-primary">
-   <div className="flex min-h-full flex-col py-2 sm:py-4"><div className="my-auto w-full space-y-4 rounded-2xl border border-border-default bg-white p-4 sm:p-6" key={part+":"+screen.id}>
+   <div className="flex min-h-full flex-col py-2 sm:py-4"><div className={"my-auto w-full rounded-2xl border border-border-default bg-white "+(matrixTense||rule||trap||screen.kind==="content"&&screen.contrast?"space-y-2 p-3 sm:space-y-3 sm:p-5":"space-y-4 p-4 sm:p-6")} key={part+":"+screen.id}>
     <p className="text-xs font-semibold text-primary">{screen.label}</p>
-    <h2 ref={title} tabIndex={-1} className="break-words text-xl font-bold leading-snug outline-none sm:text-2xl">{screen.title}</h2>
-    {(screen.kind==="content"||screen.kind==="comparison"||screen.kind==="pair")&&<TheoryScreen screen={screen} inlineEnglish={lesson.tagCode==="word_form"&&(part>=3?"extended":part>=1)} recallMode={recallMode} legacyStep={new URLSearchParams(search).get("step")}/>}
-    {screen.kind==="tutor"&&<TutorQuestion question={screen.question} inlineEnglish={lesson.tagCode==="word_form"&&(part>=3?"extended":part>=1)} response={response} onChange={v=>setResponses(s=>({...s,[screen.id]:v}))}/>}
+    <h2 ref={title} tabIndex={-1} className="break-words text-xl font-bold leading-snug outline-none sm:text-2xl">{lesson.tensesDetail&&screen.id.startsWith("signal-")?<span lang="en">{screen.title}</span>:lesson.tensesDetail&&screen.title.startsWith("Used to")?<InlineEnglish text={screen.title} enabled="tense"/>:screen.title}</h2>
+    {rule&&sequenceIndex!==undefined&&<SequenceStudy key={step} rule={rule} index={sequenceIndex} recallMode={recallMode} initial={step?.includes("-example-")?Number(step.split("-").at(-1))+1:0}/>}
+    {trap&&<TenseTrap trap={trap}/>}
+    {matrixTense&&<TenseMatrixStudy tense={matrixTense} key={new URLSearchParams(search).get("step")??screen.id} legacyStep={new URLSearchParams(search).get("step")} recallMode={recallMode}/>}
+    {!matrixTense&&!rule&&!trap&&(screen.kind==="content"||screen.kind==="comparison"||screen.kind==="pair")&&<TheoryScreen screen={screen} inlineEnglish={lesson.tagCode==="word_form"?(part>=3?"extended":part>=1):lesson.tagCode==="tenses"&&(screen.id.startsWith("present_simple-")||screen.id==="tutor-0"||screen.id.startsWith("tutor-present-simple-"))?"present-simple":lesson.tagCode==="tenses"?"tense":false} recallMode={recallMode} legacyStep={new URLSearchParams(search).get("step")}/>}
+    {screen.kind==="tutor"&&<TutorQuestion question={screen.question} inlineEnglish={lesson.tagCode==="word_form"?(part>=3?"extended":part>=1):lesson.tagCode==="tenses"&&(screen.id.startsWith("present_simple-")||screen.id==="tutor-0"||screen.id.startsWith("tutor-present-simple-"))?"present-simple":lesson.tagCode==="tenses"?"tense":false} response={response} onChange={v=>setResponses(s=>({...s,[screen.id]:v}))}/>}
     {screen.kind==="lab"&&<LessonPracticeLab tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses} guided/>}
     {screen.kind==="overview"&&<GrammarConceptPreview tagCode={lesson.tagCode} recallMode={recallMode}/>}
     {screen.kind==="exercise"&&<GuidedExercise exercise={screen.exercise} index={screen.index} attempt={solved[screen.exercise.id]} onSolved={attempt=>recordExerciseResult(screen.exercise.id,attempt)} onReset={()=>clearExerciseResult(screen.exercise.id)}/>}
@@ -149,7 +166,7 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
    <div className="flex items-center justify-between gap-3">
     <button type="button" className={secondary} disabled={part===0&&index===0} onClick={()=>move(-1)}><ArrowLeft size={16} aria-hidden="true"/> Quay lại</button>
     <p className="hidden text-xs text-text-secondary sm:block">{unanswered?"Chưa trả lời · có thể quay lại":optional?"Bổ trợ tùy chọn":""}</p>
-    {isLast&&part===modules.length-1?<Link href="/learn" className={primary}>Về lộ trình <ArrowRight size={16} aria-hidden="true"/></Link>:<button type="button" className={primary} onClick={()=>move(1)}>{unanswered?"Bỏ qua":isLast?"Học phần tiếp": "Tiếp tục"}<ArrowRight size={16} aria-hidden="true"/></button>}
+    {isLast&&part===modules.length-1?<Link href="/learn" className={primary}>Về lộ trình <ArrowRight size={16} aria-hidden="true"/></Link>:<button type="button" className={lesson.tensesDetail&&screen.kind==="exercise"&&!solved[screen.exercise.id]?secondary:primary} onClick={()=>move(1)}>{unanswered?"Bỏ qua":isLast?"Học phần tiếp": "Tiếp tục"}<ArrowRight size={16} aria-hidden="true"/></button>}
    </div>
   </footer>
  </article>;

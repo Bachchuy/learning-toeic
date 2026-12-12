@@ -24,6 +24,7 @@ export function TenseTimeline({ tense }: { tense: TenseItem }) {
   const ref = tense.group === "past" ? 92 : tense.group === "present" ? 180 : 276;
   const ongoing = aspect === "continuous";
   const perfect = aspect === "perfect" || aspect === "perfect_continuous";
+  const future=tense.group==="future";
   const caption = aspect === "simple"
     ? tense.group === "present" ? "Một cách dùng: hành động lặp lại." : "Một cách dùng: sự việc tại mốc thời gian."
     : ongoing ? "Một cách dùng: hành động đang diễn ra quanh mốc."
@@ -36,20 +37,22 @@ export function TenseTimeline({ tense }: { tense: TenseItem }) {
         <span className="text-xs font-bold uppercase tracking-wide studio-accent">Hình dung thời gian</span>
         <span className="text-xs font-medium text-text-secondary">{tense.nameVi}</span>
       </figcaption>
-      <svg viewBox="0 0 360 104" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={caption + " Mốc tham chiếu: " + groupLabels[tense.group]}>
+      <svg viewBox="0 0 360 104" className="mx-auto block h-auto w-full max-w-[560px]" role="img" aria-label={(future?"Dự kiến. ":"")+caption + " Mốc tham chiếu: " + groupLabels[tense.group]}>
         <path d="M12 61H348l-7 -5m7 5l-7 5" fill="none" stroke="#475569" strokeWidth="1.5" strokeLinecap="round"/>
         <path d="M180 12V69" stroke="#475569" strokeWidth="1.3" strokeDasharray="3 4"/>
-        {aspect === "simple" && tense.group === "present" && [88,134,180,226,272].map(x=><circle key={x} cx={x} cy={46} r="5" fill="var(--studio-accent)"/>)}
-        {aspect === "simple" && tense.group !== "present" && <circle cx={ref} cy="46" r="7" fill="var(--studio-accent)"/>}
-        {ongoing && <rect x={ref-44} y="37" width="88" height="18" rx="9" fill="var(--studio-accent)"/>}
-        {aspect === "perfect" && <><circle cx={start} cy="46" r="6" fill="var(--studio-accent)"/><path d={`M${start+10} 46 H${ref-7} l-6 -5 m6 5 l-6 5`} stroke="var(--studio-accent)" strokeWidth="2" strokeDasharray="4 3" fill="none"/></>}
-        {aspect === "perfect_continuous" && <rect x={start} y="37" width={ref-start} height="18" rx="9" fill="var(--studio-accent)"/>}
+        <g stroke={future?"var(--studio-accent)":undefined} strokeWidth={future?2:undefined} strokeDasharray={future?"4 3":undefined}>
+        {aspect === "simple" && tense.group === "present" && [88,134,180,226,272].map(x=><circle key={x} cx={x} cy={46} r="5" fill={future?"none":"var(--studio-accent)"}/>)}
+        {aspect === "simple" && tense.group !== "present" && <circle cx={ref} cy="46" r="7" fill={future?"none":"var(--studio-accent)"}/>}
+        {ongoing && <rect x={ref-44} y="37" width="88" height="18" rx="9" fill={future?"none":"var(--studio-accent)"}/>}
+        {aspect === "perfect" && <><circle cx={start} cy="46" r="6" fill={future?"none":"var(--studio-accent)"}/><path d={`M${start+10} 46 H${ref-7} l-6 -5 m6 5 l-6 5`} stroke="var(--studio-accent)" strokeWidth="2" strokeDasharray="4 3" fill="none"/></>}
+        {aspect === "perfect_continuous" && <rect x={start} y="37" width={ref-start} height="18" rx="9" fill={future?"none":"var(--studio-accent)"}/>}
+        </g>
         {(ongoing || perfect || tense.group!=="present") && <path d={`M${ref} 27V67`} stroke="#17233D" strokeWidth="2"/>}
         <text x={ref} y="18" textAnchor="middle" fontSize="10" fontWeight="700" fill="#17233D">Mốc</text>
         <g fontSize="11" fill="#475569"><text x="12" y="88">Quá khứ</text><text x="180" y="88" textAnchor="middle">Bây giờ</text><text x="348" y="88" textAnchor="end">Tương lai</text></g>
       </svg>
-      <p className="text-sm font-medium text-text-primary">{caption}</p>
-      <p className="text-xs leading-relaxed text-text-secondary">Sơ đồ minh họa một cách dùng, không thay thế các quy tắc và ngoại lệ bên dưới.</p>
+      <p className="text-sm font-medium text-text-primary">{future?"Dự kiến · ":""}{caption}</p>
+      <p className="text-xs leading-relaxed text-text-secondary">Điểm là sự việc, thanh là quá trình, vạch đứng là mốc. Độ dài chỉ minh họa thứ tự.{future?" Nét đứt biểu thị dự kiến, chưa xác nhận.":""}</p>
     </figure>
   );
 }
@@ -63,10 +66,11 @@ export function TenseAtlas({ tenses }: { tenses: TenseItem[] }) {
         {groups.map(group=><div key={group} className="min-w-0 space-y-2">
           <h4 className="rounded-lg bg-[var(--studio-tint)] p-2 text-center text-xs font-bold studio-accent sm:text-sm">{groupLabels[group]}</h4>
           {aspects.map(a=>{
+            const future=group==="future";
             const item=tenses.find(t=>t.group===group&&getAspect(t)===a.id);
             return item ? <div key={item.id} className="flex min-h-24 flex-col justify-between gap-2 rounded-lg border border-border-default bg-bg-page p-2 sm:p-3">
               <span className="break-words text-xs font-semibold text-text-primary sm:text-sm">{item.nameVi}</span>
-              <svg aria-hidden="true" viewBox="0 0 100 28" className="h-6 w-full max-w-[120px]"><path d="M5 22 H95" stroke="#475569" strokeWidth="1"/><path d="M60 3 V25" stroke="#17233D" strokeWidth="1.5"/>{a.id==="simple"?<circle cx="60" cy="13" r="5" fill="var(--studio-accent)"/>:a.id==="continuous"?<rect x="40" y="8" width="40" height="10" rx="5" fill="var(--studio-accent)"/>:a.id==="perfect"?<><circle cx="17" cy="13" r="4" fill="var(--studio-accent)"/><path d="M23 13 H55 l-4 -3 m4 3 l-4 3" fill="none" stroke="var(--studio-accent)" strokeDasharray="3 2" strokeWidth="2"/></>:<rect x="10" y="8" width="50" height="10" rx="5" fill="var(--studio-accent)"/>}</svg>
+              <svg aria-hidden="true" stroke={future?"var(--studio-accent)":undefined} strokeDasharray={future?"3 2":undefined} strokeWidth={future?2:undefined} viewBox="0 0 100 28" className="h-6 w-full max-w-[120px]"><path d="M5 22 H95" stroke="#475569" strokeWidth="1"/><path d="M60 3 V25" stroke="#17233D" strokeWidth="1.5"/>{a.id==="simple"?<circle cx="60" cy="13" r="5" fill={future?"none":"var(--studio-accent)"}/>:a.id==="continuous"?<rect x="40" y="8" width="40" height="10" rx="5" fill={future?"none":"var(--studio-accent)"}/>:a.id==="perfect"?<><circle cx="17" cy="13" r="4" fill={future?"none":"var(--studio-accent)"}/><path d="M23 13 H55 l-4 -3 m4 3 l-4 3" fill="none" stroke="var(--studio-accent)" strokeDasharray="3 2" strokeWidth="2"/></>:<rect x="10" y="8" width="50" height="10" rx="5" fill={future?"none":"var(--studio-accent)"}/>}</svg>
             </div>:null;
           })}
         </div>)}

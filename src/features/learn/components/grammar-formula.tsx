@@ -14,6 +14,14 @@ const known:Record<string,Token>={
  "am/is/are":t("am/is/are","auxiliary","Dạng be"),"have/has":t("have/has","auxiliary","Dạng have")
 };
 const explicit:Record<string,FormulaRow[]>={
+ "S + V / V(s/es)":[[t("I/you/we/they","subject","Chủ ngữ"),plus,t("V","verb","Nguyên mẫu")],[t("He/she/it","subject","Ngôi ba số ít"),plus,t("V(s/es)","verb","Động từ chia theo ngôi")]],
+ "I/you/we/they + V":[[t("I/you/we/they","subject","Chủ ngữ"),plus,t("V","verb","Nguyên mẫu")]],
+ "He/she/it + V(s/es)":[[t("He/she/it","subject","Ngôi ba số ít"),plus,t("V(s/es)","verb","Động từ chia theo ngôi")]],
+ "S + do/does + not + V-inf":[[t("S","subject"),plus,t("do/does","auxiliary","Trợ động từ"),plus,{text:"not"},plus,t("V-inf","verb","Nguyên mẫu không to")]],
+ "Do/Does + S + V-inf?":[[t("Do/Does","auxiliary","Trợ động từ"),plus,t("S","subject"),plus,t("V-inf","verb","Nguyên mẫu không to"),{text:"?"}]],
+ "S + am/is/are + ...":[[t("S","subject"),plus,t("am/is/are","linkingVerb","Động từ be"),plus,{text:"…"}]],
+ "S + am/is/are + not + ...":[[t("S","subject"),plus,t("am/is/are","linkingVerb","Động từ be"),plus,{text:"not"},plus,{text:"…"}]],
+ "Am/Is/Are + S + ...?":[[t("Am/Is/Are","linkingVerb","Động từ be"),plus,t("S","subject"),plus,{text:"…?"}]],
  "S + (ADV) + V + ... / S + modal + V-inf + ...":[[t("S","subject","Chủ ngữ"),plus,t("(ADV)","adverb","Trạng từ (nếu có)"),plus,t("V","verb","Động từ chia phù hợp"),{text:"…"}],[t("S","subject","Chủ ngữ"),plus,t("must / can / should / will","modal","Động từ khuyết thiếu"),plus,t("V-inf","infinitive","Nguyên mẫu không to"),{text:"…"}]],
  "-ize / -ise (finalize), -en (widen, strengthen), -ate (participate), -ify (notify, simplify)":[[t("-ize / -ise","verbSuffix","finalize / organise"),t("-en","verbSuffix","widen / strengthen"),t("-ate","verbSuffix","participate"),t("-ify","verbSuffix","notify / simplify")]],
  "Verb / Noun / Adjective / Adverb (Word Families)":[[t("Verb","verb"),{text:"/"},t("Noun","noun"),{text:"/"},t("Adjective","adjective"),{text:"/"},t("Adverb","adverb")]],

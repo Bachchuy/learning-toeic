@@ -557,7 +557,7 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
 };
 
 /**
- * Bổ sung thêm cách dùng / ví dụ cho 4 thì hiện mới có 1 ví dụ trong `tenses`.
+ * Giữ thứ tự ví dụ cũ để đường dẫn đến từng cách dùng vẫn mở đúng nội dung.
  */
 export const EXTRA_TENSE_USAGES: Record<string, TenseUsageDetail[]> = {
   present_perfect_continuous: [
@@ -569,6 +569,12 @@ export const EXTRA_TENSE_USAGES: Record<string, TenseUsageDetail[]> = {
       exampleEn: "You are out of breath. Have you been running up the stairs?",
       exampleVi:
         "Bạn đang thở dốc kìa. Có phải bạn vừa mới chạy bộ lên cầu thang không?",
+    },
+    {
+      "context": "Lặp lại đến hiện tại",
+      "explanation": "Đây là nhiều buổi đào tạo riêng trong một tháng. Người nói quan tâm đến hoạt động vẫn được duy trì.",
+      "exampleEn": "We have been training new staff twice a week for a month.",
+      "exampleVi": "Một tháng nay, chúng tôi đào tạo nhân viên mới hai buổi mỗi tuần."
     },
   ],
   past_perfect: [
@@ -598,9 +604,9 @@ export const EXTRA_TENSE_USAGES: Record<string, TenseUsageDetail[]> = {
   future_perfect_continuous: [
     {
       context:
-        "Nhấn mạnh quãng thời gian vận hành hoặc gắn bó liên tục tính đến mốc tương lai",
+        "Thời gian vận hành tính đến tháng tới",
       explanation:
-        "Phổ biến trong báo cáo doanh nghiệp kết hợp 'By next month/year' + 'for + khoảng thời gian'.",
+        "Đứng ở tháng tới và nhìn lại quãng thời gian đội hỗ trợ vận hành trung tâm. Có thể đây là nhiều ca làm việc khác nhau.",
       exampleEn:
         "By next month, our support team will have been operating this data center for ten years.",
       exampleVi:
@@ -610,56 +616,69 @@ export const EXTRA_TENSE_USAGES: Record<string, TenseUsageDetail[]> = {
 };
 
 /**
- * Ví dụ bổ sung cho 6 quy tắc Phối hợp thì (Sequence of Tenses).
+ * Ví dụ bổ sung cho các quy tắc Phối hợp thì (Sequence of Tenses).
  */
 export const EXTRA_SEQUENCE_EXAMPLES: Record<
   string,
   { en: string; vi: string }[]
 > = {
-  "Mệnh đề trạng ngữ chỉ thời gian (When, As soon as, Once, Before, After)": [
+  "Khi nào việc tiếp theo sẽ xảy ra?": [
     {
-      en: "I will send you an update as soon as I receive the signed inspection report.",
-      vi: "Tôi sẽ gửi cập nhật cho bạn ngay sau khi tôi nhận được báo cáo kiểm tra đã ký.",
+      "en": "We will call once the driver arrives.",
+      "vi": "Chúng tôi sẽ gọi khi tài xế đến."
     },
     {
-      en: "The warranty no longer covers your product once it expires.",
-      vi: "Chế độ bảo hành sẽ không còn chi trả cho sản phẩm của bạn một khi nó hết hạn.",
-    },
+      "en": "I will print the labels after you approve the design.",
+      "vi": "Tôi sẽ in nhãn sau khi bạn duyệt thiết kế."
+    }
   ],
-  "By the time + Hiện tại đơn  →  Tương lai hoàn thành": [
+  "Nhìn lại từ một sự kiện tương lai": [
     {
-      en: "By the time we get to the conference hall, the keynote speech will already have started.",
-      vi: "Vào thời điểm chúng ta đến hội trường, bài phát biểu chính chắc chắn sẽ đã bắt đầu rồi.",
-    },
+      "en": "By the time the guests arrive, we will have prepared the room.",
+      "vi": "Khi khách đến, chúng tôi dự kiến đã chuẩn bị phòng xong."
+    }
   ],
-  "By the time + Quá khứ đơn  →  Quá khứ hoàn thành": [
+  "Nhìn lại từ một sự kiện đã qua": [
     {
-      en: "By the time the delivery truck arrived at the warehouse, the staff had already left.",
-      vi: "Vào thời điểm xe giao hàng đến kho, các nhân viên đã ra về từ trước đó rồi.",
-    },
+      "en": "By the time we reached the station, the train had left.",
+      "vi": "Khi chúng tôi tới ga thì tàu đã đi rồi."
+    }
   ],
-  "Hiện tại hoàn thành  +  SINCE  +  Quá khứ đơn": [
+  "Một mốc bắt đầu, một khoảng kéo dài": [
     {
-      en: "Ms. Henderson has worked as accounting head since the firm opened five years ago.",
-      vi: "Bà Henderson đã làm trưởng phòng kế toán kể từ khi công ty thành lập cách đây năm năm.",
-    },
+      "en": "I have known Linh since we joined the company.",
+      "vi": "Tôi quen Linh từ khi chúng tôi vào công ty."
+    }
   ],
-  "While  +  Quá khứ tiếp diễn,  Quá khứ đơn": [
+  "Việc đang làm và sự kiện xen vào": [
     {
-      en: "The office manager received an urgent message while she was reviewing the monthly budget.",
-      vi: "Quản lý văn phòng đã nhận được tin nhắn khẩn trong khi cô ấy đang xem xét ngân sách tháng.",
-    },
+      "en": "A visitor arrived while I was printing the agenda.",
+      "vi": "Một vị khách đến khi tôi đang in chương trình họp."
+    }
   ],
-  "Used to + V-inf  VS  Be/Get used to + V-ing": [
+  "Used to · Từng làm, đã quen hay đang làm quen?": [
     {
-      en: "Lisa has lived in London for three years, so she is used to driving on the left.",
-      vi: "Lisa đã sống ở Luân Đôn ba năm nên cô ấy đã quen với việc lái xe bên tay trái.",
+      "en": "I am used to working mornings now.",
+      "vi": "Giờ tôi đã quen làm ca sáng."
     },
     {
-      en: "Before electronic spreadsheets were adopted, clerks used to calculate totals by hand.",
-      vi: "Trước khi bảng tính điện tử được áp dụng, nhân viên đã từng tính tổng hoàn toàn bằng tay.",
+      "en": "I am getting used to working mornings.",
+      "vi": "Tôi đang dần quen làm ca sáng."
     },
+    {
+      "en": "I got used to the new schedule in April.",
+      "vi": "Tôi đã quen với lịch mới từ tháng Tư."
+    }
   ],
+  "Hai việc nối tiếp": [{en: "Mai signed the form and then filed it.", vi: "Mai ký vào biểu mẫu rồi lưu hồ sơ."}],
+  "Hai việc diễn ra song song": [{en: "While we were packing orders, Huy was printing labels.", vi: "Trong lúc chúng tôi đóng gói đơn hàng, Huy đang in nhãn."}],
+  "Khi chủ ngữ nhận tác động": [{en: "We have had fewer delays since the scanners were replaced.", vi: "Từ khi các máy quét được thay, chúng tôi ít gặp chậm trễ hơn."}],
+  "Chờ xong việc thứ nhất rồi mới làm tiếp": [
+    {
+      "en": "Once we check the figures, we will send the report.",
+      "vi": "Sau khi kiểm tra số liệu, chúng tôi sẽ gửi báo cáo."
+    }
+  ]
 };
 
 /**

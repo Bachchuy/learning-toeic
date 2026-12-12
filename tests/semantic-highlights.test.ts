@@ -5,7 +5,7 @@ import {getGrammarLessonSummaries,getGrammarLessonByCode} from "@/core/grammarLe
 import {getTenseDemo,TENSE_DEMOS} from "@/features/learn/lib/playground";
 describe("Curated semantic highlights",()=>{
  it("preserves exact text, offsets and nonoverlapping typed spans",()=>{
-  expect(Object.keys(data).length).toBe(348);
+  expect(Object.keys(data).length).toBe(407);
   for(const [en,spans] of Object.entries(data)){
    const split=splitSemanticText(en,spans);
    expect(split.map(s=>s.text).join("")).toBe(en);

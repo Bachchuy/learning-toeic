@@ -16,6 +16,8 @@ export interface GrammarTrap {
   title: string;
   trapDescription: string;
   correctRule: string;
+  structure?: string;
+  contrast?: string;
   badExample: string;
   goodExample: string;
 }
@@ -155,15 +157,15 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
     "category": "verbs",
     "categoryVi": "Động từ & Thời gian",
     "titleVi": "Thì động từ (Tenses)",
-    "taglineVi": "Hệ thống đầy đủ 12 thì chuẩn tiếng Anh, cấu trúc (+ / - / ?), 6 cặp so sánh đối chiếu và quy tắc phối hợp thì",
+    "taglineVi": "12 mẫu thì, 7 cặp đối chiếu và các cách nối hai sự việc trong một câu.",
     "estimatedMinutes": 12,
     "coreRule": {
       "definition": "Trong giáo trình này, 12 mẫu thì được tổ chức theo mốc thời gian và cách nhìn hành động (đơn, tiếp diễn, hoàn thành, hoàn thành tiếp diễn). Mốc tham chiếu, nghĩa của động từ và ngữ cảnh cùng quyết định cách dùng; không phải mỗi từ chỉ thời gian chỉ ứng với một thì.",
       "keyFormulas": [
-        "Hiện tại: Diễn tả chân lý tự nhiên, sự thật hiển nhiên, thói quen sinh hoạt hoặc lịch trình cố định.",
-        "Quá khứ: Diễn tả sự việc đã hoàn tất dứt điểm trong quá khứ tại mốc thời gian xác định.",
-        "Tương lai: Diễn tả dự đoán, lời hứa, kế hoạch hoặc sự kiện sắp diễn ra.",
-        "Hoàn thành: Diễn tả hành động diễn ra trước một thời điểm hoặc kéo dài liên tục qua thời gian."
+        "Hiện tại có thể kể thói quen, trạng thái hoặc điều đang diễn ra.",
+        "Quá khứ có thể kể trọn sự việc hoặc nhìn vào lúc việc còn đang diễn ra.",
+        "Tương lai có nhiều cách diễn đạt. Xét dự đoán, ý định, lịch trình và cuộc hẹn.",
+        "Dạng hoàn thành nhìn lại từ một mốc để nói về kết quả, trải nghiệm hoặc quãng thời gian."
       ],
       "deepInsight": "Xác định mốc tham chiếu, phân biệt thói quen/sự việc, quá trình hoặc quan hệ trước mốc; kiểm tra sự phối hợp với các mệnh đề khác. Từ chỉ thời gian là gợi ý, không phải đáp án tự động."
     },
@@ -183,27 +185,33 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           "usages": [
             {
               "context": "Chân lý khoa học & sự thật hiển nhiên",
-              "explanation": "Dùng để diễn tả các quy luật tự nhiên, sự thật hiển nhiên hoặc thực tế khách quan không đổi theo thời gian.",
+              "explanation": "Dùng khi nói về sự thật hoặc quy luật nói chung, không chỉ một sự kiện đang xảy ra lúc nói.",
               "exampleEn": "Water boils at 100 degrees Celsius and freezes at 0 degrees.",
-              "exampleVi": "Nước sôi ở 100 độ C và đóng băng ở 0 độ C."
+              "exampleVi": "Ở áp suất khí quyển tiêu chuẩn, nước sôi ở 100 độ C và đóng băng ở 0 độ C."
             },
             {
               "context": "Thói quen sinh hoạt & hành động lặp đi lặp lại",
-              "explanation": "Diễn tả nếp sống thường ngày, sở thích hoặc hành động có tính chu kỳ đều đặn.",
+              "explanation": "Dùng khi nói một việc thường được làm lặp lại. Ví dụ này nói về thói quen chạy bộ mỗi sáng, không khẳng định Sarah đang chạy ngay bây giờ.",
               "exampleEn": "Sarah jogs in the central park every morning before having breakfast.",
               "exampleVi": "Sarah chạy bộ ở công viên trung tâm mỗi buổi sáng trước khi ăn sáng."
             },
             {
               "context": "Lịch trình tàu xe, máy bay, thời gian biểu cố định",
-              "explanation": "Dù sự kiện diễn ra ở tương lai, nếu theo lịch trình cố định của phương tiện giao thông, rạp phim hay sự kiện công cộng thì vẫn dùng Hiện tại đơn.",
+              "explanation": "Hiện tại đơn có thể nói về một sự kiện tương lai khi nó nằm trong thời gian biểu đã định. Chuyến tàu khởi hành ngày mai nhưng giờ khởi hành thuộc lịch tàu.",
               "exampleEn": "The express train to Chicago departs at 8:30 AM tomorrow.",
               "exampleVi": "Chuyến tàu tốc hành đi Chicago khởi hành lúc 8:30 sáng ngày mai."
             },
             {
               "context": "Trạng thái, nhận thức & cảm xúc ở hiện tại",
-              "explanation": "Diễn tả suy nghĩ, cảm nhận, mong muốn hoặc thực tế sẵn có ở thời điểm hiện tại.",
+              "explanation": "Dùng khi nói về trạng thái, suy nghĩ, nhu cầu hoặc thông tin đúng ở hiện tại. Không nhất thiết có một hành động lặp lại.",
               "exampleEn": "The public library offers free Internet access to all registered members.",
               "exampleVi": "Thư viện công cộng cung cấp truy cập Internet miễn phí cho tất cả các hội viên đã đăng ký."
+            },
+            {
+              "context": "Lời hứa, đề nghị hoặc xin lỗi",
+              "explanation": "Một số động từ ở hiện tại đơn thực hiện hành động ngay khi ta nói, như khi hứa hoặc xin lỗi.",
+              "exampleEn": "I promise to send the report today.",
+              "exampleVi": "Tôi hứa sẽ gửi báo cáo hôm nay."
             }
           ],
           "signals": [
@@ -216,7 +224,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "every day/week/month",
             "once a week"
           ],
-          "toeicTip": "Khi thấy câu nói về lịch trình chuyến bay, tàu xe, giờ mở cửa thư viện/bảo tàng hoặc thói quen có trạng từ tần suất (usually, every day), ưu tiên kiểm tra thì Hiện tại đơn trước."
+          "toeicTip": "Hỏi câu đang nói về thói quen, sự thật, trạng thái hay lịch trình. Usually và every day là gợi ý, không tự quyết định đáp án. Kiểm tra chủ ngữ và dạng động từ."
         },
         {
           "id": "present_continuous",
@@ -237,8 +245,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "exampleVi": "Người pha chế hiện đang chuẩn bị cà phê tươi cho những khách hàng đang đợi."
             },
             {
-              "context": "Kế hoạch đã được chuẩn bị cụ thể trong tương lai gần",
-              "explanation": "Diễn tả lịch hẹn, chuyến đi hoặc kế hoạch đã chốt thời gian và địa điểm rõ ràng.",
+              "context": "Cuộc hẹn đã thu xếp",
+              "explanation": "Hai bên đã hẹn ăn tối. Ta dùng dạng tiếp diễn để nói về sắp xếp ấy, dù bữa tối còn ở phía trước.",
               "exampleEn": "We are having dinner with our college friends at an Italian restaurant tonight.",
               "exampleVi": "Tối nay chúng tôi sẽ đi ăn tối với những người bạn đại học tại một nhà hàng Ý."
             },
@@ -247,6 +255,18 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Miêu tả xu hướng mới hoặc sự thay đổi đang diễn ra trong cuộc sống hiện đại.",
               "exampleEn": "More and more consumers are buying groceries through smartphone apps these days.",
               "exampleVi": "Ngày càng có nhiều người tiêu dùng mua hàng tạp hóa qua ứng dụng điện thoại dạo gần đây."
+            },
+            {
+              "context": "Một việc đang làm dở trong giai đoạn này",
+              "explanation": "Lan đang nghỉ trưa. Báo cáo vẫn là việc cô đang làm trong tuần, dù lúc nói cô không ngồi viết.",
+              "exampleEn": "Lan is writing the annual report this week.",
+              "exampleVi": "Tuần này Lan đang viết báo cáo năm."
+            },
+            {
+              "context": "Một thay đổi tạm thời",
+              "explanation": "Bình thường tôi làm ở trụ sở. Trong đợt sửa văn phòng, nơi làm việc của tôi tạm thay đổi.",
+              "exampleEn": "I am working from home while the office is under repair.",
+              "exampleVi": "Tôi tạm làm việc ở nhà trong khi văn phòng được sửa."
             }
           ],
           "signals": [
@@ -257,8 +277,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "at present",
             "these days"
           ],
-          "stativeVerbNote": "LƯU Ý CỰC KỲ QUAN TRỌNG: Các động từ chỉ trạng thái, nhận thức, cảm xúc (Stative Verbs) KHÔNG chia ở tiếp diễn: contain, belong to, own, possess, understand, recognize, believe, know, agree, prefer.",
-          "toeicTip": "Từ 'currently' (hiện tại) và 'now' là dấu hiệu vàng chỉ hành động đang diễn ra hoặc xu hướng đang phát triển trong đề thi."
+          "stativeVerbNote": "Khi diễn tả trạng thái, nhận thức, cảm xúc hoặc sở hữu, các động từ như know, understand, prefer, belong to thường không dùng ở tiếp diễn. Một số động từ có thể dùng tiếp diễn khi mang nghĩa hành động, chẳng hạn think khi có nghĩa là đang cân nhắc.",
+          "toeicTip": "Now và currently là gợi ý thời gian, không quyết định thì. Hãy xét nghĩa: I need help now (trạng thái) và I am checking the report now (hành động đang diễn ra)."
         },
         {
           "id": "present_perfect",
@@ -273,8 +293,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động bắt đầu trong quá khứ kéo dài liên tục đến hiện tại",
-              "explanation": "Rất thường dùng với 'since' (mốc thời gian bắt đầu) hoặc 'for' (khoảng thời gian tích lũy).",
+              "context": "Một trạng thái kéo dài đến nay",
+              "explanation": "Emma bắt đầu sống ở đây hơn tám năm trước và hiện vẫn sống ở đây. Độ dài được tính đến lúc nói.",
               "exampleEn": "Emma has lived in this beautiful coastal town for more than eight years.",
               "exampleVi": "Emma đã sống ở thị trấn ven biển xinh đẹp này trong hơn tám năm qua."
             },
@@ -285,10 +305,22 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "exampleVi": "Tôi đã từng đến Nhật Bản hai lần, nhưng tôi chưa bao giờ leo núi Phú Sĩ."
             },
             {
-              "context": "Hành động vừa mới diễn ra, kết quả còn lưu lại ở hiện tại",
-              "explanation": "Thường đi cùng các phó từ: 'just' (vừa mới), 'already' (đã... rồi), 'recently' (gần đây).",
+              "context": "Việc đã xong có kết quả ngay bây giờ",
+              "explanation": "Kiện hàng vừa được giao nên bây giờ người nhận có thể xuống quầy lấy. Trọng tâm là kết quả hiện tại.",
               "exampleEn": "The delivery courier has just dropped off the package at the front desk.",
               "exampleVi": "Người giao hàng vừa mới gửi kiện hàng tại bàn lễ tân."
+            },
+            {
+              "context": "Đếm kết quả trong khoảng thời gian còn mở",
+              "explanation": "Tuần này chưa hết. Ta đếm số hợp đồng đã ký tính đến lúc nói, số này vẫn có thể tăng.",
+              "exampleEn": "We have signed four contracts so far this week.",
+              "exampleVi": "Tính đến giờ, tuần này chúng tôi đã ký bốn hợp đồng."
+            },
+            {
+              "context": "Trạng thái với một mốc bắt đầu",
+              "explanation": "Tôi biết người này từ tháng Năm và đến giờ vẫn biết. Với nghĩa quen biết, dùng dạng hoàn thành đơn để nói về độ dài.",
+              "exampleEn": "I have known our supplier since May.",
+              "exampleVi": "Tôi quen nhà cung cấp của chúng tôi từ tháng Năm đến nay."
             }
           ],
           "signals": [
@@ -303,7 +335,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "just",
             "over the past/last..."
           ],
-          "toeicTip": "Cụm 'since + mốc' hoặc 'over the past/last + [khoảng thời gian]' LUÔN chia Hiện tại hoàn thành."
+          "toeicTip": "Since và for giúp xác định mốc bắt đầu hoặc độ dài. Xét câu nói về khoảng thời gian đến hiện tại hay một mốc khác; có thể dùng hoàn thành đơn hoặc tiếp diễn tùy nghĩa."
         },
         {
           "id": "present_perfect_continuous",
@@ -318,10 +350,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Nhấn mạnh tính liên tục không ngắt quãng của một hành động từ quá khứ tới nay",
-              "explanation": "Nhấn mạnh vào quá trình nỗ lực, sự kéo dài không ngừng nghỉ của hành động hơn là kết quả.",
+              "context": "Tập trung vào thời gian dành cho hoạt động",
+              "explanation": "Ta quan tâm Lucas đã tập bao lâu. Cậu có thể nghỉ giữa các lượt tập. Câu không cho biết đã tập xong bao nhiêu bài.",
               "exampleEn": "Lucas has been practicing the guitar all afternoon for the upcoming school concert.",
-              "exampleVi": "Lucas đã liên tục tập đàn ghi-ta suốt cả buổi chiều cho buổi hòa nhạc sắp tới của trường."
+              "exampleVi": "Lucas đã tập đàn ghi-ta suốt cả buổi chiều cho buổi hòa nhạc sắp tới của trường."
             }
           ],
           "signals": [
@@ -331,7 +363,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "for hours",
             "since morning"
           ],
-          "toeicTip": "Thường đi kèm từ 'all' (all morning/all day/all afternoon) để nhấn mạnh sự kéo dài không gián đoạn của hành động."
+          "toeicTip": "All morning hay for two hours gợi ý độ dài. Hãy xét quá trình có liên hệ tới hiện tại, không chỉ dựa vào từ chỉ thời gian."
         },
         {
           "id": "past_simple",
@@ -346,8 +378,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động đã xảy ra và chấm dứt hoàn toàn tại thời điểm xác định trong quá khứ",
-              "explanation": "Sự việc đã kết thúc hẳn, không còn dính dáng đến hiện tại và bắt buộc có mốc thời gian quá khứ rõ ràng.",
+              "context": "Kể lại một việc trong quá khứ",
+              "explanation": "Việc đặt vé thuộc một thời điểm đã qua. Thời điểm có thể nêu rõ hoặc đã biết qua câu chuyện.",
               "exampleEn": "We booked our flight tickets to London two days ago.",
               "exampleVi": "Chúng tôi đã đặt vé máy bay đi Luân Đôn cách đây hai ngày."
             },
@@ -356,6 +388,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Kể lại một chuỗi việc đã xảy ra nối tiếp nhau theo trình tự thời gian.",
               "exampleEn": "Daniel finished his homework, packed his backpack, and walked to the bus stop.",
               "exampleVi": "Daniel làm xong bài tập về nhà, xếp ba lô rồi đi bộ ra trạm xe buýt."
+            },
+            {
+              "context": "Miêu tả trạng thái trong quá khứ",
+              "explanation": "Hôm qua là khung thời gian. Phòng họp ở trạng thái trống, nên dùng was trực tiếp, không cần did.",
+              "exampleEn": "The meeting room was empty yesterday.",
+              "exampleVi": "Hôm qua phòng họp trống."
             }
           ],
           "signals": [
@@ -366,7 +404,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "previously",
             "originally"
           ],
-          "toeicTip": "Thấy 'in + năm quá khứ' hoặc 'ago', 'yesterday' thì 100% là Quá khứ đơn, không bao giờ dùng Hiện tại hoàn thành."
+          "toeicTip": "Động từ thường có thể đổi dạng, như send → sent. Khi đã có did hoặc didn’t, dùng nguyên mẫu. Với be, dùng was hoặc were và đảo lên đầu khi hỏi."
         },
         {
           "id": "past_continuous",
@@ -382,13 +420,13 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           "usages": [
             {
               "context": "Hành động đang xảy ra tại một thời điểm cụ thể trong quá khứ",
-              "explanation": "Có thời điểm chính xác (giờ + ngày trong quá khứ mà sự việc đang diễn biến).",
+              "explanation": "Mốc quá khứ có thể được nêu rõ hoặc hiểu từ ngữ cảnh. Hành động đang diễn ra quanh mốc ấy.",
               "exampleEn": "At 8:00 PM yesterday, our family was watching a comedy film together.",
               "exampleVi": "Lúc 8:00 tối hôm qua, gia đình chúng tôi đang cùng nhau xem một bộ phim hài."
             },
             {
-              "context": "Hành động đang diễn ra thì hành động khác cắt ngang",
-              "explanation": "Hành động đang diễn ra dùng Quá khứ tiếp diễn (sau While), hành động cắt ngang dùng Quá khứ đơn (sau When).",
+              "context": "Một việc làm nền cho sự kiện khác",
+              "explanation": "Trời bắt đầu mưa khi cô ấy đang đi bộ. Câu không cho biết cô ấy có dừng đi hay không.",
               "exampleEn": "While she was walking home from the supermarket, it suddenly started to rain.",
               "exampleVi": "Trong khi cô ấy đang đi bộ từ siêu thị về nhà thì trời đột ngột đổ mưa."
             }
@@ -399,7 +437,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "while",
             "when"
           ],
-          "toeicTip": "Cấu trúc kinh điển: While + was/were V-ing (đang diễn ra), S + V2/V-ed (hành động xen vào)."
+          "toeicTip": "Thử dừng câu chuyện tại một mốc. Điều gì đang diễn ra lúc đó? Cả when lẫn while có thể nối các sự việc khác nhau. Hãy đọc cả hai vế."
         },
         {
           "id": "past_perfect",
@@ -414,8 +452,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động xảy ra và kết thúc TRƯỚC một hành động hoặc mốc thời gian khác trong quá khứ",
-              "explanation": "So sánh hai hành động trong quá khứ: hành động xảy ra trước chia Quá khứ hoàn thành (had + V3); hành động xảy ra sau chia Quá khứ đơn (V2/V-ed).",
+              "context": "Nhìn lại từ một mốc quá khứ",
+              "explanation": "Khi chúng tôi tới, phim đã bắt đầu. Quá khứ hoàn thành làm rõ chuyện xảy ra trước mốc đến rạp, dù vế này đứng sau trong câu.",
               "exampleEn": "By the time we arrived at the cinema, the movie had already started.",
               "exampleVi": "Trước khi chúng tôi đến rạp chiếu phim, bộ phim đã bắt đầu chiếu rồi."
             }
@@ -426,7 +464,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "after + QKHT",
             "by + mốc quá khứ"
           ],
-          "toeicTip": "Công thức vàng: By the time + S + V2/V-ed, S + had + V3/V-ed."
+          "toeicTip": "Hãy tìm mốc nhìn lại. Khi kể tuần tự, có thể dùng hai động từ quá khứ đơn. Với before, thứ tự thường đã rõ. Dùng had + V3 để nhấn mạnh việc đã xong trước mốc."
         },
         {
           "id": "past_perfect_continuous",
@@ -441,14 +479,14 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động kéo dài liên tục vừa kết thúc trước một thời điểm quá khứ, để lại kết quả trong quá khứ",
-              "explanation": "Tình huống kinh điển: Sáng hôm qua thức dậy thấy mặt đất ướt dù trời đã tạnh -> 'It had been raining'. Nhấn mạnh tiến trình hoạt động kéo dài giải thích cho hiện trạng quá khứ.",
+              "context": "Dấu vết tại mốc quá khứ",
+              "explanation": "Lúc về đến nhà Tom rất mệt. Quá trình làm việc trước đó giải thích vì sao lúc ấy anh kiệt sức.",
               "exampleEn": "Tom was completely exhausted when he got home because he had been working hard all day.",
               "exampleVi": "Tom đã kiệt sức khi về đến nhà vì anh ấy đã làm việc cật lực suốt cả ngày."
             },
             {
-              "context": "Hành động đang diễn ra liên tục trước khi một hành động khác xen vào trong quá khứ",
-              "explanation": "Nhấn mạnh khoảng thời gian kéo dài của hành động cho tới khi bị ngắt quãng bởi sự việc quá khứ đơn.",
+              "context": "Đo độ dài đến một mốc đã qua",
+              "explanation": "Lúc quản lý đến, cuộc thảo luận đã kéo dài hơn một giờ. Ta chưa biết cuộc họp có dừng lại lúc ấy hay không.",
               "exampleEn": "We had been discussing the project budget for over an hour when the general manager finally arrived.",
               "exampleVi": "Chúng tôi đã thảo luận về ngân sách dự án hơn một tiếng đồng hồ thì tổng giám đốc mới tới."
             }
@@ -459,8 +497,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "all morning until",
             "how long had you been V-ing"
           ],
-          "stativeVerbNote": "Động từ chỉ trạng thái (know, have, believe, belong to...) KHÔNG chia ở tiếp diễn, phải lùi về Quá khứ hoàn thành đơn: 'We had known each other for years' (không dùng had been knowing).",
-          "toeicTip": "Khi câu giải thích lý do cho một trạng thái quá khứ (was tired, was dirty) hoặc có 'for + khoảng thời gian' trước một hành động quá khứ đơn, hãy cân nhắc Quá khứ hoàn thành tiếp diễn."
+          "stativeVerbNote": "Khi nói về trạng thái quen biết, thường dùng had known, kể cả khi câu nêu số năm.",
+          "toeicTip": "Tìm điều cần giải thích tại mốc quá khứ. Nếu đó là hệ quả của một quá trình, cân nhắc had been + V-ing. Riêng for chỉ cho biết độ dài."
         },
         {
           "id": "future_simple",
@@ -475,16 +513,22 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Quyết định, lời hứa hoặc đề nghị giúp đỡ đưa ra ngay tại thời điểm nói",
-              "explanation": "Quyết định tức thì, không có kế hoạch tính toán từ trước; rất hay gặp trong giao tiếp và phản hồi hỗ trợ khách hàng.",
+              "context": "Vừa quyết định giúp ai đó",
+              "explanation": "Nhìn thấy người kia mang túi nặng, người nói lập tức nhận giúp. Trong hội thoại, I will thường rút gọn thành I’ll.",
               "exampleEn": "Don't worry about those heavy bags; I will carry them upstairs for you.",
               "exampleVi": "Đừng lo về những chiếc túi nặng đó, tôi sẽ xách chúng lên lầu giúp bạn."
             },
             {
-              "context": "Dự đoán tương lai hoặc thông báo sự kiện sắp tới",
-              "explanation": "Dùng để dự đoán theo cảm nhận hoặc thông báo thời gian khai trương, lịch biểu sự kiện.",
+              "context": "Thông báo một sự kiện dự kiến",
+              "explanation": "Đơn vị vận hành thông báo ngày mở cửa. Nếu đọc lịch chính thức, ta cũng có thể dùng hiện tại đơn.",
               "exampleEn": "The newly renovated sports center will open to the community next Monday.",
               "exampleVi": "Trung tâm thể thao mới được tân trang sẽ mở cửa phục vụ người dân vào thứ Hai tới."
+            },
+            {
+              "context": "Dự đoán theo nhận định",
+              "explanation": "Đây là đánh giá của người nói về nhu cầu trong tương lai. Người nói chưa xác nhận kết quả.",
+              "exampleEn": "I think demand will rise next quarter.",
+              "exampleVi": "Tôi nghĩ nhu cầu sẽ tăng trong quý tới."
             }
           ],
           "signals": [
@@ -495,12 +539,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "upcoming",
             "in the future"
           ],
-          "toeicTip": "Hai trạng từ 'shortly' và 'soon' là bạn đồng hành số 1 của 'will + V-inf'."
+          "toeicTip": "Soon và shortly gợi ý thời gian gần. Xét nghĩa dự đoán, quyết định hoặc dự định trước khi chọn cấu trúc."
         },
         {
           "id": "near_future",
-          "nameVi": "Tương lai gần (Be going to)",
-          "nameEn": "Near Future (Be going to)",
+          "nameVi": "Dự định và dự đoán (be going to)",
+          "nameEn": "Be going to",
           "group": "future",
           "groupVi": "Nhóm Tương Lai",
           "formula": {
@@ -510,8 +554,8 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Kế hoạch hoặc dự định đã được chuẩn bị và quyết định từ trước",
-              "explanation": "Hành động đã được lên kế hoạch, sắp xếp từ trước thời điểm nói.",
+              "context": "Dự định có từ trước",
+              "explanation": "Người nói đã quyết định đi thăm ông bà. Chưa rõ họ đã hẹn giờ hay đặt vé chưa. Dự định này cũng có thể ở tương lai xa.",
               "exampleEn": "We are going to visit our grandparents in the countryside this weekend.",
               "exampleVi": "Chúng tôi dự định sẽ về thăm ông bà ở quê vào cuối tuần này."
             },
@@ -520,6 +564,12 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
               "explanation": "Có hiện tượng quan sát được ngay trước mắt chỉ ra sự việc sắp xảy ra.",
               "exampleEn": "Look at those dark clouds in the sky; it is going to rain very soon.",
               "exampleVi": "Hãy nhìn những đám mây đen kịt trên bầu trời kìa; trời sắp sửa mưa rồi."
+            },
+            {
+              "context": "Dự định dài hạn",
+              "explanation": "Ban lãnh đạo đã chọn hướng phát triển cho vài năm tới. Khoảng cách đến ngày thực hiện không quyết định cấu trúc.",
+              "exampleEn": "We are going to open a second office in three years.",
+              "exampleVi": "Chúng tôi dự định mở văn phòng thứ hai sau ba năm nữa."
             }
           ],
           "signals": [
@@ -528,7 +578,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "evidence in present",
             "look at that"
           ],
-          "toeicTip": "Phân biệt với 'will': 'be going to' dùng cho kế hoạch đã có sự chuẩn bị từ trước hoặc dự đoán có bằng chứng cụ thể ngay trước mắt."
+          "toeicTip": "Will và be going to đều có thể dự đoán. Dùng be going to để hướng sự chú ý vào bằng chứng hiện có hoặc dự định từ trước. Không có giới hạn thời gian gần hay xa."
         },
         {
           "id": "future_continuous",
@@ -554,7 +604,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "at this time next week",
             "at + giờ + thời gian tương lai"
           ],
-          "toeicTip": "Thấy cụm 'At this time next...' hoặc 'At this time tomorrow' -> chọn ngay 'will be + V-ing'."
+          "toeicTip": "At this time tomorrow gợi ý mốc tương lai. Nếu câu đặt người nghe vào giữa hoạt động tại mốc đó, dùng will be + V-ing."
         },
         {
           "id": "future_perfect",
@@ -569,14 +619,14 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Hành động sẽ hoàn tất TRƯỚC một thời điểm hoặc hành động khác trong tương lai",
-              "explanation": "ĐIỂM NÓNG PART 5: Luôn đi cùng 'by the time' hoặc 'by + mốc thời gian tương lai'.",
+              "context": "Kết quả dự kiến khi đến hạn",
+              "explanation": "Hãy hình dung lúc học kỳ kết thúc. Khi nhìn lại từ mốc đó, các dự án dự kiến đã xong, sớm hơn hoặc đúng hạn.",
               "exampleEn": "By the end of this semester, students will have completed all their course projects.",
               "exampleVi": "Trước khi kết thúc học kỳ này, các sinh viên sẽ hoàn thành xong tất cả các dự án môn học."
             },
             {
-              "context": "Kết hợp với mệnh đề chỉ thời gian ở hiện tại đơn",
-              "explanation": "By the time + S + V(hiện tại đơn), S + will have + V3/V-ed.",
+              "context": "Dùng một sự kiện làm mốc",
+              "explanation": "Tàu đến là mốc tương lai. Trong vế chỉ thời gian dùng arrives. Vế chính cho biết phòng dự kiến đã sẵn sàng khi ấy.",
               "exampleEn": "By the time your train arrives tomorrow morning, we will have prepared your guest room.",
               "exampleVi": "Trước khi chuyến tàu của bạn đến vào sáng mai, chúng tôi sẽ chuẩn bị xong phòng dành cho bạn."
             }
@@ -587,7 +637,7 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "by 2028",
             "by Friday"
           ],
-          "toeicTip": "BẤT BIẾN KINH ĐIỂN: By + mốc thời gian tương lai -> Chọn ngay 'will have + V3/V-ed'."
+          "toeicTip": "By Friday có thể chỉ hạn chót với nhiều cấu trúc. Chọn will have + V3 khi người nói nhìn từ mốc tương lai về việc đã hoàn tất."
         },
         {
           "id": "future_perfect_continuous",
@@ -602,10 +652,10 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
           },
           "usages": [
             {
-              "context": "Nhấn mạnh tính liên tục của một hành động tính tới một mốc thời gian cụ thể trong tương lai",
-              "explanation": "Hành động đã bắt đầu (trong quá khứ hoặc hiện tại) và tiếp tục kéo dài không ngừng cho tới mốc thời gian tương lai được đề cập.",
+              "context": "Đo một quá trình từ mốc tương lai",
+              "explanation": "Hình dung đã đến cuối năm. Nhìn lại từ đó, ông Henderson sẽ quản lý đội này được mười năm, kể cả những ngày nghỉ.",
               "exampleEn": "By the end of this year, Mr. Henderson will have been managing the regional sales team for a full decade.",
-              "exampleVi": "Tính đến cuối năm nay, ông Henderson sẽ có tròn 10 năm liên tục quản lý đội ngũ kinh doanh khu vực."
+              "exampleVi": "Tính đến cuối năm nay, ông Henderson sẽ có tròn 10 năm quản lý đội ngũ kinh doanh khu vực."
             }
           ],
           "signals": [
@@ -613,335 +663,448 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
             "by next month ... for 5 years",
             "by the time + S + V(hiện tại) ... for"
           ],
-          "toeicTip": "Công thức phối hợp thì đỉnh cao: 'By + mốc tương lai + FOR [khoảng thời gian]' -> Nhấn mạnh tiến trình liên tục, chọn 'will have been + V-ing'."
+          "toeicTip": "Hãy hỏi hoạt động sẽ kéo dài bao lâu tính đến lúc đó. For chỉ đo độ dài. Với trạng thái, có thể dùng will have known thay vì dạng tiếp diễn."
         }
       ],
       "tenseComparisons": [
         {
           "id": "pres_cont_vs_pres_simp",
-          "title": "Hiện tại tiếp diễn vs Hiện tại đơn",
-          "pair": ["Present Continuous (I am doing)", "Present Simple (I do)"],
+          "title": "Lịch thường lệ hay thay đổi tạm thời?",
+          "pair": [
+            "Present Continuous (I am doing)",
+            "Present Simple (I do)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 3 & 4",
-          "explanation": "Sự đối lập giữa tính chất TẠM THỜI / ĐANG DIỄN BIẾN (chưa xong) và tính chất LÂU DÀI / SỰ THẬT HIỂN NHIÊN / BẢN CHẤT.",
+          "explanation": "Cùng một người, cùng một quầy lễ tân. Hãy đổi phạm vi thời gian.",
           "table": [
             {
-              "aspect": "Bản chất hành động",
-              "tenseA": "Đang diễn ra quanh thời điểm nói, mang tính tạm thời, chưa hoàn tất.",
-              "tenseB": "Sự thật hiển nhiên, thói quen thường nhật, mang tính cố định, lâu dài."
+              "aspect": "Góc nhìn",
+              "tenseA": "Tuần này",
+              "tenseB": "Mỗi thứ Hai"
             },
             {
-              "aspect": "Ví dụ minh họa",
-              "tenseA": "The water is boiling. Be careful! (Nước đang sôi sùng sục ngay lúc này)",
-              "tenseB": "Water boils at 100 degrees Celsius. (Quy luật vật lý bất biến)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Tuần này là một đợt phân công tạm thời. Mai có thể đang nghỉ giữa ca.",
+              "tenseB": "Đây là lịch lặp lại. Câu không cho biết Mai đang ở đâu lúc nói."
             },
             {
-              "aspect": "Động từ trạng thái (Think, Be)",
-              "tenseA": "I'm thinking of quitting my job. (Đang cân nhắc, suy tính)",
-              "tenseB": "I think Mary is Canadian. (Tin rằng, quan điểm cá nhân)"
+              "aspect": "Cụm động từ",
+              "tenseA": "is working",
+              "tenseB": "works"
             }
           ],
           "examplePairs": [
             {
-              "context": "Nơi ở tạm thời vs Nơi cư trú cố định",
+              "context": "Lịch thường lệ hay thay đổi tạm thời?",
               "exampleA": {
-                "en": "I am living with some colleagues until I find an apartment of my own.",
-                "vi": "Tôi đang tạm sống cùng vài đồng nghiệp cho đến khi tìm được căn hộ riêng (tạm thời)."
+                "en": "Mai is working at reception this week.",
+                "vi": "Tuần này Mai đang trực lễ tân."
               },
               "exampleB": {
-                "en": "My parents live in Da Nang and have been there their entire lives.",
-                "vi": "Bố mẹ tôi sống ở Đà Nẵng và đã ở đó cả đời (cố định, lâu dài)."
+                "en": "Mai works at reception every Monday.",
+                "vi": "Thứ Hai hằng tuần Mai trực lễ tân."
               },
-              "insight": "Dùng tiếp diễn khi hành động chỉ diễn ra trong một giai đoạn hữu hạn quanh hiện tại."
+              "insight": "Cùng một người, cùng một quầy lễ tân. Hãy đổi phạm vi thời gian."
             }
           ],
-          "toeicTrap": "Bẫy Stative Verbs: Các động từ nhận thức/sở hữu (belong to, contain, own, know, understand, prefer) KHÔNG BAO GIỜ chia tiếp diễn trong đề thi, dù có từ 'currently' hay 'now'!"
+          "toeicTrap": "Hãy hỏi đây là nếp thường lệ hay một đợt công việc có giới hạn."
         },
         {
           "id": "pres_perf_vs_past_simp",
-          "title": "Hiện tại hoàn thành vs Quá khứ đơn",
-          "pair": ["Present Perfect (I have done)", "Past Simple (I did)"],
+          "title": "Kết quả bây giờ hay chuyện hôm qua?",
+          "pair": [
+            "Present Perfect (I have done)",
+            "Past Simple (I did)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 13 & 14",
-          "explanation": "Phân biệt cốt lõi: Hiện tại hoàn thành có DÂY LIÊN KẾT VỚI HIỆN TẠI (kết quả còn lưu lại hoặc thời gian chưa kết thúc); Quá khứ đơn chỉ sự việc ĐÃ ĐÓNG LẠI tại mốc quá khứ xác định.",
+          "explanation": "Cùng một hóa đơn. Đổi câu hỏi từ “Đã trả chưa?” sang “Trả lúc nào?”.",
           "table": [
             {
-              "aspect": "Mối liên hệ hiện tại",
-              "tenseA": "Có liên hệ hiện tại: Tom has lost his key (bây giờ vẫn chưa có chìa khóa).",
-              "tenseB": "Chỉ kể chuyện quá khứ: Tom lost his key yesterday (không rõ giờ đã tìm thấy chưa)."
+              "aspect": "Góc nhìn",
+              "tenseA": "Đến lúc này",
+              "tenseB": "Hôm qua"
             },
             {
-              "aspect": "Khung thời gian",
-              "tenseA": "Khoảng thời gian chưa kết thúc: today, this week, so far, since 2020.",
-              "tenseB": "Khoảng thời gian đã kết thúc hẳn: yesterday, last year, 5 days ago, in 2018."
+              "aspect": "Điều muốn nói",
+              "tenseA": "Bây giờ hóa đơn không còn nợ. Không nêu một thời điểm quá khứ đã khép lại.",
+              "tenseB": "Đặt việc trả tiền trong ngày hôm qua, một khoảng đã kết thúc."
             },
             {
-              "aspect": "Chuyển đổi hội thoại",
-              "tenseA": "Đưa tin mới: 'Ow! I have burnt myself.' (Vừa bị bỏng)",
-              "tenseB": "Đào sâu chi tiết quá khứ: 'How did you do that? - I picked up a hot dish.'"
+              "aspect": "Cụm động từ",
+              "tenseA": "have paid",
+              "tenseB": "paid"
             }
           ],
           "examplePairs": [
             {
-              "context": "Nhân vật lịch sử vs Tác giả còn sống",
+              "context": "Kết quả bây giờ hay chuyện hôm qua?",
               "exampleA": {
-                "en": "The modern novelist has written over thirty bestselling business books.",
-                "vi": "Nhà văn hiện đại này đã viết hơn 30 cuốn sách kinh doanh bán chạy (vẫn còn sống và có thể viết tiếp)."
+                "en": "We have paid the invoice.",
+                "vi": "Chúng tôi đã thanh toán hóa đơn rồi."
               },
               "exampleB": {
-                "en": "William Shakespeare wrote more than thirty-seven world-famous plays.",
-                "vi": "William Shakespeare đã viết hơn 37 vở kịch nổi tiếng thế giới (đã mất, quá khứ đóng lại)."
+                "en": "We paid the invoice yesterday.",
+                "vi": "Chúng tôi thanh toán hóa đơn hôm qua."
               },
-              "insight": "Quá khứ đơn dùng cho người đã qua đời hoặc sự kiện đã chấm dứt hoàn toàn trong lịch sử."
+              "insight": "Cùng một hóa đơn. Đổi câu hỏi từ “Đã trả chưa?” sang “Trả lúc nào?”."
             }
           ],
-          "toeicTrap": "Khi thấy 'ago', 'yesterday', 'last month', 'in + năm quá khứ' -> 100% chọn Quá khứ đơn, gạch ngay Hiện tại hoàn thành."
+          "toeicTrap": "Trong cùng một ngày, có thể nhìn lại cả ngày đến hiện tại hoặc kể một việc ở thời điểm đã qua."
         },
         {
           "id": "pres_perf_cont_vs_pres_perf",
-          "title": "Hiện tại hoàn thành tiếp diễn vs Hiện tại hoàn thành đơn",
-          "pair": ["Present Perfect Continuous (I have been doing)", "Present Perfect (I have done)"],
+          "title": "Đã kiểm bao lâu hay xong bao nhiêu?",
+          "pair": [
+            "Present Perfect Continuous (I have been doing)",
+            "Present Perfect (I have done)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 10",
-          "explanation": "Hình dung qua tình huống sơn phòng: 'Have been doing' tập trung vào BẢN THÂN TIẾN TRÌNH HOẠT ĐỘNG (chưa chắc đã xong); 'Have done' tập trung vào THÀNH QUẢ / SỰ HOÀN TẤT.",
+          "explanation": "Cùng một ca kiểm hàng. Hãy chọn điều người phụ trách cần biết.",
           "table": [
             {
-              "aspect": "Trọng tâm chú ý",
-              "tenseA": "Tập trung vào TIẾN TRÌNH HOẠT ĐỘNG (Activity): Áo quần dính sơn, việc làm chưa xong.",
-              "tenseB": "Tập trung vào KẾT QUẢ ĐÃ HOÀN TẤT (Result): Căn phòng đã sơn xong từ xanh sang vàng."
+              "aspect": "Góc nhìn",
+              "tenseA": "Thời lượng",
+              "tenseB": "Số kiện xong"
             },
             {
-              "aspect": "Câu hỏi trả lời",
-              "tenseA": "Trả lời cho HOW LONG (Bao lâu): How long have you been reading that report?",
-              "tenseB": "Trả lời cho HOW MUCH / HOW MANY (Bao nhiêu): How many pages have you read?"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Tập trung vào công sức đến nay. Có thể vừa tạm dừng, chưa biết số kiện đã xong.",
+              "tenseB": "Đếm kết quả đã đạt, chưa chắc cả ca đã kết thúc."
             }
           ],
           "examplePairs": [
             {
-              "context": "Sửa chữa xe đạp",
+              "context": "Đã kiểm bao lâu hay xong bao nhiêu?",
               "exampleA": {
-                "en": "My hands are very greasy because I have been repairing my bicycle.",
-                "vi": "Tay tôi dính đầy dầu mỡ vì tôi vừa liên tục sửa xe đạp (nhấn mạnh hoạt động)."
+                "en": "We have been checking parcels for two hours.",
+                "vi": "Chúng tôi kiểm hàng được hai giờ rồi."
               },
               "exampleB": {
-                "en": "My bicycle is running smoothly again because I have repaired it.",
-                "vi": "Xe đạp của tôi chạy êm trở lại rồi vì tôi đã sửa xong xuôi (nhấn mạnh kết quả hoàn tất)."
+                "en": "We have checked forty parcels.",
+                "vi": "Chúng tôi đã kiểm xong 40 kiện hàng."
               },
-              "insight": "Dùng tiếp diễn khi muốn giải thích cho một hiện trạng/dấu vết thấy rõ ở hiện tại."
+              "insight": "Cùng một ca kiểm hàng. Hãy chọn điều người phụ trách cần biết."
             }
           ],
-          "toeicTrap": "Nếu câu hỏi có số lượng cụ thể (3 times, 5 reports, 200 pages) -> BẮT BUỘC dùng Hiện tại hoàn thành đơn (have done), không dùng tiếp diễn!"
+          "toeicTrap": "Cả hai câu có số. Hãy xem số đó đo thời gian hay đếm sản phẩm đã hoàn tất."
         },
         {
           "id": "past_cont_vs_past_simp",
-          "title": "Quá khứ tiếp diễn vs Quá khứ đơn",
-          "pair": ["Past Continuous (I was doing)", "Past Simple (I did)"],
+          "title": "Khi khách đến, ta đang làm gì?",
+          "pair": [
+            "Past Continuous (I was doing)",
+            "Past Simple (I did)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 6",
-          "explanation": "Phân biệt giữa hành động ĐANG DỞ DANG tại một thời điểm quá khứ và hành động ĐÃ TRỌN VẸN từ đầu đến cuối.",
+          "explanation": "Cùng một lần khách đến. Đổi lúc bắt đầu việc in thẻ.",
           "table": [
             {
-              "aspect": "Tiến trình",
-              "tenseA": "Đang ở giữa chừng một hành động (chưa kết thúc lúc đó): was/were V-ing.",
-              "tenseB": "Hành động đã hoàn thành trọn vẹn từ đầu đến cuối: V2/V-ed."
+              "aspect": "Góc nhìn",
+              "tenseA": "Đang in dở",
+              "tenseB": "Sau đó mới in"
             },
             {
-              "aspect": "Hai câu đối chiếu",
-              "tenseA": "When Karen arrived, we were having dinner. (Karen tới khi chúng tôi đang ăn dở bữa tối)",
-              "tenseB": "When Karen arrived, we had dinner. (Karen tới xong xuôi rồi chúng tôi mới bắt đầu ăn tối)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Việc in bắt đầu trước khi khách đến và còn đang diễn ra lúc đó.",
+              "tenseB": "Ở cách kể này, khách đến rồi hành động in mới diễn ra."
             }
           ],
           "examplePairs": [
             {
-              "context": "Sự việc chen ngang",
+              "context": "Khi khách đến, ta đang làm gì?",
               "exampleA": {
-                "en": "Mr. Henderson was reviewing the quarterly budget when the fire alarm suddenly sounded.",
-                "vi": "Ông Henderson đang xem lại ngân sách quý thì chuông báo cháy đột ngột vang lên (đang làm thì bị cắt ngang)."
+                "en": "When the guest arrived, I was printing the badge.",
+                "vi": "Khi khách đến, tôi đang in thẻ."
               },
               "exampleB": {
-                "en": "Mr. Henderson reviewed the budget, signed the contract, and left the office.",
-                "vi": "Ông Henderson duyệt xong ngân sách, ký hợp đồng rồi rời văn phòng (chuỗi hành động nối tiếp)."
+                "en": "When the guest arrived, I printed the badge.",
+                "vi": "Khách đến rồi tôi mới in thẻ."
               },
-              "insight": "While + was/were V-ing (hành động nền đang chạy); When + V2/V-ed (hành động xen ngang)."
+              "insight": "Cùng một lần khách đến. Đổi lúc bắt đầu việc in thẻ."
             }
           ],
-          "toeicTrap": "Phân biệt thứ tự thời gian: Khi 2 mệnh đề nối bằng 'when', nếu cả 2 đều là Quá khứ đơn thì hành động sau 'when' xảy ra TRƯỚC, hành động còn lại xảy ra SAU."
+          "toeicTrap": "Cả hai cách đều có when. Chính quan hệ giữa hai việc quyết định cách kể."
         },
         {
           "id": "past_perf_vs_past_perf_cont",
-          "title": "Quá khứ hoàn thành đơn vs Quá khứ hoàn thành tiếp diễn",
-          "pair": ["Past Perfect (I had done)", "Past Perfect Continuous (I had been doing)"],
+          "title": "Trước cuộc họp, việc kiểm tra đến đâu?",
+          "pair": [
+            "Past Perfect (I had done)",
+            "Past Perfect Continuous (I had been doing)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 16",
-          "explanation": "Cả hai đều xảy ra trước quá khứ, nhưng 'Had done' nhấn mạnh KẾT QUẢ/SỐ LẦN hoàn thành; 'Had been doing' nhấn mạnh QUÁ TRÌNH LIÊN TỤC kéo dài dẫn đến trạng thái quá khứ.",
+          "explanation": "Quay về lúc bắt đầu họp vào trưa hôm ấy rồi nhìn lại công việc trước đó.",
           "table": [
             {
-              "aspect": "Trọng tâm",
-              "tenseA": "Hành động đã kết thúc hẳn trước quá khứ, nhấn mạnh kết quả hoặc kinh nghiệm.",
-              "tenseB": "Hành động diễn ra liên tục kéo dài tới tận một thời điểm quá khứ, giải thích cho hiện trạng."
+              "aspect": "Góc nhìn",
+              "tenseA": "Kết quả",
+              "tenseB": "Quá trình"
             },
             {
-              "aspect": "Ví dụ minh họa",
-              "tenseA": "They couldn't enter the facility because they had lost their key cards. (Mất thẻ - kết quả)",
-              "tenseB": "Anna was exhausted yesterday evening because she had been playing tennis for hours. (Quá trình)"
+              "aspect": "Điều muốn nói",
+              "tenseA": "Đến lúc họp vào buổi trưa, toàn bộ hồ sơ đã được kiểm xong.",
+              "tenseB": "Thời gian làm việc trước buổi họp giải thích vì sao cả nhóm mệt. Chưa rõ đã xong hết chưa."
             }
           ],
           "examplePairs": [
             {
-              "context": "Thời gian công tác trước khi thăng chức",
+              "context": "Trước cuộc họp, việc kiểm tra đến đâu?",
               "exampleA": {
-                "en": "Before her promotion to director, she had completed three high-profile international projects.",
-                "vi": "Trước khi được thăng chức giám đốc, cô ấy đã hoàn thành 3 dự án quốc tế lớn (số lần/thành tựu)."
+                "en": "By noon, we had checked all the files.",
+                "vi": "Đến trưa hôm ấy, chúng tôi đã kiểm xong mọi hồ sơ."
               },
               "exampleB": {
-                "en": "Before her promotion to director, she had been working tirelessly for that branch for seven years.",
-                "vi": "Trước khi được thăng chức giám đốc, cô ấy đã làm việc không ngừng nghỉ cho chi nhánh đó suốt 7 năm (quá trình liên tục)."
+                "en": "By noon, we had been checking files for hours.",
+                "vi": "Đến trưa hôm ấy, chúng tôi đã kiểm hồ sơ được nhiều giờ."
               },
-              "insight": "Nhấn mạnh số lượng/số lần -> Past Perfect đơn; Nhấn mạnh thời gian nỗ lực liên tục -> Past Perfect tiếp diễn."
+              "insight": "Quay về lúc bắt đầu họp vào trưa hôm ấy rồi nhìn lại công việc trước đó."
             }
           ],
-          "toeicTrap": "Không bao giờ dùng tiếp diễn với động từ trạng thái: 'had known for years' (đúng) vs 'had been knowing' (SAI)."
+          "toeicTrap": "Với trạng thái như quen biết, có thể dùng had known dù câu nói về thời lượng."
         },
         {
           "id": "will_vs_be_going_to",
-          "title": "Will vs Be going to",
-          "pair": ["Will (I will do)", "Be going to (I am going to do)"],
+          "title": "Vừa quyết định hay đã có dự định?",
+          "pair": [
+            "Will (I will do)",
+            "Be going to (I am going to do)"
+          ],
           "murphyUnit": "English Grammar in Use — Unit 20, 21, 23",
-          "explanation": "Phân biệt qua 2 góc độ: (1) Quyết định tức thì tại lúc nói (Will) vs Kế hoạch đã chốt trước (Going to); (2) Dự đoán theo quan điểm cá nhân (Will) vs Dự đoán có bằng chứng hiện tại (Going to).",
+          "explanation": "Cùng là gọi cho khách. Điều thay đổi là lúc người nói quyết định.",
           "table": [
             {
-              "aspect": "Thời điểm quyết định",
-              "tenseA": "Quyết định NGAY TẠI THỜI ĐIỂM NÓI (vừa nảy ra ý định, lời hứa, lời đề nghị giúp).",
-              "tenseB": "Quyết định TỪ TRƯỚC THỜI ĐIỂM NÓI (đã có kế hoạch, chuẩn bị trước)."
+              "aspect": "Góc nhìn",
+              "tenseA": "Vừa nhận lời",
+              "tenseB": "Đã định trước"
             },
             {
-              "aspect": "Cơ sở dự đoán",
-              "tenseA": "Dự đoán dựa trên SUY NGHĨ, NIỀM TIN (I think, I'm sure, probably).",
-              "tenseB": "Dự đoán dựa trên BẰNG CHỨNG THỰC TẾ TRƯỚC MẮT (Look at those dark clouds -> It's going to rain)."
+              "aspect": "Điều muốn nói",
+              "tenseA": "Đồng nghiệp vừa xin giúp đỡ. Tôi nhận lời ngay lúc này.",
+              "tenseB": "Việc gọi khách đã có trong kế hoạch trước lúc nói."
             }
           ],
           "examplePairs": [
             {
-              "context": "Hội thoại tình huống: Gary gọi điện",
+              "context": "Vừa quyết định hay đã có dự định?",
               "exampleA": {
-                "en": "Gary has been trying to contact you. – Really? OK, I'll call him right now.",
-                "vi": "Gary đang tìm cậu đấy. – Thật à? Được rồi, tớ sẽ gọi cho anh ấy ngay (quyết định tức thì)."
+                "en": "I will call the client after lunch.",
+                "vi": "Để tôi gọi cho khách sau bữa trưa."
               },
               "exampleB": {
-                "en": "Gary has been trying to contact you. – Yes, I know. I am going to call him this evening.",
-                "vi": "Gary đang tìm cậu đấy. – Ừ, tớ biết rồi. Tớ định tối nay sẽ gọi cho anh ấy (đã có kế hoạch trước)."
+                "en": "I am going to call the client after lunch.",
+                "vi": "Tôi định gọi cho khách sau bữa trưa."
               },
-              "insight": "Ý định tức thì dùng Will; dự định đã lên lịch trước dùng Be going to."
+              "insight": "Cùng là gọi cho khách. Điều thay đổi là lúc người nói quyết định."
             }
           ],
-          "toeicTrap": "Trong đề thi TOEIC, 'will' rất hay đi kèm các trạng từ chỉ lời hứa hoặc dự đoán: 'shortly', 'soon', 'probably', 'promptly'."
+          "toeicTrap": "Khi dự đoán, cả hai cách có thể phù hợp. Be going to thường nhấn mạnh căn cứ hiện có."
+        },
+        {
+          "id": "future_cont_vs_future_perf",
+          "pair": [
+            "Future Continuous",
+            "Future Perfect"
+          ],
+          "murphyUnit": "Unit 24",
+          "table": [
+            {
+              "aspect": "Góc nhìn",
+              "tenseA": "Đang kiểm",
+              "tenseB": "Đã kiểm xong"
+            },
+            {
+              "aspect": "Điều muốn nói",
+              "tenseA": "Mốc 3 giờ nằm trong quá trình kiểm tra. Chưa nói lúc nào xong.",
+              "tenseB": "Từ mốc 3 giờ nhìn lại, dự kiến đơn hàng đã được kiểm tra xong."
+            }
+          ],
+          "title": "Lúc 3 giờ mai, đang làm hay đã xong?",
+          "explanation": "Giữ nguyên thời điểm báo cáo tiến độ và thay đổi trạng thái dự kiến của công việc.",
+          "examplePairs": [
+            {
+              "context": "Lúc 3 giờ mai, đang làm hay đã xong?",
+              "exampleA": {
+                "en": "At three tomorrow, we will be checking the order.",
+                "vi": "Lúc 3 giờ mai, dự kiến chúng tôi đang kiểm đơn hàng."
+              },
+              "exampleB": {
+                "en": "By three tomorrow, we will have checked the order.",
+                "vi": "Chậm nhất 3 giờ mai, chúng tôi dự kiến đã kiểm xong đơn hàng."
+              },
+              "insight": "Giữ nguyên thời điểm báo cáo tiến độ và thay đổi trạng thái dự kiến của công việc."
+            }
+          ],
+          "toeicTrap": "By nêu hạn cuối. Nếu chỉ hứa làm trước hạn thì will check cũng có thể phù hợp."
         }
       ],
       "sequenceRules": [
         {
-          "pattern": "Mệnh đề trạng ngữ chỉ thời gian (When, As soon as, Once, Before, After)",
-          "ruleVi": "Mệnh đề phụ chỉ thời gian KHÔNG DÙNG WILL, bắt buộc chia Hiện tại đơn; Mệnh đề chính dùng Tương lai đơn.",
-          "exampleEn": "As soon as you confirm your reservation, we will send you the flight tickets.",
-          "exampleVi": "Ngay khi bạn xác nhận đặt chỗ, chúng tôi sẽ gửi vé máy bay cho bạn.",
-          "trapNote": "ETS rất hay cho phương án bẫy 'will confirm' trong mệnh đề sau As soon as / Once / When."
+          "pattern": "Khi nào việc tiếp theo sẽ xảy ra?",
+          "ruleVi": "Vế chỉ thời gian đặt mốc bằng hiện tại đơn, kể cả khi cả hai việc còn ở tương lai. Vế chính nói điều sẽ xảy ra sau mốc đó.",
+          "exampleEn": "As soon as you confirm the booking, we will issue the tickets.",
+          "exampleVi": "Ngay khi bạn xác nhận đặt chỗ, chúng tôi sẽ xuất vé.",
+          "trapNote": "Phân biệt câu hỏi gián tiếp I wonder when it will start. Ở đó, when hỏi thời điểm, không nối hai sự việc."
         },
         {
-          "pattern": "By the time + Hiện tại đơn  →  Tương lai hoàn thành",
-          "ruleVi": "By the time + S + V(hiện tại đơn), S + will have + V3/V-ed.",
-          "exampleEn": "By the time the music concert starts, the venue staff will have arranged all the seats.",
-          "exampleVi": "Trước khi buổi hòa nhạc bắt đầu, nhân viên khán phòng sẽ hoàn tất việc sắp xếp toàn bộ chỗ ngồi."
+          "pattern": "Nhìn lại từ một sự kiện tương lai",
+          "ruleVi": "Hãy hình dung đã đến lúc sự kiện bắt đầu. Khi ấy, việc chuẩn bị dự kiến đã xong. Vế chỉ mốc dùng hiện tại đơn.",
+          "exampleEn": "By the time the conference starts, we will have arranged the chairs.",
+          "exampleVi": "Đến khi hội nghị bắt đầu, chúng tôi dự kiến đã xếp ghế xong.",
+          "trapNote": "Nếu lúc đó công việc còn đang diễn ra, có thể dùng will be arranging."
         },
         {
-          "pattern": "By the time + Quá khứ đơn  →  Quá khứ hoàn thành",
-          "ruleVi": "By the time + S + V2/V-ed, S + had + V3/V-ed.",
-          "exampleEn": "By the time the doctor arrived, the nurse had already checked the patient's temperature.",
-          "exampleVi": "Trước khi bác sĩ đến, y tá đã kịp kiểm tra xong nhiệt độ của bệnh nhân."
+          "pattern": "Nhìn lại từ một sự kiện đã qua",
+          "ruleVi": "Câu nêu mốc quá khứ trước rồi nhìn lại việc đã hoàn tất. Thứ tự kể đảo ngược thứ tự thực tế.",
+          "exampleEn": "By the time the doctor arrived, the nurse had already checked my temperature.",
+          "exampleVi": "Khi bác sĩ đến, y tá đã đo thân nhiệt cho tôi xong.",
+          "trapNote": "Với by the time, hãy xác định điều gì đã xong và điều gì còn đang diễn ra."
         },
         {
-          "pattern": "Hiện tại hoàn thành  +  SINCE  +  Quá khứ đơn",
-          "ruleVi": "S + have/has + V3/V-ed + since + S + V2/V-ed (hoặc mốc thời gian quá khứ).",
-          "exampleEn": "David has played the acoustic guitar since he was in high school.",
-          "exampleVi": "David đã chơi đàn ghi-ta thùng kể từ khi anh ấy còn học trung học."
+          "pattern": "Một mốc bắt đầu, một khoảng kéo dài",
+          "ruleVi": "Việc phục vụ khách hoặc mối quen biết vẫn tiếp tục đến nay. Since dẫn vào sự kiện đánh dấu điểm bắt đầu.",
+          "exampleEn": "We have served local families since the store opened.",
+          "exampleVi": "Chúng tôi phục vụ các gia đình trong vùng từ khi cửa hàng khai trương đến nay.",
+          "trapNote": "Khi kể từ một mốc quá khứ, vế chính có thể dùng had + V3. Hãy xác định điểm cuối trước."
         },
         {
-          "pattern": "While  +  Quá khứ tiếp diễn,  Quá khứ đơn",
-          "ruleVi": "While + S + was/were + V-ing (hành động ��ang diễn ra), S + V2/V-ed (hành động xen vào).",
-          "exampleEn": "While Laura was reading a novel in the garden, her phone suddenly rang.",
-          "exampleVi": "Trong khi Laura đang đọc tiểu thuyết ngoài vườn thì điện thoại của cô ấy đột ngột reo."
+          "pattern": "Việc đang làm và sự kiện xen vào",
+          "ruleVi": "Việc đang làm là nền. Tiếng chuông hoặc sự xuất hiện của khách là sự kiện xen vào. Ta chưa biết công việc có dừng lại hay không.",
+          "exampleEn": "While Mai was reading the file, her phone rang.",
+          "exampleVi": "Khi Mai đang đọc hồ sơ thì điện thoại reo.",
+          "trapNote": "Có thể nói Mai was reading the file when her phone rang. Hãy nhận ra việc làm nền dù đổi vị trí từ nối."
         },
         {
-          "pattern": "Used to + V-inf  VS  Be/Get used to + V-ing",
-          "ruleVi": "'used to + V-inf' chỉ thói quen trong quá khứ đã chấm dứt; 'be/get used to + V-ing/Noun' chỉ việc đã quen hoặc dần quen với điều gì ở hiện tại.",
-          "exampleEn": "He used to commute by train, but now he is used to driving to the office every morning.",
-          "exampleVi": "Anh ấy từng đi làm bằng tàu hỏa (thói quen quá khứ), nhưng giờ anh ấy đã quen với việc tự lái xe đến công ty mỗi sáng.",
-          "trapNote": "Sau 'used to' là V nguyên mẫu; nhưng sau 'be used to' hoặc 'get used to' thì BẮT BUỘC là V-ing hoặc Danh từ."
+          "pattern": "Used to · Từng làm, đã quen hay đang làm quen?",
+          "ruleVi": "Used to + V nói về thói quen hoặc trạng thái trước kia, nay đã đổi. Be used to là đã quen. Get used to là dần quen. Hai mẫu sau nhận danh từ hoặc V-ing vì to là giới từ.",
+          "exampleEn": "I used to work nights, but now I work mornings.",
+          "exampleVi": "Trước kia tôi làm ca đêm, giờ tôi làm ca sáng.",
+          "trapNote": "Có thể chia be và get theo thời gian. Khi hỏi về thói quen cũ, dùng Did + S + use to + V?"
+        },
+        {
+          "pattern": "Hai việc nối tiếp",
+          "ruleVi": "Kể việc làm trước rồi kể việc làm sau. Hai động từ quá khứ đơn đã cho biết trình tự, không cần thêm had.",
+          "exampleEn": "We checked the order and then shipped it.",
+          "exampleVi": "Chúng tôi kiểm tra đơn hàng rồi gửi đi.",
+          "trapNote": ""
+        },
+        {
+          "pattern": "Hai việc diễn ra song song",
+          "ruleVi": "Đặt mình vào giữa hai việc đang diễn ra cùng lúc. Hai việc có thể bắt đầu và kết thúc vào những thời điểm khác nhau.",
+          "exampleEn": "While I was greeting visitors, Linh was printing badges.",
+          "exampleVi": "Trong lúc tôi đón khách, Linh đang in thẻ.",
+          "trapNote": "While cũng nối được hai trạng thái hoặc thói quen. Chọn dạng động từ theo ý từng vế."
+        },
+        {
+          "pattern": "Chờ xong việc thứ nhất rồi mới làm tiếp",
+          "ruleVi": "Chỉ gửi sau khi kiểm tra xong. Trong vế thời gian, hiện tại hoàn thành nhấn mạnh đã xong. Hiện tại đơn cũng có thể dùng khi thứ tự đã rõ.",
+          "exampleEn": "Once we have checked the figures, we will send the report.",
+          "exampleVi": "Sau khi kiểm tra xong số liệu, chúng tôi sẽ gửi báo cáo.",
+          "trapNote": "Khi hai hành động xảy ra cùng lúc, đừng dùng dạng hoàn thành để ép một việc xong trước."
+        },
+        {
+          "pattern": "Khi chủ ngữ nhận tác động",
+          "ruleVi": "Hệ thống được cài, máy quét được thay. Khi chủ ngữ nhận tác động, dùng was hoặc were + V3 để kể việc đã qua. Việc đó là mốc bắt đầu.",
+          "exampleEn": "We have saved time since the system was installed.",
+          "exampleVi": "Chúng tôi tiết kiệm được thời gian kể từ khi hệ thống được cài đặt.",
+          "trapNote": "Chọn was cho một hệ thống, were cho nhiều máy quét. Vế chính tính từ lần thay đổi ấy đến nay."
         }
       ]
     },
     "cheatSheet": [
       {
-        "signal": "since + mốc / for + khoảng / recently / so far",
-        "rule": "Chia Hiện tại hoàn thành (have/has + V3/V-ed)",
-        "example": "Emma has lived in this coastal town for eight years."
+        "signal": "since / for",
+        "rule": "Mốc bắt đầu hay độ dài? Nếu trạng thái còn đúng đến nay, có thể dùng hiện tại hoàn thành đơn. Một giai đoạn đã khép lại có thể đi với quá khứ đơn.",
+        "example": "We have owned this building for ten years."
       },
       {
-        "signal": "yesterday / ago / last week / in 2023",
-        "rule": "Chia Quá khứ đơn (V-ed / V2)",
-        "example": "We booked our flight tickets to London two days ago."
+        "signal": "yesterday / ago / last week",
+        "rule": "Việc thuộc quá khứ. Kể trọn việc thì dùng quá khứ đơn. Đang làm dở tại mốc đó thì cân nhắc quá khứ tiếp diễn.",
+        "example": "At noon yesterday, we were unloading a truck."
       },
       {
-        "signal": "next week / upcoming / soon / shortly",
-        "rule": "Chia Tương lai đơn (will + V-inf)",
-        "example": "The new community center will open to visitors tomorrow morning."
+        "signal": "next week / soon",
+        "rule": "Lịch công bố có thể dùng hiện tại đơn. Cuộc hẹn đã thu xếp thường dùng hiện tại tiếp diễn. Dự đoán có thể dùng will hoặc be going to.",
+        "example": "We are meeting the auditor next week."
       },
       {
-        "signal": "currently / right now / at present",
-        "rule": "Chia Hiện tại tiếp diễn (am/is/are + V-ing)",
-        "example": "The barista is currently preparing fresh beverages."
+        "signal": "currently / right now",
+        "rule": "Hỏi xem đây là trạng thái hay hành động đang làm. Trạng thái như cần hoặc biết thường dùng dạng đơn.",
+        "example": "We need a replacement right now."
       },
       {
-        "signal": "by the end of next month / by next year",
-        "rule": "Chia Tương lai hoàn thành (will have + V3/V-ed)",
-        "example": "By next Friday, the repair crew will have finished the road renovations."
+        "signal": "by Friday",
+        "rule": "Đó là hạn cuối. Lời hứa có thể dùng will + V. Nếu nhìn từ thứ Sáu về kết quả dự kiến, dùng will have + V3.",
+        "example": "I will reply by Friday."
       },
       {
-        "signal": "by the time + S + V2/V-ed",
-        "rule": "Chia Quá khứ hoàn thành (had + V3/V-ed)",
-        "example": "By the time the guests arrived, we had set up the dinner table."
+        "signal": "by the time",
+        "rule": "Tìm mốc trong vế phụ. Nếu nhìn lại một việc đã xong trước mốc quá khứ, dùng had + V3.",
+        "example": "By the time I called, the shop had closed."
       },
       {
-        "signal": "be/get used to + _______",
-        "rule": "Chia V-ING hoặc Danh từ (đã quen với việc gì)",
-        "example": "Our support agents are used to handling urgent technical queries promptly."
+        "signal": "be / get used to",
+        "rule": "Đã quen hay dần quen? Sau to ở đây là danh từ hoặc V-ing. Thói quen cũ dùng used to + V.",
+        "example": "Our interns are getting used to the new schedule."
       }
     ],
     "traps": [
       {
-        "title": "Bẫy mệnh đề trạng ngữ chỉ thời gian (When / As soon as / Once / Before / After)",
-        "trapDescription": "ETS thường đặt chỗ trống trong mệnh đề phụ bắt đầu bằng When/As soon as/Once đi cùng một hành động tương lai ở mệnh đề chính. Học viên hay chọn 'will + V' theo quán tính.",
-        "correctRule": "Trong mệnh đề thời gian/điều kiện chỉ tương lai thông thường, dùng hiện tại đơn hoặc hiện tại hoàn thành thay cho will chỉ tương lai; will có thể xuất hiện khi mang nghĩa khác như sự sẵn lòng.",
-        "badExample": "As soon as Mr. Gomez will arrive, the movie will begin. (SAI)",
-        "goodExample": "As soon as Mr. Gomez arrives, the movie will begin. (ĐÚNG)"
+        "title": "Cả hai việc đều ở tương lai",
+        "trapDescription": "Ta dễ thêm will vào cả hai vế vì cả hai việc đều chưa xảy ra.",
+        "correctRule": "Xác định vế đặt mốc. Nếu muốn nhấn mạnh xong hẳn, vế này còn có thể dùng hiện tại hoàn thành.",
+        "badExample": "Once the courier will arrive, I will sign.",
+        "goodExample": "Once the courier arrives, I will sign.",
+        "structure": "Once + hiện tại đơn, mệnh đề chính dùng will + V.",
+        "contrast": "Tài xế đến là mốc cho việc ký. Vế này dùng arrives."
       },
       {
-        "title": "Bẫy từ 'since' - Mệnh đề đi sau vs Mệnh đề chính",
-        "trapDescription": "Mệnh đề sau 'since' chia quá khứ đơn, nhưng mệnh đề chính phải chia hiện tại hoàn thành. Thí sinh hay chia đảo ngược hai vế.",
-        "correctRule": "S + have/has + V3/V-ed + SINCE + S + V2/V-ed (mốc bắt đầu).",
-        "badExample": "Since he has moved to this city, he made many friends. (SAI)",
-        "goodExample": "He has made many friends since he moved to this city. (ĐÚNG)"
+        "title": "Mốc bắt đầu nằm ở vế nào?",
+        "trapDescription": "Thấy since dễ khiến ta chia cả hai vế giống nhau.",
+        "correctRule": "Đọc riêng từng vế, tìm điểm đầu và điểm cuối rồi mới chọn dạng động từ.",
+        "badExample": "I know the manager since she joined us.",
+        "goodExample": "I have known the manager since she joined us.",
+        "structure": "Khoảng đến nay + since + sự kiện đã qua.",
+        "contrast": "Việc gia nhập xảy ra một lần. Trạng thái quen biết kéo dài đến giờ."
       },
       {
-        "title": "Bẫy 'over the past/last + thời gian' tưởng là quá khứ đơn",
-        "trapDescription": "Thấy từ 'past' hoặc 'last' liền vội vàng chọn quá khứ đơn (V-ed). Tuy nhiên cụm 'over the past 5 years' có nghĩa là 'xuyên suốt 5 năm qua tính đến nay', hành động vẫn chưa kết thúc.",
-        "correctRule": "Các cụm over/in/during the past/last + khoảng thời gian thường gợi ý hiện tại hoàn thành khi khoảng thời gian kéo đến hiện tại; cần kiểm tra mốc tham chiếu và ngữ cảnh.",
-        "badExample": "Over the last two years, consumer interest dropped. (SAI)",
-        "goodExample": "Over the last two years, consumer interest has increased steadily. (ĐÚNG)"
+        "title": "Khoảng đo còn mở hay đã khép?",
+        "trapDescription": "Từ last có thể khiến ta bỏ qua điểm cuối của khoảng đo.",
+        "correctRule": "Vẽ điểm cuối trước. Phân biệt last year với in the last year.",
+        "badExample": "We have opened two stores last year.",
+        "goodExample": "We opened two stores last year.",
+        "structure": "Quá khứ đã khép lại khác với tổng số tính đến nay.",
+        "contrast": "Năm ngoái đã kết thúc. Nếu đếm trong 12 tháng tính đến bây giờ, có thể nói We have opened two stores in the last year."
       },
       {
-        "title": "Bẫy 'Used to + V-inf' vs 'Be/Get used to + V-ing'",
-        "trapDescription": "Thí sinh hay nhầm lẫn giữa thói quen quá khứ đã chấm dứt (used to + V) và trạng thái đã quen thuộc với việc gì ở hiện tại (be/get used to + V-ing). Đề thi TOEIC thường gài chỗ trống sau 'is used to' để bẫy thí sinh chọn V nguyên mẫu.",
-        "correctRule": "S + used to + V-inf (từng làm gì trong quá khứ) VS S + be/get used to + V-ing/Noun (đã quen với việc gì ở hiện tại).",
-        "badExample": "Ms. Patel is used to work late during the peak audit season. (SAI)",
-        "goodExample": "Ms. Patel is used to working late during the peak audit season. (ĐÚNG)"
+        "title": "Used to · Thói quen cũ hay sự quen thuộc?",
+        "trapDescription": "Ta dễ coi to là dấu hiệu của nguyên mẫu trong cả hai mẫu.",
+        "correctRule": "Thử thay phần sau to bằng một danh từ. Nếu vẫn đúng nghĩa quen với điều gì, chọn danh từ hoặc V-ing.",
+        "badExample": "Mai is used to work late.",
+        "goodExample": "Mai is used to working late.",
+        "structure": "Be used to + danh từ hoặc V-ing.",
+        "contrast": "Có is nên câu nói Mai đã quen. Mai used to work late kể một thói quen cũ."
+      },
+      {
+        "title": "Hạn chót và góc nhìn",
+        "trapDescription": "Thấy by, ta dễ ghép have với nguyên mẫu hoặc ép mọi lời hứa sang dạng hoàn thành.",
+        "correctRule": "Tìm ý định của người nói trước khi chọn cấu trúc.",
+        "badExample": "By noon, we will have send the files.",
+        "goodExample": "By noon, we will have sent the files.",
+        "structure": "Will + V để hứa. Will have + V3 để nhìn lại kết quả.",
+        "contrast": "Sau will have cần V3. Nếu chỉ hứa gửi đúng hạn, We will send the files by noon cũng tự nhiên."
+      },
+      {
+        "title": "Đo thời lượng của một trạng thái",
+        "trapDescription": "Thấy for, ta dễ chọn tiếp diễn mà chưa xét nghĩa của động từ.",
+        "correctRule": "Xét động từ diễn tả trạng thái hay hoạt động rồi mới xét độ dài.",
+        "badExample": "We have been owning this office for a year.",
+        "goodExample": "We have owned this office for a year.",
+        "structure": "Trạng thái sở hữu đến nay dùng have hoặc has + V3.",
+        "contrast": "Sở hữu là trạng thái. Sửa văn phòng là hoạt động, có thể dùng have been renovating."
       }
     ],
     "workedExample": {
-      "questionStem": "The airline _______ the updated international flight schedule to passengers by the end of this week.",
+      "questionStem": "The airline plans to notify passengers soon. It _______ the new flight schedule by Friday.",
       "options": [
         "A. announce",
         "B. will announce",
@@ -951,10 +1114,9 @@ const BASE_GRAMMAR_LESSONS: Record<string, GrammarLesson> = {
       "correctIndex": 1,
       "correctOption": "B. will announce",
       "explanationStepByStep": [
-        "Bước 1: Quét nhanh tìm trạng từ thời gian -> Thấy cụm 'by the end of this week' (vào cuối tuần này) -> Chỉ một sự việc sẽ xảy ra trong tương lai.",
-        "Bước 2: Loại trừ (C) 'announced' (quá khứ) và (A) 'announce' (chủ ngữ số ít 'The airline' không thể đi với động từ nguyên mẫu số nhiều).",
-        "Bước 3: Xem xét thể chủ động / bị động -> Hãng hàng không tự thông báo lịch bay đến hành khách (chủ động), loại (D) thể bị động.",
-        "Kết luận: Chọn (B) will announce."
+        "Hãng là bên thông báo. Việc dự kiến diễn ra trong tương lai.",
+        "Chủ ngữ It số ít. Dạng nguyên mẫu đứng riêng không phù hợp, dạng quá khứ không hợp kế hoạch sắp tới.",
+        "Will announce nêu điều dự kiến làm trước hạn. By Friday không bắt buộc dùng tương lai hoàn thành."
       ]
     }
   },
@@ -3843,7 +4005,7 @@ export function buildLessonMicroModules(
       },
       {
         titleVi: "Nhóm thì Tương lai & Dự định",
-        shortTitleVi: "Thì Tương lai (5)",
+        shortTitleVi: "Tương lai (4 + dự định)",
         estimatedMinutes: 2,
         kind: "tenses_future",
         tensesGroup: "future",
@@ -3856,8 +4018,8 @@ export function buildLessonMicroModules(
         tensesGroup: "sequence",
       },
       {
-        titleVi: "Mẹo 5 giây, Bẫy ETS & Tổng hợp thực chiến",
-        shortTitleVi: "Mẹo, Bẫy & Tổng hợp",
+        titleVi: "Suy luận theo ngữ cảnh và bẫy TOEIC",
+        shortTitleVi: "Tổng hợp và bẫy TOEIC",
         estimatedMinutes: 2,
         kind: "summary_practice",
       },
