@@ -44,8 +44,8 @@ describe("Grammar Animation Studio",()=>{
     expect(await object.evaluate(e=>Math.max(...getComputedStyle(e).transitionDuration.split(",").map(v=>parseFloat(v)*(v.trim().endsWith("ms")?0.001:1))))).toBeLessThanOrEqual(0.001);
    }
    await p.emulateMedia({reducedMotion:"no-preference"});
-   const motionDuration=await space.locator("svg g[style]").last().evaluate(e=>Math.max(...getComputedStyle(e).transitionDuration.split(",").map(v=>parseFloat(v)*(v.trim().endsWith("ms")?0.001:1))));
-   expect(motionDuration).toBeGreaterThanOrEqual(0.25);
+   const motionDuration=()=>space.locator("svg g[style]").last().evaluate(e=>Math.max(...getComputedStyle(e).transitionDuration.split(",").map(v=>parseFloat(v)*(v.trim().endsWith("ms")?0.001:1))));
+   await expect.poll(motionDuration).toBeGreaterThanOrEqual(0.25);
    await space.getByRole("button",{name:"in",exact:true}).click();
    await space.getByRole("img",{name:"Quả bóng "+PLACES[0].vi,exact:true}).waitFor();
    await p.emulateMedia({reducedMotion:"reduce"});
