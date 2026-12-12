@@ -541,7 +541,11 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
      await menu.click();await guided.getByLabel("Đến đoạn",{exact:true}).selectOption(possessive.id);
      const marks=region.locator("mark[data-grammar-role]");
      await expect.poll(()=>marks.allTextContents()).toEqual(["her","outstanding","performance"]);
-     expect(await marks.evaluateAll(els=>new Set(els.map(el=>getComputedStyle(el).color)).size)).toBe(3);
+     await expect.poll(()=>marks.evaluateAll(els=>els.map(e=>({role:e.getAttribute("data-grammar-role"),color:getComputedStyle(e).color})))).toEqual([
+       {role:"possessive",color:"rgb(109, 40, 217)"},
+       {role:"adjective",color:"rgb(154, 52, 18)"},
+       {role:"noun",color:"rgb(15, 118, 110)"},
+      ]);
      const legend=region.getByRole("group",{name:"Chú giải vai trò ngữ pháp"});
      expect(await legend.innerText()).toContain("Tính từ sở hữu");expect(await legend.innerText()).toContain("Danh từ / cụm danh từ");
      await capture("guided-possessive-semantic");await audit("guided-possessive-semantic");
@@ -591,7 +595,13 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
      await answers.nth(tutor.question.correct).click();
      const correctAnswer=answers.nth(tutor.question.correct);expect(await correctAnswer.getAttribute("data-result")).toBe("correct");
      await expect.poll(()=>nounSentence.locator("mark").allTextContents()).toEqual(["a","new","budget"]);
-     expect(await nounSentence.locator("mark").evaluateAll(els=>new Set(els.map(e=>getComputedStyle(e).color)).size)).toBe(3);
+     // React may reuse a mark whose color is changing; reduced-motion CSS still has
+      // a 0.01ms transition. Assert semantic roles and the final exact palette.
+      await expect.poll(()=>nounSentence.locator("mark").evaluateAll(els=>els.map(e=>({role:e.getAttribute("data-grammar-role"),color:getComputedStyle(e).color})))).toEqual([
+       {role:"determiner",color:"rgb(109, 40, 217)"},
+       {role:"adjective",color:"rgb(154, 52, 18)"},
+       {role:"noun",color:"rgb(15, 118, 110)"},
+      ]);
      expect(await correctAnswer.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe("rgb(236, 253, 245)");
      expect(await correctAnswer.evaluate(e=>getComputedStyle(e).opacity)).toBe("1");
      expect(await correctAnswer.locator(".study-check").evaluate(e=>getComputedStyle(e).animationName)).toBe("none");
