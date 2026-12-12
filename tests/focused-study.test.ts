@@ -368,7 +368,7 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
       expect(await formula.locator('[data-formula-role="modal"]').allTextContents()).toEqual(["should have","must have"]);
       const marks=region.locator("mark[data-grammar-role]");
       expect(await marks.allTextContents()).toEqual(["should have","checked"]);
-      expect(await marks.first().evaluate(e=>getComputedStyle(e).color)).toBe(await formula.locator('[data-formula-role="modal"]').first().evaluate(e=>getComputedStyle(e).color));
+      await expect.poll(async()=>[await marks.first().evaluate(e=>getComputedStyle(e).color),await formula.locator('[data-formula-role="modal"]').first().evaluate(e=>getComputedStyle(e).color)]).toEqual(["rgb(126, 34, 206)","rgb(126, 34, 206)"]);
       expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       await p.evaluate(()=>{history.replaceState(null,"","/");window.dispatchEvent(new PopStateEvent("popstate"));});
       await p.getByLabel("Test route").selectOption("conjunctions_prepositions");
@@ -574,7 +574,7 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
       await practice.getByRole("button",{name:correct,exact:true}).click();
       await practice.getByRole("status").getByText(/Chính xác/).waitFor();
       expect(await practice.locator("mark").allTextContents()).toEqual([...marked]);
-      const success=practice.getByRole("button",{name:correct,exact:true});expect(await success.getAttribute("data-result")).toBe("correct");expect(await success.evaluate(e=>getComputedStyle(e).opacity)).toBe("1");expect(await success.evaluate(e=>getComputedStyle(e).color)).toBe("rgb(4, 120, 87)");expect(await success.locator(".study-check").count()).toBe(1);
+      const success=practice.getByRole("button",{name:correct,exact:true});expect(await success.getAttribute("data-result")).toBe("correct");await expect.poll(()=>success.evaluate(e=>({opacity:getComputedStyle(e).opacity,color:getComputedStyle(e).color}))).toEqual({opacity:"1",color:"rgb(4, 120, 87)"});expect(await success.locator(".study-check").count()).toBe(1);
       await practice.getByRole("button",{name:"Làm lại câu này",exact:true}).click();
       expect(await practice.locator("mark").count()).toBe(0);
       await region.getByText("Thử tự nhận diện",{exact:true}).click();
@@ -602,12 +602,12 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
        {role:"adjective",color:"rgb(154, 52, 18)"},
        {role:"noun",color:"rgb(15, 118, 110)"},
       ]);
-     expect(await correctAnswer.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe("rgb(236, 253, 245)");
-     expect(await correctAnswer.evaluate(e=>getComputedStyle(e).opacity)).toBe("1");
-     expect(await correctAnswer.locator(".study-check").evaluate(e=>getComputedStyle(e).animationName)).toBe("none");
+     await expect.poll(()=>correctAnswer.evaluate(e=>getComputedStyle(e).backgroundColor)).toBe("rgb(236, 253, 245)");
+     await expect.poll(()=>correctAnswer.evaluate(e=>getComputedStyle(e).opacity)).toBe("1");
+     await expect.poll(()=>correctAnswer.locator(".study-check").evaluate(e=>getComputedStyle(e).animationName)).toBe("none");
      await audit("guided-tutor-correct");await capture("guided-tutor-correct");
      await p.emulateMedia({reducedMotion:"no-preference"});
-     expect(await correctAnswer.locator(".study-check").evaluate(e=>getComputedStyle(e).animationName)).toBe("study-check-pop");
+     await expect.poll(()=>correctAnswer.locator(".study-check").evaluate(e=>getComputedStyle(e).animationName)).toBe("study-check-pop");
      await p.emulateMedia({reducedMotion:"reduce"});
      expect(await next.isVisible()).toBe(true);
      const exercise=screens.find(s=>s.kind==="exercise")!;
@@ -633,7 +633,7 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
         const tabs=region.getByRole("group",{name:"Chọn ví dụ"});
         await tabs.getByRole("button",{name:"Ví dụ 2",exact:true}).click();
         expect(await region.locator('mark[data-grammar-role="linkingVerb"]').first().innerText()).toBe("are");
-        expect(await formula.locator('[data-formula-role="linkingVerb"]').first().evaluate(e=>getComputedStyle(e).color)).toBe(await region.locator('mark[data-grammar-role="linkingVerb"]').first().evaluate(e=>getComputedStyle(e).color));
+        await expect.poll(async()=>[await formula.locator('[data-formula-role="linkingVerb"]').first().evaluate(e=>getComputedStyle(e).color),await region.locator('mark[data-grammar-role="linkingVerb"]').first().evaluate(e=>getComputedStyle(e).color)]).toEqual(["rgb(185, 28, 28)","rgb(185, 28, 28)"]);
         await capture("g1-linking-formula");await audit("g1-linking-formula");
        }
        if(partIndex===3&&ruleIndex===2){
