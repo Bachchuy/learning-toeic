@@ -185,3 +185,11 @@ learning-toeic/
 ## 📄 Bản Quyền & Giấy Phép
 
 Phát hành theo giấy phép [MIT](LICENSE). Dự án được xây dựng phục vụ mục đích học tập, nghiên cứu kỹ thuật và phát triển giáo dục độc lập. Không liên kết chính thức hay đại diện cho Educational Testing Service (ETS).
+
+### Kiểm duyệt lời giải AI
+
+`node --import tsx scripts/refine-explanations-ai.ts` (mặc định, `--preview` hoặc `--dry-run`) chỉ kiểm kê câu trong bộ đề JSON cục bộ. Lịch hằng ngày và chạy thủ công trên GitHub chỉ chạy kiểm thử cùng bước này; **không** đọc `.env.local`, nhận khóa, gọi Gemini, kiểm tra dữ liệu thật hay xuất bản. Số câu kiểm kê không phải số lời giải đã duyệt.
+
+Riêng ngoài CI, sau khi chủ dự án cho phép dùng quota và gửi học liệu tới Gemini, `--generate-local` mới tạo đề xuất từ dữ liệu thử nghiệm được phép sử dụng. Truyền riêng `REFINER_LOCAL_URL` (`http://127.0.0.1:54321` hoặc `http://127.0.0.1:56421`), `REFINER_LOCAL_READ_KEY` (khóa chỉ đọc của bản thử nghiệm) và `GEMINI_API_KEY` qua môi trường. Chọn `--part=5|6|7|reading|exam|all`, `--limit=1` (tối đa 20 câu, có thể thử lại khi lỗi API) và tùy chọn `--require-example`. Chỉ dùng nội dung có quyền chia sẻ. Cả lô phải đạt bộ lọc; nếu lỗi, không tạo tệp duyệt. Đề xuất hoàn chỉnh được lưu trong thư mục tạm riêng, ngoài kho mã; tệp chứa lời giải, không chia sẻ công khai.
+
+Chưa có chế độ ghi cơ sở dữ liệu. Chỉ xem xét mở lại sau khi chủ dự án duyệt bản đề xuất theo mã SHA-256 và có giao dịch kiểm tra đúng phiên bản nguồn, quyền ghi, số hàng ảnh hưởng và cập nhật nhãn cùng lời giải nguyên tử. Cờ dòng lệnh hay biến môi trường không thay thế phê duyệt.
