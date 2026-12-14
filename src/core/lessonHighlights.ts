@@ -716,9 +716,9 @@ export const LESSON_EXAMPLE_HIGHLIGHTS: Record<string, string[]> = {
     "Her self-assurance",
     "the negotiations",
   ],
-  "The customer's specific complaint was not addressed in his e-mail.": [
-    "customer's specific complaint",
-    "his e-mail",
+  "The baker's silver tray caught the morning light.": [
+    "baker's silver tray",
+    "the morning light",
   ],
   "The two parties agreed to a settlement in their contract dispute.": [
     "to a settlement",

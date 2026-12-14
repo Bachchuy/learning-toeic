@@ -2,7 +2,7 @@
 import {useState} from "react";
 import {getReviewItem,REVIEW_HINTS} from "../lib/review-bank";
 import {isReviewKey,nextVariant,REVIEW_LABELS,REVIEW_DIFFICULTY,type ReviewKey,type ReviewVariant} from "../lib/adaptive-review";
-import {useRecordReviewResult,useReviewRecord} from "../lib/learn-progress-storage";
+import {useRecordReviewResult,useReviewRecord,useProgressDraft} from "../lib/learn-progress-storage";
 
 export function DiscoveryTransfer({activityKey,reviewMode=false}:{activityKey:string;reviewMode?:boolean}){
  if(!isReviewKey(activityKey))return null;
@@ -10,6 +10,7 @@ export function DiscoveryTransfer({activityKey,reviewMode=false}:{activityKey:st
 }
 function Transfer({activityKey,reviewMode}:{activityKey:ReviewKey;reviewMode:boolean}){
  const record=useReviewRecord(activityKey);
+ const draft=useProgressDraft();
  const recordReviewResult=useRecordReviewResult();
  const [variant,setVariant]=useState<ReviewVariant>(()=>reviewMode?nextVariant(record,activityKey):0);
  const [prior]=useState(()=>record);
@@ -50,8 +51,8 @@ function Transfer({activityKey,reviewMode}:{activityKey:ReviewKey;reviewMode:boo
    {choice!==null&&<div role="status" className="space-y-1 border-l-2 border-primary pl-3 text-sm leading-relaxed"><p className="font-semibold">{reveal?"Đáp án mẫu":correct?"Chính xác!":"Chưa phù hợp. Thử lại nhé."}</p><p>{q.reasons[reveal?q.correct:choice]}</p></div>}
    {!complete&&<details key={"hint-"+round} className="rounded-lg border border-border-default px-3" onToggle={e=>{if(e.currentTarget.open)setHint(true)}}><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Gợi ý cách suy luận</summary><p className="pb-3 text-sm">{REVIEW_HINTS[activityKey]}</p></details>}
    {choice!==null&&!complete&&<button type="button" className={btn} onClick={()=>{setReveal(true);setSeen(old=>old.includes(variant)?old:[...old,variant]);recordReviewResult(activityKey,"assisted",variant,choice)}}>Xem đáp án</button>}
-   {complete&&<><details className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Vì sao các phương án khác không phù hợp?</summary><div className="space-y-2 pb-3">{q.choices.map((opt,i)=>i===q.correct?null:<p key={opt} className="text-sm leading-relaxed"><strong lang="en">{opt}</strong> — {q.reasons[i]}</p>)}</div></details>{(reveal||resultNote)&&<p className="text-xs text-text-secondary">{reveal?"Đã xem đáp án · ôn lại sau một ngày.":resultNote}</p>}<p className="text-xs text-text-secondary">{record?"Lịch ôn kế tiếp: "+new Date(record.dueAt).toLocaleDateString("vi-VN"):null}</p><div className="flex flex-wrap gap-2"><button type="button" className={btn} onClick={()=>reset(false)}>Làm lại câu vận dụng</button><button type="button" className={btn} onClick={()=>reset(true)}>Thử câu tương tự</button></div></>}
-   <p className="text-xs text-text-secondary">Bài vận dụng bổ trợ · Không tính điểm · Lịch ôn lưu trên thiết bị này.</p>
+   {complete&&<><details className="rounded-lg border border-border-default px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold">Vì sao các phương án khác không phù hợp?</summary><div className="space-y-2 pb-3">{q.choices.map((opt,i)=>i===q.correct?null:<p key={opt} className="text-sm leading-relaxed"><strong lang="en">{opt}</strong> — {q.reasons[i]}</p>)}</div></details>{(reveal||resultNote)&&<p className="text-xs text-text-secondary">{draft?"Lịch ôn tạm thời, chưa xác nhận lưu.":reveal?"Đã xem đáp án · ôn lại sau một ngày.":resultNote}</p>}<p className="text-xs text-text-secondary">{record&&!draft?"Lịch ôn kế tiếp: "+new Date(record.dueAt).toLocaleDateString("vi-VN"):null}</p><div className="flex flex-wrap gap-2"><button type="button" className={btn} onClick={()=>reset(false)}>Làm lại câu vận dụng</button><button type="button" className={btn} onClick={()=>reset(true)}>Thử câu tương tự</button></div></>}
+   <p className="text-xs text-text-secondary">Bài vận dụng bổ trợ · Không tính điểm.</p>
   </div>
  </details>;
 }

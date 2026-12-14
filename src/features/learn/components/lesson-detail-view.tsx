@@ -1,5 +1,7 @@
 "use client";
 
+import {LearnSaveNotice} from "./learn-save-notice";
+
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { parseLessonPart, buildLessonPartUrl } from "@/core/lesson-navigation";
 import Link from "next/link";
@@ -9,7 +11,7 @@ import {getExercisePrerequisite,WORD_FORMATION_BRIDGE} from "../lib/exercise-pre
 import {InlineEnglish} from "./inline-english";
 import { LessonExerciseList } from "@/features/learn/components/lesson-exercise-card";
 import {getStudyModuleStats,moduleKey} from "../lib/study-completion";
-import { useLearnTopicProgress } from "@/features/learn/lib/learn-progress-storage";
+import { useLearnTopicProgress, useProgressDraft } from "@/features/learn/lib/learn-progress-storage";
 import { LessonHighlightsContext } from "./lesson-highlights-context";
 import {
   CoreRuleSection,
@@ -54,7 +56,7 @@ export function LessonDetailView(props:LessonDetailViewProps){
   if(next!==window.location.pathname+window.location.search+window.location.hash){window.history.pushState(null,"",next);window.dispatchEvent(new PopStateEvent("popstate"));}
  }
  const part=parseLessonPart(search,props.modules.length),step=new URLSearchParams(search).get("step")??undefined;
- if(reference)return <div className="mx-auto max-w-6xl px-3 sm:px-6"><div className="sticky top-0 z-20 flex items-center justify-between border-b border-border-default bg-bg-page py-2"><span className="text-sm text-text-secondary">Chế độ tra cứu</span><button type="button" onClick={()=>{navigate(part,step);window.scrollTo(0,0)}} className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white">Trở lại học từng đoạn</button></div><LessonReferenceView {...props}/></div>;
+ if(reference)return <div className="mx-auto max-w-6xl px-3 sm:px-6"><div className="sticky top-0 z-20 flex items-center justify-between border-b border-border-default bg-bg-page py-2"><span className="text-sm text-text-secondary">Chế độ tra cứu</span><button type="button" onClick={()=>{navigate(part,step);window.scrollTo(0,0)}} className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white">Trở lại học từng đoạn</button></div><LearnSaveNotice sticky/><LessonReferenceView {...props}/></div>;
  return <LessonHighlightsContext.Provider value={props.highlightsBySentence}><LessonGuidedFlow lesson={props.lesson} modules={props.modules} roadmapContext={props.roadmapContext} search={search} onNavigate={navigate} onReference={()=>navigate(part,step,"reference")}/></LessonHighlightsContext.Provider>;
 }
 
@@ -134,6 +136,7 @@ function LessonModulesWorkspace({
     getServerUrlSearchSnapshot
   );
 
+  const draft = useProgressDraft();
   const activeModuleIndex = parseLessonPart(searchRaw, modules.length);
   const [viewAll, setViewAll] = useState<boolean>(true);
   const [mobileCheatSheetOpen, setMobileCheatSheetOpen] =
@@ -224,6 +227,7 @@ function LessonModulesWorkspace({
             {solvedCount > 0 && (
               <button
                 type="button"
+                disabled={!!draft}
                 onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
                 className="inline-flex items-center gap-1 min-h-11 px-2 rounded text-[11px] font-semibold text-[#475569] hover:text-[#BE123C] transition-colors cursor-pointer"
               >
@@ -256,7 +260,7 @@ function LessonModulesWorkspace({
               <option value="all">Xem toàn bộ học phần</option>
             </select>
             {firstUnsolvedModule >= 0 && firstUnsolvedModule !== activeModuleIndex && <button type="button" onClick={() => handleSelectModule(firstUnsolvedModule)} className="min-h-11 text-sm font-semibold text-[#2563EB] underline underline-offset-4">Tiếp tục phần chưa hoàn thành</button>}
-            <p className="text-xs text-[#475569]">Tiến độ tự luyện lưu trên thiết bị này.</p>
+            <p className="text-xs text-[#475569]">Tiến độ tự luyện trên thiết bị này, không phải điểm thành thạo.</p>
           </div>
 
           {/* Hàng công cụ học chủ động Mobile (touch target >= 44px) */}
@@ -644,6 +648,7 @@ function LessonModulesWorkspace({
             {solvedCount > 0 && (
               <button
                 type="button"
+                disabled={!!draft}
                 onClick={() => { if (window.confirm("Đặt lại toàn bộ tiến độ tự luyện của chủ điểm này trên thiết bị?")) resetProgress(); }}
                 className="w-full min-h-[44px] px-3 py-2 rounded-lg text-[12px] font-medium text-[#475569] hover:text-[#BE123C] hover:bg-[#FFF1F2] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
@@ -679,5 +684,7 @@ function PracticePrerequisiteCards({tag,mod}:{tag:string;mod:import("@/core/gram
 }
 
 function ModuleCompletionControl({stats,onConfirm}:{stats:{done:number;correct:number;total:number;completed:boolean};onConfirm:()=>void}){
+ const draft = useProgressDraft();
+ if (stats.completed && draft) return <p role="status">Đã làm đủ · Chờ xác nhận lưu học phần</p>;
  return <div className="rounded-lg border border-border-default bg-white p-3 space-y-2"><p className="text-sm">{stats.completed?"✓ Đã học xong"+(stats.correct<stats.done?" · Cần củng cố":""):stats.done===stats.total?"Nếu đã học lý thuyết và xem lời giải, xác nhận hoàn thành học phần.":"Còn "+(stats.total-stats.done)+" câu chưa làm."}</p>{!stats.completed&&stats.done===stats.total&&<button type="button" className="min-h-11 rounded-lg bg-primary px-4 text-sm font-semibold text-white" onClick={onConfirm}>Đánh dấu đã học xong</button>}</div>;
 }

@@ -9,7 +9,7 @@ export function VocabIllustration({word,meaning}:{word:string;meaning:string}){
   if(!scene)return null;
   return <figure className="studio-vocabulary mx-auto max-w-md space-y-2 rounded-2xl border border-border-default bg-[var(--studio-tint)] p-3">
     {scene.kind==="studio"?<StudyIllustration scene={scene.scene as StudyScene} label={scene.label}/>:<FactoryIllustration scene={scene.scene as FactoryScene} label={scene.label}/>}
-    <figcaption className="text-center text-xs font-semibold studio-accent">Minh họa nét nghĩa · {scene.meaning}</figcaption>
+    <figcaption className="text-center text-xs font-semibold studio-accent">Minh họa nét nghĩa · {scene.label}</figcaption>
   </figure>;
 }
 export function VocabConnections({metadata}:{metadata?:VocabMetadata}){

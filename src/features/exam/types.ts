@@ -43,7 +43,27 @@ export interface ReadingExamData {
   questions: ReadingQuestionItem[];
 }
 
+export type ExamMode = "reading" | "listening";
+
+export type ExamScope = {
+  ownerKey: string; // Opaque account + set + skill, not an authentication credential.
+  paperVersion: string; // Digest of the actual question content, including option order.
+};
+
+export type AttemptLookup = {
+  examSetId: string;
+  mode: ExamMode;
+  ownerKey: string;
+  paperVersion: string | null; // null only for previously issued nonce-only attempts
+  submissionToken: string;
+};
+
+export type AttemptRecovery =
+  | { status: "completed"; attemptId: string; rawScore: number; scaledScore: number; seconds: number }
+  | { status: "not-found" | "unavailable" | "unauthorized" | "invalid" };
+
 export interface SubmitExamPayload {
+  scope?: ExamScope; // Old clients use the original v1 idempotency key.
   submissionToken: string;
   examSetId: string;
   userAnswers: Record<string, number>; // { [questionId]: selectedIndex (0..3) }
@@ -54,6 +74,8 @@ export interface SubmitExamResult {
   success: boolean;
   attemptId?: string;
   conflict?: boolean;
+  scopeChanged?: boolean;
+  checkReceipt?: boolean;
   evaluation?: ExamReadingEvaluation;
   error?: string;
 }
@@ -62,6 +84,8 @@ export interface SubmitListeningExamResult {
   success: boolean;
   attemptId?: string;
   conflict?: boolean;
+  scopeChanged?: boolean;
+  checkReceipt?: boolean;
   evaluation?: ExamListeningEvaluation;
   error?: string;
 }

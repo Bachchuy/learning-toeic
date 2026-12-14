@@ -1,12 +1,14 @@
 "use client";
 
+import {LearnSaveNotice} from "./learn-save-notice";
+
 import {useEffect,useMemo,useRef,useState} from "react";
 import Link from "next/link";
 import {ArrowLeft,ArrowRight,BookOpen,Lightbulb,CheckCircle2,AlertCircle} from "lucide-react";
 import type {GrammarLesson,LessonMicroModule} from "@/core/grammarLessons";
 import {parseLessonPart} from "@/core/lesson-navigation";
 import type {getRoadmapContextByTag} from "@/core/roadmap";
-import {useLearnTopicProgress} from "../lib/learn-progress-storage";
+import {useLearnTopicProgress,useProgressDraft} from "../lib/learn-progress-storage";
 import {getStudyTopicStats,moduleKey} from "../lib/study-completion";
 import {buildStudyScreens,parseStudyStep,type StudyScreen,type StudyExample} from "../lib/lesson-flow";
 import type {TutorStep} from "../lib/lesson-tutor";
@@ -132,6 +134,7 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
  const trap=screen.kind==="content"&&screen.trapIndex!==undefined?lesson.traps[screen.trapIndex]:undefined;
  const matrixTense=screen.kind==="content"&&screen.id!=="present_simple-form"?lesson.tensesDetail?.tenses.find(t=>screen.id===t.id+"-form"):undefined;
  const {solved,recallMode,setRecallMode,recordExerciseResult,clearExerciseResult,confirmedModules,confirmModule,savePosition}=useLearnTopicProgress(lesson.tagCode);
+ const draft = useProgressDraft();
  const title=useRef<HTMLHeadingElement>(null),pane=useRef<HTMLDivElement>(null);
  const [responses,setResponses]=useState<Record<string,TutorResponse>>({});
  const response=responses[screen.id]??emptyResponse;
@@ -155,6 +158,7 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
  }
  return <article data-guided-study data-guided-topic={lesson.tagCode} data-guided-part={part+1} data-guided-screen={screen.id} className="mx-auto flex h-dvh max-w-3xl flex-col gap-1.5 sm:gap-2 overflow-hidden px-3 pt-2 sm:px-6 sm:pt-3">
   <header className="shrink-0 space-y-0.5 sm:space-y-1">
+   <LearnSaveNotice/>
    <div className="flex items-center justify-between gap-2">
     <Link href="/learn" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-text-secondary"><ArrowLeft size={16} aria-hidden="true"/> Lộ trình</Link>
     <button type="button" onClick={onReference} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"><BookOpen size={16} aria-hidden="true"/> Tra cứu toàn bài</button>
@@ -182,7 +186,7 @@ export function LessonGuidedFlow({lesson,modules,roadmapContext,search,onNavigat
     {screen.kind==="lab"&&<LessonPracticeLab tagCode={lesson.tagCode} tenses={lesson.tensesDetail?.tenses} guided/>}
     {screen.kind==="overview"&&<GrammarConceptPreview tagCode={lesson.tagCode} recallMode={recallMode}/>}
     {screen.kind==="exercise"&&<GuidedExercise exercise={screen.exercise} index={screen.index} attempt={solved[screen.exercise.id]} onSolved={attempt=>recordExerciseResult(screen.exercise.id,attempt)} onReset={()=>clearExerciseResult(screen.exercise.id)}/>}
-    {screen.kind==="finish"&&<div className="space-y-3"><p className="text-base">Bạn đã làm {done}/{mod.exercises.length} câu, trong đó {correct} câu đúng.</p>{current.completed?<p data-module-complete role="status" className="text-sm font-semibold text-[#047857]">✓ Đã học xong học phần{correct<done?" · Cần củng cố câu sai":""}</p>:firstMissing?<><p className="text-sm text-text-secondary">Còn {current.total-current.attempted} câu chưa làm. Chưa đánh dấu hoàn thành.</p><button type="button" className={secondary} onClick={()=>onNavigate(part,"exercise-"+firstMissing.id)}>Làm câu còn thiếu</button></>:<><p className="text-sm text-text-secondary">Nếu đã học nội dung lý thuyết và xem lại lời giải, hãy xác nhận hoàn thành học phần.</p><button type="button" className={primary} onClick={()=>confirmModule(moduleKey(mod))}>Đánh dấu đã học xong</button></>}{current.completed&&correct<done&&<button type="button" className={secondary} onClick={()=>onNavigate(part,"exercise-"+mod.exercises.find(e=>solved[e.id]?.isCorrect===false)!.id)}>Xem lại câu sai</button>}<p className="text-xs text-text-secondary">Đã học xong không đồng nghĩa với thành thạo. Tiến độ lưu trên thiết bị này.</p>{part===modules.length-1&&<><p className="text-sm font-semibold" data-topic-completion>{study.isComplete?"✓ Đã học xong chủ điểm":study.completed+"/"+study.totalParts+" học phần hoàn thành"}</p>{!study.isComplete&&study.firstIncomplete!==part&&<button type="button" className={secondary} onClick={()=>onNavigate(study.firstIncomplete)}>Đến học phần chưa hoàn thành</button>}<Link className={secondary} href={"/practice/new?topic="+lesson.tagCode+"&count=5"}>Luyện thêm 5 câu Part 5</Link>{roadmapContext?.nextStep&&<Link className={secondary} href={"/learn/"+roadmapContext.nextStep.tagCode}>Chủ điểm tiếp theo</Link>}</>}</div>}
+    {screen.kind==="finish"&&<div className="space-y-3"><p className="text-base">Bạn đã làm {done}/{mod.exercises.length} câu, trong đó {correct} câu đúng.</p>{current.completed&&draft?<p role="status">Đã làm đủ · Chờ xác nhận lưu học phần</p>:current.completed?<p data-module-complete role="status" className="text-sm font-semibold text-[#047857]">✓ Đã học xong học phần{correct<done?" · Cần củng cố câu sai":""}</p>:firstMissing?<><p className="text-sm text-text-secondary">Còn {current.total-current.attempted} câu chưa làm. Chưa đánh dấu hoàn thành.</p><button type="button" className={secondary} onClick={()=>onNavigate(part,"exercise-"+firstMissing.id)}>Làm câu còn thiếu</button></>:<><p className="text-sm text-text-secondary">Nếu đã học nội dung lý thuyết và xem lại lời giải, hãy xác nhận hoàn thành học phần.</p><button type="button" className={primary} onClick={()=>confirmModule(moduleKey(mod))}>Đánh dấu đã học xong</button></>}{current.completed&&correct<done&&<button type="button" className={secondary} onClick={()=>onNavigate(part,"exercise-"+mod.exercises.find(e=>solved[e.id]?.isCorrect===false)!.id)}>Xem lại câu sai</button>}<p className="text-xs text-text-secondary">Đã học xong không đồng nghĩa với thành thạo. {draft ? "Tiến độ đang giữ tạm trong tab." : "Tiến độ lưu trên thiết bị này."}</p>{part===modules.length-1&&<><p className="text-sm font-semibold" data-topic-completion>{study.isComplete&&draft?"Chờ xác nhận lưu chủ điểm":study.isComplete?"✓ Đã học xong chủ điểm":study.completed+"/"+study.totalParts+" học phần hoàn thành"}</p>{!study.isComplete&&study.firstIncomplete!==part&&<button type="button" className={secondary} onClick={()=>onNavigate(study.firstIncomplete)}>Đến học phần chưa hoàn thành</button>}<Link className={secondary} href={"/practice/new?topic="+lesson.tagCode+"&count=5"}>Luyện thêm 5 câu Part 5</Link>{roadmapContext?.nextStep&&<Link className={secondary} href={"/learn/"+roadmapContext.nextStep.tagCode}>Chủ điểm tiếp theo</Link>}</>}</div>}
    </div></div>
   </div>
   <footer className="shrink-0 border-t border-border-default bg-bg-page pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">

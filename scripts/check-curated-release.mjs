@@ -1,54 +1,69 @@
 /**
- * Build guard for offline curated snapshots. No credentials, network or writes.
- * Names catch direct imports and tracing; content markers catch inlined JSON.
+ * Pre/post build guard. No Git history, original deck files, network or credentials.
+ * The release inventory is pinned so dropping one HOLD cannot weaken the check.
  */
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, lstatSync } from "node:fs";
 import { join } from "node:path";
+import { hasHeldMarker } from "./curated-fingerprint.mjs";
+import { fileURLToPath } from "node:url";
 
-const review = "src/data/curated-decks";
-const held = readdirSync(review).filter((name) => name.endsWith(".json"));
-if (!held.length) throw new Error("Missing offline review inventory");
-const markers = held.flatMap((name) => {
-  const rows = JSON.parse(readFileSync(join(review, name), "utf8"));
-  const texts = rows
-    .map((row) => row.example)
-    .filter((s) => typeof s === "string" && s.length > 55);
-  if (!texts.length) throw new Error("No release marker for " + name);
-  return [texts[0], texts[Math.floor(texts.length / 2)], texts.at(-1)];
-});
-function checkTree(root, source = false) {
-  if (!existsSync(root)) throw new Error("Missing release directory: " + root);
-  for (const item of readdirSync(root, { withFileTypes: true })) {
-    const path = join(root, item.name);
-    if (item.isDirectory()) {
-      checkTree(path, source);
-      continue;
-    }
-    if (
-      source &&
-      (!/\.[cm]?[jt]sx?$/.test(path) || /\.(test|spec)\.[jt]sx?$/.test(path))
-    )
-      continue;
-    if (!source && held.includes(item.name))
-      throw new Error("Held deck file in " + path);
-    if (!source && !/\.(js|mjs|cjs|json|map|txt|html|rsc|csv)$/i.test(path))
-      continue;
-    const text = readFileSync(path, "utf8");
-    if (
-      held.some((name) => text.includes(name)) ||
-      markers.some((marker) => text.includes(marker))
-    ) {
-      throw new Error("Offline deck data or reference in " + path);
+const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const inventoryPath = fileURLToPath(new URL("./curated-hold.json", import.meta.url));
+const inventory = JSON.parse(readFileSync(inventoryPath, "utf8"));
+if (hash(JSON.stringify(inventory)) !== "b3bd1b4cfa5c7375e483ad55e0a0757c90ee56ced5e3a5a5151fcd2082fcd5e0")
+  throw new Error("Unexpected curated HOLD inventory; review all entries before repinning");
+
+function inspect(root, built) {
+  const names = inventory.map((row) => row.filename);
+  const digests = new Set(inventory.map((row) => row.sha256));
+  const markers = new Map();
+  for (const { samples } of inventory) {
+    for (const { fingerprint, sha256 } of samples) {
+      if (!markers.has(fingerprint)) markers.set(fingerprint, new Set());
+      markers.get(fingerprint).add(sha256);
     }
   }
+
+  const register = join(root, "docs", "CONTENT_RIGHTS_REGISTER.md");
+  const catalog = join(root, "src", "data", "curated-decks");
+  const excluded = new Set([".git", ".next", "node_modules", ".turbo", "coverage",
+    "playwright-report", "test-results", "blob-report"]);
+  function scan(dir) {
+    if (!lstatSync(dir).isDirectory()) throw new Error("Expected directory: " + dir);
+    for (const item of readdirSync(dir, { withFileTypes: true })) {
+      const path = join(dir, item.name);
+      if (dir === root && (excluded.has(item.name) || /^\.env(?:\.|$)/.test(item.name)))
+        continue;
+      if (item.isDirectory()) {
+        scan(path);
+        continue;
+      }
+      if (!item.isFile()) throw new Error("Unexpected link or special file: " + path);
+      if (path === inventoryPath) continue;
+      if (names.includes(item.name.toLowerCase()) ||
+          (dir === catalog && item.name.toLowerCase().endsWith(".json")))
+        throw new Error("Withheld or unreviewed deck file: " + path);
+      const bytes = readFileSync(path);
+      if (
+        digests.has(hash(bytes)) ||
+        (path !== register && names.some((name) => bytes.includes(name))) ||
+        hasHeldMarker(bytes, markers)
+      ) throw new Error("Held deck payload or reference: " + path);
+    }
+  }
+  for (const directory of [catalog, join(root, "public")]) {
+    if (!lstatSync(directory).isDirectory())
+      throw new Error("Expected release directory: " + directory);
+  }
+  scan(root);
+  if (built) {
+    scan(join(root, ".next", "static"));
+    scan(join(root, ".next", "server"));
+    const standalone = join(root, ".next", "standalone");
+    if (lstatSync(standalone, { throwIfNoEntry: false })) scan(standalone);
+  }
 }
-checkTree("src", true);
-checkTree("public");
-if (process.argv.includes("--built")) {
-  checkTree(".next/static");
-  checkTree(".next/server");
-  if (existsSync(".next/standalone")) checkTree(".next/standalone");
-}
-console.log(
-  "Curated deck release check passed (" + held.length + " offline snapshots)."
-);
+
+inspect(process.cwd(), process.argv.includes("--built"));
+console.log("Curated release guard passed (" + inventory.length + " HOLD entries, originals not required).");

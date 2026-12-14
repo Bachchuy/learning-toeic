@@ -51,4 +51,12 @@ Mốc kiểm tra: `a4ba3f685441883492f6cb9d8ceb3d3ccef368dc`. Cả bốn bộ b�
 - `src/core/curated-content-qa.ts` chỉ lọc bản sao metadata khi đọc ở sổ từ và ôn tập. Nhận biết qua cờ cũ `is_essential_600` hoặc cặp đường dẫn âm thanh và hình ảnh đúng dạng bộ nhập cũ trên `audio.tflat.vn`. Cả 615 dòng của bản được kiểm tra đều có cặp này. Tên từ, chủ đề, tên sổ hoặc một URL đơn lẻ không đủ để quy nguồn. Đây không phải phép kiểm tra bản quyền.
 - Với bản ghi nhận diện được, tạm ẩn họ từ, cụm từ, đồng nghĩa, ghi chú sử dụng, ví dụ TOEIC bổ sung và nhãn Essential. Bản nhập có cặp phương tiện cũ cũng ẩn diễn giải nhập kèm. Không chuyển URL hình/âm thanh bị giữ vào giao diện ôn tập; không thay bằng tài nguyên mới. Âm thanh cá nhân khác nguồn được giữ. Luồng phát âm mặc định của ứng dụng (TTS hoặc giọng trình duyệt) được quản lý riêng, **không** vì có bộ lọc này mà được coi là ngoại tuyến hay đã cấp phép.
 - Không sửa từ, nghĩa, ngữ cảnh người học, lịch FSRS hoặc bất cứ dòng CSDL nào. Bản cũ không có dấu nguồn đủ rõ, dữ liệu chính trên thẻ và bản ghi đã được chỉnh thủ công vẫn cần đối chiếu riêng. Đây không phải thao tác xóa nội dung khỏi kho hay chứng nhận đủ điều kiện phát hành.
-- Kiểm tra ngoại tuyến: `npm test -- --no-cache src/core/curated-content-qa.test.ts src/features/review/actions.test.ts`. Dữ liệu nguồn chỉ được đọc trong kiểm thử; không gọi dịch vụ bên ngoài hay nạp thẻ vào CSDL.
+- Kiểm tra ngoại tuyến: `npm test -- --no-cache src/core/curated-content-qa.test.ts src/features/review/actions.test.ts`. Đó là lần kiểm tra lịch sử; xem thay đổi ở ứng viên bên dưới.
+
+## Ứng viên P1.1: tách bốn bản HOLD khỏi cây nguồn
+
+Đối chứng ở mốc `571ad445655ea04e43a4b94d91a3a6f11c6b6356`: 4 mã SHA-256 và số dòng khớp bảng trên. [Danh sách máy đọc](../scripts/curated-hold.json) dùng cho kiểm tra; không cần 4 JSON gốc trong cây mới. Không thay đổi hồ sơ quyền, công nhận giấy phép hay sửa lịch sử. Việc lưu bản riêng, xử lý các bản đã công khai và phê duyệt phát hành vẫn chờ chủ dự án.
+
+- 102 cặp từ–nghĩa trong danh mục minh họa cũ khớp 104 dòng của bộ bị giữ. Loại danh mục ghép nghĩa này khỏi ứng viên, giữ 100 SVG cùng chú thích do dự án tạo; không khẳng định chủ quyền đối với từ đơn lẻ. Việc tái biên soạn và duyệt nghĩa mới là nhiệm vụ riêng.
+- Ba câu ví dụ trùng nguyên văn ngoài tệp dữ liệu: một câu sở hữu cách ở bài luyện và hai bảng chú thích, một câu trong kiểm thử từ loại, một câu ngắn trong kiểm thử giao diện. Ứng viên thay bằng ba câu tự soạn và cập nhật vị trí tô sáng. Đây không phải xác nhận quyền cho toàn bộ học liệu ngữ pháp; các mục HOLD khác vẫn giữ nguyên.
+- Không đưa dữ liệu nguồn, bằng chứng riêng, các bản vá có nội dung đã loại hoặc bản sao kho vào gói phát hành. Xem [quy trình tách kho và phê duyệt](CURATED_RELEASE.md).

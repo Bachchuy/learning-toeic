@@ -7,31 +7,25 @@ import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {VOCAB_ASSETS,resolveVocabScene} from "@/features/vocab/lib/vocab-asset-catalog";
-import essential from "../src/data/curated-decks/essential-600-words.json";
-import part5 from "../src/data/curated-decks/ets-part5-vocab.json";
-import itDeck from "../src/data/curated-decks/it-vocab.json";
-import idioms from "../src/data/curated-decks/common-toeic-idioms.json";
-const decks={essential,part5,it:itDeck,idioms};
 const require=createRequire(import.meta.url);
 
 describe("Visual Asset Factory catalogue",()=>{
-  it("has unique reviewed senses and source references for every entry",()=>{
-    expect(VOCAB_ASSETS).toHaveLength(102);
+  it("retains all project drawings, not the legacy dictionary pairings",()=>{
+    expect(VOCAB_ASSETS).toHaveLength(100);
     expect(new Set(VOCAB_ASSETS.map(x=>x.scene)).size).toBe(100);
-    expect(new Set(VOCAB_ASSETS.map(x=>resolveVocabScene(x.word,x.meaning))).size).toBe(102);
     for(const a of VOCAB_ASSETS){
       expect(a.label.length).toBeGreaterThan(5);
-      for(const source of a.sources){
-        expect(decks[source].some(x=>resolveVocabScene(x.word,x.meaning??"")===a),a.word+" "+source).toBe(true);
-      }
+      expect(resolveVocabScene(a.word,a.label)).toBe(a);
+      expect(a).not.toHaveProperty("meaning");
+      expect(a).not.toHaveProperty("sources");
     }
-    const counts=Object.fromEntries(Object.entries(decks).map(([name,rows])=>[name,rows.filter(row=>resolveVocabScene(row.word,row.meaning??"")).length]));
-    expect(counts).toEqual({essential:52,part5:50,it:2,idioms:0});
+    expect(resolveVocabScene("train","tàu hỏa")).toBeUndefined();
+    expect(resolveVocabScene("hotel","khách sạn")).toBeUndefined();
   });
   it("does not confuse polysemy, prototype names or near matches",()=>{
     for(const [word,meaning] of [["train","đào tạo"],["chair","chủ trì (cuộc họp, ủy ban)"],["monitor","Quan sát, theo dõi"],["file","Sắp xếp, sắp đặt"],["port","cổng mạng"],["stack","ngăn xếp"],["terminal","dòng lệnh"],["constructor","anything"],["contract","thu nhỏ"]])expect(resolveVocabScene(word,meaning)).toBeUndefined();
-    expect(resolveVocabScene(" TRAIN ","tàu hỏa")?.scene).toBe("train");
-    expect(resolveVocabScene("train","Tàu hỏa".normalize("NFD"))?.scene).toBe("train");
+    expect(resolveVocabScene(" TRAIN ","tàu hỏa chở khách")?.scene).toBe("train");
+    expect(resolveVocabScene("train","Tàu hỏa chở khách".normalize("NFD"))?.scene).toBe("train");
   });
   it("renders all 100 distinct scenes without external requests and captures QA sheets",async()=>{
     const scanner=new Scanner({sources:[{base:path.resolve("src"),pattern:"**/*.{ts,tsx}",negated:false}]});
@@ -41,7 +35,7 @@ describe("Visual Asset Factory catalogue",()=>{
       import {VOCAB_ASSETS} from "./src/features/vocab/lib/vocab-asset-catalog";
       import {VocabIllustration} from "./src/features/vocab/components/vocab-visual";
       const unique=[...new Map(VOCAB_ASSETS.map(a=>[a.scene,a])).values()];
-      createRoot(document.getElementById("root")!).render(<main style={{fontFamily:"Arial,sans-serif",padding:16}}><h1 style={{fontSize:24,fontWeight:700}}>Visual Asset Factory · Batch 02B</h1><div id="asset-sheet" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,205px),1fr))",gap:12,marginTop:12}}>{unique.map(a=><section key={a.scene} data-scene={a.scene} style={{minWidth:0,background:"white",padding:10,borderRadius:12,border:"1px solid var(--color-border-default)"}}><h2 lang="en" style={{fontWeight:700,fontSize:16}}>{a.word}</h2><VocabIllustration word={a.word} meaning={a.meaning}/></section>)}</div></main>);
+      createRoot(document.getElementById("root")!).render(<main style={{fontFamily:"Arial,sans-serif",padding:16}}><h1 style={{fontSize:24,fontWeight:700}}>Visual Asset Factory · Batch 02B</h1><div id="asset-sheet" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,205px),1fr))",gap:12,marginTop:12}}>{unique.map(a=><section key={a.scene} data-scene={a.scene} style={{minWidth:0,background:"white",padding:10,borderRadius:12,border:"1px solid var(--color-border-default)"}}><h2 lang="en" style={{fontWeight:700,fontSize:16}}>{a.word}</h2><VocabIllustration word={a.word} meaning={a.label}/></section>)}</div></main>);
     `);
     const browser=await launchTestChromium();
     try{

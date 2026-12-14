@@ -1,12 +1,24 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { CuratedVocabItem, VocabMetadata } from "@/features/vocab/types";
 import { sanitizeCuratedMetadata } from "./curated-content-qa";
 
-// Test-only file read. The runtime helper must not import the HOLD corpus.
-const entries: CuratedVocabItem[] = JSON.parse(
-  readFileSync("src/data/curated-decks/essential-600-words.json", "utf8")
-);
+// Locally authored, inert test data only. No request or real deck content.
+const entries: CuratedVocabItem[] = ["cache", "images_example"].map((path, i) => ({
+  word: "sample",
+  part_of_speech: i ? "verb" : "noun",
+  phonetic: "",
+  topic: "Kiểm thử",
+  audio_url: "https://audio.tflat.vn/audio/fictional-fixture.mp3",
+  image_url: "https://audio.tflat.vn/data/" + path + "/fictional-fixture.jpg",
+  meaning: "Nghĩa mẫu",
+  explanation: "Mô tả giả lập",
+  word_families: [{word:"fixture-only", pos:"adj.", meaning_vi:"Giả lập"}],
+  synonyms: ["fixture-synonym"],
+  collocations: ["fixture-phrase"],
+  usage_note: "Ghi chú giả lập",
+  example: "This is a test-only sentence.",
+  example_translation: "Câu này chỉ dùng để kiểm thử.",
+}));
 
 function imported(item: CuratedVocabItem): VocabMetadata {
   return {
@@ -22,8 +34,8 @@ function imported(item: CuratedVocabItem): VocabMetadata {
 }
 
 describe("HOLD metadata projection", () => {
-  it("does not send uniformlyment or source media from a legacy import", () => {
-    const row = entries.find((entry) => entry.word === "uniformly")!;
+  it("does not send stale metadata or source media from a legacy import", () => {
+    const row = entries[0];
     const original = Object.freeze(imported(row));
     const before = structuredClone(original);
     const clean = sanitizeCuratedMetadata(original);
@@ -32,8 +44,8 @@ describe("HOLD metadata projection", () => {
     expect(original).toEqual(before);
   });
 
-  it("covers both legacy media path formats in the unmodified HOLD snapshot", () => {
-    expect(entries.length).toBeGreaterThan(0);
+  it("covers both legacy media path formats without reading actual snapshots", () => {
+    expect(entries).toHaveLength(2);
     const misses = entries.filter((entry) => {
       const clean = sanitizeCuratedMetadata(imported(entry));
       return clean.word_family || clean.collocations || clean.synonyms ||
@@ -43,7 +55,7 @@ describe("HOLD metadata projection", () => {
   });
 
   it("withholds an ambiguous headword-only gloss, not the learner's own audio or notes", () => {
-    const senses = entries.filter((entry) => entry.word === "express");
+    const senses = entries.filter((entry) => entry.word === "sample");
     expect(new Set(senses.map((item) => item.part_of_speech)).size).toBeGreaterThan(1);
     const personal = {
       audio_url: "https://example.org/own-recording.mp3",

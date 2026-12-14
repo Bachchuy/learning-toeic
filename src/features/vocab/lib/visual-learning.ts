@@ -14,9 +14,9 @@ export const VISUAL_MODES: readonly {id:VisualMode;title:string;description:stri
   {id:"recall",title:"Nhìn hình nhớ từ",description:"Tự gõ từ tiếng Anh trước khi xem nghĩa."},
   {id:"comparison",title:"Phân biệt khái niệm",description:"Đặt những cặp dễ nhầm cạnh nhau."},
 ];
-/** A scene may represent multiple reviewed dictionary rows. Count it once per session. */
+/** Count each project drawing once per session. No deck content is required. */
 export function visualPool(scope:VisualScope,includeIT:boolean):VocabAsset[]{
-  const rows=VOCAB_ASSETS.filter(a=>(includeIT||a.sources.some(s=>s!=="it"))&&(scope==="all"||a.group===scope));
+  const rows=VOCAB_ASSETS.filter(a=>(includeIT||a.group!=="technology")&&(scope==="all"||a.group===scope));
   const unique:VocabAsset[]=[];
   const seenScenes=new Set<string>(),seenWords=new Set<string>();
   for(const a of rows){

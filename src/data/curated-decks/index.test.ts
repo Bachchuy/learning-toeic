@@ -1,3 +1,4 @@
+import heldInventory from "../../../scripts/curated-hold.json";
 import { createHash } from "node:crypto";
 import { describe, it, expect, vi } from "vitest";
 import {
@@ -56,6 +57,16 @@ function fixture(deck: CuratedDeckMeta = sample): DeckApproval {
 
 describe("Curated release boundary", () => {
   it("has no released snapshots and rejects stale UI or unknown IDs before database access", async () => {
+    expect(heldInventory.map(({ id }) => id).sort()).toEqual(
+      ["common-idioms", "essential-600", "ets-vocab", "it-vocab"]
+    );
+    expect(heldInventory.reduce((sum, row) => sum + row.rows, 0)).toBe(3233);
+    for (const row of heldInventory) {
+      expect(row.status).toBe("HOLD");
+      expect(row.sha256).toMatch(/^[0-9a-f]{64}$/);
+      expect(row.samples.length).toBeGreaterThanOrEqual(3);
+      expect(() => approvedCatalog([fixture({ ...sample, id: row.id })])).toThrow();
+    }
     expect(getCuratedDeckSummaries()).toEqual([]);
     expect(await getCuratedDecksAction()).toEqual({ decks: [] });
     for (const id of [

@@ -12,7 +12,7 @@ import {resolveVocabScene} from "@/features/vocab/lib/vocab-asset-catalog";
 import type {ReviewCardItem} from "@/features/review/types";
 import type {VocabEntry} from "@/features/vocab/types";
 const require=createRequire(import.meta.url);
-const base={id:"card-1",vocab_entry_id:"word-1",user_id:"fixture",word:"hotel",lemma:"hotel",meaning:"Khách sạn",context_sentence:"We booked a hotel.",context_translation:"Chúng tôi đã đặt khách sạn.",part_of_speech:"noun",state:2,stability:3,difficulty:5,due:"2020-01-01T00:00:00Z",reps:2,lapses:0,previews:[1,2,3,4].map((rating,i)=>({rating:rating as 1|2|3|4,ratingLabel:["Lại","Khó","Tốt","Dễ"][i],intervalText:["1 phút","1 ngày","3 ngày","7 ngày"][i],due:new Date("2030-01-01")}))} satisfies ReviewCardItem;
+const base={id:"card-1",vocab_entry_id:"word-1",user_id:"fixture",word:"hotel",lemma:"hotel",meaning:"Tòa nhà khách sạn",context_sentence:"We booked a hotel.",context_translation:"Chúng tôi đã đặt khách sạn.",part_of_speech:"noun",state:2,stability:3,difficulty:5,due:"2020-01-01T00:00:00Z",reps:2,lapses:0,previews:[1,2,3,4].map((rating,i)=>({rating:rating as 1|2|3|4,ratingLabel:["Lại","Khó","Tốt","Dễ"][i],intervalText:["1 phút","1 ngày","3 ngày","7 ngày"][i],due:new Date("2030-01-01")}))} satisfies ReviewCardItem;
 const entry:VocabEntry={...base,id:"word-1",source_question_id:null,created_at:base.due,card:{...base,id:"card-1"}};
 const shim:Plugin={name:"focused-vocabulary",setup(b){
  b.onResolve({filter:/^next\/(link|navigation)$/},a=>({path:a.path,namespace:"focus"}));

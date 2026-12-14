@@ -15,8 +15,8 @@ function Art({asset}:{asset:VocabAsset}){
   // The description is an equivalent textual clue, including for screen-reader learners.
   return asset.kind==="studio"?<StudyIllustration scene={asset.scene as StudyScene} label={asset.label}/>:<FactoryIllustration scene={asset.scene as FactoryScene} label={asset.label}/>;
 }
-function Meaning({asset}:{asset:VocabAsset}){
-  return <div className="space-y-1"><p lang="en" className="break-words text-xl font-bold text-text-primary">{asset.word}</p><p className="break-words text-sm leading-relaxed text-text-secondary">{asset.meaning}</p></div>;
+function Caption({asset}:{asset:VocabAsset}){
+  return <div className="space-y-1"><p lang="en" className="break-words text-xl font-bold text-text-primary">{asset.word}</p><p className="break-words text-sm leading-relaxed text-text-secondary">{asset.label}</p></div>;
 }
 function Panel({children}:{children:React.ReactNode}){
   return <section className="min-w-0 space-y-4 rounded-2xl border border-border-default bg-white p-3 sm:p-6">{children}</section>;
@@ -86,13 +86,13 @@ export function VisualLearningStudio({includeIT=false}:{includeIT?:boolean}){
         <Panel>
           <div className="flex flex-wrap items-start justify-between gap-2"><div><h2 ref={headingRef} tabIndex={-1} className="text-xl font-bold text-text-primary">{activeMode.title}</h2><p className="mt-1 text-sm text-text-secondary">{activeMode.description}</p></div><span className="font-mono text-xs font-semibold studio-accent">{activeScope} · {pool.length} hình</span></div>
           {mode==="explorer"?<>
-            <p className="text-sm text-text-secondary">Chạm hình để hiện từ và nghĩa. Đây là bộ tranh theo chủ đề, không phải một cảnh liên tục.</p>
+            <p className="text-sm text-text-secondary">Chạm hình để hiện từ và chú thích tranh. Đây là bộ tranh theo chủ đề, không phải một cảnh liên tục.</p>
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {exploring.map(a=>{const open=opened.includes(a.scene);return <button key={a.scene} type="button" aria-expanded={open} onClick={()=>setOpened(prev=>open?prev.filter(x=>x!==a.scene):[...prev,a.scene])} className={`min-w-0 rounded-xl border border-border-input bg-bg-page p-2 text-left sm:p-3 ${focusStyle}`}><Art asset={a}/>{open?<Meaning asset={a}/>:<span className="mt-2 block text-center text-sm font-semibold studio-accent">Mở từ</span>}</button>})}
+              {exploring.map(a=>{const open=opened.includes(a.scene);return <button key={a.scene} type="button" aria-expanded={open} onClick={()=>setOpened(prev=>open?prev.filter(x=>x!==a.scene):[...prev,a.scene])} className={`min-w-0 rounded-xl border border-border-input bg-bg-page p-2 text-left sm:p-3 ${focusStyle}`}><Art asset={a}/>{open?<Caption asset={a}/>:<span className="mt-2 block text-center text-sm font-semibold studio-accent">Mở từ</span>}</button>})}
             </div>
             {pool.length===0?<p role="status">Chưa có hình trong bối cảnh này.</p>:<div className="flex items-center justify-between gap-2"><Button disabled={explorePage===0} onClick={()=>setExplorePage(p=>p-1)}>Trước</Button><span className="text-xs tabular-nums text-text-secondary">{explorePage+1}/{Math.ceil(pool.length/8)}</span><Button variant="primary" disabled={(explorePage+1)*8>=pool.length} onClick={()=>setExplorePage(p=>p+1)}>Tiếp</Button></div>}
           </>:mode==="comparison"?<>
-            {pair?<><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[pair.left,pair.right].map(a=><article key={a.scene} className="min-w-0 space-y-2 rounded-xl border border-border-default bg-bg-page p-3"><Art asset={a}/><Meaning asset={a}/></article>)}</div>
+            {pair?<><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{[pair.left,pair.right].map(a=><article key={a.scene} className="min-w-0 space-y-2 rounded-xl border border-border-default bg-bg-page p-3"><Art asset={a}/><Caption asset={a}/></article>)}</div>
               <p className="rounded-xl bg-[var(--studio-tint)] p-3 text-sm leading-relaxed text-text-primary"><strong>Điểm phân biệt:</strong> {pair.distinction}</p>
               <div className="flex items-center justify-between gap-2"><Button disabled={pairIndex===0} onClick={()=>setPairIndex(i=>i-1)}>Trước</Button><span className="text-xs tabular-nums text-text-secondary">{pairIndex+1}/{pairs.length} cặp</span><Button variant="primary" disabled={pairIndex===pairs.length-1} onClick={()=>setPairIndex(i=>i+1)}>Cặp tiếp</Button></div></>:<div className="space-y-3"><p role="status">Chưa có cặp đối chiếu trong chủ đề này.</p><Button variant="primary" onClick={()=>changeScope("all")}>Xem tất cả cặp</Button></div>}
           </>:finished?<div className="space-y-4 text-center">
@@ -107,13 +107,13 @@ export function VisualLearningStudio({includeIT=false}:{includeIT?:boolean}){
               <div role="group" aria-label="Chọn hình" className="grid grid-cols-2 gap-2 sm:gap-3">
                 {current.choices.map((a,i)=>{const chosen=selected===a.scene,isAnswer=!!feedback&&a.scene===current.target.scene;return <button key={a.scene} type="button" disabled={!!feedback} aria-pressed={chosen} onClick={()=>setSelected(a.scene)} className={`min-w-0 rounded-xl border-2 p-2 text-left sm:p-3 ${focusStyle} ${isAnswer||chosen?"border-[var(--studio-accent)] bg-[var(--studio-tint)]":"border-border-input bg-white"}`}><Art asset={a}/><span className="mt-1 block text-center text-xs font-semibold text-text-primary">{isAnswer?"Đáp án đúng":feedback&&chosen?"Bạn chọn (sai)":chosen?"Đã chọn":`Hình ${i+1}`}</span></button>})}
               </div></>:<div className="space-y-3"><div className="mx-auto max-w-md"><Art asset={current.target}/></div><form onSubmit={e=>{e.preventDefault();if(input.trim())check();}} className="space-y-2"><label htmlFor="visual-answer" className="block text-sm font-semibold">Từ tiếng Anh là gì?</label><input id="visual-answer" value={input} onChange={e=>setInput(e.target.value)} disabled={!!feedback} autoComplete="off" autoCorrect="off" spellCheck={false} maxLength={150} className={`min-h-12 w-full rounded-xl border border-border-input bg-white px-3 text-base text-text-primary ${focusStyle}`} placeholder="Gõ từ hoặc cụm từ"/></form></div>}
-            {feedback?<div role="status" className="space-y-2 rounded-xl border border-border-default bg-bg-page p-3"><p className="font-bold text-text-primary">{feedback==="correct"?"Chính xác!":feedback==="incorrect"?"Chưa đúng — xem lại từ":"Đáp án để tự đối chiếu"}</p><Meaning asset={current.target}/></div>:<p className="text-xs text-text-secondary">Hình và mô tả thay thế là gợi ý học tập. Một số tranh có chữ minh họa.</p>}
+            {feedback?<div role="status" className="space-y-2 rounded-xl border border-border-default bg-bg-page p-3"><p className="font-bold text-text-primary">{feedback==="correct"?"Chính xác!":feedback==="incorrect"?"Chưa đúng — xem lại từ":"Đáp án để tự đối chiếu"}</p><Caption asset={current.target}/></div>:<p className="text-xs text-text-secondary">Hình và mô tả thay thế là gợi ý học tập. Một số tranh có chữ minh họa.</p>}
             <div className="flex flex-wrap items-center justify-between gap-2">
               {feedback?<><Button onClick={start}>Làm lại phiên</Button><Button variant="primary" size="cta" onClick={next}>{index+1===round.length?"Xem kết quả":"Câu tiếp"}<ArrowRight size={16} aria-hidden="true"/></Button></>:<><Button onClick={()=>setFeedback("revealed")}>Xem đáp án</Button><Button variant="primary" size="cta" disabled={mode==="matching"?!selected:!input.trim()} onClick={check}>Kiểm tra</Button></>}
             </div>
           </>}
         </Panel>
-        <p className="text-xs leading-relaxed text-text-secondary">Học liệu minh họa theo nét nghĩa đã đối chiếu. Luyện tập độc lập với sổ cá nhân; <Link href="/vocab" className="font-semibold studio-accent underline underline-offset-2">về sổ từ</Link> để ôn theo FSRS.</p>
+        <p className="text-xs leading-relaxed text-text-secondary">Chú thích mô tả hình vẽ, không thay thế định nghĩa của từ. Luyện tập độc lập với sổ cá nhân; <Link href="/vocab" className="font-semibold studio-accent underline underline-offset-2">về sổ từ</Link> để ôn theo FSRS.</p>
       </div>
     </div>
   </div>;

@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import {
-  useLearnProgressScope, inspectScopedProgress, keepRecovery,
+  useLearnProgressScope, useProgressDraft, getProgressDraft, inspectScopedProgress, keepRecovery,
   readRecovery, replaceScopedProgress, type ProgressRead,
 } from "../lib/learn-progress-storage";
 import {hasStudyProgress} from "../lib/learn-progress-schema";
@@ -21,6 +21,15 @@ const localFailure = "Không thể xác nhận bản lưu trên thiết bị. Ki
 
 export function ProgressSyncPanel() {
   const scope = useLearnProgressScope();
+  const draft = useProgressDraft();
+  if (!scope.includes(":user:")) return null;
+  if (draft) return <p data-progress-sync-pending role="status" className="text-sm">
+    Chờ xác nhận lưu trên thiết bị trước khi đồng bộ.
+  </p>;
+  return <SyncControls key={scope} scope={scope}/>;
+}
+
+function SyncControls({scope}: {scope: string}) {
   const userId = scope.includes(":user:") ? scope.split(":user:")[1] : null;
   const [inspection, setInspection] = useState<Inspection | null>(null);
   const [busy, setBusy] = useState(false);
@@ -45,7 +54,7 @@ export function ProgressSyncPanel() {
   }
 
   async function inspect() {
-    if (busy) return;
+    if (busy || getProgressDraft(scope)) return;
     const token = ++generation.current;
     setBusy(true);
     setChoice(null);
@@ -66,9 +75,10 @@ export function ProgressSyncPanel() {
   }
 
   async function confirm() {
-    if (!choice || !inspection || busy) return;
+    if (!choice || !inspection || busy || getProgressDraft(scope)) return;
     const {cloud, local, recovery} = inspection;
     const token = ++generation.current;
+    const canCommit = () => token === generation.current && !getProgressDraft(scope);
     setBusy(true);
     setChoice(null);
     setInspection(null);
@@ -77,7 +87,7 @@ export function ProgressSyncPanel() {
       // Revalidate both the account and the inspected revision before restoring.
       // Saving also checks the revision atomically in the server action.
       const latest = await request({action: "read"});
-      if (token !== generation.current) return;
+      if (!canCommit()) return;
       if (!latest.ok) return setMessage(latest.error);
       if (latest.cloud?.revision !== cloud?.revision || latest.cloud?.updatedAt !== cloud?.updatedAt) {
         return setMessage(changed);
@@ -87,7 +97,8 @@ export function ProgressSyncPanel() {
       if (current.raw !== local.raw) return setMessage(changed);
       if (choice === "upload") {
         if (!hasStudyProgress(current.snapshot)) return setMessage("Không tải bản trống lên máy chủ.");
-        if (cloud && !keepRecovery(scope, cloud.snapshot)) return setMessage(localFailure);
+        if (cloud && !(await keepRecovery(scope, cloud.snapshot, local.raw, canCommit)).ok) return setMessage(localFailure);
+        if (!canCommit()) return;
         const verified = inspectScopedProgress(scope);
         if (!verified.ok || verified.raw !== current.raw) return setMessage(changed);
         const result = await request({action: "save", raw: JSON.stringify(current.snapshot), revision: cloud?.revision ?? 0});
@@ -100,7 +111,11 @@ export function ProgressSyncPanel() {
         return setMessage(changed);
       }
       const next = choice === "recover" ? recovery?.snapshot : cloud?.snapshot;
-      if (!next || !replaceScopedProgress(scope, local.raw, next)) return setMessage(localFailure);
+      if (!next) return setMessage(localFailure);
+      const result = await replaceScopedProgress(scope, local.raw, next,
+        choice === "recover" ? recovery?.raw ?? undefined : undefined, canCommit);
+      if (!canCommit()) return;
+      if (!result.ok) return setMessage(result.reason === "conflict" ? changed : localFailure);
       setMessage(choice === "recover" ? "Đã khôi phục bản dự phòng về thiết bị." : "Đã khôi phục bản đã kiểm tra từ máy chủ.");
     } finally {
       if (token === generation.current) setBusy(false);

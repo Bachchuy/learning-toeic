@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { submitReadingExamAction } from "../actions";
+import { submitReadingExamAction, recoverExamAttemptAction } from "../actions";
 import { ExamResultView } from "./exam-result-view";
-import { createSubmissionIdentity } from "../submission-identity";
-import { useExamTimer } from "../hooks/use-exam-timer";
+import { ExamSession, type ExamControls } from "./exam-session";
+import type { ExamScope } from "../types";
 import { ExamQuestionNavigator } from "./exam-question-navigator";
 import { ExamPassageViewer } from "./exam-passage-viewer";
 import { ExamSubmitModal } from "./exam-submit-modal";
@@ -25,88 +25,38 @@ import {
 } from "lucide-react";
 
 interface ReadingExamSimulatorProps {
-  examData: ReadingExamData;
+  examData: ReadingExamData & { scope: ExamScope };
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 
 export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
-  const { questions, totalQuestions, durationMinutes, title, examSetId } = examData;
+  return (
+    <ExamSession<ExamReadingEvaluation> paper={examData} mode="reading"
+      submit={submitReadingExamAction} recover={recoverExamAttemptAction}
+      result={(evaluation, retake) => (
+        <ExamResultView examTitle={examData.title} evaluation={evaluation} onRetake={retake} />
+      )}>
+      {controls => <ReadingQuestions examData={examData} {...controls} />}
+    </ExamSession>
+  );
+}
 
-  // Trạng thái bài thi
+function ReadingQuestions({
+  examData, userAnswers, handleSelectOption, isSubmitting, submitError, storageWarning,
+  showSubmitModal, setShowSubmitModal, handleSubmitExam, timeLeft, formattedTime, timerColorClass,
+}: ReadingExamSimulatorProps & ExamControls) {
+  const { questions, totalQuestions, title } = examData;
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [flaggedIds, setFlaggedIds] = useState<Set<string>>(() => new Set());
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [evaluation, setEvaluation] = useState<ExamReadingEvaluation | null>(null);
-  const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [paletteOpen,setPaletteOpen]=useState(false);
 
   const currentQuestion: ReadingQuestionItem | undefined = questions[currentIdx];
 
-  // Ref lưu đáp án mới nhất cho callback hết giờ
-  const latestAnswersRef = useRef(userAnswers);
-  const submissionLock = useRef(false);
-  const submitted = useRef(false);
-  const attempt = useMemo(() => createSubmissionIdentity(examSetId, "reading"), [examSetId]);
-  const [conflict, setConflict] = useState(false);
-
-  // Tự động nộp khi hết 75 phút
-  const handleAutoSubmit = useCallback(async () => {
-    if (submissionLock.current || submitted.current) return;
-    submissionLock.current = true;
-    setShowSubmitModal(false);
-    setSubmitError(null);
-    setIsSubmitting(true);
-    try {
-      const res = await submitReadingExamAction({
-        examSetId,
-        submissionToken: attempt.get(),
-        userAnswers: latestAnswersRef.current,
-        timeSpentSeconds: durationMinutes * 60,
-      });
-      if (res.success && res.evaluation) {
-        submitted.current = true;
-        attempt.clear();
-        setEvaluation(res.evaluation);
-      } else {
-        if (res.conflict) setConflict(true);
-        setSubmitError(
-          res.error || "Không thể tự động nộp bài khi hết giờ. Vui lòng bấm Nộp bài để thử lại."
-        );
-      }
-    } catch {
-      setSubmitError(
-        "Lỗi kết nối máy chủ khi tự động nộp bài. Đáp án của bạn vẫn được giữ nguyên, vui lòng bấm Nộp bài."
-      );
-    } finally {
-      submissionLock.current = false;
-      setIsSubmitting(false);
-    }
-  }, [examSetId, durationMinutes, attempt]);
-
-  // Hook quản lý bộ đếm ngược thời gian thi 75 phút
-  const { timeLeft, formattedTime, timerColorClass, resetTimer } = useExamTimer({
-    durationMinutes,
-    onTimeUp: handleAutoSubmit,
-    isPaused: !!evaluation || isSubmitting || conflict,
-  });
-
-  // Tính số lượng câu đã trả lời
   const answeredCount = useMemo(() => {
     return Object.keys(userAnswers).length;
   }, [userAnswers]);
 
-  // Chọn phương án A/B/C/D
-  const handleSelectOption = useCallback((qId: string, optionIndex: number) => {
-    if (submissionLock.current || submitted.current || timeLeft === 0) return;
-    const next = { ...latestAnswersRef.current, [qId]: optionIndex };
-    latestAnswersRef.current = next;
-    setUserAnswers(next);
-  }, [timeLeft]);
-
-  // Bật/tắt gắn cờ xem lại
   const handleToggleFlag = (qId: string) => {
     setFlaggedIds((prev) => {
       const next = new Set(prev);
@@ -116,44 +66,9 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     });
   };
 
-  // Nộp bài thi
-  const handleSubmitExam = async () => {
-    if (submissionLock.current || submitted.current) return;
-    submissionLock.current = true;
-    setSubmitError(null);
-    setIsSubmitting(true);
-    setShowSubmitModal(false);
-
-    const timeSpent = durationMinutes * 60 - timeLeft;
-
-    try {
-      const res = await submitReadingExamAction({
-        examSetId,
-        submissionToken: attempt.get(),
-        userAnswers: latestAnswersRef.current,
-        timeSpentSeconds: timeSpent,
-      });
-
-      if (res.success && res.evaluation) {
-        submitted.current = true;
-        attempt.clear();
-        setEvaluation(res.evaluation);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        if (res.conflict) setConflict(true);
-        setSubmitError(res.error || "Có lỗi xảy ra khi nộp bài thi. Vui lòng thử lại.");
-      }
-    } catch {
-      setSubmitError("Lỗi kết nối máy chủ khi nộp bài thi. Đáp án của bạn vẫn được giữ nguyên.");
-    } finally {
-      submissionLock.current = false;
-      setIsSubmitting(false);
-    }
-  };
-
   // Phím tắt bàn phím: A/B/C/D chọn đáp án, Mũi tên chuyển câu, F gắn cờ
   useEffect(() => {
-    if (evaluation || showSubmitModal || isSubmitting || timeLeft === 0) return;
+    if (showSubmitModal || isSubmitting || timeLeft === 0) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.ctrlKey || e.altKey || e.metaKey || (e.target instanceof HTMLElement && (e.target.closest("input, textarea, select, button, a, summary, [contenteditable=true]")))) {
@@ -177,41 +92,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [currentQuestion, currentIdx, totalQuestions, evaluation, showSubmitModal, isSubmitting, timeLeft, handleSelectOption]);
-
-  const handleRetake = () => {
-    attempt.clear();
-    setConflict(false);
-    submitted.current = false;
-    setSubmitError(null);
-    setEvaluation(null);
-    latestAnswersRef.current = {};
-    setUserAnswers({});
-    setFlaggedIds(new Set());
-    resetTimer();
-    setCurrentIdx(0);
-  };
-
-  // Nếu đã có kết quả chấm điểm -> Chuyển sang màn hình Bảng Điểm & Giải Thích Chi Tiết
-  if (conflict) {
-    return (
-      <section className="mx-auto max-w-md space-y-4 p-6">
-        <p role="alert">{submitError}</p>
-        <Link className="block underline" href="/exam">Xem lịch sử thi</Link>
-        <Button onClick={handleRetake}>Bắt đầu lượt mới</Button>
-      </section>
-    );
-  }
-
-  if (evaluation) {
-    return (
-      <ExamResultView
-        examTitle={title}
-        evaluation={evaluation}
-        onRetake={handleRetake}
-      />
-    );
-  }
+  }, [currentQuestion, currentIdx, totalQuestions, showSubmitModal, isSubmitting, timeLeft, handleSelectOption]);
 
   return (
     <div className="w-full min-h-dvh flex flex-col bg-[#F8FAFC] pb-24">
@@ -223,7 +104,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
             <Link
               href="/exam"
               aria-label="Rời khỏi phòng thi"
-              onClick={e=>{if(answeredCount>0&&!window.confirm("Rời phòng thi? Đáp án chưa nộp sẽ không được lưu."))e.preventDefault();}}
+              onClick={e=>{if(answeredCount>0&&!window.confirm(storageWarning ? "Rời phòng thi có thể làm mất đáp án chưa lưu. Vẫn rời?" : "Rời phòng thi? Thời gian vẫn tiếp tục chạy."))e.preventDefault();}}
               className="min-h-11 px-2 rounded-lg text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9] inline-flex items-center text-xs font-medium cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-4 h-4 mr-1" />
@@ -272,6 +153,12 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
           </div>
         </div>
       </header>
+
+      {storageWarning && (
+        <p role="status" className="mx-auto max-w-7xl p-3 text-sm text-amber-900">
+          Không lưu được bản nháp mới nhất. Đừng tải lại hoặc đóng tab trước khi nộp thành công.
+        </p>
+      )}
 
       {submitError && (
         <div className="max-w-7xl mx-auto w-full px-4 pt-3">

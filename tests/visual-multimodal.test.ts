@@ -9,7 +9,6 @@ import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
 import {resolveVocabScene} from "@/features/vocab/components/vocab-visual";
-import essential from "../src/data/curated-decks/essential-600-words.json";
 const require=createRequire(import.meta.url);
 const plugin:Plugin={name:"visual-study-isolated-adapters",setup(b){
   b.onResolve({filter:/^next\/link$/},()=>({path:"link",namespace:"visual-study"}));
@@ -28,8 +27,8 @@ async function buildCss(){
 }
 describe("Curated illustration senses",()=>{
   it("maps only checked senses, not homographs with a different meaning",()=>{
-    const mapped=essential.filter(x=>resolveVocabScene(x.word,x.meaning??""));
-    expect(mapped).toHaveLength(52);
+    expect(resolveVocabScene("train","Tàu hỏa chở khách")?.scene).toBe("train");
+    expect(resolveVocabScene("train","tàu hỏa")).toBeUndefined();
     expect(resolveVocabScene("train","đào tạo")).toBeUndefined();
     expect(resolveVocabScene("constructor","anything")).toBeUndefined();
   });
@@ -44,7 +43,7 @@ describe("Visual study V3 real browser",()=>{
       import {ReadingWorkspace} from "./src/features/reading/components/reading-workspace";
       import {GrammarFormula} from "./src/features/learn/components/grammar-formula";
       const root=createRoot(document.getElementById("root")!);
-      const card={id:"c",vocab_entry_id:"v",user_id:"synthetic",word:"train",lemma:"train",meaning:"Tàu hỏa",context_sentence:"We love travelling by train.",context_translation:"Chúng tôi thích đi tàu.",part_of_speech:"noun",state:0,stability:0,difficulty:0,due:"2026-12-11T00:00:00Z",reps:0,lapses:0,metadata:{word_family:[{pos:"noun",word:"training",meaning_vi:"fixture"}],collocations:["by train"],image_url:"https://example.invalid/private.png"},previews:[1,2,3,4].map((rating)=>({rating,ratingLabel:["Lỗi","Khó","Tốt","Dễ"][rating-1],intervalText:"1 ngày",due:new Date()}))};
+      const card={id:"c",vocab_entry_id:"v",user_id:"synthetic",word:"train",lemma:"train",meaning:"Tàu hỏa chở khách",context_sentence:"The 6:10 train carried our robotics team to the finals.",context_translation:"Chuyến tàu lúc 6 giờ 10 đưa đội robot của chúng tôi đến vòng chung kết.",part_of_speech:"noun",state:0,stability:0,difficulty:0,due:"2026-12-11T00:00:00Z",reps:0,lapses:0,metadata:{word_family:[{pos:"noun",word:"training",meaning_vi:"fixture"}],collocations:["by train"],image_url:"https://example.invalid/private.png"},previews:[1,2,3,4].map((rating)=>({rating,ratingLabel:["Lỗi","Khó","Tốt","Dễ"][rating-1],intervalText:"1 ngày",due:new Date()}))};
       const passage={id:"p1",part:7,passage_type:"notice",title:"Training notice",context_info:{},content:"Please complete the form. Submit by Friday. Keep a copy.",created_at:"2026-12-11",questions:[0,1].map(i=>({id:"q"+(i+1),part:7,passage_id:"p1",order_in_passage:i+1,stem:"Fixture question "+(i+1),option_a:"Friday",option_b:"Monday",option_c:"Tuesday",option_d:"Thursday",difficulty:1}))};
       const part6={...passage,id:"p6",part:6,title:"Training memo",passage_type:"memo",content:"Please submit the form by [1]. Keep a copy until [2].",questions:passage.questions.map(q=>({...q,part:6,passage_id:"p6"}))};
       window.mountStudy=(mode)=>root.render(<main data-learning-area={mode==="vocab"?"vocabulary":"grammar"} style={{maxWidth:1000,margin:"0 auto",fontFamily:"Arial,sans-serif",padding:12}}><h1>Visual study fixture</h1>{mode==="vocab"?<FlashcardModeCard card={card} onRateCard={r=>{window.rating=r}}/>:mode==="reading"||mode==="part6"?<ReadingWorkspace key={mode} passage={mode==="part6"?part6:passage}/>:<GrammarFormula formula="S + have/has + V3/V-ed"/>}</main>);
@@ -64,7 +63,7 @@ describe("Visual study V3 real browser",()=>{
       const review=async(name:string)=>{await noOverflow();const audit=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);const dest=path.resolve("docs/qa/focused-reading");fs.mkdirSync(dest,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dest,`${name}-${width}.jpg`),type:"jpeg",quality:60});};
       await mount("vocab");await page.getByRole("button",{name:/Lật thẻ xem nghĩa/}).waitFor();
       expect(await page.getByRole("img",{name:"Tàu hỏa chở khách"}).count()).toBe(0);
-      expect(await page.getByText("Tàu hỏa",{exact:true}).count()).toBe(0);
+      expect(await page.getByText("Tàu hỏa chở khách",{exact:true}).count()).toBe(0);
       await page.getByRole("button",{name:/Lật thẻ xem nghĩa/}).click();
       const illustration=page.getByText("Xem minh họa nét nghĩa",{exact:true});
       expect(await illustration.locator("..").getAttribute("open")).toBeNull();

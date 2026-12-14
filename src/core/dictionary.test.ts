@@ -9,9 +9,6 @@ import {
   parseFreeDictEntries,
   CURATED_TOEIC_TERMS,
 } from "./dictionary";
-// Offline URL-format fixture, not a source of release permission.
-import essentialFixture from "@/data/curated-decks/essential-600-words.json";
-
 describe("Smart Dictionary Core Service", () => {
   describe("1. Chuẩn hóa từ khóa (normalizeWord)", () => {
     it("chuyển về chữ thường và cắt tỉa khoảng trắng", () => {
@@ -127,19 +124,12 @@ describe("Smart Dictionary Core Service", () => {
       expect(validateSafeAudioUrl("https://evil.example/payload.mp3")).toBe("");
     });
 
-    it("kiểm tra định dạng 615 URL ngoại tuyến, không cấp quyền phát âm thanh (MD-04)", () => {
-      expect(
-        validateSafeAudioUrl("https://audio.tflat.vn/audio/example.mp3")
-      ).toBe("https://audio.tflat.vn/audio/example.mp3");
-
-      let checkedUrls = 0;
-      for (const item of essentialFixture) {
-        if (item.audio_url) {
-          checkedUrls++;
-          expect(validateSafeAudioUrl(item.audio_url)).toBe(item.audio_url.trim());
-        }
+    it("kiểm tra định dạng URL giả lập, không cấp quyền phát âm thanh (MD-04)", () => {
+      for (const suffix of ["test-file.mp3", "fixture-name_2.mp3"]) {
+        const url = "https://audio.tflat.vn/audio/" + suffix;
+        expect(validateSafeAudioUrl(url)).toBe(url);
       }
-      expect(checkedUrls).toBe(615);
+      expect(validateSafeAudioUrl("https://audio.tflat.vn.example.org/audio/test.mp3")).toBe("");
     });
 
     it("normalizeTtsWord giữ nguyên tiền tố 't'/'o' hợp lệ và chỉ bỏ 'to ' (RC-07)", () => {

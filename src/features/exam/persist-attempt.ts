@@ -1,13 +1,15 @@
 import { createHash } from "node:crypto";
 import type { createAdminClient } from "@/lib/supabase/admin";
-import type { ExamReadingEvaluation, ExamListeningEvaluation } from "./types";
+import type { ExamReadingEvaluation, ExamListeningEvaluation, ExamMode, ExamScope } from "./types";
 
-type Mode = "reading" | "listening";
-type Attempt = {
+type Identity = {
   userId: string;
   examSetId: string;
-  mode: Mode;
+  mode: ExamMode;
   token: string;
+  paperVersion?: string;
+};
+type Attempt = Identity & {
   answers: Record<string, number>;
   evaluation: ExamReadingEvaluation | ExamListeningEvaluation;
 };
@@ -16,11 +18,24 @@ function digest(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
+export function examOwnerKey(userId: string, examSetId: string, mode: ExamMode) {
+  return digest(["exam-owner", userId, examSetId, mode]);
+}
+
+export function examScope(userId: string, examSetId: string, mode: ExamMode, content: unknown): ExamScope {
+  return {
+    ownerKey: examOwnerKey(userId, examSetId, mode),
+    paperVersion: digest(["exam-paper-v1", mode, content]),
+  };
+}
+
 // Derive a UUIDv8 from a server-authenticated scope, never use an arbitrary
 // client-supplied row id. The existing exam_attempts.id PRIMARY KEY arbitrates
 // concurrent requests; no history rewrite, new constraint or migration needed.
-function attemptId({ userId, examSetId, mode, token }: Attempt) {
-  const hash = digest(["exam-v1", userId, examSetId, mode, token]);
+export function attemptId({ userId, examSetId, mode, token, paperVersion }: Identity) {
+  const hash = digest(paperVersion
+    ? ["exam-v2", userId, examSetId, mode, paperVersion, token]
+    : ["exam-v1", userId, examSetId, mode, token]);
   const variant = ((parseInt(hash[16], 16) & 3) | 8).toString(16);
   return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-8${hash.slice(13, 16)}-${variant}${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
 }
@@ -54,6 +69,7 @@ export async function persistAttempt(
         parts: evaluation.parts,
         accuracyPercentage: evaluation.accuracyPercentage,
         submission_fingerprint: fingerprint,
+        paper_version: input.paperVersion ?? null,
       },
     })
     .select("id")

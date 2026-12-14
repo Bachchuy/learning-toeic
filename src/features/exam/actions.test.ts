@@ -16,7 +16,9 @@ vi.mock("@/shared/auth", () => ({
   getOptionalUser: () => mockGetOptionalUser(),
 }));
 
+import { examScope } from "./persist-attempt";
 import {
+  recoverExamAttemptAction,
   getExamListAction,
   submitReadingExamAction,
   submitListeningExamAction,
@@ -217,6 +219,98 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       expect(eqCalls).toContainEqual(["status", "published"]);
       expect(answersSelectSpy).not.toHaveBeenCalled();
       expect(attemptsInsertSpy).not.toHaveBeenCalled();
+    });
+
+    it.each(["reading", "listening"] as const)("recovers the exact %s receipt without regrading or leaking answers", async (mode) => {
+      const reading = mode === "reading";
+      const submit = reading ? submitReadingExamAction : submitListeningExamAction;
+      const exam = reading ? sampleReadingExam : sampleListeningExam;
+      const content = reading ? sampleReadingExam.content.reading : sampleListeningExam.content.listening;
+      const qid = reading ? "q101" : "q1";
+      const scope = examScope("actor", exam.id, mode, content);
+      const payload = { examSetId: exam.id, scope, submissionToken: "7".repeat(32),
+        userAnswers: { [qid]: 0 }, timeSpentSeconds: 57 };
+      const lookup = { mode, ...scope, examSetId: exam.id, submissionToken: payload.submissionToken };
+      const rows = new Map<string, Record<string, unknown>>();
+      let readingFailed = false;
+      const readOnly = vi.fn((table: string) => {
+        expect(table).toBe("exam_attempts");
+        const filters = new Map<string, string>();
+        const query = {
+          select: (cols: string) => {
+            expect(cols).not.toContain("user_answers");
+            return query;
+          },
+          eq: (k: string, v: string) => { filters.set(k, v); return query; },
+          maybeSingle: async () => {
+            expect(filters.get("user_id")).toBe("actor");
+            expect(filters.get("exam_set_id")).toBe(exam.id);
+            expect(filters.get("status")).toBe("completed");
+            const row = rows.get(filters.get("id")!);
+            return { data: row ?? null, error: readingFailed ? { code: "NETWORK" } : null };
+          },
+        };
+        return query;
+      });
+      mockGetOptionalUser.mockResolvedValue({ user: { id: "actor" }, supabase: { from: readOnly } });
+      mockCreateAdminClient.mockReturnValue({
+        from(table: string) {
+          let pending: Record<string, unknown> | undefined;
+          const filters = new Map<string, string>();
+          const query = {
+            select: () => query,
+            eq: (key: string, val: string) => { filters.set(key, val); return query; },
+            in: async () => ({ data: [{ question_id: qid, part: reading ? 5 : 1, correct_index: 2,
+              correct_answer: "C", explanation: "Secret", explanation_vi: "Giải thích" }], error: null }),
+            insert: (row: Record<string, unknown>) => { pending = row; return query; },
+            maybeSingle: async () => {
+              if (table === "exam_sets") return { data: exam, error: null };
+              if (table !== "exam_attempts") throw Error("Unexpected table");
+              if (!pending) return { data: rows.get(filters.get("id")!), error: null };
+              const id = String(pending.id);
+              if (rows.has(id)) return { data: null, error: { code: "23505" } };
+              rows.set(id, pending);
+              return { data: null, error: { code: "NETWORK" } }; // committed but response lost
+            },
+          };
+          return query;
+        },
+      });
+
+      expect(await recoverExamAttemptAction(lookup)).toEqual({ status: "not-found" });
+      expect(await submit({ ...payload, scope: { ...scope, paperVersion: "f".repeat(64) } }))
+        .toMatchObject({ success: false, scopeChanged: true });
+      expect(rows.size).toBe(0);
+      expect(await submit(payload)).toMatchObject({ success: false, checkReceipt: true });
+      expect(rows.size).toBe(1);
+      const retry = await submit({ ...payload, timeSpentSeconds: 83 });
+      expect(retry).toMatchObject({ success: true, evaluation: { rawScore: 0, timeSpentSeconds: 57 } });
+      expect(await submit({ ...payload, userAnswers: { [qid]: 2 } })).toMatchObject({ conflict: true });
+      mockCreateAdminClient.mockClear();
+      const id = [...rows.keys()][0];
+      expect(await recoverExamAttemptAction(lookup)).toEqual({
+        status: "completed", attemptId: id, rawScore: 0, scaledScore: retry.evaluation?.scaledScore, seconds: 57,
+      });
+      expect(await recoverExamAttemptAction({ ...lookup, paperVersion: "f".repeat(64) })).toEqual({ status: "not-found" });
+      expect(await recoverExamAttemptAction({ ...lookup, submissionToken: "malformed" })).toEqual({ status: "invalid" });
+      expect(await recoverExamAttemptAction({ ...lookup, mode: reading ? "listening" : "reading" })).toEqual({ status: "unauthorized" });
+      expect(await recoverExamAttemptAction({ ...lookup, examSetId: "other" })).toEqual({ status: "unauthorized" });
+      readingFailed = true;
+      expect(await recoverExamAttemptAction(lookup)).toEqual({ status: "unavailable" });
+      readingFailed = false;
+      const original = rows.get(id)!;
+      for (const mismatch of [{ user_id: "outsider" }, { status: "abandoned" }, { exam_set_id: "other" },
+        { detailed_results: { mode, paper_version: "different" } }, { id: "other" }]) {
+        rows.set(id, { ...original, ...mismatch });
+        expect(await recoverExamAttemptAction(lookup)).toEqual({ status: "unavailable" });
+      }
+      readOnly.mockClear();
+      mockGetOptionalUser.mockResolvedValueOnce({ user: null }).mockResolvedValueOnce({ user: { id: "second-account" }, supabase: { from: readOnly } });
+      expect(await recoverExamAttemptAction(lookup)).toEqual({ status: "unauthorized" });
+      expect(await recoverExamAttemptAction(lookup)).toEqual({ status: "unauthorized" });
+      expect(readOnly).not.toHaveBeenCalled();
+      expect(mockCreateAdminClient).not.toHaveBeenCalled();
+      expect(rows.size).toBe(1);
     });
 
     it.each(["reading", "listening"] as const)("one durable %s result on retry; edits cannot overwrite it", async (mode) => {

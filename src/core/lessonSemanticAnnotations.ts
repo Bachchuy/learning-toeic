@@ -96,20 +96,20 @@ export const LESSON_SEMANTIC_ANNOTATIONS: Record<string, readonly SemanticSpan[]
       "role": "noun"
     }
   ],
-  "The customer's specific complaint was not addressed in his e-mail.": [
+  "The baker's silver tray caught the morning light.": [
     {
       "start": 0,
-      "text": "The customer's",
+      "text": "The baker's",
       "role": "possessive"
     },
     {
-      "start": 15,
-      "text": "specific",
+      "start": 12,
+      "text": "silver",
       "role": "adjective"
     },
     {
-      "start": 24,
-      "text": "complaint",
+      "start": 19,
+      "text": "tray",
       "role": "noun"
     }
   ],

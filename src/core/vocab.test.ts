@@ -206,12 +206,12 @@ describe("resolveDualDetails", () => {
   });
 
   it("phân bổ rõ nét nghĩa danh từ và động từ cho từ lease", () => {
-    // Ngữ cảnh dùng như động từ: "They decided to lease the property rather than buy it."
+    // Ngữ cảnh dùng như động từ: "Our club plans to lease a studio for the winter."
     const leaseVerbContext = resolveDualDetails(
       "lease",
       "n,v.",
       "Khế ước, hợp đồng cho thuê",
-      "They decided to lease the property rather than buy it."
+      "Our club plans to lease a studio for the winter."
     );
     expect(leaseVerbContext.isDual).toBe(true);
     expect(leaseVerbContext.nounMeaning?.toLowerCase()).toContain("hợp đồng cho thuê");
@@ -250,7 +250,7 @@ describe("resolveDualDetails", () => {
 
   it("nhận diện vai trò ngữ pháp của từ trong câu bằng detectWordRoleInSentence", () => {
     expect(
-      detectWordRoleInSentence("lease", "They decided to lease the property rather than buy it.")
+      detectWordRoleInSentence("lease", "Our club plans to lease a studio for the winter.")
     ).toBe("verb");
 
     expect(

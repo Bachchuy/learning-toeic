@@ -21,7 +21,8 @@ describe("Visual Journey reviewed content",()=>{
     for(const j of JOURNEYS){
       expect(j.hotspots).toHaveLength(4);expect(new Set(j.hotspots.map(h=>h.scene)).size).toBe(4);
       for(const h of j.hotspots){
-        expect(sceneAsset(h.scene)?.sources.some(s=>s!=="it")).toBe(true);
+        expect(sceneAsset(h.scene)).toBeDefined();
+        expect(sceneAsset(h.scene)?.group).not.toBe("technology");
         expect(h.x).toBeGreaterThanOrEqual(10);expect(h.x).toBeLessThanOrEqual(90);
         expect(h.y).toBeGreaterThanOrEqual(15);expect(h.y).toBeLessThanOrEqual(85);
       }

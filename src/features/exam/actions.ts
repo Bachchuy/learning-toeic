@@ -1,6 +1,6 @@
 "use server";
 
-import { persistAttempt } from "./persist-attempt";
+import { persistAttempt, attemptId, examScope, examOwnerKey } from "./persist-attempt";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getOptionalUser } from "@/shared/auth";
@@ -22,6 +22,9 @@ import type {
   ExamAttemptHistoryItem,
   ReadingExamData,
   ExamListeningData,
+  AttemptLookup,
+  AttemptRecovery,
+  ExamScope,
   SubmitExamPayload,
   SubmitExamResult,
   SubmitListeningExamResult,
@@ -190,12 +193,53 @@ export async function getExamHistoryAction(): Promise<ExamAttemptHistoryItem[]> 
 }
 
 /**
+ * Read the stored receipt, never regrade the paper or return answers. The browser may
+ * have lost the entire submit response, so it cannot be required to know the row id.
+ */
+export async function recoverExamAttemptAction(input: AttemptLookup): Promise<AttemptRecovery> {
+  try {
+    const { user, supabase } = await getOptionalUser();
+    if (!user) return { status: "unauthorized" };
+    if (!input || (input.mode !== "reading" && input.mode !== "listening") ||
+        typeof input.examSetId !== "string" || !input.examSetId || input.examSetId.length > 128 ||
+        typeof input.submissionToken !== "string" || !/^[0-9a-f]{32}$/.test(input.submissionToken) ||
+        (input.paperVersion !== null && (typeof input.paperVersion !== "string" ||
+          !/^[0-9a-f]{64}$/.test(input.paperVersion)))) return { status: "invalid" };
+
+    const { examSetId, mode, submissionToken, paperVersion } = input;
+    if (input.ownerKey !== examOwnerKey(user.id, examSetId, mode)) return { status: "unauthorized" };
+    const id = attemptId({ userId: user.id, examSetId, mode, token: submissionToken, paperVersion: paperVersion ?? undefined });
+    // RLS + explicit owner, set, completed status, skill and published-content digest.
+    const { data, error } = await supabase.from("exam_attempts")
+      .select("id,user_id,exam_set_id,status,time_spent_seconds,correct_count_reading,correct_count_listening,score_reading,score_listening,detailed_results")
+      .eq("id", id).eq("user_id", user.id).eq("exam_set_id", examSetId).eq("status", "completed")
+      .maybeSingle();
+    if (error) return { status: "unavailable" };
+    if (data === null) return { status: "not-found" };
+    if (!data || data.id !== id || data.user_id !== user.id || data.exam_set_id !== examSetId ||
+        data.status !== "completed" || data.detailed_results?.mode !== mode ||
+        (data.detailed_results?.paper_version ?? null) !== paperVersion) return { status: "unavailable" };
+
+    const rawScore = data[`correct_count_${mode}`], scaledScore = data[`score_${mode}`];
+    const seconds = data.time_spent_seconds;
+    if (![rawScore, scaledScore, seconds].every(n => Number.isSafeInteger(n) && n >= 0)) {
+      return { status: "unavailable" };
+    }
+    return { status: "completed", attemptId: id, rawScore, scaledScore, seconds };
+  } catch {
+    return { status: "unavailable" };
+  }
+}
+
+/**
  * Server Action: Lấy 100 câu hỏi Reading Part 5 + 6 + 7 của 1 đề thi
  * BẤT BIẾN BẢO MẬT: Tuyệt đối KHÔNG trả về đáp án đúng hay giải thích!
  */
 export async function getReadingExamAction(
   slug: string
-): Promise<ReadingExamData | null> {
+): Promise<(ReadingExamData & { scope: ExamScope }) | null> {
+  const { user } = await getOptionalUser();
+  if (!user) return null;
   let examData: RawExamRow | null = null;
 
   try {
@@ -280,6 +324,7 @@ export async function getReadingExamAction(
     slug: examData.slug,
     title: examData.title,
     description: examData.description,
+    scope: examScope(user.id, examData.id, "reading", examData.content.reading),
     durationMinutes: 75,
     totalQuestions: questions.length,
     questions,
@@ -296,7 +341,7 @@ export async function submitReadingExamAction(
 ): Promise<SubmitExamResult> {
   const { user } = await getOptionalUser();
   if (!user) {
-    return { success: false, error: "Vui lòng đăng nhập để nộp bài thi." };
+    return { success: false, scopeChanged: true, error: "Vui lòng đăng nhập để nộp bài thi." };
   }
 
   const { examSetId, userAnswers, timeSpentSeconds, submissionToken } = payload;
@@ -336,6 +381,11 @@ export async function submitReadingExamAction(
     }
 
     const rawExam = examSet as unknown as RawExamRow;
+    const current = examScope(user.id, rawExam.id, "reading", rawExam.content?.reading);
+    if (payload.scope !== undefined && (payload.scope?.ownerKey !== current.ownerKey ||
+        payload.scope?.paperVersion !== current.paperVersion)) {
+      return { success: false, scopeChanged: true, error: "Tài khoản hoặc phiên bản đề đã thay đổi." };
+    }
     const reading = rawExam.content?.reading;
     if (!reading) {
       return { success: false, error: "Nội dung phần Reading của đề thi không hợp lệ." };
@@ -414,6 +464,7 @@ export async function submitReadingExamAction(
     // 4. Lưu kết quả vào exam_attempts cho user đã xác thực (bắt buộc thành công trước khi trả kết quả)
     const saved = await persistAttempt(adminSupabase, {
       userId: user.id, examSetId, mode: "reading", token: submissionToken,
+      paperVersion: payload.scope ? current.paperVersion : undefined,
       answers: sanitizedAnswers, evaluation,
     });
     if (saved.status === "conflict") {
@@ -424,9 +475,9 @@ export async function submitReadingExamAction(
     }
     if (saved.status !== "saved") {
       return {
-        success: false,
+        success: false, checkReceipt: true,
         error:
-          "Không thể lưu kết quả bài thi vào lịch sử. Đáp án của bạn vẫn được giữ nguyên, vui lòng bấm Nộp bài để thử lại.",
+          "Chưa xác nhận được kết quả. Hãy kiểm tra trước khi nộp lại.",
       };
     }
 
@@ -438,7 +489,7 @@ export async function submitReadingExamAction(
   } catch (err: unknown) {
     console.error("[submitReadingExamAction] Error:", err);
     return {
-      success: false,
+      success: false, checkReceipt: true,
       error: err instanceof Error ? err.message : "Đã xảy ra lỗi khi chấm bài thi.",
     };
   }
@@ -451,7 +502,9 @@ export async function submitReadingExamAction(
  */
 export async function getListeningExamAction(
   slug: string
-): Promise<ExamListeningData | null> {
+): Promise<(ExamListeningData & { scope: ExamScope }) | null> {
+  const { user } = await getOptionalUser();
+  if (!user) return null;
   let examData: RawExamRow | null = null;
 
   try {
@@ -484,6 +537,7 @@ export async function getListeningExamAction(
     slug: examData.slug,
     title: examData.title,
     description: examData.description,
+    scope: examScope(user.id, examData.id, "listening", examData.content.listening),
     durationMinutes: 45,
     totalQuestions: questions.length,
     questions,
@@ -499,7 +553,7 @@ export async function submitListeningExamAction(
 ): Promise<SubmitListeningExamResult> {
   const { user } = await getOptionalUser();
   if (!user) {
-    return { success: false, error: "Vui lòng đăng nhập để nộp bài thi." };
+    return { success: false, scopeChanged: true, error: "Vui lòng đăng nhập để nộp bài thi." };
   }
 
   const { examSetId, userAnswers, timeSpentSeconds, submissionToken } = payload;
@@ -538,6 +592,11 @@ export async function submitListeningExamAction(
     }
 
     const rawExam = examSet as unknown as RawExamRow;
+    const current = examScope(user.id, rawExam.id, "listening", rawExam.content?.listening);
+    if (payload.scope !== undefined && (payload.scope?.ownerKey !== current.ownerKey ||
+        payload.scope?.paperVersion !== current.paperVersion)) {
+      return { success: false, scopeChanged: true, error: "Tài khoản hoặc phiên bản đề đã thay đổi." };
+    }
     if (!rawExam.content?.listening) {
       return {
         success: false,
@@ -588,6 +647,7 @@ export async function submitListeningExamAction(
 
     const saved = await persistAttempt(adminSupabase, {
       userId: user.id, examSetId, mode: "listening", token: submissionToken,
+      paperVersion: payload.scope ? current.paperVersion : undefined,
       answers: sanitizedAnswers, evaluation,
     });
     if (saved.status === "conflict") {
@@ -598,9 +658,9 @@ export async function submitListeningExamAction(
     }
     if (saved.status !== "saved") {
       return {
-        success: false,
+        success: false, checkReceipt: true,
         error:
-          "Không thể lưu kết quả bài thi Listening vào lịch sử. Đáp án của bạn vẫn được giữ nguyên, vui lòng bấm Nộp bài để thử lại.",
+          "Chưa xác nhận được kết quả. Hãy kiểm tra trước khi nộp lại.",
       };
     }
 
@@ -612,7 +672,7 @@ export async function submitListeningExamAction(
   } catch (err: unknown) {
     console.error("[submitListeningExamAction] Error:", err);
     return {
-      success: false,
+      success: false, checkReceipt: true,
       error:
         err instanceof Error
           ? err.message

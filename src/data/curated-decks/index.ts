@@ -48,7 +48,7 @@ export interface CuratedDeckSummary {
   topicCounts: Record<string, number>;
 }
 
-// The four legacy JSON snapshots remain available to offline reviewers only.
+// Keep all legacy IDs blocked. The candidate source tree omits the original files.
 // Do not import them here, even behind a flag: a bundler can retain the payload.
 const heldIds = new Set([
   "essential-600",

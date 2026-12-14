@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { submitListeningExamAction } from "../actions";
-import { createSubmissionIdentity } from "../submission-identity";
-import { useExamTimer } from "../hooks/use-exam-timer";
+import { submitListeningExamAction, recoverExamAttemptAction } from "../actions";
+import { ExamSession, type ExamControls } from "./exam-session";
+import type { ExamScope } from "../types";
 import { ExamSubmitModal } from "./exam-submit-modal";
 import {
   ListeningAudioPlayer,
@@ -34,7 +34,7 @@ import {
 } from "lucide-react";
 
 interface ListeningExamSimulatorProps {
-  examData: ExamListeningData;
+  examData: ExamListeningData & { scope: ExamScope };
 }
 
 const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
@@ -42,22 +42,28 @@ const OPTION_LETTERS = ["A", "B", "C", "D"] as const;
 export function ListeningExamSimulator({
   examData,
 }: ListeningExamSimulatorProps) {
-  const { questions, groups, totalQuestions, durationMinutes, title, examSetId } =
-    examData;
+  return (
+    <ExamSession<ExamListeningEvaluation> paper={examData} mode="listening"
+      submit={submitListeningExamAction} recover={recoverExamAttemptAction}
+      result={(evaluation, retake) => (
+        <ListeningResultView examTitle={examData.title} evaluation={evaluation} onRetake={retake} />
+      )}>
+      {controls => <ListeningQuestions examData={examData} {...controls} />}
+    </ExamSession>
+  );
+}
 
+function ListeningQuestions({
+  examData, userAnswers, handleSelectOption, isSubmitting, submitError, storageWarning,
+  showSubmitModal, setShowSubmitModal, handleSubmitExam, timeLeft, formattedTime, timerColorClass,
+}: ListeningExamSimulatorProps & ExamControls) {
+  const { questions, groups, totalQuestions, title } = examData;
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
   const [flaggedIds, setFlaggedIds] = useState<Set<string>>(() => new Set());
   const [showTranscript, setShowTranscript] = useState(false);
   const [paletteFilter, setPaletteFilter] = useState<
     "all" | "p1" | "p2" | "p3" | "p4" | "flagged" | "unanswered"
   >("all");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-  const [evaluation, setEvaluation] = useState<ExamListeningEvaluation | null>(
-    null
-  );
-  const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [paletteOpen,setPaletteOpen]=useState(false);
 
   const currentQuestion: ListeningQuestionItem | undefined = questions[currentIdx];
@@ -119,52 +125,6 @@ export function ListeningExamSimulator({
     return [{ text: currentQuestion.stem }];
   }, [currentQuestion, currentGroup]);
 
-  const latestAnswersRef = useRef(userAnswers);
-  const submissionLock = useRef(false);
-  const attempt = useMemo(() => createSubmissionIdentity(examSetId, "listening"), [examSetId]);
-  const [conflict, setConflict] = useState(false);
-  const submitted = useRef(false);
-
-  const handleAutoSubmit = useCallback(async () => {
-    if (submissionLock.current || submitted.current) return;
-    submissionLock.current = true;
-    setShowSubmitModal(false);
-    setSubmitError(null);
-    setIsSubmitting(true);
-    try {
-      const res = await submitListeningExamAction({
-        examSetId,
-        submissionToken: attempt.get(),
-        userAnswers: latestAnswersRef.current,
-        timeSpentSeconds: durationMinutes * 60,
-      });
-      if (res.success && res.evaluation) {
-        submitted.current = true;
-        attempt.clear();
-        setEvaluation(res.evaluation);
-      } else {
-        if (res.conflict) setConflict(true);
-        setSubmitError(
-          res.error ||
-            "Không thể tự động nộp bài khi hết giờ. Đáp án vẫn được giữ nguyên, vui lòng bấm Nộp bài."
-        );
-      }
-    } catch {
-      setSubmitError(
-        "Lỗi kết nối máy chủ khi tự động nộp bài. Vui lòng bấm Nộp bài để thử lại."
-      );
-    } finally {
-      submissionLock.current = false;
-      setIsSubmitting(false);
-    }
-  }, [examSetId, durationMinutes, attempt]);
-
-  const { timeLeft, formattedTime, timerColorClass, resetTimer } = useExamTimer({
-    durationMinutes,
-    onTimeUp: handleAutoSubmit,
-    isPaused: !!evaluation || isSubmitting || conflict,
-  });
-
   const answeredCount = useMemo(
     () => Object.keys(userAnswers).length,
     [userAnswers]
@@ -182,13 +142,6 @@ export function ListeningExamSimulator({
     });
   }, [questions, paletteFilter, flaggedIds, userAnswers]);
 
-  const handleSelectOption = (qId: string, optionIndex: number) => {
-    if (submissionLock.current || submitted.current || timeLeft === 0) return;
-    const next = { ...latestAnswersRef.current, [qId]: optionIndex };
-    latestAnswersRef.current = next;
-    setUserAnswers(next);
-  };
-
   const handleToggleFlag = (qId: string) => {
     setFlaggedIds((prev) => {
       const next = new Set(prev);
@@ -197,75 +150,6 @@ export function ListeningExamSimulator({
       return next;
     });
   };
-
-  const handleSubmitExam = async () => {
-    if (submissionLock.current || submitted.current) return;
-    submissionLock.current = true;
-    setSubmitError(null);
-    setIsSubmitting(true);
-    setShowSubmitModal(false);
-    const timeSpent = durationMinutes * 60 - timeLeft;
-
-    try {
-      const res = await submitListeningExamAction({
-        examSetId,
-        submissionToken: attempt.get(),
-        userAnswers: latestAnswersRef.current,
-        timeSpentSeconds: timeSpent,
-      });
-      if (res.success && res.evaluation) {
-        submitted.current = true;
-        attempt.clear();
-        setEvaluation(res.evaluation);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        if (res.conflict) setConflict(true);
-        setSubmitError(res.error || "Không thể chấm bài thi Listening lúc này.");
-      }
-    } catch {
-      setSubmitError("Lỗi kết nối máy chủ khi nộp bài Listening.");
-    } finally {
-      submissionLock.current = false;
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleRetake = () => {
-    attempt.clear();
-    setConflict(false);
-    submitted.current = false;
-    latestAnswersRef.current = {};
-    setEvaluation(null);
-    setUserAnswers({});
-    setShowTranscript(false);
-    setPaletteOpen(false);
-    setPaletteFilter("all");
-    setFlaggedIds(new Set());
-    setCurrentIdx(0);
-    setSubmitError(null);
-    resetTimer();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  if (conflict) {
-    return (
-      <section className="mx-auto max-w-md space-y-4 p-6">
-        <p role="alert">{submitError}</p>
-        <Link className="block underline" href="/exam">Xem lịch sử thi</Link>
-        <Button onClick={handleRetake}>Bắt đầu lượt mới</Button>
-      </section>
-    );
-  }
-
-  if (evaluation) {
-    return (
-      <ListeningResultView
-        examTitle={title}
-        evaluation={evaluation}
-        onRetake={handleRetake}
-      />
-    );
-  }
 
   if (!currentQuestion) {
     return (
@@ -285,7 +169,7 @@ export function ListeningExamSimulator({
           <Link
             href="/exam"
             aria-label="Rời khỏi phòng thi"
-            onClick={e=>{if(answeredCount>0&&!window.confirm("Rời phòng thi? Đáp án chưa nộp sẽ không được lưu."))e.preventDefault();}}
+            onClick={e=>{if(answeredCount>0&&!window.confirm(storageWarning ? "Rời phòng thi có thể làm mất đáp án chưa lưu. Vẫn rời?" : "Rời phòng thi? Thời gian vẫn tiếp tục chạy."))e.preventDefault();}}
             className="min-h-[44px] px-2.5 rounded-lg hover:bg-[#F1F5F9] text-[#475569] hover:text-[#0F172A] transition-colors inline-flex items-center gap-1.5 text-xs font-medium shrink-0"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
@@ -328,6 +212,12 @@ export function ListeningExamSimulator({
           </Button>
         </div>
       </header>
+
+      {storageWarning && (
+        <p role="status" className="mx-auto max-w-7xl p-3 text-sm text-amber-900">
+          Không lưu được bản nháp mới nhất. Đừng tải lại hoặc đóng tab trước khi nộp thành công.
+        </p>
+      )}
 
       {submitError && (
         <div className="max-w-7xl w-full mx-auto px-4 md:px-6 pt-4">

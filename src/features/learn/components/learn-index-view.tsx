@@ -1,5 +1,7 @@
 "use client";
 
+import {LearnSaveNotice} from "./learn-save-notice";
+
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import type { GrammarLessonSummary } from "@/core/grammarLessons";
@@ -240,7 +242,8 @@ export function LearnIndexView({
       </div>
 
 
-      {legacy.available&&<section className="space-y-2 rounded-xl border border-border-default bg-white p-4"><h2 className="font-semibold">Khôi phục tiến độ cũ</h2><p className="text-sm text-text-secondary">Trình duyệt này còn dữ liệu học trước khi tách tài khoản. Chỉ chuyển nếu đó là tiến độ của bạn. Dữ liệu sẽ được chuyển vào kho riêng của tài khoản hiện tại trên thiết bị này.</p><button type="button" className="min-h-11 rounded-lg border border-border-input px-3 text-sm font-semibold text-primary" onClick={()=>setImportError(!legacy.importLegacy())}>Chuyển tiến độ cũ của tôi</button>{importError&&<p role="status" className="text-sm">Không thể chuyển dữ liệu. Vui lòng kiểm tra bộ nhớ trình duyệt.</p>}</section>}
+      <LearnSaveNotice sticky/>
+      {legacy.available&&<section className="space-y-2 rounded-xl border border-border-default bg-white p-4"><h2 className="font-semibold">Khôi phục tiến độ cũ</h2><p className="text-sm text-text-secondary">Trình duyệt này còn dữ liệu học trước khi tách tài khoản. Chỉ chuyển nếu đó là tiến độ của bạn. Dữ liệu sẽ được chuyển vào kho riêng của tài khoản hiện tại trên thiết bị này.</p><button type="button" className="min-h-11 rounded-lg border border-border-input px-3 text-sm font-semibold text-primary" onClick={async()=>setImportError(!await legacy.importLegacy())}>Chuyển tiến độ cũ của tôi</button>{importError&&<p role="status" className="text-sm">Không thể chuyển dữ liệu. Vui lòng kiểm tra bộ nhớ trình duyệt.</p>}</section>}
       <AdaptiveReviewPanel/>
       <ProgressSyncPanel/>
       {viewMode === "roadmap" ? (

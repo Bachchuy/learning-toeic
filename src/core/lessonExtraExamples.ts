@@ -33,8 +33,9 @@ export const EXTRA_SECTION_EXAMPLES: Record<string, ExtraRuleExample[]> = {
       vi: "Sự tự tin của cô ấy cho thấy rõ lý do cô ấy dẫn dắt các cuộc đàm phán.",
     },
     {
-      en: "The customer's specific complaint was not addressed in his e-mail.",
-      vi: "Khiếu nại cụ thể của khách hàng chưa được giải quyết trong email của anh ấy.",
+      // Project-authored replacement; separate editorial review still required.
+      en: "The baker's silver tray caught the morning light.",
+      vi: "Chiếc khay bạc của người thợ làm bánh đón ánh nắng ban mai.",
     },
   ],
   "word_form::Sau Giới từ": [

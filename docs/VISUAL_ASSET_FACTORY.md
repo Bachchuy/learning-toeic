@@ -1,3 +1,7 @@
+# Trạng thái P1.1: tách tranh khỏi định nghĩa đang HOLD
+
+Ứng viên chỉ dùng 100 hình SVG với tên cảnh và chú thích tiếp cận **đã có sẵn** của dự án. Không vận chuyển 102 phép ghép nghĩa của bộ thẻ cũ. Chú thích tranh không thay thế định nghĩa. Đối chiếu chính xác nội dung thẻ với chú thích đã chuẩn hóa, không tự ghép dựa trên đầu từ. Các ghi chép theo lô bên dưới là **lịch sử**, không phải chỉ dẫn nhập lại học liệu hay phê duyệt phát hành. Xem [quy trình hiện tại](CURATED_RELEASE.md).
+
 # Visual Asset Factory — Batch 01
 
 Status: LOCAL REVIEW CANDIDATE. Branch feat/visual-learning; main/production unchanged. Owner approved the asset factory expansion after Visual Learning V3.

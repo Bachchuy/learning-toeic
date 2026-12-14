@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import held from "../scripts/curated-hold.json";
+import { hasHeldMarker } from "../scripts/curated-fingerprint.mjs";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -62,41 +65,52 @@ describe("offline curated deck checks", () => {
     expect(res.stderr).toContain("không nằm trong danh mục đã duyệt");
     expect(res.stderr + res.stdout).not.toContain(userId);
   }, 15000);
-  it("build guard rejects direct imports, copied files and inline payload markers", () => {
+  it("recognizes an inlined canary without exposing the held example", () => {
+    const sample = Buffer.from("Synthetic source example for offline verifier tests only.");
+    const part = sample.subarray(0, 32);
+    const sha = createHash("sha256").update(part).digest("hex");
+    const fp = part.reduce((acc, byte) => (Math.imul(acc, 31) + byte) >>> 0, 0);
+    const markers = new Map([[fp, new Set([sha])]]);
+    const joined = Buffer.concat([Buffer.from("prefix:"), sample, Buffer.from(":suffix")]);
+    expect(hasHeldMarker(joined, markers)).toBe(true);
+    expect(hasHeldMarker(part, markers)).toBe(true);
+    expect(hasHeldMarker(part.subarray(0, 31), markers)).toBe(false);
+    expect(hasHeldMarker(joined, new Map([[fp, new Set(["other"])]]))).toBe(false);
+  });
+
+  it("builds without originals but rejects held files across source and output", () => {
     const dir = mkdtempSync(join(tmpdir(), "curated-test-"));
     try {
       for (const sub of [
-        "src/data/curated-decks",
-        "public",
-        ".next/static",
-        ".next/server",
-      ])
-        mkdirSync(join(dir, sub), { recursive: true });
-      const sample =
-        "Synthetic example for this isolated check with no real deck records.";
-      writeFileSync(
-        join(dir, "src/data/curated-decks/fixture.json"),
-        JSON.stringify([{ example: sample }])
-      );
+        "src/data/curated-decks", "tests", "public", "docs",
+        ".next/static", ".next/server", ".next/standalone",
+      ]) mkdirSync(join(dir, sub), { recursive: true });
+
       const check = () =>
         spawnSync(
           process.execPath,
           [resolve("scripts/check-curated-release.mjs"), "--built"],
           { cwd: dir, encoding: "utf8" }
-        ).status;
-      expect(check()).toBe(0);
-      for (const [file, content] of [
-        [
-          "src/runtime.ts",
-          'import data from "./data/curated-decks/fixture.json";',
-        ],
-        ["public/fixture.json", "[]"],
-        [".next/server/page.js", JSON.stringify(sample)],
-        [".next/static/chunk.js", JSON.stringify(sample)],
-      ]) {
+        );
+      expect(check().status).toBe(0);
+      const filename = held[0].filename;
+      const cases = [
+        ...held.map(({filename}) => ["src/data/curated-decks/" + filename, "[]"]),
+        ["src/data/curated-decks/renamed.json", "[]"],
+        ["src/runtime.ts", 'import deck from "./' + filename + '";'],
+        ["tests/fixture.ts", "readFileSync('" + filename + "')"],
+        ["public/" + filename, "[]"],
+        ["docs/" + filename, "[]"],
+        [".next/server/page.js", JSON.stringify(filename)],
+        [".next/static/chunk.js", JSON.stringify(filename)],
+        [".next/standalone/" + filename, "[]"],
+      ];
+      for (const [file, content] of cases) {
         const dest = join(dir, file);
         writeFileSync(dest, content);
-        expect(check()).toBe(1);
+        const result = check();
+        expect(result.status, file).toBe(1);
+        expect(result.stderr).toMatch(/(deck file|deck payload or reference)/);
         rmSync(dest);
       }
     } finally {

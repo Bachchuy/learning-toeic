@@ -1,0 +1,94 @@
+[
+  {
+    "id": "essential-600",
+    "status": "HOLD",
+    "filename": "essential-600-words.json",
+    "rows": 615,
+    "sha256": "7da2163913def99bcf914480130312d3930743cb48db9e6e44972285f63c1ca0",
+    "samples": [
+      {
+        "fingerprint": 3193924703,
+        "sha256": "3435745873b1ce660c1751e7acdd0e8001820f510df8f2c3c47325fdc9e86c13"
+      },
+      {
+        "fingerprint": 2765191819,
+        "sha256": "b808e935bfce139ff66cca007c2279419cc625588e307cef5e6d9345aff10e1a"
+      },
+      {
+        "fingerprint": 2799239271,
+        "sha256": "ee352dd811e429f41c2c50f70c523e0bd79b28f62c0e5612378ec5d703b52d2f"
+      },
+      {
+        "fingerprint": 1693071470,
+        "sha256": "b3ab8678e71de1d6d42f078882e3c8791a46cf206ad77a1a34fb9268b60e4735"
+      },
+      {
+        "fingerprint": 237680,
+        "sha256": "bd70268520b3b01cbfe72ad569fdd2152b511d7c84e622db0c844ee59a7b4bfa"
+      }
+    ]
+  },
+  {
+    "id": "ets-vocab",
+    "status": "HOLD",
+    "filename": "ets-part5-vocab.json",
+    "rows": 1725,
+    "sha256": "8a1ac0cfd1fccaee403c8f45e5ee1b3103a128bdb2db93d8366f249bdd6f2e99",
+    "samples": [
+      {
+        "fingerprint": 3997919265,
+        "sha256": "d26ecb15f0e522a7516912eca14ca467d2cee2c00aabd11014166fa2a73e5c5a"
+      },
+      {
+        "fingerprint": 3861127223,
+        "sha256": "a25bc55851092efeaafcce03cd5bd0923378e6be18cd1a6b126fda879335b8e4"
+      },
+      {
+        "fingerprint": 3158613785,
+        "sha256": "915de6bf62811d46cc2b21ed7e51a47131d999d725d3df38b14f2b2c64df31a5"
+      }
+    ]
+  },
+  {
+    "id": "common-idioms",
+    "status": "HOLD",
+    "filename": "common-toeic-idioms.json",
+    "rows": 115,
+    "sha256": "b7a3c81b31f8fbecc160e46480f799b3e3e18e266fcdc90f906ac39e6a71d25f",
+    "samples": [
+      {
+        "fingerprint": 648391597,
+        "sha256": "557bda32c18f2ea8f4a6a2f468f074cfea6853f0cec6173d98ed4a243eaec172"
+      },
+      {
+        "fingerprint": 3291035891,
+        "sha256": "5ef9fb9dc278473e1816315b1163c05372f2ee5a6e8606e5aa95f4e4cc561f6d"
+      },
+      {
+        "fingerprint": 1481356773,
+        "sha256": "58880f30f19fdf38e4cdc7f0cc59888d55db5c60ea5c2a5ea87a8b44bc9ae90f"
+      }
+    ]
+  },
+  {
+    "id": "it-vocab",
+    "status": "HOLD",
+    "filename": "it-vocab.json",
+    "rows": 778,
+    "sha256": "6e2a547fb0928a04a125e218950f20efb9dd19df37456423b9fae14b5ab12427",
+    "samples": [
+      {
+        "fingerprint": 1692787464,
+        "sha256": "63926efa25bdc48ca75b301a4d952b996079d54106a3a03834bd4c24ebb93a82"
+      },
+      {
+        "fingerprint": 3973444317,
+        "sha256": "57d61b143d02e807b73a628b7a95b0fda8212d0701aa89229cbb8d9767e5a44e"
+      },
+      {
+        "fingerprint": 789170665,
+        "sha256": "f1f8fd427f412fbf70ef2b0b9da49793da44f2e1c3da7213f2a5a67b3901d29e"
+      }
+    ]
+  }
+]
