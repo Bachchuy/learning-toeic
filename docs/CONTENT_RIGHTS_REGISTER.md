@@ -29,3 +29,26 @@ asset ID/path; content type; source URL/reference; author/rightsholder; creation
 
 ## Release decision
 No distribution of unverified assets in a public beta; if rights are unavailable, build an explicitly approved original/licensed corpus and ensure unapproved assets are excluded from served data, seed scripts, static bundles and distributed repository copies. Do not assume disabling a UI link alone excludes an asset. Owner to decide scope and obtain appropriate legal advice. No assets were deleted or changed in this pass.
+
+## Rà soát bổ sung 14/12/2026 — học liệu và thẻ đã lưu
+
+Mốc kiểm tra: `a4ba3f685441883492f6cb9d8ceb3d3ccef368dc`. Cả bốn bộ bên dưới tiếp tục **HOLD**. Mã băm chỉ định danh đúng bản được kiểm tra, không xác nhận quyền sử dụng hoặc chất lượng. Không đưa các bản JSON đang giữ vào gói phát hành; việc ẩn trên giao diện không thay thế kiểm tra tệp, đường nạp dữ liệu và bản triển khai.
+
+| Tệp trong `src/data/curated-decks/` | Số dòng dữ liệu | SHA-256 |
+|---|---:|---|
+| `essential-600-words.json` | 615 | `7da2163913def99bcf914480130312d3930743cb48db9e6e44972285f63c1ca0` |
+| `ets-part5-vocab.json` | 1.725 | `8a1ac0cfd1fccaee403c8f45e5ee1b3103a128bdb2db93d8366f249bdd6f2e99` |
+| `common-toeic-idioms.json` | 115 | `b7a3c81b31f8fbecc160e46480f799b3e3e18e266fcdc90f906ac39e6a71d25f` |
+| `it-vocab.json` | 778 | `6e2a547fb0928a04a125e218950f20efb9dd19df37456423b9fae14b5ab12427` |
+
+### Hai điều kiện phải kiểm tra riêng trước khi mở lại
+
+1. **Nguồn và quyền**: đối chiếu từng phiên bản với chứng từ, phạm vi sử dụng của văn bản, hình và âm thanh, yêu cầu ghi công, ngày duyệt và người duyệt. Chưa có chứng từ mới trong lượt này. Không suy rộng xác nhận của chủ dự án về câu hỏi thi thử sang học liệu khác.
+2. **Chất lượng dạy học**: 36 trong 43 dòng Essential ghi `adv.` nhưng lại gán chính mục từ đó là `verb` trong họ từ. Ví dụ lỗi: `uniformlyment` và `uniformlyable` ở dòng 1374–1389. Soát biến thể bằng từ điển, đọc lại cụm từ trong câu hoàn chỉnh, không nối hậu tố theo mẫu. 615 dòng chỉ còn 610 khóa sau khi bỏ khoảng trắng hai đầu và chuyển chữ thường. `express` có cả nghĩa động từ lẫn tính từ; không ghép ví dụ chỉ theo chữ. Nếu không xác định được nghĩa, để trống phần bổ sung thay vì tự đoán. Không dựa vào số dòng lỗi đã phát hiện để suy ra các dòng khác đều đúng.
+
+### Giới hạn xử lý thẻ cũ
+
+- `src/core/curated-content-qa.ts` chỉ lọc bản sao metadata khi đọc ở sổ từ và ôn tập. Nhận biết qua cờ cũ `is_essential_600` hoặc cặp đường dẫn âm thanh và hình ảnh đúng dạng bộ nhập cũ trên `audio.tflat.vn`. Cả 615 dòng của bản được kiểm tra đều có cặp này. Tên từ, chủ đề, tên sổ hoặc một URL đơn lẻ không đủ để quy nguồn. Đây không phải phép kiểm tra bản quyền.
+- Với bản ghi nhận diện được, tạm ẩn họ từ, cụm từ, đồng nghĩa, ghi chú sử dụng, ví dụ TOEIC bổ sung và nhãn Essential. Bản nhập có cặp phương tiện cũ cũng ẩn diễn giải nhập kèm. Không chuyển URL hình/âm thanh bị giữ vào giao diện ôn tập; không thay bằng tài nguyên mới. Âm thanh cá nhân khác nguồn được giữ. Luồng phát âm mặc định của ứng dụng (TTS hoặc giọng trình duyệt) được quản lý riêng, **không** vì có bộ lọc này mà được coi là ngoại tuyến hay đã cấp phép.
+- Không sửa từ, nghĩa, ngữ cảnh người học, lịch FSRS hoặc bất cứ dòng CSDL nào. Bản cũ không có dấu nguồn đủ rõ, dữ liệu chính trên thẻ và bản ghi đã được chỉnh thủ công vẫn cần đối chiếu riêng. Đây không phải thao tác xóa nội dung khỏi kho hay chứng nhận đủ điều kiện phát hành.
+- Kiểm tra ngoại tuyến: `npm test -- --no-cache src/core/curated-content-qa.test.ts src/features/review/actions.test.ts`. Dữ liệu nguồn chỉ được đọc trong kiểm thử; không gọi dịch vụ bên ngoài hay nạp thẻ vào CSDL.

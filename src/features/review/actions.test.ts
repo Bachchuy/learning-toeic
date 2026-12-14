@@ -17,6 +17,7 @@ vi.mock("@/features/practice/actions", () => ({
 }));
 
 import { getReviewCardsAction } from "./actions";
+import type { VocabMetadata } from "@/features/vocab/types";
 
 interface NotebookFixture {
   id: string;
@@ -44,11 +45,7 @@ interface ReviewCardFixture {
     context_translation?: string;
     part_of_speech?: string;
     phonetic?: string;
-    metadata?: {
-      topic?: string;
-      audio_url?: string;
-      phonetic?: string;
-    };
+    metadata?: VocabMetadata;
     notebook_id: string | null;
   };
 }
@@ -431,6 +428,51 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     expect(res.totalCardsCount).toBe(1);
     expect(res.nextDueFormatted).toBe(expectedToeicDue);
     expect(res.nextDueFormatted).not.toBe(unexpectedItDue);
+  });
+
+  it("withholds managed supplements without resetting FSRS or discarding custom audio", async () => {
+    const base = {
+      notebookId: "nb-toeic",
+      topic: "Lớp tối",
+      due: "2000-01-01T00:00:00.000Z",
+    };
+    const legacy = makeCardFixture({ ...base, id: "old", word: "uniformly", meaning: "đồng đều" });
+    const personal = makeCardFixture({ ...base, id: "own", word: "express", meaning: "biểu đạt" });
+    const originalAudio = "https://example.org/personal.mp3";
+    legacy.vocab_entries.metadata = {
+      topic: base.topic,
+      audio_url: "https://audio.tflat.vn/audio/u.mp3",
+      image_url: "https://audio.tflat.vn/data/cache/images/u.jpg",
+      word_family: [{ word: "uniformlyment", pos: "noun", meaning_vi: "sai" }],
+      collocations: ["plan to uniformly"],
+    };
+    personal.vocab_entries.metadata = {
+      topic: base.topic,
+      audio_url: originalAudio,
+      detailed_explanation: "Thuật ngữ chuyên môn",
+    };
+    const before = structuredClone([legacy, personal]);
+    const mock = createMockSupabase({
+      notebooks: DEFAULT_NOTEBOOKS,
+      reviewCards: [legacy, personal],
+    });
+    mockGetOptionalUser.mockResolvedValue({ user: { id: "user-1" }, supabase: mock.supabase });
+
+    const { cards } = await getReviewCardsAction();
+    const filtered = cards.find((c) => c.id === legacy.id);
+    expect(filtered).toMatchObject({
+      word: legacy.vocab_entries.word,
+      meaning: legacy.vocab_entries.meaning,
+      context_sentence: legacy.vocab_entries.context_sentence,
+      audio_url: "",
+      due: legacy.due, state: legacy.state, stability: legacy.stability,
+      difficulty: legacy.difficulty, lapses: legacy.lapses, reps: legacy.reps,
+      last_review: legacy.last_review,
+    });
+    expect(filtered?.metadata).toEqual({ topic: base.topic });
+    expect(filtered?.previews?.map((p) => p.rating)).toEqual([1, 2, 3, 4]);
+    expect(cards.find((c) => c.id === personal.id)?.audio_url).toBe(originalAudio);
+    expect([legacy, personal]).toEqual(before);
   });
 
   it("keeps unassigned due cards when excluding IT", async () => {

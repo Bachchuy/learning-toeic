@@ -10,6 +10,7 @@ import {
 } from "@/core/fsrs";
 import { trackEventAction } from "@/features/practice/actions";
 import { enrichVocabMetadata } from "@/core/vocabDictionary";
+import { sanitizeCuratedMetadata } from "@/core/curated-content-qa";
 import type { VocabMetadata } from "@/features/vocab/types";
 import type { ReviewCardItem, ReviewFilterOptions, ReviewTopicInfo } from "./types";
 import { IT_NOTEBOOK_NAME, excludeNotebookFilter } from "@/core/review-scope";
@@ -308,9 +309,10 @@ export async function getReviewCardsAction(
         vocab.context_sentence
       );
 
+      const stored = sanitizeCuratedMetadata(vocab.metadata ?? {});
       const metadata =
         vocab.metadata && Object.keys(vocab.metadata).length > 0 && !isOldBoilerplate
-          ? vocab.metadata
+          ? stored
           : enriched.metadata;
 
       const partOfSpeech = vocab.part_of_speech || enriched.part_of_speech || "";
@@ -328,7 +330,7 @@ export async function getReviewCardsAction(
         context_translation: vocab.context_translation,
         part_of_speech: partOfSpeech,
         phonetic,
-        audio_url: metadata.audio_url || (vocab.metadata as Record<string, unknown> | undefined)?.audio_url as string || "",
+        audio_url: metadata.audio_url || stored.audio_url || "",
         metadata,
         state: row.state,
         stability: Number(row.stability) || 0,
