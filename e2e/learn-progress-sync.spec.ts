@@ -28,8 +28,16 @@ test("Learn progress: authenticated backup, cross-device restore, stale revision
   await page.goto("/learn");await device.goto("/learn");
   const sync=page.locator("[data-progress-sync]"),remote=device.locator("[data-progress-sync]");
   await sync.locator("summary").click();await remote.locator("summary").click();
+  // A blank device can restore, never replace the remote copy with an empty store.
+  await remote.getByRole("button",{name:"Kiểm tra bản lưu"}).click();
+  await expect(remote.getByText("Chưa có tiến độ trên thiết bị để tải lên.")).toBeVisible();
+  await expect(remote.getByRole("button",{name:"Lưu bản trên thiết bị lên máy chủ"})).toHaveCount(0);
+  await device.evaluate(id=>localStorage.setItem("toeic_learn_progress_v1:user:"+id,JSON.stringify({
+    word_form:{solved:{"wf-position-noun-1":{isCorrect:false,selectedIndex:0}},recallMode:false}
+  })),a.id);
   await sync.getByRole("button",{name:"Kiểm tra bản lưu"}).click();
   await remote.getByRole("button",{name:"Kiểm tra bản lưu"}).click();
+  await expect(remote.getByRole("button",{name:"Lưu bản trên thiết bị lên máy chủ"})).toBeVisible();
   await expect(remote.getByRole("status")).toContainText("Chưa có bản lưu");
   await sync.getByRole("button",{name:"Lưu bản trên thiết bị lên máy chủ"}).click();
   await sync.getByRole("button",{name:"Xác nhận lưu"}).click();

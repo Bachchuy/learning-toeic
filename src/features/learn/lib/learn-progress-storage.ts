@@ -9,7 +9,7 @@ export function learnProgressStorageKey(userId:string|null):string{
  return LEARN_PROGRESS_STORAGE_KEY+(userId?":user:"+userId:":guest");
 }
 export function useLearnProgressScope(){return useContext(LearnProgressScope)}
-import {parseLearnProgressStore,parsePosition,EMPTY_TOPIC_PROGRESS,type StudyPosition,type StoredExerciseAttempt,type LearnProgressStore} from "./learn-progress-schema";
+import {parseLearnProgressStore,parseIntactProgress,hasStudyProgress,parsePosition,EMPTY_TOPIC_PROGRESS,type StudyPosition,type StoredExerciseAttempt,type LearnProgressStore} from "./learn-progress-schema";
 export {parseLearnProgressStore} from "./learn-progress-schema";
 export type {StudyPosition,StoredExerciseAttempt,TopicLearnProgress,LearnProgressStore} from "./learn-progress-schema";
 const LEARN_PROGRESS_CHANGE_EVENT = "toeic:learn-progress-changed";
@@ -95,16 +95,40 @@ function readRawSnapshot(key=LEARN_PROGRESS_STORAGE_KEY): string {
   }
 }
 
-function writeStore(nextStore: LearnProgressStore,key=LEARN_PROGRESS_STORAGE_KEY): void {
-  if (typeof window === "undefined") return;
+export type ProgressRead =
+  | { ok: true; raw: string | null; snapshot: LearnProgressStore }
+  | { ok: false; reason: "unavailable" | "invalid" };
+
+export function inspectScopedProgress(scope: string): ProgressRead {
   try {
-    window.localStorage.setItem(
-      key,
-      JSON.stringify(nextStore)
-    );
-    window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));
+    const raw = window.localStorage.getItem(scope);
+    if (raw === null) return { ok: true, raw, snapshot: {} };
+    const snapshot = parseIntactProgress(raw);
+    return snapshot ? { ok: true, raw, snapshot } : { ok: false, reason: "invalid" };
   } catch {
-    // Bỏ qua an toàn nếu trình duyệt chặn storage (private mode / quota exceeded)
+    return { ok: false, reason: "unavailable" };
+  }
+}
+
+// Keep UI fallback reads separate from every read-modify-write operation.
+export function updateScopedProgress(scope: string, update: (store: LearnProgressStore) => LearnProgressStore): boolean {
+  const current = inspectScopedProgress(scope);
+  if (!current.ok) return false;
+  const next = update(current.snapshot);
+  if (next === current.snapshot) return true;
+  return writeIfUnchanged(scope, current.raw, JSON.stringify(next));
+}
+
+function writeIfUnchanged(key: string, expected: string | null, data: string): boolean {
+  try {
+    const storage = window.localStorage;
+    if (storage.getItem(key) !== expected) return false;
+    storage.setItem(key, data);
+    if (storage.getItem(key) !== data) return false;
+    window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -153,43 +177,34 @@ export function useLearnTopicProgress(tagCode: string) {
 
   const recordExerciseResult = useCallback(
     (exerciseId: string, attempt: StoredExerciseAttempt) => {
-      const current = parseLearnProgressStore(readRawSnapshot(key));
-      writeStore(
-        applyExerciseResultToStore(current, tagCode, exerciseId, attempt),key
-      );
+      updateScopedProgress(key, current => applyExerciseResultToStore(current, tagCode, exerciseId, attempt));
     },
     [tagCode,key]
   );
 
   const clearExerciseResult = useCallback(
     (exerciseId: string) => {
-      const current = parseLearnProgressStore(readRawSnapshot(key));
-      writeStore(clearExerciseResultFromStore(current, tagCode, exerciseId),key);
+      updateScopedProgress(key, current => clearExerciseResultFromStore(current, tagCode, exerciseId));
     },
     [tagCode,key]
   );
 
   const setRecallMode = useCallback(
     (enabled: boolean) => {
-      const current = parseLearnProgressStore(readRawSnapshot(key));
-      writeStore(setTopicRecallModeInStore(current, tagCode, enabled),key);
+      updateScopedProgress(key, current => setTopicRecallModeInStore(current, tagCode, enabled));
     },
     [tagCode,key]
   );
 
   const resetProgress = useCallback(() => {
-    const current = parseLearnProgressStore(readRawSnapshot(key));
-    writeStore(resetTopicProgressInStore(current, tagCode),key);
+    updateScopedProgress(key, current => resetTopicProgressInStore(current, tagCode));
   }, [tagCode,key]);
 
   const confirmModule = useCallback((module:string)=>{
-    const current=parseLearnProgressStore(readRawSnapshot(key));
-    writeStore(confirmModuleInStore(current,tagCode,module),key);
+    updateScopedProgress(key, current => confirmModuleInStore(current,tagCode,module));
   },[tagCode,key]);
   const savePosition=useCallback((position:StudyPosition)=>{
-    const current=parseLearnProgressStore(readRawSnapshot(key));
-    const next=savePositionInStore(current,tagCode,position);
-    if(next!==current)writeStore(next,key);
+    updateScopedProgress(key, current => savePositionInStore(current,tagCode,position));
   },[tagCode,key]);
   return {
     position:topicProgress.position,
@@ -212,7 +227,7 @@ export function applyReviewResult(store:LearnProgressStore,key:ReviewKey,outcome
 export function useRecordReviewResult(){
  const scope=useLearnProgressScope();
  return useCallback((key:ReviewKey,outcome:ReviewOutcome,variant:ReviewVariant,wrong:number|null)=>{
-  writeStore(applyReviewResult(parseLearnProgressStore(readRawSnapshot(scope)),key,outcome,Date.now(),variant,wrong),scope);
+  updateScopedProgress(scope, current => applyReviewResult(current,key,outcome,Date.now(),variant,wrong));
  },[scope]);
 }
 export function useReviewRecord(key:ReviewKey){
@@ -238,13 +253,13 @@ export function useLegacyProgressImport(){
  const raw=useSyncExternalStore(subscribeToLearnProgress,readRawSnapshot,getServerSnapshot);
  const available=scope.includes(":user:")&&Object.keys(current).length===0&&Object.keys(parseLearnProgressStore(raw)).length>0;
  const importLegacy=()=>{
-  if(!scope.includes(":user:")||Object.keys(parseLearnProgressStore(readRawSnapshot(scope))).length)return false;
-  const previous=parseLearnProgressStore(readRawSnapshot());
-  if(!Object.keys(previous).length)return false;
+  const target=inspectScopedProgress(scope);
+  const previous=inspectScopedProgress(LEARN_PROGRESS_STORAGE_KEY);
+  if(!scope.includes(":user:")||!target.ok||Object.keys(target.snapshot).length)return false;
+  if(!previous.ok||!Object.keys(previous.snapshot).length)return false;
   try {
-   const serialized=JSON.stringify(previous);
-   window.localStorage.setItem(scope,serialized);
-   if(window.localStorage.getItem(scope)!==serialized)return false;
+   if(!writeIfUnchanged(scope,target.raw,JSON.stringify(previous.snapshot)))return false;
+   if(window.localStorage.getItem(LEARN_PROGRESS_STORAGE_KEY)!==previous.raw)return false;
    window.localStorage.removeItem(LEARN_PROGRESS_STORAGE_KEY);
    window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));
    return true;
@@ -253,8 +268,36 @@ export function useLegacyProgressImport(){
  return {available,importLegacy};
 }
 
-export function readScopedProgress(scope:string){return parseLearnProgressStore(readRawSnapshot(scope));}
-export function replaceScopedProgress(scope:string,expected:string,next:LearnProgressStore):boolean{
- if(typeof window==="undefined")return false;
- try{if(JSON.stringify(readScopedProgress(scope))!==expected)return false;const data=JSON.stringify(next);window.localStorage.setItem(scope,data);if(window.localStorage.getItem(scope)!==data)return false;window.dispatchEvent(new Event(LEARN_PROGRESS_CHANGE_EVENT));return true;}catch{return false;}
+// One account-scoped recovery copy, never uploaded automatically. A failed
+// checkpoint (e.g. quota exceeded) must stop the subsequent replacement.
+export function readRecovery(scope: string) {
+  const backup = inspectScopedProgress(scope + ":recovery");
+  return backup.ok && hasStudyProgress(backup.snapshot) ? backup : null;
+}
+
+export function keepRecovery(scope: string, snapshot: LearnProgressStore): boolean {
+  if (!hasStudyProgress(snapshot)) return true;
+  const raw = JSON.stringify(snapshot);
+  if (!parseIntactProgress(raw)) return false;
+  try {
+    const key = scope + ":recovery";
+    window.localStorage.setItem(key, raw);
+    return window.localStorage.getItem(key) === raw;
+  } catch {
+    return false;
+  }
+}
+
+export function replaceScopedProgress(scope: string, expected: string | null, next: LearnProgressStore): boolean {
+  const current = inspectScopedProgress(scope);
+  const data = JSON.stringify(next);
+  const validated = parseIntactProgress(data);
+  if (!current.ok || current.raw !== expected || !validated || !hasStudyProgress(validated)) return false;
+  if (current.raw === data) return true;
+  const backup = readRecovery(scope);
+  if (!keepRecovery(scope, current.snapshot)) return false;
+  if (writeIfUnchanged(scope, expected, data)) return true;
+  // If an undo failed, keep its original checkpoint available for another try.
+  if (backup?.raw === data) keepRecovery(scope, backup.snapshot);
+  return false;
 }

@@ -51,3 +51,32 @@ describe("account snapshot server boundary",()=>{
   expect(JSON.stringify(result)).not.toContain("private DB details");
  });
 });
+
+describe("progress preservation on both sides of the sync boundary", () => {
+  it("refuses blank, preference-only and partially corrupt snapshots before an insert or update", async () => {
+    for (const invalid of [
+      "{}", "{", '{"word_form":{"solved":{},"recallMode":true}}',
+      '{"word_form":{"solved":{"a":{"isCorrect":false,"selectedIndex":2},"b":null},"recallMode":false}}',
+      '{"word_form":{"solved":{"a":{"isCorrect":true,"selectedIndex":2,"typedAnswer":"word"}},"recallMode":false}}',
+    ]) {
+      for (const revision of [0, 2]) expect((await saveCloudProgress("account-a", invalid, revision)).ok).toBe(false);
+    }
+    expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("accepts valid field reordering from JSONB and missing legacy recall preference", async () => {
+    const reordered = { word_form: { recallMode: false, solved: snapshot.word_form.solved } };
+    mocks.maybeSingle.mockResolvedValue({ data: { ...row, snapshot: reordered }, error: null });
+    expect((await saveCloudProgress("account-a", JSON.stringify(reordered), 1)).ok).toBe(true);
+    expect(await readCloudProgress("account-a")).toMatchObject({ok: true, cloud: {snapshot}});
+    const legacy = JSON.stringify({ word_form: { solved: snapshot.word_form.solved } });
+    expect((await saveCloudProgress("account-a", legacy, 1)).ok).toBe(true);
+    expect(mocks.update).toHaveBeenCalledWith({ snapshot });
+  });
+
+  it("never treats a malformed remote copy as successful empty progress", async () => {
+    mocks.maybeSingle.mockResolvedValue({ data: { ...row, snapshot: { ...snapshot, broken: [] } }, error: null });
+    expect((await readCloudProgress("account-a")).ok).toBe(false);
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+});

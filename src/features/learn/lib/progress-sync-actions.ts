@@ -1,11 +1,13 @@
 "use server";
 import {getOptionalUser} from "@/shared/auth";
-import {parseLearnProgressStore,type LearnProgressStore} from "./learn-progress-schema";
+import {parseIntactProgress,hasStudyProgress,type LearnProgressStore} from "./learn-progress-schema";
 export type CloudProgress={snapshot:LearnProgressStore;revision:number;updatedAt:string};
 type Result={ok:true;cloud:CloudProgress|null}|{ok:false;error:string;conflict?:boolean};
 const unavailable="Không thể kết nối kho tiến độ. Dữ liệu trên thiết bị vẫn được giữ.";
 function cloudRow(row:{snapshot:unknown;revision:number;updated_at:string}):CloudProgress{
- return {snapshot:parseLearnProgressStore(JSON.stringify(row.snapshot)),revision:row.revision,updatedAt:row.updated_at};
+ const snapshot=parseIntactProgress(JSON.stringify(row.snapshot));
+ if(!snapshot||!Number.isSafeInteger(row.revision)||row.revision<1)throw new Error("Invalid cloud snapshot");
+ return {snapshot,revision:row.revision,updatedAt:row.updated_at};
 }
 export async function readCloudProgress(expectedUser:string):Promise<Result>{
  try{
@@ -21,9 +23,8 @@ export async function saveCloudProgress(expectedUser:string,raw:string,expectedR
   const {user,supabase}=await getOptionalUser();
   if(!user||user.id!==expectedUser)return {ok:false,error:"Phiên đăng nhập đã thay đổi."};
   if(typeof raw!=="string"||Buffer.byteLength(raw,"utf8")>500000||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)return {ok:false,error:"Dữ liệu tiến độ không hợp lệ hoặc quá lớn."};
-  const parsed:unknown=JSON.parse(raw);
-  const snapshot=parseLearnProgressStore(raw);
-  if(!parsed||typeof parsed!=="object"||Array.isArray(parsed)||JSON.stringify(parsed)!==JSON.stringify(snapshot))return {ok:false,error:"Dữ liệu tiến độ không hợp lệ."};
+  const snapshot=parseIntactProgress(raw);
+  if(!snapshot||!hasStudyProgress(snapshot))return {ok:false,error:"Không thể tải bản tiến độ trống hoặc không hợp lệ lên máy chủ."};
   const query=expectedRevision===0?supabase.from("learn_progress_snapshots").insert({id:user.id,snapshot}):supabase.from("learn_progress_snapshots").update({snapshot}).eq("id",user.id).eq("revision",expectedRevision);
   const {data,error}=await query.select("snapshot,revision,updated_at").maybeSingle();
   if(error&&error.code!=="23505")return {ok:false,error:unavailable};

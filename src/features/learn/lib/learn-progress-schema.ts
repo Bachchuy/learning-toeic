@@ -99,3 +99,46 @@ export function parseLearnProgressStore(raw: string): LearnProgressStore {
     return {};
   }
 }
+
+// localStorage and Postgres JSONB may order fields differently. A lossy parse
+// is fine for displaying a damaged snapshot, never for replacing another copy.
+function sameFields(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== "object" || typeof b !== "object" ||
+      Array.isArray(a) || Array.isArray(b)) return false;
+  return Object.keys(a).length === Object.keys(b).length &&
+    Object.entries(a).every(([key, value]) =>
+      Object.hasOwn(b, key) && sameFields(value, (b as Record<string, unknown>)[key])
+    );
+}
+
+export function parseIntactProgress(raw: string): LearnProgressStore | null {
+  try {
+    const value: unknown = JSON.parse(raw);
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    for (const topic of Object.values(value)) {
+      if (!topic || typeof topic !== "object" || Array.isArray(topic)) return null;
+      // Older snapshots may omit the recall preference or empty solved map.
+      if (!Object.hasOwn(topic, "recallMode") && !Object.hasOwn(topic, "solved")) return null;
+      if (!Object.hasOwn(topic, "recallMode")) topic.recallMode = false;
+      if (!Object.hasOwn(topic, "solved")) topic.solved = {};
+    }
+    const parsed = parseLearnProgressStore(raw);
+    for (const topic of Object.values(parsed)) {
+      for (const attempt of Object.values(topic.solved)) {
+        if (Object.keys(attempt).length !== 2 ||
+            Object.hasOwn(attempt, "selectedIndex") === Object.hasOwn(attempt, "typedAnswer")) return null;
+      }
+    }
+    return sameFields(value, parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+export function hasStudyProgress(store: LearnProgressStore): boolean {
+  return Object.values(store).some(topic =>
+    Object.keys(topic.solved).length > 0 || !!topic.position ||
+    !!topic.confirmedModules || !!topic.review
+  );
+}
