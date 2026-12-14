@@ -93,7 +93,7 @@ export async function finishSessionAction(
 ): Promise<{ success: boolean; error?: string }> {
   const supabase = await createClient();
 
-  const { error } = await supabase.rpc("finish_session", {
+  const { data, error } = await supabase.rpc("finish_session", {
     p_session_id: sessionId,
   });
 
@@ -101,6 +101,10 @@ export async function finishSessionAction(
     return { success: false, error: error.message };
   }
 
+  // Both normal completion and an idempotent retry return completed_at.
+  if (!data?.completed_at) {
+    return { success: false, error: "Máy chủ chưa xác nhận hoàn thành phiên." };
+  }
   return { success: true };
 }
 

@@ -1,5 +1,6 @@
 "use server";
 
+import { persistAttempt } from "./persist-attempt";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getOptionalUser } from "@/shared/auth";
@@ -298,7 +299,10 @@ export async function submitReadingExamAction(
     return { success: false, error: "Vui lòng đăng nhập để nộp bài thi." };
   }
 
-  const { examSetId, userAnswers, timeSpentSeconds } = payload;
+  const { examSetId, userAnswers, timeSpentSeconds, submissionToken } = payload;
+  if (typeof submissionToken !== "string" || !/^[0-9a-f]{32}$/.test(submissionToken)) {
+    return { success: false, error: "Mã lượt thi không hợp lệ. Hãy tải lại đề thi." };
+  }
 
   const sanitizedAnswers: Record<string, number> = {};
   if (userAnswers && typeof userAnswers === "object") {
@@ -408,27 +412,17 @@ export async function submitReadingExamAction(
     });
 
     // 4. Lưu kết quả vào exam_attempts cho user đã xác thực (bắt buộc thành công trước khi trả kết quả)
-    const { data: attemptRow, error: attemptErr } = await adminSupabase
-      .from("exam_attempts")
-      .insert({
-        user_id: user.id,
-        exam_set_id: examSetId,
-        status: "completed",
-        submitted_at: new Date().toISOString(),
-        time_spent_seconds: timeSpentSeconds,
-        user_answers: sanitizedAnswers,
-        correct_count_reading: evaluation.rawScore,
-        score_reading: evaluation.scaledScore,
-        total_score: evaluation.scaledScore,
-        detailed_results: {
-          parts: evaluation.parts,
-          accuracyPercentage: evaluation.accuracyPercentage,
-        },
-      })
-      .select("id")
-      .maybeSingle();
-
-    if (attemptErr || !attemptRow?.id) {
+    const saved = await persistAttempt(adminSupabase, {
+      userId: user.id, examSetId, mode: "reading", token: submissionToken,
+      answers: sanitizedAnswers, evaluation,
+    });
+    if (saved.status === "conflict") {
+      return {
+        success: false, conflict: true,
+        error: "Lượt này đã được lưu với đáp án hoặc cách chấm khác. Kết quả cũ không bị thay đổi.",
+      };
+    }
+    if (saved.status !== "saved") {
       return {
         success: false,
         error:
@@ -438,8 +432,8 @@ export async function submitReadingExamAction(
 
     return {
       success: true,
-      attemptId: attemptRow.id,
-      evaluation,
+      attemptId: saved.id,
+      evaluation: { ...evaluation, timeSpentSeconds: saved.seconds },
     };
   } catch (err: unknown) {
     console.error("[submitReadingExamAction] Error:", err);
@@ -508,7 +502,10 @@ export async function submitListeningExamAction(
     return { success: false, error: "Vui lòng đăng nhập để nộp bài thi." };
   }
 
-  const { examSetId, userAnswers, timeSpentSeconds } = payload;
+  const { examSetId, userAnswers, timeSpentSeconds, submissionToken } = payload;
+  if (typeof submissionToken !== "string" || !/^[0-9a-f]{32}$/.test(submissionToken)) {
+    return { success: false, error: "Mã lượt thi không hợp lệ. Hãy tải lại đề thi." };
+  }
 
   const sanitizedAnswers: Record<string, number> = {};
   if (userAnswers && typeof userAnswers === "object") {
@@ -589,28 +586,17 @@ export async function submitListeningExamAction(
       timeSpentSeconds,
     });
 
-    const { data: attemptRow, error: attemptErr } = await adminSupabase
-      .from("exam_attempts")
-      .insert({
-        user_id: user.id,
-        exam_set_id: examSetId,
-        status: "completed",
-        submitted_at: new Date().toISOString(),
-        time_spent_seconds: timeSpentSeconds,
-        user_answers: sanitizedAnswers,
-        correct_count_listening: evaluation.rawScore,
-        score_listening: evaluation.scaledScore,
-        total_score: evaluation.scaledScore,
-        detailed_results: {
-          mode: "listening",
-          parts: evaluation.parts,
-          accuracyPercentage: evaluation.accuracyPercentage,
-        },
-      })
-      .select("id")
-      .maybeSingle();
-
-    if (attemptErr || !attemptRow?.id) {
+    const saved = await persistAttempt(adminSupabase, {
+      userId: user.id, examSetId, mode: "listening", token: submissionToken,
+      answers: sanitizedAnswers, evaluation,
+    });
+    if (saved.status === "conflict") {
+      return {
+        success: false, conflict: true,
+        error: "Lượt này đã được lưu với đáp án hoặc cách chấm khác. Kết quả cũ không bị thay đổi.",
+      };
+    }
+    if (saved.status !== "saved") {
       return {
         success: false,
         error:
@@ -620,8 +606,8 @@ export async function submitListeningExamAction(
 
     return {
       success: true,
-      attemptId: attemptRow.id,
-      evaluation,
+      attemptId: saved.id,
+      evaluation: { ...evaluation, timeSpentSeconds: saved.seconds },
     };
   } catch (err: unknown) {
     console.error("[submitListeningExamAction] Error:", err);

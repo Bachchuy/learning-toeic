@@ -7,18 +7,20 @@ interface FocusedHeaderProps {
   currentIndex: number;
   totalQuestions: number;
   isAnswered?: boolean;
+  answeredCount?: number;
 }
 
 export function FocusedHeader({
   currentIndex,
   totalQuestions,
   isAnswered = false,
+  answeredCount,
 }: FocusedHeaderProps) {
   const [showExitConfirm, setShowExitConfirm] = useState(false);
 
   const currentDisplayNumber = currentIndex + 1;
   // Thanh tiến độ tính theo số câu đã nộp đáp án để không bị 10% khi chưa trả lời câu nào
-  const completedQuestions = isAnswered ? currentIndex + 1 : currentIndex;
+  const completedQuestions = answeredCount ?? (isAnswered ? currentIndex + 1 : currentIndex);
   const progressPercent = Math.min(
     100,
     Math.round((completedQuestions / totalQuestions) * 100)

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { submitListeningExamAction } from "../actions";
+import { createSubmissionIdentity } from "../submission-identity";
 import { useExamTimer } from "../hooks/use-exam-timer";
 import { ExamSubmitModal } from "./exam-submit-modal";
 import {
@@ -120,6 +121,8 @@ export function ListeningExamSimulator({
 
   const latestAnswersRef = useRef(userAnswers);
   const submissionLock = useRef(false);
+  const attempt = useMemo(() => createSubmissionIdentity(examSetId, "listening"), [examSetId]);
+  const [conflict, setConflict] = useState(false);
   const submitted = useRef(false);
 
   const handleAutoSubmit = useCallback(async () => {
@@ -131,13 +134,16 @@ export function ListeningExamSimulator({
     try {
       const res = await submitListeningExamAction({
         examSetId,
+        submissionToken: attempt.get(),
         userAnswers: latestAnswersRef.current,
         timeSpentSeconds: durationMinutes * 60,
       });
       if (res.success && res.evaluation) {
         submitted.current = true;
+        attempt.clear();
         setEvaluation(res.evaluation);
       } else {
+        if (res.conflict) setConflict(true);
         setSubmitError(
           res.error ||
             "Không thể tự động nộp bài khi hết giờ. Đáp án vẫn được giữ nguyên, vui lòng bấm Nộp bài."
@@ -151,12 +157,12 @@ export function ListeningExamSimulator({
       submissionLock.current = false;
       setIsSubmitting(false);
     }
-  }, [examSetId, durationMinutes]);
+  }, [examSetId, durationMinutes, attempt]);
 
   const { timeLeft, formattedTime, timerColorClass, resetTimer } = useExamTimer({
     durationMinutes,
     onTimeUp: handleAutoSubmit,
-    isPaused: !!evaluation || isSubmitting,
+    isPaused: !!evaluation || isSubmitting || conflict,
   });
 
   const answeredCount = useMemo(
@@ -203,14 +209,17 @@ export function ListeningExamSimulator({
     try {
       const res = await submitListeningExamAction({
         examSetId,
+        submissionToken: attempt.get(),
         userAnswers: latestAnswersRef.current,
         timeSpentSeconds: timeSpent,
       });
       if (res.success && res.evaluation) {
         submitted.current = true;
+        attempt.clear();
         setEvaluation(res.evaluation);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
+        if (res.conflict) setConflict(true);
         setSubmitError(res.error || "Không thể chấm bài thi Listening lúc này.");
       }
     } catch {
@@ -222,6 +231,8 @@ export function ListeningExamSimulator({
   };
 
   const handleRetake = () => {
+    attempt.clear();
+    setConflict(false);
     submitted.current = false;
     latestAnswersRef.current = {};
     setEvaluation(null);
@@ -235,6 +246,16 @@ export function ListeningExamSimulator({
     resetTimer();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (conflict) {
+    return (
+      <section className="mx-auto max-w-md space-y-4 p-6">
+        <p role="alert">{submitError}</p>
+        <Link className="block underline" href="/exam">Xem lịch sử thi</Link>
+        <Button onClick={handleRetake}>Bắt đầu lượt mới</Button>
+      </section>
+    );
+  }
 
   if (evaluation) {
     return (

@@ -163,6 +163,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
 
       const res = await submitReadingExamAction({
         examSetId: "draft-exam-id",
+        submissionToken: "a".repeat(32),
         userAnswers: { q101: 2 },
         timeSpentSeconds: 120,
       });
@@ -206,6 +207,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
 
       const res = await submitListeningExamAction({
         examSetId: "retired-exam-id",
+        submissionToken: "a".repeat(32),
         userAnswers: { q1: 1 },
         timeSpentSeconds: 90,
       });
@@ -215,6 +217,67 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       expect(eqCalls).toContainEqual(["status", "published"]);
       expect(answersSelectSpy).not.toHaveBeenCalled();
       expect(attemptsInsertSpy).not.toHaveBeenCalled();
+    });
+
+    it.each(["reading", "listening"] as const)("one durable %s result on retry; edits cannot overwrite it", async (mode) => {
+      const reading = mode === "reading";
+      const submit = reading ? submitReadingExamAction : submitListeningExamAction;
+      const qid = reading ? "q101" : "q1";
+      const rows = new Map<string, Record<string, unknown>>();
+      let actor = "user-1";
+      mockGetOptionalUser.mockImplementation(async () => ({ user: { id: actor } }));
+      mockCreateAdminClient.mockReturnValue({
+        from(table: string) {
+          const filters = new Map<string, string>();
+          let pending: Record<string, unknown> | undefined;
+          const query = {
+            select: () => query,
+            eq: (key: string, value: string) => { filters.set(key, value); return query; },
+            in: async () => ({ data: [{ question_id: qid, part: reading ? 5 : 1, correct_index: 2,
+              correct_answer: "C", explanation: "Answer", explanation_vi: "Giải thích" }], error: null }),
+            insert: (row: Record<string, unknown>) => { pending = row; return query; },
+            maybeSingle: async () => {
+              if (table === "exam_sets") return { data: reading ? sampleReadingExam : sampleListeningExam, error: null };
+              if (table !== "exam_attempts") throw Error("Unexpected table");
+              if (pending) {
+                const id = String(pending.id || crypto.randomUUID());
+                if (rows.has(id)) return { data: null, error: { code: "23505" } };
+                rows.set(id, { ...pending, id });
+                // First insert committed but its response was lost.
+                if (rows.size === 1) return { data: null, error: { code: "NETWORK" } };
+                return { data: { id }, error: null };
+              }
+              expect(filters.get("user_id")).toBe(actor);
+              expect(filters.get("exam_set_id")).toBe("exam-1");
+              expect(filters.get("status")).toBe("completed");
+              const found = [...rows.values()].find(row => [...filters].every(([k, v]) => row[k] === v));
+              return { data: found ?? null, error: null };
+            },
+          };
+          return query;
+        },
+      });
+      const payload = { examSetId: "exam-1", submissionToken: "a".repeat(32),
+        userAnswers: { [qid]: 2 }, timeSpentSeconds: 30 };
+      expect((await submit(payload)).success).toBe(false);
+      const [retry, duplicate] = await Promise.all([
+        submit({ ...payload, timeSpentSeconds: 38 }), submit(payload),
+      ]);
+      expect(rows.size).toBe(1);
+      expect(retry.success).toBe(true);
+      expect(retry.attemptId).toBe([...rows.keys()][0]);
+      expect(duplicate.attemptId).toBe(retry.attemptId);
+      expect(retry.evaluation?.timeSpentSeconds).toBe(30);
+      const edited = await submit({ ...payload, userAnswers: { [qid]: 0 } });
+      expect(edited).toMatchObject({ success: false, conflict: true });
+      expect(edited.evaluation).toBeUndefined();
+      expect(rows.size).toBe(1);
+      expect((await submit({ ...payload, submissionToken: "b".repeat(32) })).success).toBe(true);
+      actor = "user-2";
+      expect((await submit(payload)).success).toBe(true);
+      expect(rows.size).toBe(3);
+      expect((await submit({ ...payload, submissionToken: "" })).success).toBe(false);
+      expect(rows.size).toBe(3);
     });
 
     it("trả về success: false khi INSERT exam_attempts thất bại hoặc thiếu bản ghi trả về (Reading & Listening)", async () => {
@@ -279,6 +342,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       );
       const readingErrRes = await submitReadingExamAction({
         examSetId: "exam-1",
+        submissionToken: "a".repeat(32),
         userAnswers: { q101: 2 },
         timeSpentSeconds: 300,
       });
@@ -294,6 +358,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       );
       const readingNullRes = await submitReadingExamAction({
         examSetId: "exam-1",
+        submissionToken: "a".repeat(32),
         userAnswers: { q101: 2 },
         timeSpentSeconds: 300,
       });
@@ -308,6 +373,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       );
       const listeningErrRes = await submitListeningExamAction({
         examSetId: "exam-1",
+        submissionToken: "a".repeat(32),
         userAnswers: { q1: 2 },
         timeSpentSeconds: 200,
       });
@@ -323,6 +389,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       );
       const readingOkRes = await submitReadingExamAction({
         examSetId: "exam-1",
+        submissionToken: "a".repeat(32),
         userAnswers: { q101: 2 },
         timeSpentSeconds: 300,
       });
@@ -338,6 +405,7 @@ describe("exam server actions — Findings 1, 2, 3", () => {
       );
       const listeningOkRes = await submitListeningExamAction({
         examSetId: "exam-1",
+        submissionToken: "a".repeat(32),
         userAnswers: { q1: 2 },
         timeSpentSeconds: 200,
       });

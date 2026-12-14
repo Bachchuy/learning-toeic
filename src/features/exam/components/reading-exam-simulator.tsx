@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { submitReadingExamAction } from "../actions";
 import { ExamResultView } from "./exam-result-view";
+import { createSubmissionIdentity } from "../submission-identity";
 import { useExamTimer } from "../hooks/use-exam-timer";
 import { ExamQuestionNavigator } from "./exam-question-navigator";
 import { ExamPassageViewer } from "./exam-passage-viewer";
@@ -47,10 +48,13 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
   // Ref lưu đáp án mới nhất cho callback hết giờ
   const latestAnswersRef = useRef(userAnswers);
   const submissionLock = useRef(false);
+  const submitted = useRef(false);
+  const attempt = useMemo(() => createSubmissionIdentity(examSetId, "reading"), [examSetId]);
+  const [conflict, setConflict] = useState(false);
 
   // Tự động nộp khi hết 75 phút
   const handleAutoSubmit = useCallback(async () => {
-    if (submissionLock.current) return;
+    if (submissionLock.current || submitted.current) return;
     submissionLock.current = true;
     setShowSubmitModal(false);
     setSubmitError(null);
@@ -58,12 +62,16 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     try {
       const res = await submitReadingExamAction({
         examSetId,
+        submissionToken: attempt.get(),
         userAnswers: latestAnswersRef.current,
         timeSpentSeconds: durationMinutes * 60,
       });
       if (res.success && res.evaluation) {
+        submitted.current = true;
+        attempt.clear();
         setEvaluation(res.evaluation);
       } else {
+        if (res.conflict) setConflict(true);
         setSubmitError(
           res.error || "Không thể tự động nộp bài khi hết giờ. Vui lòng bấm Nộp bài để thử lại."
         );
@@ -76,13 +84,13 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
       submissionLock.current = false;
       setIsSubmitting(false);
     }
-  }, [examSetId, durationMinutes]);
+  }, [examSetId, durationMinutes, attempt]);
 
   // Hook quản lý bộ đếm ngược thời gian thi 75 phút
   const { timeLeft, formattedTime, timerColorClass, resetTimer } = useExamTimer({
     durationMinutes,
     onTimeUp: handleAutoSubmit,
-    isPaused: !!evaluation || isSubmitting,
+    isPaused: !!evaluation || isSubmitting || conflict,
   });
 
   // Tính số lượng câu đã trả lời
@@ -92,7 +100,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
   // Chọn phương án A/B/C/D
   const handleSelectOption = useCallback((qId: string, optionIndex: number) => {
-    if (submissionLock.current || timeLeft === 0) return;
+    if (submissionLock.current || submitted.current || timeLeft === 0) return;
     const next = { ...latestAnswersRef.current, [qId]: optionIndex };
     latestAnswersRef.current = next;
     setUserAnswers(next);
@@ -110,7 +118,7 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
 
   // Nộp bài thi
   const handleSubmitExam = async () => {
-    if (submissionLock.current) return;
+    if (submissionLock.current || submitted.current) return;
     submissionLock.current = true;
     setSubmitError(null);
     setIsSubmitting(true);
@@ -121,14 +129,18 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     try {
       const res = await submitReadingExamAction({
         examSetId,
+        submissionToken: attempt.get(),
         userAnswers: latestAnswersRef.current,
         timeSpentSeconds: timeSpent,
       });
 
       if (res.success && res.evaluation) {
+        submitted.current = true;
+        attempt.clear();
         setEvaluation(res.evaluation);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
+        if (res.conflict) setConflict(true);
         setSubmitError(res.error || "Có lỗi xảy ra khi nộp bài thi. Vui lòng thử lại.");
       }
     } catch {
@@ -167,21 +179,36 @@ export function ReadingExamSimulator({ examData }: ReadingExamSimulatorProps) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [currentQuestion, currentIdx, totalQuestions, evaluation, showSubmitModal, isSubmitting, timeLeft, handleSelectOption]);
 
+  const handleRetake = () => {
+    attempt.clear();
+    setConflict(false);
+    submitted.current = false;
+    setSubmitError(null);
+    setEvaluation(null);
+    latestAnswersRef.current = {};
+    setUserAnswers({});
+    setFlaggedIds(new Set());
+    resetTimer();
+    setCurrentIdx(0);
+  };
+
   // Nếu đã có kết quả chấm điểm -> Chuyển sang màn hình Bảng Điểm & Giải Thích Chi Tiết
+  if (conflict) {
+    return (
+      <section className="mx-auto max-w-md space-y-4 p-6">
+        <p role="alert">{submitError}</p>
+        <Link className="block underline" href="/exam">Xem lịch sử thi</Link>
+        <Button onClick={handleRetake}>Bắt đầu lượt mới</Button>
+      </section>
+    );
+  }
+
   if (evaluation) {
     return (
       <ExamResultView
         examTitle={title}
         evaluation={evaluation}
-        onRetake={() => {
-          setSubmitError(null);
-          setEvaluation(null);
-          latestAnswersRef.current = {};
-          setUserAnswers({});
-          setFlaggedIds(new Set());
-          resetTimer();
-          setCurrentIdx(0);
-        }}
+        onRetake={handleRetake}
       />
     );
   }

@@ -44,6 +44,7 @@ export interface ReadingExamData {
 }
 
 export interface SubmitExamPayload {
+  submissionToken: string;
   examSetId: string;
   userAnswers: Record<string, number>; // { [questionId]: selectedIndex (0..3) }
   timeSpentSeconds: number;
@@ -52,6 +53,7 @@ export interface SubmitExamPayload {
 export interface SubmitExamResult {
   success: boolean;
   attemptId?: string;
+  conflict?: boolean;
   evaluation?: ExamReadingEvaluation;
   error?: string;
 }
@@ -59,6 +61,7 @@ export interface SubmitExamResult {
 export interface SubmitListeningExamResult {
   success: boolean;
   attemptId?: string;
+  conflict?: boolean;
   evaluation?: ExamListeningEvaluation;
   error?: string;
 }

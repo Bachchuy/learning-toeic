@@ -326,9 +326,9 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
 
       (
         window as unknown as {
-          __mountPractice: (sessionId: string, questions: PracticeQuestion[]) => void;
+          __mountPractice: (sessionId: string, questions: PracticeQuestion[], answeredQuestionIds: string[]) => void;
         }
-      ).__mountPractice = (sessionId: string, questions: PracticeQuestion[]) => {
+      ).__mountPractice = (sessionId: string, questions: PracticeQuestion[], answeredQuestionIds: string[]) => {
         const el = document.getElementById("root");
         if (!el) throw new Error("Missing #root");
         if (!root) root = createRoot(el);
@@ -344,6 +344,7 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
               key: sessionId,
               sessionId,
               questions,
+              answeredQuestionIds,
             })
           )
         );
@@ -430,7 +431,8 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
 
   async function openPracticeSession(
     questions: PracticeQuestion[],
-    viewport: { width: number; height: number } = { width: 1280, height: 800 }
+    viewport: { width: number; height: number } = { width: 1280, height: 800 },
+    answeredQuestionIds: string[] = []
   ) {
     const navigatedUrls: string[] = [];
     const context: BrowserContext = await browser.newContext({ viewport });
@@ -487,16 +489,16 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
     await page.goto("http://practice.test/practice/sess-isolated");
     await page.addScriptTag({ content: bundledScript });
     await page.evaluate(
-      ({ sessionId, qs }) => {
+      ({ sessionId, qs, saved }) => {
         (
           window as unknown as {
-            __mountPractice: (s: string, q: PracticeQuestion[]) => void;
+            __mountPractice: (s: string, q: PracticeQuestion[], saved: string[]) => void;
           }
-        ).__mountPractice(sessionId, qs);
+        ).__mountPractice(sessionId, qs, saved);
       },
-      { sessionId: "sess-isolated", qs: questions }
+      { sessionId: "sess-isolated", qs: questions, saved: answeredQuestionIds }
     );
-    await page.locator('[role="radiogroup"]').waitFor({ state: "visible" });
+    await page.locator('[role="radiogroup"], [data-ready-to-finish]').waitFor({ state: "visible" });
 
     return {
       page,
@@ -511,6 +513,61 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
       },
     };
   }
+
+  it("resume: bỏ qua cả các câu đã lưu không liền nhau và giữ nguyên số thứ tự", async () => {
+    const session = await openPracticeSession(
+      [Q1_WORD_FORM, Q2_TENSES, Q3_MISSING_OPTION_REASON, Q4_CORRECT],
+      { width: 360, height: 740 },
+      [Q3_MISSING_OPTION_REASON.id, Q1_WORD_FORM.id, Q1_WORD_FORM.id]
+    );
+    try {
+      const { page } = session;
+      expect(await page.locator("h2").innerText()).toBe(Q2_TENSES.stem);
+      expect(await page.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("50");
+      mockSubmitAnswer.mockResolvedValueOnce({ result: {
+        is_correct: true, selected_index: 1, correct_index: 1, explanation: parseExplanation({}),
+      }});
+      await page.getByRole("radio").nth(1).click();
+      await page.getByRole("button", { name: "Nộp đáp án" }).click();
+      await page.getByRole("button", { name: /Câu tiếp theo/ }).click();
+      expect(await page.locator("h2").innerText()).toBe(Q4_CORRECT.stem);
+      expect(await page.getByRole("progressbar").getAttribute("aria-valuenow")).toBe("75");
+      expect(mockSubmitAnswer).toHaveBeenCalledWith("sess-isolated", Q2_TENSES.id, 1);
+      expect(mockFinishSession).not.toHaveBeenCalled();
+    } finally { await session.close(); }
+  }, 15000);
+
+  it.each([false, true])("resume: không chuyển trang khi chốt lỗi và chỉ thử lại bước chốt (đã nộp đủ: %s)", async (saved) => {
+    const session = await openPracticeSession([Q4_CORRECT], undefined, saved ? [Q4_CORRECT.id] : []);
+    try {
+      const { page, navigatedUrls } = session;
+      if (!saved) {
+        mockSubmitAnswer.mockResolvedValueOnce({ result: {
+          is_correct: true, selected_index: 0, correct_index: 0, explanation: parseExplanation({}),
+        }});
+        await page.getByRole("radio").first().click();
+        await page.getByRole("button", { name: "Nộp đáp án" }).click();
+      } else {
+        expect(await page.getByRole("radio").count()).toBe(0);
+      }
+      mockFinishSession.mockResolvedValueOnce({ success: false, error: "offline" })
+        .mockRejectedValueOnce(new Error("connection lost"))
+        .mockResolvedValueOnce({ success: true });
+      await page.getByRole("button", { name: "Xem kết quả" }).click();
+      await expect.poll(() => mockFinishSession.mock.calls.length).toBe(1);
+      await expect.poll(() => page.getByRole("alert").count(), { timeout: 1800 }).toBe(1);
+      expect(navigatedUrls).toEqual([]);
+      const retry = page.getByRole("button", { name: "Thử lại" });
+      await retry.click();
+      await expect.poll(() => mockFinishSession.mock.calls.length).toBe(2);
+      await retry.waitFor();
+      expect(navigatedUrls).toEqual([]);
+      await retry.click();
+      await expect.poll(() => navigatedUrls).toEqual(["/practice/sess-isolated/result"]);
+      expect(mockSubmitAnswer).toHaveBeenCalledTimes(saved ? 0 : 1);
+      expect(mockFinishSession).toHaveBeenCalledTimes(3);
+    } finally { await session.close(); }
+  }, 15000);
 
   async function assertZeroOverflowAndA11y(page: Page, contextLabel: string) {
     const overflow = await page.evaluate(

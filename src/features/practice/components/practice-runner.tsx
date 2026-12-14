@@ -25,9 +25,19 @@ import { Button } from "@/components/ui/button";
 interface PracticeRunnerProps {
   sessionId: string;
   questions: PracticeQuestion[];
+  answeredQuestionIds?: string[];
 }
 
-export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
+export function PracticeRunner({ sessionId, questions, answeredQuestionIds }: PracticeRunnerProps) {
+  // Keep the queue stable for this mount. A server refresh while showing
+  // feedback must not advance the index twice or drop an unanswered gap.
+  const [pending] = useState(() => {
+    const saved = new Set(answeredQuestionIds);
+    return questions.map((q, index) => saved.has(q.id) ? -1 : index).filter((i) => i >= 0);
+  });
+  const [finishFailed, setFinishFailed] = useState(false);
+  const finishLock = useRef(false);
+  const submitLock = useRef(false);
   const router = useRouter();
   const [isFinishing, startTransition] = useTransition();
   const [isReportOpen, setIsReportOpen] = useState(false);
@@ -38,21 +48,23 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
 
   const [state, dispatch] = useReducer(
     practiceReducer,
-    createInitialPracticeState(questions.length)
+    createInitialPracticeState(pending.length)
   );
 
-  const currentQuestion = questions[state.currentIndex];
+  const originalIndex = pending[state.currentIndex];
+  const currentQuestion = questions[originalIndex];
   const isLastQuestion = state.currentIndex === state.totalQuestions - 1;
 
   // Xử lý nộp bài
   const handleSubmit = useCallback(async () => {
     if (
-      state.selectedIndex === null ||
+      !currentQuestion || submitLock.current || state.selectedIndex === null ||
       (state.status !== "answering" && state.status !== "error")
     ) {
       return;
     }
 
+    submitLock.current = true;
     dispatch({ type: "START_SUBMIT" });
 
     try {
@@ -87,26 +99,44 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
         type: "SUBMIT_ERROR",
         payload: { error: "Đường truyền hơi chậm một chút. Lựa chọn của bạn vẫn được giữ nguyên, hãy bấm Thử lại nhé." },
       });
+    } finally {
+      submitLock.current = false;
     }
   }, [sessionId, currentQuestion, state.selectedIndex, state.status]);
 
-  // Xử lý chuyển câu hoặc kết thúc
-  const handleNext = useCallback(async () => {
+  const finish = useCallback(() => {
+    if (finishLock.current) return;
+    finishLock.current = true;
+    setFinishFailed(false);
+    startTransition(async () => {
+      try {
+        const response = await finishSessionAction(sessionId);
+        if (response.success) {
+          router.push(`/practice/${sessionId}/result`);
+          return;
+        }
+      } catch {
+        // A lost acknowledgement is recoverable: finish_session is idempotent.
+      }
+      finishLock.current = false;
+      setFinishFailed(true);
+    });
+  }, [sessionId, router]);
+
+  const handleNext = useCallback(() => {
+    if (state.status !== "feedback") return;
     if (isLastQuestion) {
-      dispatch({ type: "FINISH_SESSION" });
-      startTransition(async () => {
-        await finishSessionAction(sessionId);
-        router.push(`/practice/${sessionId}/result`);
-      });
+      finish();
     } else {
       dispatch({ type: "NEXT_QUESTION" });
       window.scrollTo({ top: 0, behavior: "smooth" });
       document.getElementById("main-content")?.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [isLastQuestion, sessionId, router]);
+  }, [isLastQuestion, finish, state.status]);
 
   // Hỗ trợ phím tắt bàn phím (A, B, C, D và Enter)
   useEffect(() => {
+    if (!currentQuestion) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       // 1. Chặn phím tắt khi modal đang mở
       if (isReportOpen || isVocabOpen) {
@@ -169,7 +199,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [state.status, state.selectedIndex, isReportOpen, isVocabOpen, handleSubmit, handleNext]);
+  }, [currentQuestion, state.status, state.selectedIndex, isReportOpen, isVocabOpen, handleSubmit, handleNext]);
 
   // Chuyển focus hỗ trợ Screen Reader & Bàn phím khi có kết quả
   useEffect(() => {
@@ -219,6 +249,23 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
     return "default";
   };
 
+  const finishAlert = finishFailed && (
+    <p role="alert" className="bg-white px-4 py-2 text-center text-sm text-[#9F1239]">
+      Chưa xác nhận kết thúc phiên. Các câu đã nộp vẫn được giữ.
+    </p>
+  );
+  if (questions.length && !pending.length) {
+    return (
+      <section data-ready-to-finish className="mx-auto max-w-md space-y-4 p-6 text-center">
+        <h1 className="text-xl font-bold">Đã lưu đủ {questions.length} câu</h1>
+        {finishAlert}
+        <Button variant="primary" size="cta" isLoading={isFinishing} onClick={finish}>
+          {finishFailed ? "Thử lại" : "Xem kết quả"}
+        </Button>
+      </section>
+    );
+  }
+
   if (!currentQuestion) {
     return (
       <div className="min-h-dvh bg-[#F8FAFC] flex items-center justify-center p-4">
@@ -254,16 +301,16 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
       <div className="sr-only" aria-live="polite">
         {isFeedback && state.currentResult && (
           state.currentResult.is_correct
-            ? `Câu ${state.currentIndex + 1}: Đúng. Đáp án chính xác là phương án ${String.fromCharCode(65 + state.currentResult.correct_index)}.`
-            : `Câu ${state.currentIndex + 1}: Chưa chính xác. Đáp án chính xác là phương án ${String.fromCharCode(65 + state.currentResult.correct_index)}.`
+            ? `Câu ${originalIndex + 1}: Đúng. Đáp án chính xác là phương án ${String.fromCharCode(65 + state.currentResult.correct_index)}.`
+            : `Câu ${originalIndex + 1}: Chưa chính xác. Đáp án chính xác là phương án ${String.fromCharCode(65 + state.currentResult.correct_index)}.`
         )}
       </div>
 
       {/* 1. Header tập trung */}
       <FocusedHeader
-        currentIndex={state.currentIndex}
-        totalQuestions={state.totalQuestions}
-        isAnswered={isFeedback}
+        currentIndex={originalIndex}
+        totalQuestions={questions.length}
+        answeredCount={questions.length - pending.length + state.currentIndex + Number(isFeedback)}
       />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
@@ -287,7 +334,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
                       aria-hidden="true"
                     />
                     <span className="font-bold text-[var(--color-text-primary)] text-base">
-                      Câu {state.currentIndex + 1}
+                      Câu {originalIndex + 1}
                     </span>
                     <span className="px-2 py-0.5 rounded text-xs font-bold text-white bg-[var(--status-success-text)] select-none font-mono tracking-wide">
                       ĐÚNG
@@ -300,7 +347,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
                       aria-hidden="true"
                     />
                     <span className="font-bold text-[var(--color-text-primary)] text-base">
-                      Câu {state.currentIndex + 1}
+                      Câu {originalIndex + 1}
                     </span>
                     <span className="px-2 py-0.5 rounded text-xs font-bold text-white bg-[var(--status-error-text)] select-none font-mono tracking-wide">
                       SAI
@@ -353,7 +400,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
                 {currentQuestion.tag_name_vi}
               </span>
               <span className="text-xs text-[var(--color-text-secondary)] font-mono">
-                Câu {state.currentIndex + 1} / {state.totalQuestions}
+                Câu {originalIndex + 1} / {questions.length}
               </span>
             </div>
           )}
@@ -553,6 +600,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
           Sticky Action Bar (72px + Safe Area Inset)
           ======================================================== */}
       <footer className="fixed bottom-0 left-0 right-0 h-[calc(4.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] z-30 px-4 sm:px-6 shadow-sm">
+        {finishFailed && <div className="absolute inset-x-0 bottom-full">{finishAlert}</div>}
         <div className="max-w-3xl mx-auto h-full flex items-center justify-between">
           <div className="hidden sm:block text-xs font-mono text-[var(--color-text-secondary)]">
             {(state.status === "answering" || state.status === "error") &&
@@ -582,7 +630,7 @@ export function PracticeRunner({ sessionId, questions }: PracticeRunnerProps) {
                 isLoading={isFinishing}
                 onClick={handleNext}
               >
-                {isLastQuestion ? "Xem kết quả" : "Câu tiếp theo →"}
+                {finishFailed ? "Thử lại" : isLastQuestion ? "Xem kết quả" : "Câu tiếp theo →"}
               </Button>
             )}
           </div>

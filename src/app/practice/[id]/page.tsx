@@ -102,5 +102,30 @@ export default async function PracticeSessionPage({ params }: PageProps) {
     difficulty: sq.questions.difficulty,
   }));
 
-  return <PracticeRunner sessionId={id} questions={questions} />;
+  // Tải lại từ dữ liệu đã ghi nhận, không suy luận từ số câu hay localStorage.
+  // Chỉ gửi mã câu đã nộp, không gửi đáp án hoặc lời giải trước khi chấm.
+  const { data: attempts, error: attemptsError } = await supabase
+    .from("attempts")
+    .select("question_id")
+    .eq("session_id", session.id)
+    .eq("user_id", user.id);
+
+  if (attemptsError || !attempts || questions.length !== session.total_questions) {
+    return (
+      <section className="mx-auto max-w-md space-y-4 p-6">
+        <h1 className="text-xl font-bold">Chưa tải đủ tiến độ phiên này</h1>
+        <p>Hãy tải lại để tiếp tục đúng câu chưa làm. Không cần tạo phiên mới.</p>
+        <a className="inline-block py-3 underline" href={`/practice/${session.id}`}>Tải lại phiên</a>
+      </section>
+    );
+  }
+
+  return (
+    <PracticeRunner
+      key={session.id}
+      sessionId={session.id}
+      questions={questions}
+      answeredQuestionIds={attempts.map((row) => row.question_id)}
+    />
+  );
 }
