@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {createRequire} from "node:module";
 import {describe,it,expect,beforeAll,afterAll} from "vitest";
-import type {Browser} from "@playwright/test";
+import type {Browser,Page} from "@playwright/test";
 import type {Plugin} from "esbuild";
 import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
@@ -13,6 +13,14 @@ import {ROADMAP_STEPS} from "@/core/roadmap";
 const require=createRequire(import.meta.url);
 const topics=ROADMAP_STEPS.map((s,i)=>({tagId:i+1,tagCode:s.tagCode,nameVi:"Chủ điểm "+s.tagCode,totalAttempts:i===0?10:0,correctAttempts:i===0?4:0,windowTotal:i===0?10:0,windowCorrect:i===0?4:0,masteryPercentage:i===0?30:0,masteryLabel:i===0?"needs_review":"insufficient",badgeInfo:{barClass:"bg-blue-600"}}));
 const shim:Plugin={name:"exam-stats-offline",setup(b){b.onResolve({filter:/^next\/link$/},()=>({path:"link",namespace:"exam-fixture"}));b.onResolve({filter:/^\.\.\/actions$/},a=>a.importer.includes("exam-simulator")?{path:"actions",namespace:"exam-fixture"}:undefined);b.onLoad({filter:/.*/,namespace:"exam-fixture"},a=>({loader:"tsx",resolveDir:process.cwd(),contents:a.path==="link"?'export default function Link({href,children,...rest}:{href:string;children:React.ReactNode}){return <a href={href} {...rest}>{children}</a>}':'export async function recoverExamAttemptAction(){return {status:"not-found"}}; export async function submitReadingExamAction(payload){window.submissions.push(payload);if(window.holdSubmit)await new Promise(resolve=>window.releaseSubmit=resolve);return {success:false,error:"Fixture: chưa lưu"}};export const submitListeningExamAction=submitReadingExamAction;'}));}};
+// about:blank has an opaque origin: sessionStorage is blocked there, unlike the app.
+async function openFixture(page:Page,title:string) {
+ const url="https://exam-fixture.test/";
+ await page.route("**/*",route=>route.request().url()===url
+  ? route.fulfill({contentType:"text/html",body:`<html lang="vi"><head><title>${title}</title></head><body><div id="root"></div></body></html>`})
+  : route.abort());
+ await page.goto(url);
+}
 describe("P5 focused exam and analytics",()=>{
  let browser:Browser,css:string,script:string;
  beforeAll(async()=>{
@@ -24,13 +32,13 @@ const topics=${JSON.stringify(topics)},days=${JSON.stringify(buildActivityDays([
 const base={scope:{ownerKey:"a".repeat(64),paperVersion:"b".repeat(64)},examSetId:"fixture",slug:"fixture",title:"Practice fixture",description:"Synthetic practice",durationMinutes:75,totalQuestions:2};
 const read={...base,questions:[{id:"r1",questionNumber:101,part:5,stem:"Select the correct word.",options:["A word","B word","C word","D word"]},{id:"r2",questionNumber:102,part:7,stem:"When is the deadline?",options:["Friday","Monday","Tuesday","Sunday"],passageContent:"Please submit the application by Friday."}]};
 const listen={...base,durationMinutes:45,groups:[],questions:[{id:"l1",questionNumber:1,part:2,stem:"When is the meeting?",options:["At noon","Yesterday","Yes"]},{id:"l2",questionNumber:2,part:2,stem:"Where is the meeting?",options:["In the office","At noon","Yes"]}]};
-window.submissions=[];const root=createRoot(document.getElementById("root")!);window.mount=(i)=>root.render(<div key={i} className="mx-auto max-w-7xl">{i===0?<StatsView stats={{group1Sufficient:[topics[0]],group2Insufficient:topics.slice(1),weakestTopic:topics[0],totalAttempts:10,totalCorrect:4,overallAccuracy:40}} dailyActivity={{days}} streak={{streakDays:1,hasStudiedToday:true}} reviewAnalytics={{total:12,dueNow:3,nextSevenDays:4}} examAnalytics={{exams:[{id:"e1",date:"2026-12-11",title:"Fixture exam",mode:"reading",readingScore:300,listeningScore:null,parts:[{part:5,correct:20,total:30}]}]}}/>:i===1?<ExamListView exams={[{id:"fixture",slug:"fixture",title:"Practice fixture",description:"Synthetic exam",exam_type:"reading",target_score:650,duration_minutes:75,total_questions:100,parts_summary:{part5:30,part6:16,part7:54,totalReading:100}}]}/>:i===2?<ReadingExamSimulator examData={read}/>:i===3||i===5?<ListeningExamSimulator examData={i===5?{...listen,durationMinutes:0.05}:listen}/>:<StatsView stats={{group1Sufficient:[],group2Insufficient:topics.map(t=>({...t,windowTotal:0,masteryLabel:"insufficient"})),weakestTopic:null,totalAttempts:0,totalCorrect:0,overallAccuracy:0}} dailyActivity={{days:[],error:"Chưa tải hoạt động"}} streak={{streakDays:0,hasStudiedToday:false,error:"Chưa tải streak"}} reviewAnalytics={{total:null,dueNow:null,nextSevenDays:null,error:"Chưa tải FSRS"}} examAnalytics={{exams:[]}}/>}</div>);window.mount(0);`,[shim]);browser=await launchTestChromium();
+window.submissions=[];const root=createRoot(document.getElementById("root")!);window.mount=(i)=>root.render(<div key={i} className="mx-auto max-w-7xl">{i===0?<StatsView stats={{group1Sufficient:[topics[0]],group2Insufficient:topics.slice(1),weakestTopic:topics[0],totalAttempts:10,totalCorrect:4,overallAccuracy:40}} dailyActivity={{days}} streak={{streakDays:1,hasStudiedToday:true}} reviewAnalytics={{total:12,dueNow:3,nextSevenDays:4}} examAnalytics={{exams:[{id:"e1",date:"2026-12-11",title:"Fixture exam",mode:"reading",readingScore:300,listeningScore:null,parts:[{part:5,correct:20,total:30}]}]}}/>:i===1?<ExamListView exams={[{id:"fixture",slug:"fixture",title:"Practice fixture",description:"Synthetic exam",exam_type:"reading",target_score:650,duration_minutes:75,total_questions:100,parts_summary:{part5:30,part6:16,part7:54,totalReading:100}}]}/>:i===2?<ReadingExamSimulator examData={read}/>:i===3||i===5||i===6?<ListeningExamSimulator examData={i===3?listen:{...listen,examSetId:"timed-"+i,durationMinutes:0.05}}/>:<StatsView stats={{group1Sufficient:[],group2Insufficient:topics.map(t=>({...t,windowTotal:0,masteryLabel:"insufficient"})),weakestTopic:null,totalAttempts:0,totalCorrect:0,overallAccuracy:0}} dailyActivity={{days:[],error:"Chưa tải hoạt động"}} streak={{streakDays:0,hasStudiedToday:false,error:"Chưa tải streak"}} reviewAnalytics={{total:null,dueNow:null,nextSevenDays:null,error:"Chưa tải FSRS"}} examAnalytics={{exams:[]}}/>}</div>);window.mount(0);`,[shim]);browser=await launchTestChromium();
  },45000);
  afterAll(async()=>{await browser?.close()},30000);
  it.each([360,768,1280])("keeps exam and diagnostic interactions at %dpx",async width=>{
  const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});try{
  const page=await ctx.newPage(),errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
- await page.setContent('<html lang="vi"><head><title>P5</title></head><body><div id="root"></div></body></html>');await page.addStyleTag({content:css});await page.addScriptTag({content:script});
+ await openFixture(page,"P5");await page.addStyleTag({content:css});await page.addScriptTag({content:script});
  const mount=async(i:number)=>page.evaluate(i=>(window as unknown as {mount:(i:number)=>void}).mount(i),i);
  const audit=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page}).include("#root").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);const dir=path.resolve("docs/qa/focused-exam-stats");fs.mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dir,`${name}-${width}.jpg`),type:"jpeg",quality:60});};
  await page.getByRole("heading",{name:"Thống kê học tập"}).waitFor();
@@ -62,7 +70,7 @@ window.submissions=[];const root=createRoot(document.getElementById("root")!);wi
  const ctx=await browser.newContext({viewport:{width:768,height:900}});try{
  const page=await ctx.newPage();
  await page.clock.install();
- await page.setContent('<html lang="vi"><head><title>Race</title></head><body><div id="root"></div></body></html>');await page.addStyleTag({content:css});await page.addScriptTag({content:script});
+ await openFixture(page,"Race");await page.addStyleTag({content:css});await page.addScriptTag({content:script});
  await page.evaluate(()=>{const w=window as unknown as {mount:(i:number)=>void;holdSubmit:boolean};w.holdSubmit=true;w.mount(5);});
  await page.getByRole("button",{name:/A Phương án A/}).click();
  await page.getByRole("button",{name:"Nộp bài",exact:true}).click();
@@ -72,11 +80,8 @@ window.submissions=[];const root=createRoot(document.getElementById("root")!);wi
  expect(await count()).toBe(1);
  await page.clock.runFor(5000);expect(await count()).toBe(1);
  await page.evaluate(()=>(window as unknown as {releaseSubmit:()=>void}).releaseSubmit());await page.getByRole("alert").waitFor();
- await page.evaluate(()=>{const w=window as unknown as {mount:(i:number)=>void};w.mount(3);w.mount(5);});
- // Explicit remount in distinct commits ensures timer reset.
- await page.evaluate(()=>(window as unknown as {mount:(i:number)=>void}).mount(3));
- await page.getByRole("button",{name:"Nộp bài",exact:true}).waitFor();
- await page.evaluate(()=>(window as unknown as {mount:(i:number)=>void}).mount(5));
+ // Use a distinct paper: remounting the first should preserve its expired deadline.
+ await page.evaluate(()=>(window as unknown as {mount:(i:number)=>void}).mount(6));
  await page.getByRole("button",{name:/A Phương án A/}).click();
  await page.getByRole("button",{name:"Nộp bài",exact:true}).click();await dialog.waitFor();
  await page.clock.runFor(4000);await expect.poll(count).toBe(2);expect(await dialog.isVisible()).toBe(false);

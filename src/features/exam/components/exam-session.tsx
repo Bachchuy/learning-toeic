@@ -37,6 +37,8 @@ type SessionProps<E> = {
 
 const warning = "Không lưu được bản nháp mới nhất. Đừng tải lại hoặc đóng tab trước khi nộp thành công.";
 
+const resultWarning = "Đã lưu điểm nhưng chưa thể cập nhật trạng thái trong tab. Nếu tải lại, hãy kiểm tra lịch sử thi.";
+
 // The keyed boundary discards all React state when the server supplies a different account or revision.
 export function ExamSession<E>(props: SessionProps<E>) {
   const { ownerKey, paperVersion } = props.paper.scope;
@@ -49,12 +51,16 @@ function SessionGate<E>(props: SessionProps<E>) {
   const [attempt, setAttempt] = useState<OpenAttempt | null>(null);
   const retryDraft = useRef<Draft | undefined>(undefined);
   const [check, setCheck] = useState(0);
+  const [retakeFailed, setRetakeFailed] = useState(false);
   useEffect(() => {
     let active = true;
     void Promise.resolve().then(async () => {
       if (!active) return;
       const state = await store.open(retryDraft.current);
-      if (active) setAttempt(state);
+      if (active) {
+        if (state.status === "completed") retryDraft.current = undefined;
+        setAttempt(state);
+      }
     });
     return () => { active = false; };
   }, [store, check]);
@@ -66,19 +72,29 @@ function SessionGate<E>(props: SessionProps<E>) {
   }
 
   function retake() {
+    const next = store.start(true);
+    if (next.status !== "active" || !next.saved) {
+      setRetakeFailed(true);
+      return;
+    }
+    setRetakeFailed(false);
     retryDraft.current = undefined;
-    setAttempt(store.start(true));
+    setAttempt(next);
   }
 
+  const retakeError = retakeFailed && (
+    <p role="alert">Không thể lưu lượt thi mới. Hãy kiểm tra bộ nhớ của tab rồi thử lại.</p>
+  );
   if (!attempt) return <p role="status" className="p-6">Đang kiểm tra lượt thi…</p>;
-  if (attempt.status === "active") return (
+  if (attempt.status === "active") return <>
+    {retakeError}
     <ActiveExam key={attempt.draft.token} {...props} initial={attempt} store={store}
       retake={retake} recheck={recheck} />
-  );
+  </>;
 
   const messages = {
     unauthorized: "Phiên đăng nhập đã thay đổi. Hãy đăng nhập lại đúng tài khoản rồi kiểm tra kết quả.",
-    unavailable: "Chưa xác định được bài đã lưu hay chưa. Hãy kiểm tra lại trước khi nộp tiếp.",
+    unavailable: "Chưa xác định được bài đã lưu hay chưa. Hãy kiểm tra kết nối và quyền lưu trữ của trang rồi thử lại.",
     changed: "Đề đã đổi phiên bản. Không áp dụng đáp án cũ cho đề mới.",
     corrupt: "Không thể đọc bản nháp. Chỉ bắt đầu lượt mới nếu bạn muốn bỏ bản nháp này.",
   };
@@ -86,15 +102,17 @@ function SessionGate<E>(props: SessionProps<E>) {
     <section className="mx-auto max-w-lg space-y-4 p-6">
       {attempt.status === "completed" ? <>
         <h1 className="text-xl font-bold">Đã tìm thấy kết quả đã lưu</h1>
+        {attempt.storageWarning && <p role="status">{resultWarning}</p>}
         <p>{mode === "reading" ? "Reading" : "Listening"} · {attempt.scaledScore}/495 điểm</p>
         <p>Đúng {attempt.rawScore} câu · {attempt.seconds} giây</p>
         <p>Điểm gốc được giữ nguyên. Lượt này không lưu giải thích từng câu.</p>
       </> : <p role="alert">{messages[attempt.status]}</p>}
       <Link className="block underline" href="/exam#history">Xem lịch sử thi</Link>
       {attempt.status === "unauthorized" && <Link className="block underline" href="/login">Đăng nhập</Link>}
+      {retakeError}
       {attempt.status === "unavailable" || attempt.status === "unauthorized"
         ? <Button onClick={() => recheck()}>Kiểm tra lại</Button>
-        : <Button onClick={retake}>Bắt đầu lượt mới</Button>}
+        : <Button onClick={retake}>{attempt.status === "completed" ? "Thi lại" : "Bắt đầu lượt mới"}</Button>}
     </section>
   );
 }
@@ -182,7 +200,7 @@ function ActiveExam<E>({ paper, submit, result, children, initial, store, rechec
   });
 
   if (evaluation) return <>
-    {storageWarning && <p role="status">Đã lưu điểm nhưng không thể xóa bản nháp trong tab.</p>}
+    {storageWarning && <p role="status">{resultWarning}</p>}
     {result(evaluation, retake)}
   </>;
   if (verify) return (

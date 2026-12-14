@@ -176,7 +176,7 @@ export function ListeningResultView({
           className="h-11 px-4 border-[#8190A6] text-[#0F172A]"
         >
           <RotateCcw className="w-4 h-4 mr-1" aria-hidden="true" />
-          <span>Làm lại đề Listening</span>
+          <span>Thi lại</span>
         </Button>
 
         <Link

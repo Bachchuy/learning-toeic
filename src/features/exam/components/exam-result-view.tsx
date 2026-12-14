@@ -183,7 +183,7 @@ export function ExamResultView({
           className="h-10 px-4 border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] cursor-pointer"
         >
           <RotateCcw className="w-4 h-4 mr-2" />
-          <span>Làm lại đề này</span>
+          <span>Thi lại</span>
         </Button>
 
         <Link

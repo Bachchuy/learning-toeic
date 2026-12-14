@@ -40,8 +40,11 @@ describe("exam draft lifecycle", () => {
     session().acknowledge(draft.token);
     expect(session().save(draft)).toBe(false);
     expect(await session().open()).toEqual(next);
-    session().acknowledge(next.draft.token);
-    expect(items.size).toBe(0);
+    expect(session().acknowledge(next.draft.token)).toBe(true);
+    expect(session().save(next.draft)).toBe(false);
+    expect([...items.values()].map(raw => JSON.parse(raw))).toEqual([
+      { completed: true, token: next.draft.token, version: paper.scope.paperVersion },
+    ]);
   });
 
   it("never applies a draft across account, skill, set, revision or incompatible options", async () => {
@@ -79,7 +82,9 @@ describe("exam draft lifecycle", () => {
     expect(recover).toHaveBeenCalledWith({
       examSetId: paper.examSetId, mode: "listening", ...paper.scope, submissionToken: draft.token,
     });
-    expect(items.size).toBe(0);
+    expect([...items.values()].map(raw => JSON.parse(raw))).toEqual([
+      { completed: true, token: draft.token, version: draft.version },
+    ]);
   });
 
   it("recovers an old nonce-only receipt without adopting the old token for another account", async () => {
@@ -89,7 +94,11 @@ describe("exam draft lifecycle", () => {
     recover.mockResolvedValueOnce(receipt);
     expect(await session().open()).toEqual(receipt);
     expect(recover).toHaveBeenCalledWith(expect.objectContaining({ paperVersion: null, submissionToken: token }));
-    expect(items.size).toBe(0);
+    expect(items.has(key)).toBe(false);
+    recover.mockResolvedValueOnce(receipt);
+    expect(await session().open()).toEqual(receipt);
+    expect(recover).toHaveBeenLastCalledWith(expect.objectContaining({ paperVersion: null, submissionToken: token }));
+    items.clear();
     items.set(key, token);
     recover.mockResolvedValueOnce({ status: "not-found" });
     const fresh = await session().open();
@@ -108,14 +117,80 @@ describe("exam draft lifecycle", () => {
     recover.mockResolvedValueOnce(receipt);
     expect(await session().open()).toEqual(receipt);
     expect(recover).toHaveBeenCalledWith(expect.objectContaining({ submissionToken: initial.draft.token }));
-    expect(items.size).toBe(0);
+    expect([...items.values()].map(raw => JSON.parse(raw))).toEqual([
+      { completed: true, token: initial.draft.token, version: initial.draft.version },
+    ]);
   });
 
-  it("signals blocked storage and can still check the in-memory token", async () => {
-    vi.stubGlobal("sessionStorage", { getItem() { throw Error("blocked"); } });
+  it("never restarts a completed attempt on an ambiguous lookup", async () => {
     const first = await session().open();
     if (first.status !== "active") throw Error("Expected active");
-    expect(first.saved).toBe(false);
+    session().acknowledge(first.draft.token);
+    const snapshot = [...items.entries()];
+    recover.mockResolvedValueOnce({ status: "not-found" }).mockResolvedValueOnce({ status: "unauthorized" })
+      .mockRejectedValueOnce(Error("offline")).mockResolvedValueOnce(receipt);
+    expect(await session().open()).toEqual({ status: "unavailable" });
+    expect(await session().open()).toEqual({ status: "unauthorized" });
+    expect(await session().open()).toEqual({ status: "unavailable" });
+    expect(await session().open()).toEqual(receipt);
+    expect(recover).toHaveBeenCalledTimes(4);
+    expect([...items.entries()]).toEqual(snapshot);
+  });
+
+  it.each(["reading", "listening"] as const)(
+    "verifies the original %s paper before deciding whether a revision blocks a draft",
+    async mode => {
+      const previous = createExamSession(paper, mode, recover);
+      const first = await previous.open();
+      if (first.status !== "active") throw Error("Expected active");
+      previous.save({ ...first.draft, answers: { q: 1 }, pending: true });
+      const revised = { ...paper, scope: { ...paper.scope, paperVersion: "f".repeat(64) } };
+      const reopen = () => createExamSession(revised, mode, recover).open();
+      const lookup = {
+        examSetId: paper.examSetId, mode, ...paper.scope, submissionToken: first.draft.token,
+      };
+      const original = [...items.entries()];
+      // Never populate the revised paper with choices from the old one.
+      expect(await reopen()).toEqual({ status: "changed" });
+      expect(recover).toHaveBeenLastCalledWith(lookup);
+      expect([...items.entries()]).toEqual(original);
+      // A late commit can still be verified, compacted and read on successive reloads.
+      recover.mockResolvedValue(receipt);
+      expect(await reopen()).toEqual(receipt);
+      expect([...items.values()].map(raw => JSON.parse(raw))).toEqual([
+        { completed: true, token: first.draft.token, version: first.draft.version },
+      ]);
+      expect(await reopen()).toEqual(receipt);
+      expect(recover.mock.calls).toEqual([[lookup], [lookup], [lookup]]);
+    }
+  );
+
+  it("keeps the draft on a failed completion write and retries compaction only after verification", async () => {
+    const first = await session().open();
+    if (first.status !== "active") throw Error("Expected active");
+    const draft = { ...first.draft, answers: { q: 2 }, pending: true };
+    session().save(draft);
+    const snapshot = [...items.entries()];
+    const original = sessionStorage.setItem;
+    sessionStorage.setItem = () => { throw Error("quota"); };
+    expect(session().acknowledge(draft.token)).toBe(false);
+    recover.mockResolvedValue(receipt);
+    expect(await session().open()).toEqual({ ...receipt, storageWarning: true });
+    expect([...items.entries()]).toEqual(snapshot);
+    sessionStorage.setItem = original;
+    expect(await session().open()).toEqual(receipt);
+    expect([...items.values()].map(raw => JSON.parse(raw))).toEqual([
+      { completed: true, token: draft.token, version: draft.version },
+    ]);
+  });
+
+  it("blocks a blind restart when storage fails but can still check an existing in-memory token", async () => {
+    const first = await session().open();
+    if (first.status !== "active") throw Error("Expected active");
+    const setItem = vi.fn();
+    vi.stubGlobal("sessionStorage", { getItem() { throw Error("blocked"); }, setItem });
+    expect(await session().open()).toEqual({ status: "unavailable" });
+    expect(setItem).not.toHaveBeenCalled();
     const pending = { ...first.draft, pending: true, answers: { q: 1 } };
     expect(session().save(pending)).toBe(false);
     recover.mockResolvedValueOnce({ status: "not-found" });
