@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-curated-release.mjs && next build && node scripts/check-curated-release.mjs --built",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -19,7 +19,7 @@
     "db:seed-batch": "tsx scripts/seed-batch-questions.ts",
     "db:seed-decks": "tsx scripts/seed-curated-decks.ts",
     "db:verify": "tsx scripts/verify-exam-data.ts",
-    "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed-batch && npm run db:seed-decks"
+    "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed-batch"
   },
   "dependencies": {
     "@fontsource/be-vietnam-pro": "5.3.1",

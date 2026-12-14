@@ -8,9 +8,8 @@ import {
   getCuratedDeckById,
   getCuratedDeckSummaries,
   type CuratedDeckSummary,
-  type CuratedVocabItem,
 } from "@/data/curated-decks";
-import essential600Data from "@/data/curated-decks/essential-600-words.json";
+import { sanitizeCuratedMetadata } from "@/core/curated-content-qa";
 import type {
   SaveVocabParams,
   SaveVocabResult,
@@ -20,48 +19,6 @@ import type {
   VocabMetadata,
   Notebook,
 } from "./types";
-
-const essential600LookupMap = new Map<string, CuratedVocabItem>(
-  (essential600Data as CuratedVocabItem[]).map((item) => [
-    item.word.toLowerCase().trim(),
-    item,
-  ])
-);
-
-function applyEssential600Metadata(
-  word: string,
-  lemma: string,
-  metadata: VocabMetadata
-): VocabMetadata {
-  const curatedItem =
-    essential600LookupMap.get(word.toLowerCase().trim()) ||
-    essential600LookupMap.get((lemma || word).toLowerCase().trim());
-
-  if (!curatedItem) {
-    return metadata;
-  }
-
-  return {
-    ...metadata,
-    is_essential_600: true,
-    usage_note: metadata.usage_note || curatedItem.usage_note,
-    word_family:
-      metadata.word_family && metadata.word_family.length > 0
-        ? metadata.word_family
-        : curatedItem.word_families,
-    synonyms:
-      metadata.synonyms && metadata.synonyms.length > 0
-        ? metadata.synonyms
-        : curatedItem.synonyms,
-    collocations:
-      metadata.collocations && metadata.collocations.length > 0
-        ? metadata.collocations
-        : curatedItem.collocations,
-    toeic_example: metadata.toeic_example || curatedItem.example,
-    toeic_example_translation:
-      metadata.toeic_example_translation || curatedItem.example_translation,
-  };
-}
 
 /**
  * Server Action: Lưu từ vựng mới vào sổ từ
@@ -108,11 +65,7 @@ export async function saveVocabAction(
   const phonetic = params.phonetic || enrichment.phonetic || "";
   const contextTranslation =
     params.contextTranslation || enrichment.context_translation || "";
-  const metadata = applyEssential600Metadata(
-    rawWord,
-    lemma,
-    enrichment.metadata
-  );
+  const metadata = sanitizeCuratedMetadata(enrichment.metadata);
 
   // 1. Thêm từ vào bảng vocab_entries
   const { data, error } = await supabase
@@ -209,11 +162,7 @@ export async function saveBatchVocabAction(
     const phonetic = item.phonetic || enrichment.phonetic || "";
     const contextTranslation =
       params.contextTranslation || enrichment.context_translation || "";
-    const metadata = applyEssential600Metadata(
-      item.word,
-      item.lemma,
-      enrichment.metadata
-    );
+    const metadata = sanitizeCuratedMetadata(enrichment.metadata);
 
     const { error } = await supabase.from("vocab_entries").insert({
       user_id: user.id,
@@ -415,11 +364,7 @@ export async function getVocabListAction(
         );
 
     const baseMetadata = hasValidMetadata ? item.metadata! : enriched!.metadata;
-    const metadata = applyEssential600Metadata(
-      item.word,
-      item.lemma,
-      baseMetadata
-    );
+    const metadata = sanitizeCuratedMetadata(baseMetadata);
     const partOfSpeech = item.part_of_speech || enriched?.part_of_speech || "";
     const phonetic = item.phonetic || metadata.phonetic || enriched?.phonetic || "";
 
@@ -674,8 +619,9 @@ export async function getCuratedDecksAction(): Promise<{
   decks: CuratedDeckStatus[];
   error?: string;
 }> {
-  const { user, supabase } = await getOptionalUser();
   const summaries = getCuratedDeckSummaries();
+  if (!summaries.length) return { decks: [] };
+  const { user, supabase } = await getOptionalUser();
 
   if (!user) {
     return {
@@ -733,15 +679,13 @@ export async function importCuratedDeckAction(deckId: string): Promise<{
   importedCount?: number;
   existingCount?: number;
 }> {
+  // A stale UI or direct action call must not create a notebook for a withheld deck.
+  const deck = getCuratedDeckById(deckId);
+  if (!deck) return { success: false, message: "Bộ thẻ này chưa được duyệt để nạp." };
   const { user, supabase } = await getOptionalUser();
 
   if (!user) {
     return { success: false, message: "Vui lòng đăng nhập để nạp bộ thẻ." };
-  }
-
-  const deck = getCuratedDeckById(deckId);
-  if (!deck) {
-    return { success: false, message: "Không tìm thấy bộ thẻ yêu cầu." };
   }
 
   // 1. Tìm hoặc tạo Sổ từ vựng tương ứng cho người dùng

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useTransition, useMemo, useCallback, useRef, useEffect } from "react";
-import { IT_REVIEW_COOKIE, includesItVocab } from "@/core/review-scope";
+import { IT_REVIEW_COOKIE, IT_NOTEBOOK_NAME, includesItVocab } from "@/core/review-scope";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { VocabEntry, Notebook } from "@/features/vocab/types";
@@ -149,7 +149,7 @@ export function VocabListView({
 
   // Xác định bộ thẻ IT và các topic IT
   const itDeckStatus = deckStatusById.get("it-vocab");
-  const itNotebookId = itDeckStatus?.notebookId;
+  const itNotebookId = itDeckStatus?.notebookId ?? notebooks.find((book) => book.name === IT_NOTEBOOK_NAME)?.id;
 
   const isItEntry = useCallback(
     (e: VocabEntry) => {
@@ -180,7 +180,7 @@ export function VocabListView({
 
   // 1. Nhóm 3 Sổ TOEIC Cốt Lõi (ETS, 600 Essential, Idioms)
   const coreBooks = useMemo(() => {
-    const ids = ["ets-vocab", "essential-600", "common-idioms"];
+    const ids = [...deckStatusById.keys()].filter((id) => id !== "it-vocab");
     return ids
       .map((id) => {
         const status = deckStatusById.get(id);
@@ -280,7 +280,7 @@ export function VocabListView({
   // Cuốn sổ đang được chọn xem chủ điểm (Cấp 2)
   const selectedBook = useMemo(() => {
     if (!selectedBookId) return null;
-    if (selectedBookId === "it-vocab") return itBook;
+    if (selectedBookId === "it-vocab" && itDeckStatus) return itBook;
     const core = coreBooks.find((b) => b.id === selectedBookId);
     if (core) return core;
     const custom = customNotebooks.find((nb) => nb.id === selectedBookId);
@@ -319,7 +319,7 @@ export function VocabListView({
       };
     }
     return null;
-  }, [selectedBookId, itBook, coreBooks, customNotebooks, entries, currentTime]);
+  }, [selectedBookId, itBook, itDeckStatus, coreBooks, customNotebooks, entries, currentTime]);
 
   // Danh sách chủ điểm con thuộc riêng cuốn sổ đang chọn (Cấp 2)
   const selectedBookTopics = useMemo(() => {
@@ -662,7 +662,7 @@ export function VocabListView({
               {entries.length} từ đã lưu · {fsrsActiveEntries.filter(e => e.card).length} thẻ trong phạm vi ôn {includeItVocab ? "gồm IT" : "không gồm sổ IT"}.
             </p>
             <p className="text-xs leading-relaxed text-[#475569]">
-              {dueCount > 0 ? "Ôn một phiên ngắn để củng cố trí nhớ." : fsrsActiveEntries.length === 0 ? "Chọn bộ thẻ hoặc thêm từ mới để bắt đầu." : "Bạn có thể ôn tự do hoặc khám phá từ mới."}
+              {dueCount > 0 ? "Ôn một phiên ngắn để củng cố trí nhớ." : fsrsActiveEntries.length === 0 ? "Thêm một từ mới để bắt đầu." : "Bạn có thể ôn tự do hoặc khám phá từ mới."}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -672,8 +672,8 @@ export function VocabListView({
                 Ôn {Math.min(15, dueCount)} thẻ <ArrowRight className="size-4" aria-hidden="true" />
               </Link>
             ) : fsrsActiveEntries.length === 0 ? (
-              <Button variant="primary" size="cta" onClick={() => setActiveMainTab("standard-decks")} className="w-full sm:w-auto">
-                Mở thư viện bộ thẻ <ArrowRight className="size-4" aria-hidden="true"/>
+              <Button variant="primary" size="cta" onClick={() => setIsCreateModalOpen(true)} className="w-full sm:w-auto">
+                Lưu từ đầu tiên <ArrowRight className="size-4" aria-hidden="true"/>
               </Button>
             ) : (
               <Link href={`/review?studyAll=true&limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
@@ -767,6 +767,7 @@ export function VocabListView({
       {activeMainTab === "standard-decks" ? (
         <VocabCuratedDecksTab
           curatedDecks={curatedDecks}
+          ownedNotebooks={customNotebooks}
           totalCuratedCards={totalCuratedCards}
           deckImportError={deckImportError}
           importingDeckId={importingDeckId}
@@ -844,7 +845,7 @@ export function VocabListView({
                       : "bg-slate-200 text-slate-700"
                   }`}
                 >
-                  {coreBooks.length + (customNotebooks.length > 0 ? customNotebooks.length : 0) + 1}
+                  {coreBooks.length + customNotebooks.length + (itDeckStatus ? 1 : 0)}
                 </span>
               </button>
 
@@ -882,7 +883,7 @@ export function VocabListView({
           {/* ========================================================= */}
           {navigationStep === "books" && (
             <div className="space-y-8 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-150">
-              {/* KHU VỰC CHÍNH: 🎯 Sổ Luyện Thi TOEIC Cốt Lõi */}
+              {/* KHU VỰC CHÍNH: 🎯 Sổ học của bạn */}
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
@@ -891,10 +892,10 @@ export function VocabListView({
                     </span>
                     <div>
                       <h2 className="text-base sm:text-lg font-bold text-slate-900">
-                        Sổ Luyện Thi TOEIC Cốt Lõi
+                        Sổ học của bạn
                       </h2>
                       <p className="text-xs text-[#475569]">
-                        Các bộ từ vựng được tuyển chọn theo chủ điểm học TOEIC
+                        Mở sổ đã lưu hoặc tạo sổ mới trong mục Quản lý sổ.
                       </p>
                     </div>
                   </div>
@@ -1050,6 +1051,7 @@ export function VocabListView({
                   {customNotebooks.map((nb) => {
                     const nbDue = getNotebookDueCount(nb.id);
                     const nbEntries = entries.filter((e) => e.notebook_id === nb.id);
+                    const hasTopics = nbEntries.some((entry) => entry.metadata?.topic?.trim());
                     const matchingCount = nbEntries.length;
                     const wordCount = matchingCount > 0 ? matchingCount : (nb.word_count ?? 0);
                     const reviewedCount = nbEntries.filter(
@@ -1149,12 +1151,12 @@ export function VocabListView({
                               setSelectedBookId(nb.id);
                               setSelectedNotebookFilter(nb.id);
                               setSelectedTopicFilter(null);
-                              setNavigationStep("words");
+                              setNavigationStep(hasTopics ? "topics" : "words");
                             }}
                             className="flex-1 min-h-[44px] px-3 rounded-xl bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer "
                           >
                             <BookOpen className="w-3.5 h-3.5 text-[#475569]" />
-                            <span>Mở xem từ vựng</span>
+                            <span>{hasTopics ? "Mở xem các chủ điểm" : "Mở xem từ vựng"}</span>
                           </button>
                           <Link
                             href={`/review?notebookId=${nb.id}&studyAll=true`}
@@ -1170,7 +1172,7 @@ export function VocabListView({
                 </div>
               </div>
 
-              {/* KHU VỰC PHỤ: Tiếng Anh Chuyên Ngành Mở Rộng (Dành cho IT & Tech) */}
+              {(itDeckStatus || itNotebookId) && (
               <div className="p-5 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0]  space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
@@ -1214,7 +1216,7 @@ export function VocabListView({
                   </div>
                 </div>
 
-                {/* Thẻ Sổ IT */}
+                {itDeckStatus && (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                   <Card className="p-5 bg-white border border-[#E2E8F0] rounded-2xl  hover:shadow-md transition-all flex flex-col justify-between space-y-4">
                     <div className="space-y-3">
@@ -1343,7 +1345,9 @@ export function VocabListView({
                     </div>
                   </Card>
                 </div>
+                )}
               </div>
+              )}
             </div>
           )}
 
@@ -2042,7 +2046,7 @@ export function VocabListView({
           )}
 
           {/* Trạng thái rỗng & không tìm thấy kết quả */}
-          {selectedBook && !selectedBook.isImported && filteredEntries.length === 0 ? (
+          {selectedBook && deckStatusById.has(selectedBook.id) && !selectedBook.isImported && filteredEntries.length === 0 ? (
             <Card className="p-8 sm:p-10 text-center bg-white border border-[#E2E8F0] space-y-4">
               <div className="w-14 h-14 mx-auto rounded-full bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center border border-[#BFDBFE]">
                 <Layers className="w-7 h-7" />
@@ -2097,15 +2101,14 @@ export function VocabListView({
                   Bạn chưa có từ vựng nào trong sổ
                 </h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  Hãy quay lại Kệ Sổ để nạp một bộ thẻ TOEIC chuẩn (ETS, Barron&apos;s 600 Words) hoặc lưu từ mới trực tiếp trong lúc giải đề.
+                  Thêm từ bạn muốn ôn hoặc lưu từ mới trực tiếp trong lúc giải đề.
                 </p>
               </div>
               <div className="pt-2 flex items-center justify-center gap-3 flex-wrap">
                 <button
                   type="button"
                   onClick={() => {
-                    setNavigationStep("books");
-                    setSelectedBookId(null);
+                    setIsCreateModalOpen(true);
                   }}
                   className={buttonVariants({
                     variant: "primary",
@@ -2113,7 +2116,7 @@ export function VocabListView({
                     className: "min-h-[44px] cursor-pointer",
                   })}
                 >
-                  Chọn &amp; Nạp bộ thẻ trên Kệ Sổ →
+                  Thêm từ vào sổ →
                 </button>
                 <Link
                   href="/practice/new"

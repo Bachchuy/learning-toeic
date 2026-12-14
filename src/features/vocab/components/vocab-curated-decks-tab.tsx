@@ -14,6 +14,7 @@ import {
 
 interface VocabCuratedDecksTabProps {
   curatedDecks: CuratedDeckStatus[];
+  ownedNotebooks: { id: string; name: string }[];
   totalCuratedCards: number;
   deckImportError: string | null;
   importingDeckId: string | null;
@@ -24,6 +25,7 @@ interface VocabCuratedDecksTabProps {
 
 export function VocabCuratedDecksTab({
   curatedDecks,
+  ownedNotebooks,
   totalCuratedCards,
   deckImportError,
   importingDeckId,
@@ -36,16 +38,33 @@ export function VocabCuratedDecksTab({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
         <div className="space-y-0.5">
           <h2 className="text-base font-bold text-slate-900">
-            Kho Bộ Thẻ Biên Soạn Theo Chuẩn Đề Thi Thật
+            Thư viện bộ thẻ
           </h2>
           <p className="text-xs text-[#475569]">
-            Chọn bộ thẻ để nạp trực tiếp vào sổ cá nhân và kích hoạt lịch ôn ngắt quãng FSRS ngay lập tức.
+            {curatedDecks.length
+              ? "Chọn bộ thẻ để nạp vào sổ cá nhân."
+              : "Chưa có bộ thẻ nào được duyệt để nạp. Bạn vẫn có thể thêm từ và ôn các sổ đã lưu."}
           </p>
         </div>
         <div className="text-xs font-mono font-semibold text-slate-600 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shrink-0 self-start sm:self-auto">
-          Tổng cộng 4 bộ thẻ · {totalCuratedCards} từ vựng
+          Tổng cộng {curatedDecks.length} bộ thẻ · {totalCuratedCards} từ vựng
         </div>
       </div>
+
+      {ownedNotebooks.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-base font-bold">Sổ cá nhân đã lưu</h2>
+          {ownedNotebooks.map((book) => (
+            <div key={book.id} className="rounded-xl border border-slate-200 p-4">
+              <h3 className="break-words text-sm font-semibold">{book.name}</h3>
+              <button type="button" className="min-h-11 text-left text-sm text-[#2563EB] underline"
+                onClick={() => onOpenNotebookInMyVocab(book.id)}>
+                Xem danh sách từ trong Sổ từ cá nhân
+              </button>
+            </div>
+          ))}
+        </section>
+      )}
 
       {deckImportError && (
         <div
@@ -80,14 +99,7 @@ export function VocabCuratedDecksTab({
               <div
                 className="p-5 text-white relative overflow-hidden flex flex-col justify-between min-h-[145px]"
                 style={{
-                  backgroundColor:
-                    deck.id === "essential-600"
-                      ? "#2563EB"
-                      : deck.id === "ets-vocab"
-                        ? "#0F172A"
-                        : deck.id === "common-idioms"
-                          ? "#047857"
-                          : "#4338CA",
+                  backgroundColor: deck.color,
                 }}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -126,7 +138,7 @@ export function VocabCuratedDecksTab({
                 <div className="space-y-3 pt-3 border-t border-slate-100">
                   <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
                     <Sparkles className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                    <span className="truncate">Chia nhỏ ~50 từ / chủ đề chuyên biệt</span>
+                    <span className="truncate">{deck.topics.length} chủ điểm</span>
                   </div>
 
                   {isImported ? (

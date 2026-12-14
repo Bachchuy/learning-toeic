@@ -50,8 +50,8 @@
 - **Chế độ Ôn lại lỗi sai tức thì (Instant Drill Mode)**: Làm lại ngay các câu vừa sai hoàn toàn tại client — **bất biến** không ghi vào bảng `attempts` và không làm nhiễu chỉ số độ vững Wilson.
 
 ### 3. Kệ Sổ Từ Vựng 3 Tầng & 5 Chế Độ Ôn Tập FSRS (`/vocab`, `/review`)
-- **Kho 4 Bộ Thẻ Chuẩn (3.230+ từ vựng & thành ngữ)**: _Từ vựng ETS TOEIC (1.725 từ)_, _600 Từ vựng thiết yếu Barron's (615 từ / 50 chủ điểm)_, _Thành ngữ TOEIC 800+ (115 cụm)_, và _Tiếng Anh CNTT & Phần mềm (775 từ, có công tắc tách/gộp lịch FSRS)_.
-- **3 trạng thái tiến độ FSRS minh bạch**: Phân biệt rõ **`Chưa nạp vào sổ` (0%)**, **`Mới nạp · Chờ học` (0%)**, và **`Cần ôn hôm nay` / `✓ Đã ôn xong hôm nay` (100%)**. Hỗ trợ **1-Click Nạp & Ôn tập** tự động.
+- **Thư viện chỉ phân phối bộ thẻ đã duyệt.** Bốn bộ dữ liệu cũ (3.233 dòng) đang chờ xác minh, không đóng gói, không nạp mới. Sổ của người học và lịch ôn vẫn được giữ. Xem [quy trình kiểm duyệt](docs/CURATED_RELEASE.md).
+- **3 trạng thái tiến độ FSRS minh bạch**: Phân biệt rõ **`Chưa nạp vào sổ` (0%)**, **`Mới nạp · Chờ học` (0%)**, và **`Cần ôn hôm nay` / `✓ Đã ôn xong hôm nay` (100%)**. Chỉ mở tính năng nạp đối với bộ thẻ đã duyệt.
 - **5 chế độ ôn tập đa giác quan tại `/review`**: _Đoán từ (Typing Active Recall)_, _Flashcard 2 mặt_, _Trắc nghiệm 4 lựa chọn_, _Trắc nghiệm đảo chiều_, và _Lặp lại phát âm (Speaking)_. Hỗ trợ **Ôn lại trước hạn (Free Review / Cram Mode)** ngay cả khi đã hoàn thành hết thẻ đến hạn trong ngày.
 
 ### 4. Phòng Thi Thử TOEIC Reading & Listening Chuẩn ETS (`/exam`)
@@ -164,14 +164,14 @@ learning-toeic/
 │   │   ├── practice/           # Khởi tạo & làm bài luyện tập thích ứng (/practice/new, /practice/[id])
 │   │   ├── reading/            # Luyện đọc hiểu đoạn văn Part 6 & Part 7 (/reading/[id])
 │   │   ├── review/             # Phòng ôn tập từ vựng FSRS 5 chế độ (/review)
-│   │   ├── vocab/              # Kệ sổ từ vựng 3 tầng & thư viện 4 bộ thẻ chuẩn (/vocab)
+│   │   ├── vocab/              # Kệ sổ từ vựng 3 tầng & thư viện đã duyệt (/vocab)
 │   │   ├── stats/              # Phân tích độ vững 16 chủ điểm & tần suất 14 ngày (/stats)
 │   │   ├── profile/            # Hồ sơ học viên, xuất dữ liệu JSON & quản lý tài khoản (/profile)
 │   │   ├── terms/ & privacy/   # Điều khoản sử dụng & Chính sách bảo mật công khai
 │   │   └── admin/              # Cổng kiểm duyệt câu hỏi & phản hồi (/admin/review, /admin/insights)
 │   ├── components/             # Hệ thống UI Precision Swiss & điều hướng AppNav
 │   ├── core/                   # Pure Domain Logic (FSRS, Wilson ARM, TOEIC Scoring, Exam Evaluators)
-│   ├── data/curated-decks/     # Dữ liệu 4 bộ thẻ từ vựng TOEIC & CNTT chuẩn hóa
+│   ├── data/curated-decks/     # Danh mục được duyệt và bản gốc chỉ dành cho kiểm định
 │   ├── features/               # Các module tính năng độc lập (Server Actions, Schemas, Components)
 │   └── lib/                    # Supabase SSR clients, bộ giới hạn tần suất (rateLimit) & tiện ích âm thanh
 ├── supabase/
