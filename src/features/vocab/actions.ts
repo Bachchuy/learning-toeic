@@ -1,6 +1,7 @@
 "use server";
 
 import { getOptionalUser } from "@/shared/auth";
+import {isScheduledDue} from "@/core/review-workload";
 import { normalizeLemma, sanitizePostgrestSearch } from "@/core/vocab";
 import { enrichVocabMetadata } from "@/core/vocabDictionary";
 import { trackEventAction } from "@/features/practice/actions";
@@ -453,16 +454,13 @@ export async function getVocabListAction(
 
   const now = new Date();
 
-  // Đếm số lượng thẻ đến hạn ôn
-  const dueCount = allEntries.filter((e) => {
-    if (!e.card?.due) return false;
-    return new Date(e.card.due) <= now;
-  }).length;
+  // New cards belong to explicit enrollment, not scheduled review.
+  const dueCount = allEntries.filter(e=>isScheduledDue(e.card,now.getTime())).length;
 
   // Lọc theo tab
   const filteredEntries =
     filter === "due"
-      ? allEntries.filter((e) => e.card?.due && new Date(e.card.due) <= now)
+      ? allEntries.filter(e=>isScheduledDue(e.card,now.getTime()))
       : allEntries;
 
   return {

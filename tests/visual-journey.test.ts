@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {getAllGrammarLessons} from "@/core/grammarLessons";
 import {JOURNEYS,sceneAsset,sentence,assemblyCorrect,chunkBank} from "@/features/vocab/lib/visual-journey";
 const require=createRequire(import.meta.url);
@@ -62,7 +63,7 @@ describe("Visual Journey actual Chromium",()=>{
     const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});
     const page=await ctx.newPage(),errors:string[]=[],requests:string[]=[];
     page.on("pageerror",e=>errors.push(e.message));page.on("request",r=>requests.push(r.url()));
-    const dir=process.env.CAPTURE_VISUAL_JOURNEY_DIR;
+    const dir=captureQaEnabled()?process.env.CAPTURE_VISUAL_JOURNEY_DIR:undefined;
     const capture=async(name:string)=>{if(dir){fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,name+"-"+width+".jpg"),type:"jpeg",quality:83,fullPage:true});}};
     const noOverflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
     const audit=async()=>{const a=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);};

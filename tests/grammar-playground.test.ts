@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {getGrammarLessonByCode} from "@/core/grammarLessons";
 import {TENSE_DEMOS,getTenseDemo,MOMENTS,ASPECTS,SENTENCES,WORD_SLOTS,CONDITIONS,matchesAssembly} from "@/features/learn/lib/playground";
 const require=createRequire(import.meta.url);
@@ -43,7 +44,7 @@ describe("Grammar Playground",()=>{
    await p.setContent('<html lang="vi"><head><title>Grammar Playground</title></head><body><div id="root"></div></body></html>');await p.addStyleTag({content:css});await p.addScriptTag({content:script});
    const modes=p.getByRole("group",{name:"Phòng thí nghiệm"}),slider=p.getByRole("slider");
    await slider.waitFor();const audit=async()=>{const a=await new AxeBuilder({page:p}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);};
-   const capture=async(name:string)=>{const dir=process.env.CAPTURE_GRAMMAR_PLAYGROUND_DIR;if(dir){fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:path.join(dir,name+"-"+width+".jpg"),type:"jpeg",quality:75,fullPage:true});}};
+   const capture=async(name:string)=>{const dir=captureQaEnabled()?process.env.CAPTURE_GRAMMAR_PLAYGROUND_DIR:undefined;if(dir){fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:path.join(dir,name+"-"+width+".jpg"),type:"jpeg",quality:75,fullPage:true});}};
    for(let m=0;m<3;m++){await slider.fill(String(m));for(const a of ASPECTS){await p.getByRole("group",{name:"Dạng của thì"}).getByRole("button",{name:a.label,exact:true}).click();const id=MOMENTS[m]+"_"+a.id;for(const [form,label] of [["negative","Phủ định"],["question","Nghi vấn"],["affirmative","Khẳng định"]] as const){await p.getByRole("button",{name:label,exact:true}).click();await p.getByText(getTenseDemo(id,form)!.en,{exact:true}).waitFor();await p.getByText(tenses.find(t=>t.id===id)!.formula[form],{exact:true}).waitFor();}}}
    await p.getByRole("button",{name:"Phủ định",exact:true}).click();await p.getByText(tenses.find(t=>t.id==="future_perfect_continuous")!.formula.negative,{exact:true}).waitFor();await p.getByRole("button",{name:"Xem nghĩa"}).click();await p.getByText(getTenseDemo("future_perfect_continuous","negative")!.vi,{exact:true}).waitFor();await audit();await capture("tenses");
    await modes.getByRole("button",{name:"Ghép câu"}).click();

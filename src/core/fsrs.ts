@@ -19,6 +19,7 @@ export interface DBCardRow {
   last_review?: string | Date | null;
   reps: number;
   lapses: number;
+  learning_steps?: number;
 }
 
 export interface RatingPreview {
@@ -61,7 +62,7 @@ export function dbCardToFSRSCard(row: DBCardRow): Card {
     difficulty: Number(row.difficulty) || 0,
     reps: Number(row.reps) || 0,
     lapses: Number(row.lapses) || 0,
-    learning_steps: 0,
+    learning_steps: row.learning_steps ?? 0,
     state: row.state as 0 | 1 | 2 | 3,
     last_review,
   };
@@ -162,6 +163,7 @@ export function calculateFSRSReview(
       last_review: now.toISOString(),
       reps: result.card.reps,
       lapses: result.card.lapses,
+      learning_steps: result.card.learning_steps,
     },
     reviewLog: {
       card_id: dbCard.id,

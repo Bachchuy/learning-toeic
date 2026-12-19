@@ -27,6 +27,8 @@ interface ReviewHeaderProps {
   onOpenSettings: () => void;
   onOpenSetup?: () => void;
   disabled?: boolean;
+  practiceOnly?: boolean;
+  newOnly?:boolean;
 }
 
 const toolClass = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-[#8190A6] bg-white text-[#475569] hover:bg-[#F1F5F9] disabled:opacity-50 disabled:cursor-not-allowed";
@@ -34,8 +36,9 @@ const toolClass = "inline-flex size-11 shrink-0 items-center justify-center roun
 export function ReviewHeader({
   currentMode, onSelectMode, currentIndex, totalCards, completedCards = 0,
   currentTurn, totalTurns, progressPct: customProgressPct, notebookName, topicName,
-  onOpenShortcuts, onOpenSettings, onOpenSetup, disabled = false,
+  onOpenShortcuts, onOpenSettings, onOpenSetup, disabled = false, practiceOnly = false,newOnly=false,
 }: ReviewHeaderProps) {
+  const availableModes=practiceOnly?MODES:MODES.filter(m=>m.id==="typing"||m.id==="flashcard");
   const progressPct = customProgressPct ?? (totalCards ? Math.min(100, Math.round(completedCards / totalCards * 100)) : 0);
   return (
     <header className="border-b border-[#E2E8F0] bg-white">
@@ -46,7 +49,7 @@ export function ReviewHeader({
               <ArrowLeft className="size-5" aria-hidden="true" />
             </Link>
             <div className="min-w-0">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#2563EB]">Phiên ôn FSRS</p>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wide text-[#2563EB]">{practiceOnly?"Luyện tự do":newOnly?"Bắt đầu lịch FSRS":"Phiên ôn FSRS"}</p>
               <p className="break-words text-sm font-bold text-[#0F172A]" title={topicName || notebookName}>{topicName || notebookName || "Tổng hợp từ vựng"}</p>
             </div>
           </div>
@@ -61,11 +64,11 @@ export function ReviewHeader({
             <label htmlFor="review-mode" className="shrink-0 text-xs font-medium text-[#475569]">Chế độ</label>
             <select id="review-mode" value={currentMode} disabled={disabled} onChange={e => onSelectMode(e.target.value as ReviewStudyMode)}
               className="min-h-11 min-w-0 flex-1 rounded-lg border border-[#8190A6] bg-white px-3 text-base text-[#0F172A]">
-              {MODES.map(mode => <option key={mode.id} value={mode.id}>{mode.label}</option>)}
+              {availableModes.map(mode => <option key={mode.id} value={mode.id}>{mode.label}</option>)}
             </select>
           </div>
           <div role="group" aria-label="Chế độ học" className="hidden flex-wrap gap-1 lg:flex">
-            {MODES.map(mode => {
+            {availableModes.map(mode => {
               const Icon = mode.icon;
               const active = currentMode === mode.id;
               return <button key={mode.id} type="button" aria-pressed={active} disabled={disabled} onClick={()=>onSelectMode(mode.id)}

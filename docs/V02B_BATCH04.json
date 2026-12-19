@@ -1,0 +1,1560 @@
+[
+  {
+    "row": 98,
+    "word": "calculation",
+    "pos": "n.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự tính toán; kết quả tính toán",
+      "explanation": "Việc dùng số liệu để tìm ra một kết quả.",
+      "collocations": [
+        "make a calculation",
+        "tax calculation",
+        "according to our calculations"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "calculate",
+          "meaning_vi": "tính toán"
+        },
+        {
+          "pos": "adjective",
+          "word": "calculated",
+          "meaning_vi": "được tính toán"
+        }
+      ],
+      "usage_note": "according to + tính toán; calculation of + đại lượng.",
+      "example": "According to our calculations, the tax bill will be lower this year.",
+      "example_translation": "Theo tính toán của chúng tôi, số thuế phải nộp năm nay sẽ thấp hơn."
+    }
+  },
+  {
+    "row": 100,
+    "word": "file",
+    "pos": "v.",
+    "topic": "Taxes",
+    "source": "https://dictionary.cambridge.org/dictionary/english/tax-return",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nộp chính thức; lưu hồ sơ",
+      "explanation": "Trong ngữ cảnh thuế, gửi tờ khai cho cơ quan có thẩm quyền.",
+      "collocations": [
+        "file a tax return",
+        "file a claim",
+        "file a complaint"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "filing",
+          "meaning_vi": "việc nộp hoặc lưu hồ sơ"
+        }
+      ],
+      "usage_note": "file + tài liệu + with + cơ quan tiếp nhận; file documents còn có nghĩa lưu trữ tài liệu.",
+      "example": "The accountant filed the tax return before the deadline.",
+      "example_translation": "Kế toán viên đã nộp tờ khai thuế trước hạn."
+    }
+  },
+  {
+    "row": 101,
+    "word": "fill out",
+    "pos": "v.",
+    "topic": "Taxes",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fill-out",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Điền đầy đủ thông tin vào biểu mẫu",
+      "explanation": "Nhập các thông tin được yêu cầu vào một biểu mẫu.",
+      "collocations": [
+        "fill out a form",
+        "fill out an application",
+        "fill out a tax form"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "fill out a form thường gặp trong Anh-Mỹ; fill in a form phổ biến trong Anh-Anh. Với đại từ: fill it out.",
+      "example": "Please fill out this form before submitting it.",
+      "example_translation": "Vui lòng điền đầy đủ biểu mẫu này trước khi nộp."
+    }
+  },
+  {
+    "row": 102,
+    "word": "give up",
+    "pos": "v.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Từ bỏ, ngừng làm; bỏ cuộc",
+      "explanation": "Ngừng tiếp tục một hoạt động hoặc nỗ lực.",
+      "collocations": [
+        "give up trying",
+        "give up a habit",
+        "give up a claim"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "give up + N/V-ing; với đại từ: give it up.",
+      "example": "The team refused to give up after the first setback.",
+      "example_translation": "Nhóm không chịu bỏ cuộc sau trở ngại đầu tiên."
+    }
+  },
+  {
+    "row": 103,
+    "word": "joint",
+    "pos": "adj.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chung, do nhiều bên cùng thực hiện",
+      "explanation": "Thuộc về hoặc được thực hiện bởi hai hay nhiều bên.",
+      "collocations": [
+        "joint account",
+        "joint ownership",
+        "joint venture"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "jointly",
+          "meaning_vi": "cùng nhau"
+        }
+      ],
+      "usage_note": "joint đứng trước danh từ; jointly bổ nghĩa động từ.",
+      "example": "The partners opened a joint bank account.",
+      "example_translation": "Các đối tác mở một tài khoản ngân hàng chung."
+    }
+  },
+  {
+    "row": 104,
+    "word": "owe",
+    "pos": "v.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nợ; có nghĩa vụ trả",
+      "explanation": "Có trách nhiệm thanh toán một khoản tiền cho ai đó.",
+      "collocations": [
+        "owe tax",
+        "owe money to a lender",
+        "owe someone money"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "owe someone something hoặc owe something to someone. owe someone thanks = mang ơn.",
+      "example": "The company owes the supplier $2,000.",
+      "example_translation": "Công ty nợ nhà cung cấp 2.000 đô la."
+    }
+  },
+  {
+    "row": 105,
+    "word": "penalty",
+    "pos": "n.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hình phạt; khoản tiền phạt",
+      "explanation": "Biện pháp xử phạt do không tuân thủ quy định hoặc cam kết.",
+      "collocations": [
+        "late-payment penalty",
+        "pay a penalty",
+        "penalty for late filing"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "penalize",
+          "meaning_vi": "xử phạt"
+        }
+      ],
+      "usage_note": "penalty for + N/V-ing; incur a penalty = bị áp dụng hình phạt.",
+      "example": "Late filing may result in a penalty.",
+      "example_translation": "Việc nộp hồ sơ muộn có thể dẫn đến một khoản tiền phạt."
+    }
+  },
+  {
+    "row": 106,
+    "word": "preparation",
+    "pos": "n.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự chuẩn bị",
+      "explanation": "Quá trình chuẩn bị cho một hoạt động sắp diễn ra.",
+      "collocations": [
+        "tax preparation",
+        "preparation for an audit",
+        "make preparations"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "prepare",
+          "meaning_vi": "chuẩn bị"
+        },
+        {
+          "pos": "adjective",
+          "word": "prepared",
+          "meaning_vi": "đã chuẩn bị"
+        }
+      ],
+      "usage_note": "preparation for + N; make preparations for + N thường chỉ nhiều công việc chuẩn bị.",
+      "example": "Tax preparation requires accurate records.",
+      "example_translation": "Việc chuẩn bị hồ sơ thuế cần sổ sách chính xác."
+    }
+  },
+  {
+    "row": 108,
+    "word": "spouse",
+    "pos": "n.",
+    "topic": "Taxes",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Vợ hoặc chồng",
+      "explanation": "Người kết hôn với một người khác.",
+      "collocations": [
+        "your spouse",
+        "surviving spouse",
+        "a spouse's income"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "spousal",
+          "meaning_vi": "thuộc quan hệ vợ chồng"
+        }
+      ],
+      "usage_note": "spouse không chỉ riêng vợ hay chồng; là danh từ đếm được.",
+      "example": "The form asks for the name of the applicant's spouse.",
+      "example_translation": "Biểu mẫu yêu cầu tên vợ hoặc chồng của người nộp đơn."
+    }
+  },
+  {
+    "row": 109,
+    "word": "withhold",
+    "pos": "v.",
+    "topic": "Taxes",
+    "source": "https://dictionary.cambridge.org/dictionary/english/withhold",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Giữ lại; khấu lưu; không cung cấp",
+      "explanation": "Giữ lại một khoản tiền hoặc thông tin thay vì trả hay cung cấp.",
+      "collocations": [
+        "withhold tax",
+        "withhold information",
+        "withhold payment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "withholding",
+          "meaning_vi": "việc giữ lại, khấu lưu"
+        }
+      ],
+      "usage_note": "withhold something from someone; withhold tax from wages = khấu lưu thuế từ tiền lương.",
+      "example": "The employer withholds tax from employees' pay.",
+      "example_translation": "Người sử dụng lao động khấu lưu thuế từ tiền lương nhân viên."
+    }
+  },
+  {
+    "row": 307,
+    "word": "accounting",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kế toán",
+      "explanation": "Hoạt động ghi nhận, tổng hợp và báo cáo các giao dịch tài chính.",
+      "collocations": [
+        "financial accounting",
+        "accounting records",
+        "accounting department"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "accountant",
+          "meaning_vi": "kế toán viên"
+        }
+      ],
+      "usage_note": "Thường không đếm được; phân biệt accounting với accountant (người làm kế toán).",
+      "example": "The accounting department prepares monthly reports.",
+      "example_translation": "Phòng kế toán lập báo cáo hằng tháng."
+    }
+  },
+  {
+    "row": 308,
+    "word": "accountant",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kế toán viên",
+      "explanation": "Người làm công việc kế toán hoặc tư vấn liên quan đến sổ sách tài chính.",
+      "collocations": [
+        "qualified accountant",
+        "hire an accountant",
+        "consult an accountant"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "accounting",
+          "meaning_vi": "nghiệp vụ kế toán"
+        }
+      ],
+      "usage_note": "Danh từ đếm được; an accountant, accountants.",
+      "example": "An accountant checked the figures before the report was submitted.",
+      "example_translation": "Một kế toán viên kiểm tra các số liệu trước khi báo cáo được nộp."
+    }
+  },
+  {
+    "row": 309,
+    "word": "accumulate",
+    "pos": "v.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tích lũy, tích tụ",
+      "explanation": "Tăng dần về số lượng hoặc thu gom qua thời gian.",
+      "collocations": [
+        "accumulate savings",
+        "accumulate debt",
+        "accumulate evidence"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "accumulation",
+          "meaning_vi": "sự tích lũy"
+        }
+      ],
+      "usage_note": "Có thể dùng với hoặc không có tân ngữ; debt accumulates = nợ tích tụ.",
+      "example": "Interest can accumulate over time.",
+      "example_translation": "Tiền lãi có thể tích lũy theo thời gian."
+    }
+  },
+  {
+    "row": 310,
+    "word": "asset",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": "https://dictionary.cambridge.org/dictionary/english/asset",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tài sản; nguồn lực có giá trị",
+      "explanation": "Nguồn lực do doanh nghiệp kiểm soát có khả năng mang lại lợi ích kinh tế.",
+      "collocations": [
+        "company assets",
+        "fixed assets",
+        "current assets"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "asset đếm được; assets số nhiều đi với are. Trong nghĩa rộng, a valuable asset cũng có thể là người hoặc lợi thế.",
+      "example": "The company's assets are listed in the financial statements.",
+      "example_translation": "Tài sản của công ty được liệt kê trong báo cáo tài chính."
+    }
+  },
+  {
+    "row": 311,
+    "word": "audit",
+    "pos": "v.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kiểm toán; kiểm tra có hệ thống",
+      "explanation": "Xem xét sổ sách hoặc quy trình để đánh giá tính chính xác và tuân thủ.",
+      "collocations": [
+        "audit financial statements",
+        "audit the accounts",
+        "audit internal controls"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "audit",
+          "meaning_vi": "cuộc kiểm toán"
+        },
+        {
+          "pos": "noun",
+          "word": "auditor",
+          "meaning_vi": "kiểm toán viên"
+        }
+      ],
+      "usage_note": "audit + tân ngữ; conduct an audit là cấu trúc danh từ.",
+      "example": "Independent auditors audited the annual accounts.",
+      "example_translation": "Các kiểm toán viên độc lập đã kiểm toán báo cáo tài chính năm."
+    }
+  },
+  {
+    "row": 313,
+    "word": "build up",
+    "pos": "v.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xây dựng, tích lũy dần",
+      "explanation": "Phát triển hoặc tăng lên theo thời gian.",
+      "collocations": [
+        "build up savings",
+        "build up a reputation",
+        "build up reserves"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "build up + N; savings build up = tiền tiết kiệm tăng dần; buildup/build-up là danh từ.",
+      "example": "The firm gradually built up its cash reserves.",
+      "example_translation": "Công ty dần tích lũy dự trữ tiền mặt."
+    }
+  },
+  {
+    "row": 314,
+    "word": "client",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Khách hàng sử dụng dịch vụ",
+      "explanation": "Người hoặc tổ chức nhận dịch vụ chuyên môn hoặc dịch vụ kinh doanh.",
+      "collocations": [
+        "a prospective client",
+        "client needs",
+        "advise clients"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "clientele",
+          "meaning_vi": "tập khách hàng"
+        }
+      ],
+      "usage_note": "client thường gặp với luật sư, kế toán, tư vấn; customer rộng hơn, không phải hai nhóm loại trừ nhau.",
+      "example": "The accountant advised the client on record-keeping.",
+      "example_translation": "Kế toán viên tư vấn cho khách hàng về việc lưu giữ sổ sách."
+    }
+  },
+  {
+    "row": 315,
+    "word": "debt",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nợ; khoản nợ",
+      "explanation": "Tiền hoặc nghĩa vụ tài chính còn phải thanh toán.",
+      "collocations": [
+        "pay off debt",
+        "outstanding debt",
+        "in debt"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "debtor",
+          "meaning_vi": "bên mắc nợ"
+        }
+      ],
+      "usage_note": "debt có thể đếm được hoặc không; chữ b không phát âm. in debt = đang mắc nợ.",
+      "example": "The company paid off its outstanding debt.",
+      "example_translation": "Công ty đã thanh toán hết khoản nợ còn tồn đọng."
+    }
+  },
+  {
+    "row": 316,
+    "word": "outstanding",
+    "pos": "adj.",
+    "topic": "Accounting",
+    "source": "https://dictionary.cambridge.org/example/english/outstanding-debt",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chưa thanh toán, chưa giải quyết; xuất sắc",
+      "explanation": "Trong tài chính, nói về khoản vẫn chưa được thanh toán hoặc xử lý.",
+      "collocations": [
+        "outstanding balance",
+        "outstanding invoice",
+        "outstanding debt"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Phân biệt outstanding debt (nợ chưa trả) và outstanding performance (thành tích xuất sắc).",
+      "example": "The customer has an outstanding balance of £500.",
+      "example_translation": "Khách hàng còn số dư phải thanh toán là 500 bảng Anh."
+    }
+  },
+  {
+    "row": 317,
+    "word": "profitably",
+    "pos": "adv.",
+    "topic": "Accounting",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Có lãi, sinh lợi",
+      "explanation": "Theo cách tạo ra lợi nhuận.",
+      "collocations": [
+        "operate profitably",
+        "trade profitably",
+        "invest profitably"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "profit",
+          "meaning_vi": "lợi nhuận"
+        },
+        {
+          "pos": "adjective",
+          "word": "profitable",
+          "meaning_vi": "có lãi"
+        },
+        {
+          "pos": "noun",
+          "word": "profitability",
+          "meaning_vi": "khả năng sinh lời"
+        }
+      ],
+      "usage_note": "profitably bổ nghĩa động từ; profitable bổ nghĩa danh từ hoặc làm bổ ngữ.",
+      "example": "The store continued to operate profitably.",
+      "example_translation": "Cửa hàng tiếp tục hoạt động có lãi."
+    }
+  },
+  {
+    "row": 318,
+    "word": "reconcile",
+    "pos": "v.",
+    "topic": "Accounting",
+    "source": "https://dictionary.cambridge.org/dictionary/english/reconcile",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đối chiếu và điều chỉnh cho khớp",
+      "explanation": "Trong kế toán, so sánh các sổ sách hoặc số dư, tìm và xử lý chênh lệch.",
+      "collocations": [
+        "reconcile accounts",
+        "reconcile bank statements",
+        "reconcile the figures"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "reconciliation",
+          "meaning_vi": "việc đối chiếu"
+        }
+      ],
+      "usage_note": "reconcile A with B; bank reconciliation = đối chiếu ngân hàng. Nghĩa khác: hòa giải hoặc chấp nhận.",
+      "example": "She reconciled the bank statement with the cash records.",
+      "example_translation": "Cô ấy đối chiếu sao kê ngân hàng với sổ tiền mặt."
+    }
+  },
+  {
+    "row": 319,
+    "word": "turnover",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": "https://dictionary.cambridge.org/dictionary/english/turnover",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Doanh thu; tỷ lệ thay thế nhân sự",
+      "explanation": "Trong ngữ cảnh kinh doanh Anh-Anh, turnover có thể chỉ doanh thu trong một kỳ.",
+      "collocations": [
+        "annual turnover",
+        "sales turnover",
+        "staff turnover"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "turnover nghĩa doanh thu không đồng nghĩa với profit; staff turnover là biến động nhân sự.",
+      "example": "The company reported an annual turnover of $2 million.",
+      "example_translation": "Công ty báo cáo doanh thu năm là 2 triệu đô la."
+    }
+  },
+  {
+    "row": 505,
+    "word": "accept",
+    "pos": "v.",
+    "topic": "Banking",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chấp nhận, đồng ý nhận",
+      "explanation": "Đồng ý nhận một vật, đề nghị hoặc điều kiện.",
+      "collocations": [
+        "accept a payment",
+        "accept an offer",
+        "accept responsibility"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "acceptance",
+          "meaning_vi": "sự chấp nhận"
+        },
+        {
+          "pos": "adjective",
+          "word": "acceptable",
+          "meaning_vi": "có thể chấp nhận"
+        }
+      ],
+      "usage_note": "accept + N; accept that + mệnh đề; khác except (ngoại trừ).",
+      "example": "The shop accepts payment by credit card.",
+      "example_translation": "Cửa hàng chấp nhận thanh toán bằng thẻ tín dụng."
+    }
+  },
+  {
+    "row": 507,
+    "word": "borrow",
+    "pos": "v.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/borrow",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Vay, mượn",
+      "explanation": "Nhận tiền hoặc vật từ người khác với nghĩa vụ hoàn trả.",
+      "collocations": [
+        "borrow money",
+        "borrow from a bank",
+        "borrow equipment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "borrower",
+          "meaning_vi": "người vay"
+        },
+        {
+          "pos": "noun",
+          "word": "borrowing",
+          "meaning_vi": "việc vay"
+        }
+      ],
+      "usage_note": "borrow something from someone; lend something to someone = cho ai vay/mượn.",
+      "example": "The firm borrowed money from a bank.",
+      "example_translation": "Công ty vay tiền từ một ngân hàng."
+    }
+  },
+  {
+    "row": 508,
+    "word": "cautiously",
+    "pos": "adv.",
+    "topic": "Banking",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách thận trọng",
+      "explanation": "Hành động với sự chú ý nhằm tránh rủi ro hoặc sai sót.",
+      "collocations": [
+        "proceed cautiously",
+        "invest cautiously",
+        "respond cautiously"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "cautious",
+          "meaning_vi": "thận trọng"
+        },
+        {
+          "pos": "noun",
+          "word": "caution",
+          "meaning_vi": "sự thận trọng"
+        }
+      ],
+      "usage_note": "cautiously bổ nghĩa động từ; be cautious about + N/V-ing.",
+      "example": "The committee proceeded cautiously with the proposal.",
+      "example_translation": "Ủy ban tiến hành xem xét đề xuất một cách thận trọng."
+    }
+  },
+  {
+    "row": 509,
+    "word": "deduct",
+    "pos": "v.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/deduct",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khấu trừ, trừ đi",
+      "explanation": "Lấy một lượng ra khỏi một tổng số.",
+      "collocations": [
+        "deduct a fee",
+        "deduct tax",
+        "deduct expenses"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "deduction",
+          "meaning_vi": "khoản khấu trừ"
+        },
+        {
+          "pos": "adjective",
+          "word": "deductible",
+          "meaning_vi": "có thể khấu trừ"
+        }
+      ],
+      "usage_note": "deduct A from B: trừ A khỏi B. Không đảo đối tượng bị trừ và số tiền trừ.",
+      "example": "The bank deducts a monthly fee from the account.",
+      "example_translation": "Ngân hàng trừ một khoản phí hằng tháng khỏi tài khoản."
+    }
+  },
+  {
+    "row": 510,
+    "word": "dividend",
+    "pos": "n.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/dividend",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cổ tức",
+      "explanation": "Khoản phân phối cho cổ đông theo quyết định của doanh nghiệp.",
+      "collocations": [
+        "pay a dividend",
+        "declare a dividend",
+        "dividend payment"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "dividend khác interest (tiền lãi); không phải mọi khoản đầu tư đều trả cổ tức.",
+      "example": "The company announced a dividend for its shareholders.",
+      "example_translation": "Công ty công bố một khoản cổ tức cho các cổ đông."
+    }
+  },
+  {
+    "row": 511,
+    "word": "down payment",
+    "pos": "n.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/down-payment",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khoản tiền trả trước ban đầu",
+      "explanation": "Phần giá mua được thanh toán trước, phần còn lại trả sau hoặc vay.",
+      "collocations": [
+        "make a down payment",
+        "a 20 percent down payment",
+        "down payment on a house"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "down payment on + tài sản; không đồng nhất với mọi loại deposit.",
+      "example": "The buyer made a down payment on the property.",
+      "example_translation": "Người mua trả trước một phần tiền mua bất động sản."
+    }
+  },
+  {
+    "row": 512,
+    "word": "mortgage",
+    "pos": "v.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/mortgage",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thế chấp",
+      "explanation": "Dùng bất động sản làm tài sản bảo đảm cho khoản vay.",
+      "collocations": [
+        "mortgage a property",
+        "mortgage a house",
+        "mortgage property to a lender"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "mortgage",
+          "meaning_vi": "khoản vay thế chấp"
+        },
+        {
+          "pos": "noun",
+          "word": "mortgage lender",
+          "meaning_vi": "bên cho vay thế chấp"
+        }
+      ],
+      "usage_note": "mortgage + tài sản; take out a mortgage là vay thế chấp (danh từ).",
+      "example": "They mortgaged the property to obtain financing.",
+      "example_translation": "Họ thế chấp bất động sản để có nguồn vốn."
+    }
+  },
+  {
+    "row": 513,
+    "word": "restricted",
+    "pos": "adj.",
+    "topic": "Banking",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bị hạn chế, giới hạn",
+      "explanation": "Chỉ được phép trong một phạm vi hoặc dành cho đối tượng nhất định.",
+      "collocations": [
+        "restricted access",
+        "restricted area",
+        "restricted to authorized staff"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "restrict",
+          "meaning_vi": "hạn chế"
+        },
+        {
+          "pos": "noun",
+          "word": "restriction",
+          "meaning_vi": "sự hạn chế"
+        }
+      ],
+      "usage_note": "be restricted to + nhóm người hoặc phạm vi; restrict access to + nơi.",
+      "example": "Access to the records is restricted to authorized staff.",
+      "example_translation": "Chỉ nhân viên được ủy quyền mới có quyền truy cập hồ sơ."
+    }
+  },
+  {
+    "row": 514,
+    "word": "signature",
+    "pos": "n.",
+    "topic": "Banking",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chữ ký",
+      "explanation": "Tên hoặc dấu hiệu do một người ký để xác nhận tài liệu.",
+      "collocations": [
+        "customer signature",
+        "require a signature",
+        "digital signature"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "sign",
+          "meaning_vi": "ký tên"
+        },
+        {
+          "pos": "noun",
+          "word": "signatory",
+          "meaning_vi": "người hoặc bên ký"
+        }
+      ],
+      "usage_note": "signature on + tài liệu; sign a document là ký tài liệu.",
+      "example": "The bank requires a signature on the form.",
+      "example_translation": "Ngân hàng yêu cầu chữ ký trên biểu mẫu."
+    }
+  },
+  {
+    "row": 515,
+    "word": "take out",
+    "pos": "v.",
+    "topic": "Banking",
+    "source": "https://dictionary.cambridge.org/dictionary/english/take-out-a-loan",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Rút hoặc lấy ra; vay một khoản tiền",
+      "explanation": "Trong ngân hàng, có thể chỉ lấy tiền khỏi tài khoản hoặc ký kết một khoản vay.",
+      "collocations": [
+        "take money out of an account",
+        "take out a loan",
+        "take out a mortgage"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "take money out of + tài khoản; take out a loan = vay tiền, không phải rút tiền. Đại từ: take it out.",
+      "example": "She took some money out of her savings account.",
+      "example_translation": "Cô ấy rút một ít tiền từ tài khoản tiết kiệm."
+    }
+  },
+  {
+    "row": 516,
+    "word": "transaction",
+    "pos": "n.",
+    "topic": "Banking",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Giao dịch",
+      "explanation": "Hoạt động trao đổi, mua bán hoặc chuyển tiền được ghi nhận.",
+      "collocations": [
+        "bank transaction",
+        "record a transaction",
+        "complete a transaction"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "transact",
+          "meaning_vi": "thực hiện giao dịch"
+        }
+      ],
+      "usage_note": "Danh từ đếm được; transaction fee = phí giao dịch.",
+      "example": "Each transaction appears on the monthly statement.",
+      "example_translation": "Mỗi giao dịch đều xuất hiện trên sao kê hằng tháng."
+    }
+  },
+  {
+    "row": 517,
+    "word": "investment",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/investment",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự đầu tư; khoản đầu tư",
+      "explanation": "Việc bỏ nguồn lực nhằm thu lợi ích trong tương lai hoặc nguồn lực đã bỏ ra.",
+      "collocations": [
+        "long-term investment",
+        "investment portfolio",
+        "return on investment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "invest",
+          "meaning_vi": "đầu tư"
+        },
+        {
+          "pos": "noun",
+          "word": "investor",
+          "meaning_vi": "nhà đầu tư"
+        }
+      ],
+      "usage_note": "investment in + lĩnh vực/tài sản; investment có thể đếm được khi chỉ một khoản đầu tư.",
+      "example": "The report lists the company's long-term investments.",
+      "example_translation": "Báo cáo liệt kê các khoản đầu tư dài hạn của công ty."
+    }
+  },
+  {
+    "row": 518,
+    "word": "aggressively",
+    "pos": "adv.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách quyết liệt; hung hăng",
+      "explanation": "Theo cách mạnh mẽ, chủ động hoặc đối đầu tùy ngữ cảnh.",
+      "collocations": [
+        "market aggressively",
+        "expand aggressively",
+        "speak aggressively"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "aggressive",
+          "meaning_vi": "quyết liệt, hung hăng"
+        },
+        {
+          "pos": "noun",
+          "word": "aggression",
+          "meaning_vi": "sự hung hăng"
+        }
+      ],
+      "usage_note": "Trong kinh doanh có thể chỉ chiến lược quyết liệt; khi nói về thái độ có thể mang nghĩa tiêu cực.",
+      "example": "The firm expanded aggressively into new markets.",
+      "example_translation": "Công ty mở rộng mạnh mẽ sang các thị trường mới."
+    }
+  },
+  {
+    "row": 519,
+    "word": "attitude",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thái độ, quan điểm",
+      "explanation": "Cách suy nghĩ hoặc cảm nhận về một người, vấn đề hay tình huống.",
+      "collocations": [
+        "attitude toward risk",
+        "positive attitude",
+        "change in attitude"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "attitude to/toward(s) + N; không nhầm altitude (độ cao).",
+      "example": "The survey examined investors' attitudes toward risk.",
+      "example_translation": "Khảo sát xem xét thái độ của nhà đầu tư đối với rủi ro."
+    }
+  },
+  {
+    "row": 520,
+    "word": "commit",
+    "pos": "v.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/commit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cam kết; dành nguồn lực cho",
+      "explanation": "Trong ngữ cảnh đầu tư, quyết định dành tiền, thời gian hoặc nguồn lực cho một mục tiêu.",
+      "collocations": [
+        "commit funds to a project",
+        "commit resources",
+        "commit to a plan"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "commitment",
+          "meaning_vi": "sự cam kết"
+        },
+        {
+          "pos": "adjective",
+          "word": "committed",
+          "meaning_vi": "đã cam kết"
+        }
+      ],
+      "usage_note": "commit something to + N; commit to + N/V-ing. commit a crime mang nghĩa phạm tội.",
+      "example": "The board committed additional funds to the project.",
+      "example_translation": "Hội đồng quản trị cam kết dành thêm vốn cho dự án."
+    }
+  },
+  {
+    "row": 521,
+    "word": "conservative",
+    "pos": "adj.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/conservative",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thận trọng, ít chấp nhận rủi ro; bảo thủ",
+      "explanation": "Trong tài chính, ưu tiên hạn chế rủi ro hoặc sử dụng giả định thận trọng.",
+      "collocations": [
+        "conservative estimate",
+        "conservative investment strategy",
+        "conservative approach"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "conservatively",
+          "meaning_vi": "một cách thận trọng"
+        }
+      ],
+      "usage_note": "conservative estimate thường là ước tính dè dặt; nghĩa chính trị hoặc xã hội là nét nghĩa khác.",
+      "example": "The analysts used a conservative estimate of future sales.",
+      "example_translation": "Các nhà phân tích sử dụng ước tính thận trọng về doanh số tương lai."
+    }
+  },
+  {
+    "row": 522,
+    "word": "fund",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Quỹ; nguồn tiền dành cho mục đích cụ thể",
+      "explanation": "Khoản tiền được tập hợp hoặc dành riêng để sử dụng cho một mục đích.",
+      "collocations": [
+        "investment fund",
+        "emergency fund",
+        "contribute to a fund"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "fund",
+          "meaning_vi": "tài trợ, cấp vốn"
+        },
+        {
+          "pos": "noun",
+          "word": "funding",
+          "meaning_vi": "nguồn tài trợ"
+        }
+      ],
+      "usage_note": "funds số nhiều thường chỉ nguồn tiền; fund a project là cấp vốn cho dự án.",
+      "example": "The organization established a fund for staff training.",
+      "example_translation": "Tổ chức lập một quỹ dành cho đào tạo nhân viên."
+    }
+  },
+  {
+    "row": 523,
+    "word": "invest",
+    "pos": "v.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/invest",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đầu tư",
+      "explanation": "Dành tiền, thời gian hoặc nguồn lực nhằm đạt lợi ích về sau.",
+      "collocations": [
+        "invest in equipment",
+        "invest money in a business",
+        "invest time in training"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "investment",
+          "meaning_vi": "sự đầu tư"
+        },
+        {
+          "pos": "noun",
+          "word": "investor",
+          "meaning_vi": "nhà đầu tư"
+        }
+      ],
+      "usage_note": "invest in + N/V-ing; invest + nguồn lực + in + mục tiêu.",
+      "example": "The company invested in new equipment.",
+      "example_translation": "Công ty đầu tư vào thiết bị mới."
+    }
+  },
+  {
+    "row": 524,
+    "word": "long-term",
+    "pos": "adj.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dài hạn",
+      "explanation": "Liên quan tới một khoảng thời gian dài hoặc mục tiêu trong tương lai xa.",
+      "collocations": [
+        "long-term goals",
+        "long-term investment",
+        "long-term planning"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "long-term đứng trước danh từ; in the long term là cụm trạng ngữ, không có gạch nối.",
+      "example": "The board approved a long-term investment plan.",
+      "example_translation": "Hội đồng quản trị phê duyệt một kế hoạch đầu tư dài hạn."
+    }
+  },
+  {
+    "row": 525,
+    "word": "portfolio",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/investment-portfolio",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Danh mục đầu tư; tập hợp sản phẩm công việc",
+      "explanation": "Trong tài chính, tập hợp các tài sản hoặc khoản đầu tư được nắm giữ.",
+      "collocations": [
+        "investment portfolio",
+        "manage a portfolio",
+        "portfolio of assets"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "portfolio of + tài sản; trong nghề sáng tạo cũng chỉ hồ sơ tác phẩm.",
+      "example": "The report describes the assets in the fund's portfolio.",
+      "example_translation": "Báo cáo mô tả các tài sản trong danh mục đầu tư của quỹ."
+    }
+  },
+  {
+    "row": 526,
+    "word": "pull-out",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/pullout",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự rút lui, rút khỏi một hoạt động",
+      "explanation": "Việc một bên ngừng tham gia một hoạt động, thị trường hoặc thỏa thuận.",
+      "collocations": [
+        "pull-out from a market",
+        "a planned pull-out",
+        "announce a pull-out"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "pull-out (danh từ, cũng viết pullout) khác pull out of + N (động từ cụm).",
+      "example": "The lender's pull-out delayed the project.",
+      "example_translation": "Việc bên cho vay rút lui khiến dự án bị trì hoãn."
+    }
+  },
+  {
+    "row": 527,
+    "word": "resource",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nguồn lực, tài nguyên",
+      "explanation": "Tiền, con người, vật liệu hoặc phương tiện có thể dùng để đạt mục tiêu.",
+      "collocations": [
+        "financial resources",
+        "allocate resources",
+        "human resources"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "resourceful",
+          "meaning_vi": "tháo vát"
+        }
+      ],
+      "usage_note": "resource thường đếm được; resources chỉ tổng nguồn lực. Human Resources cũng là tên bộ phận nhân sự.",
+      "example": "The manager allocated resources to the project.",
+      "example_translation": "Người quản lý phân bổ nguồn lực cho dự án."
+    }
+  },
+  {
+    "row": 528,
+    "word": "return",
+    "pos": "n.",
+    "topic": "Investment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/return",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Lợi tức, kết quả sinh lời; sự trở về",
+      "explanation": "Trong đầu tư, khoản hoặc tỷ suất lãi/lỗ tạo ra từ một khoản đầu tư.",
+      "collocations": [
+        "return on investment",
+        "annual return",
+        "negative return"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "return on + khoản đầu tư; return có thể âm, không phải lúc nào cũng là lợi nhuận.",
+      "example": "The investment produced a negative return last year.",
+      "example_translation": "Khoản đầu tư có tỷ suất lợi tức âm vào năm ngoái."
+    }
+  },
+  {
+    "row": 529,
+    "word": "wisely",
+    "pos": "adv.",
+    "topic": "Investment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách sáng suốt, khôn ngoan",
+      "explanation": "Theo cách thể hiện sự suy xét và quyết định hợp lý.",
+      "collocations": [
+        "use resources wisely",
+        "choose wisely",
+        "spend wisely"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "wise",
+          "meaning_vi": "sáng suốt"
+        },
+        {
+          "pos": "noun",
+          "word": "wisdom",
+          "meaning_vi": "sự khôn ngoan"
+        }
+      ],
+      "usage_note": "wisely bổ nghĩa động từ; wise là tính từ. Không hàm ý kết quả chắc chắn.",
+      "example": "The manager used the available funds wisely.",
+      "example_translation": "Người quản lý sử dụng nguồn vốn hiện có một cách sáng suốt."
+    }
+  },
+  {
+    "row": 543,
+    "word": "desire",
+    "pos": "v.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mong muốn, khao khát",
+      "explanation": "Muốn có hoặc muốn thực hiện điều gì, thường trong văn phong trang trọng.",
+      "collocations": [
+        "desire a better outcome",
+        "desire to improve",
+        "desire greater flexibility"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "desire",
+          "meaning_vi": "mong muốn"
+        },
+        {
+          "pos": "adjective",
+          "word": "desirable",
+          "meaning_vi": "đáng mong muốn"
+        }
+      ],
+      "usage_note": "desire + N/to V; trong hội thoại want thường tự nhiên hơn.",
+      "example": "The directors desire to improve transparency.",
+      "example_translation": "Các giám đốc mong muốn cải thiện tính minh bạch."
+    }
+  },
+  {
+    "row": 544,
+    "word": "detail",
+    "pos": "v.",
+    "topic": "Financial Statements",
+    "source": "https://dictionary.cambridge.org/dictionary/english/detail",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trình bày chi tiết",
+      "explanation": "Nêu cụ thể các thông tin hoặc thành phần của một vấn đề.",
+      "collocations": [
+        "detail the expenses",
+        "detail the findings",
+        "detail the procedures"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "detail",
+          "meaning_vi": "chi tiết"
+        },
+        {
+          "pos": "adjective",
+          "word": "detailed",
+          "meaning_vi": "chi tiết"
+        }
+      ],
+      "usage_note": "detail + tân ngữ; in detail là cụm trạng ngữ. Không dùng ví dụ danh từ để minh họa động từ.",
+      "example": "The report details the company's operating expenses.",
+      "example_translation": "Báo cáo trình bày chi tiết chi phí hoạt động của công ty."
+    }
+  },
+  {
+    "row": 545,
+    "word": "forecast",
+    "pos": "v.",
+    "topic": "Financial Statements",
+    "source": "https://dictionary.cambridge.org/dictionary/english/forecast",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Dự báo",
+      "explanation": "Ước tính tình hình tương lai dựa trên thông tin hiện có.",
+      "collocations": [
+        "forecast sales",
+        "forecast demand",
+        "forecast revenue"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "forecast",
+          "meaning_vi": "bản dự báo"
+        },
+        {
+          "pos": "noun",
+          "word": "forecasting",
+          "meaning_vi": "hoạt động dự báo"
+        }
+      ],
+      "usage_note": "forecast + N hoặc that-clause; quá khứ forecast hoặc forecasted. Dự báo không phải kết quả chắc chắn.",
+      "example": "Analysts forecast higher revenue for the next quarter.",
+      "example_translation": "Các nhà phân tích dự báo doanh thu quý tới sẽ cao hơn."
+    }
+  },
+  {
+    "row": 546,
+    "word": "level",
+    "pos": "n.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mức, cấp độ, trình độ",
+      "explanation": "Mức độ hoặc số lượng của một đại lượng tại một thời điểm.",
+      "collocations": [
+        "level of expenditure",
+        "high debt levels",
+        "current level"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "level of + N; at a particular level; phân biệt số lượng thực tế và mức độ đánh giá.",
+      "example": "The report shows a lower level of expenditure.",
+      "example_translation": "Báo cáo cho thấy mức chi tiêu thấp hơn."
+    }
+  },
+  {
+    "row": 547,
+    "word": "overall",
+    "pos": "adj.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tổng thể, chung",
+      "explanation": "Xét toàn bộ các bộ phận hoặc yếu tố thay vì từng phần riêng.",
+      "collocations": [
+        "overall performance",
+        "overall costs",
+        "overall responsibility"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "overall",
+          "meaning_vi": "nhìn chung"
+        }
+      ],
+      "usage_note": "Tính từ overall đứng trước danh từ; trạng từ overall có thể đứng đầu câu.",
+      "example": "The overall financial performance improved during the year.",
+      "example_translation": "Kết quả tài chính tổng thể được cải thiện trong năm."
+    }
+  },
+  {
+    "row": 548,
+    "word": "perspective",
+    "pos": "n.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Góc nhìn, quan điểm",
+      "explanation": "Cách nhìn nhận một sự việc từ một vị trí hoặc hệ quy chiếu cụ thể.",
+      "collocations": [
+        "financial perspective",
+        "from a different perspective",
+        "put costs into perspective"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "from a ... perspective = xét từ góc độ; perspective on + vấn đề.",
+      "example": "From a financial perspective, the proposal needs further review.",
+      "example_translation": "Xét từ góc độ tài chính, đề xuất cần được xem xét thêm."
+    }
+  },
+  {
+    "row": 550,
+    "word": "realistic",
+    "pos": "adj.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thực tế, phù hợp khả năng",
+      "explanation": "Dựa trên điều kiện và khả năng thực tế thay vì kỳ vọng thiếu căn cứ.",
+      "collocations": [
+        "realistic estimate",
+        "realistic goals",
+        "realistic budget"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "realistically",
+          "meaning_vi": "một cách thực tế"
+        },
+        {
+          "pos": "adjective",
+          "word": "unrealistic",
+          "meaning_vi": "thiếu thực tế"
+        }
+      ],
+      "usage_note": "realistic about + N; realistic estimate không có nghĩa chắc chắn chính xác.",
+      "example": "The team prepared a realistic budget for the coming year.",
+      "example_translation": "Nhóm lập một ngân sách thực tế cho năm tới."
+    }
+  },
+  {
+    "row": 552,
+    "word": "translation",
+    "pos": "n.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bản dịch; việc dịch; quy đổi",
+      "explanation": "Trong ngữ cảnh ngôn ngữ, chuyển nội dung sang ngôn ngữ khác.",
+      "collocations": [
+        "translation into English",
+        "accurate translation",
+        "currency translation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "translate",
+          "meaning_vi": "dịch, chuyển đổi"
+        },
+        {
+          "pos": "noun",
+          "word": "translator",
+          "meaning_vi": "người dịch"
+        }
+      ],
+      "usage_note": "translation from A into B; currency translation trong kế toán là quy đổi tiền tệ, không phải dịch văn bản.",
+      "example": "The translation of the report into English is complete.",
+      "example_translation": "Việc dịch báo cáo sang tiếng Anh đã hoàn tất."
+    }
+  },
+  {
+    "row": 553,
+    "word": "typically",
+    "pos": "adv.",
+    "topic": "Financial Statements",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thường, thông thường",
+      "explanation": "Chỉ đặc điểm hoặc sự việc thường gặp trong một nhóm hoặc tình huống.",
+      "collocations": [
+        "typically include",
+        "typically occur",
+        "typically used"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "typical",
+          "meaning_vi": "điển hình"
+        },
+        {
+          "pos": "adjective",
+          "word": "atypical",
+          "meaning_vi": "không điển hình"
+        }
+      ],
+      "usage_note": "typically diễn đạt xu hướng thông thường, không phải luôn luôn.",
+      "example": "Operating expenses typically include rent and salaries.",
+      "example_translation": "Chi phí hoạt động thường bao gồm tiền thuê và tiền lương."
+    }
+  }
+]

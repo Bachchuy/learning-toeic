@@ -1,0 +1,50 @@
+[
+  {
+    "row": 116,
+    "word": "fashion",
+    "pos": "adj.",
+    "topic": "Museums",
+    "corrected_pos": "n.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fashion",
+    "patch": {
+      "meaning": "Thời trang, mốt; phong cách",
+      "explanation": "Xu hướng hoặc phong cách được ưa chuộng trong một thời kỳ.",
+      "collocations": [
+        "in fashion",
+        "out of fashion",
+        "fashion industry"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "fashionable",
+          "meaning_vi": "hợp thời trang"
+        }
+      ],
+      "usage_note": "fashion là danh từ trong nghĩa này; fashionable là tính từ. out of fashion = lỗi thời."
+    },
+    "evidence": "wordnet-and-cambridge-search-retrieved"
+  },
+  {
+    "row": 404,
+    "word": "stage",
+    "pos": "n.",
+    "topic": "Events",
+    "corrected_pos": "v.",
+    "source": "https://dictionary.cambridge.org/dictionary/english/stage",
+    "patch": {
+      "meaning": "Tổ chức; dàn dựng",
+      "explanation": "Sắp xếp và tiến hành một sự kiện hoặc buổi biểu diễn.",
+      "collocations": [
+        "stage an event",
+        "stage an exhibition",
+        "stage a performance"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "stage + sự kiện = tổ chức; stage là danh từ khi chỉ sân khấu hoặc giai đoạn."
+    },
+    "evidence": "wordnet-and-cambridge-search-retrieved"
+  }
+]

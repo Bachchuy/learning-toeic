@@ -1,0 +1,1172 @@
+[
+  {
+    "row": 36,
+    "word": "health",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/health",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sức khỏe",
+      "explanation": "Tình trạng thể chất hoặc tinh thần của một người.",
+      "collocations": [
+        "health insurance",
+        "in good health",
+        "protect your health"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "healthy",
+          "meaning_vi": "khỏe mạnh"
+        },
+        {
+          "pos": "adjective",
+          "word": "unhealthy",
+          "meaning_vi": "không lành mạnh"
+        }
+      ],
+      "usage_note": "health thường không đếm được; healthy là tính từ."
+    }
+  },
+  {
+    "row": 37,
+    "word": "allow",
+    "pos": "v.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/allow",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cho phép, tạo điều kiện",
+      "explanation": "Cho phép một người làm việc gì hoặc cho một việc xảy ra.",
+      "collocations": [
+        "allow employees to choose",
+        "allow access",
+        "allow working from home"
+      ],
+      "synonyms": [
+        "permit"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "allowance",
+          "meaning_vi": "khoản trợ cấp; mức cho phép"
+        },
+        {
+          "pos": "adjective",
+          "word": "allowable",
+          "meaning_vi": "được phép"
+        }
+      ],
+      "usage_note": "allow + O + to V; allow + V-ing khi không nêu người thực hiện. let + O + V nguyên mẫu không to.",
+      "example": "My insurance plan allows me to choose my own hospital.",
+      "example_translation": "Gói bảo hiểm của tôi cho phép tôi tự chọn bệnh viện."
+    }
+  },
+  {
+    "row": 38,
+    "word": "alternative",
+    "pos": "adj.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/alternative",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thay thế, khác với phương án thông thường",
+      "explanation": "Mô tả một lựa chọn khác có thể dùng thay cho lựa chọn hiện tại.",
+      "collocations": [
+        "alternative plan",
+        "alternative treatment",
+        "alternative route"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "alternative",
+          "meaning_vi": "phương án thay thế"
+        },
+        {
+          "pos": "adverb",
+          "word": "alternatively",
+          "meaning_vi": "hoặc theo cách khác"
+        }
+      ],
+      "usage_note": "alternative không đồng nghĩa với alternate (luân phiên) trong mọi ngữ cảnh."
+    }
+  },
+  {
+    "row": 39,
+    "word": "aspect",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/aspect",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khía cạnh, mặt",
+      "explanation": "Một mặt cụ thể của vấn đề hoặc tình huống.",
+      "collocations": [
+        "an aspect of health",
+        "financial aspects",
+        "examine every aspect"
+      ],
+      "synonyms": [
+        "facet"
+      ],
+      "word_families": [],
+      "usage_note": "aspect of + N; xem xét vấn đề từ nhiều góc độ dùng from different angles.",
+      "example": "The committee examined every aspect of the proposal.",
+      "example_translation": "Ủy ban xem xét mọi khía cạnh của đề xuất."
+    }
+  },
+  {
+    "row": 40,
+    "word": "concern",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/concern",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Mối lo ngại; mối quan tâm",
+      "explanation": "Điều khiến ai lo lắng hoặc cần chú ý.",
+      "collocations": [
+        "health concerns",
+        "raise a concern",
+        "concern about safety"
+      ],
+      "synonyms": [
+        "worry"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "concern",
+          "meaning_vi": "liên quan đến; khiến lo lắng"
+        },
+        {
+          "pos": "adjective",
+          "word": "concerned",
+          "meaning_vi": "lo ngại"
+        }
+      ],
+      "usage_note": "concern about/over + vấn đề; be concerned about = lo ngại về."
+    }
+  },
+  {
+    "row": 41,
+    "word": "emphasize",
+    "pos": "v.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/emphasize",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhấn mạnh",
+      "explanation": "Làm nổi bật tầm quan trọng của điều gì.",
+      "collocations": [
+        "emphasize the importance of",
+        "emphasize a point",
+        "emphasize safety"
+      ],
+      "synonyms": [
+        "stress",
+        "highlight"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "emphasis",
+          "meaning_vi": "sự nhấn mạnh"
+        },
+        {
+          "pos": "adjective",
+          "word": "emphatic",
+          "meaning_vi": "dứt khoát, nhấn mạnh"
+        }
+      ],
+      "usage_note": "emphasize + N hoặc that-clause; place emphasis on + N/V-ing."
+    }
+  },
+  {
+    "row": 42,
+    "word": "incur",
+    "pos": "v.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/incur",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phát sinh, phải gánh chịu (chi phí, tổn thất)",
+      "explanation": "Trở thành bên phải chịu một khoản chi phí hoặc hậu quả.",
+      "collocations": [
+        "incur expenses",
+        "incur a penalty",
+        "incur losses"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "incur thường đi với chi phí, nợ hoặc tổn thất; không dùng như earn (kiếm được).",
+      "example": "The company incurred extra costs because of the delay.",
+      "example_translation": "Công ty phát sinh thêm chi phí do sự chậm trễ."
+    }
+  },
+  {
+    "row": 43,
+    "word": "personnel",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/personnel",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhân sự, đội ngũ nhân viên",
+      "explanation": "Tập thể những người làm việc cho một tổ chức.",
+      "collocations": [
+        "medical personnel",
+        "personnel department",
+        "train new personnel"
+      ],
+      "synonyms": [
+        "staff"
+      ],
+      "word_families": [],
+      "usage_note": "personnel chỉ tập thể nhân sự; personal là tính từ mang nghĩa cá nhân. Không dùng a personnel để chỉ một nhân viên."
+    }
+  },
+  {
+    "row": 44,
+    "word": "policy",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/policy",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chính sách; hợp đồng bảo hiểm",
+      "explanation": "Trong bảo hiểm, policy chỉ thỏa thuận bảo hiểm hoặc văn bản xác nhận thỏa thuận.",
+      "collocations": [
+        "insurance policy",
+        "company policy",
+        "renew a policy"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "policy on + chủ đề; insurance policy = hợp đồng bảo hiểm. cover chỉ phạm vi được bảo hiểm.",
+      "example": "The company's insurance policy covers emergency treatment.",
+      "example_translation": "Hợp đồng bảo hiểm của công ty chi trả cho điều trị cấp cứu."
+    }
+  },
+  {
+    "row": 45,
+    "word": "portion",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/portion",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phần, một phần của tổng thể",
+      "explanation": "Một lượng hoặc phần được tách ra từ một tổng thể.",
+      "collocations": [
+        "a portion of the budget",
+        "a large portion of costs",
+        "a small portion"
+      ],
+      "synonyms": [
+        "part"
+      ],
+      "word_families": [],
+      "usage_note": "a portion of + N; portion cũng có thể chỉ một suất thức ăn."
+    }
+  },
+  {
+    "row": 46,
+    "word": "regardless",
+    "pos": "adv.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/regardless",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bất kể, không phụ thuộc vào",
+      "explanation": "Cho biết một quyết định hay kết quả không bị thay đổi bởi yếu tố được nhắc tới.",
+      "collocations": [
+        "regardless of cost",
+        "regardless of age",
+        "continue regardless"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "regardless of + N/V-ing hoặc mệnh đề bắt đầu bằng whether. Không nhầm với regarding (về)."
+    }
+  },
+  {
+    "row": 47,
+    "word": "salary",
+    "pos": "n.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/salary",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiền lương cố định",
+      "explanation": "Khoản thù lao thường được xác định theo năm và trả định kỳ.",
+      "collocations": [
+        "annual salary",
+        "salary increase",
+        "negotiate a salary"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "salaried",
+          "meaning_vi": "hưởng lương cố định"
+        }
+      ],
+      "usage_note": "salary không nhất thiết là lương tháng; wage thường gắn với mức trả theo giờ/ngày."
+    }
+  },
+  {
+    "row": 48,
+    "word": "suit",
+    "pos": "v.",
+    "topic": "Health",
+    "source": "https://dictionary.cambridge.org/dictionary/english/suit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phù hợp với, đáp ứng nhu cầu",
+      "explanation": "Thích hợp với một người, nhu cầu hoặc hoàn cảnh.",
+      "collocations": [
+        "suit your needs",
+        "suit your schedule",
+        "suit the occasion"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "suitable",
+          "meaning_vi": "phù hợp"
+        },
+        {
+          "pos": "adjective",
+          "word": "unsuitable",
+          "meaning_vi": "không phù hợp"
+        }
+      ],
+      "usage_note": "suit + O trực tiếp; be suitable for + N. fit thường nói về kích cỡ.",
+      "example": "We selected an insurance plan that suits our needs.",
+      "example_translation": "Chúng tôi chọn một gói bảo hiểm phù hợp với nhu cầu."
+    }
+  },
+  {
+    "row": 49,
+    "word": "affordable",
+    "pos": "adj.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/affordable",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có giá phải chăng, đủ khả năng chi trả",
+      "explanation": "Có mức giá mà người mua có khả năng thanh toán.",
+      "collocations": [
+        "affordable housing",
+        "affordable equipment",
+        "an affordable price"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "afford",
+          "meaning_vi": "có khả năng chi trả"
+        },
+        {
+          "pos": "noun",
+          "word": "affordability",
+          "meaning_vi": "khả năng chi trả"
+        }
+      ],
+      "usage_note": "affordable nói về chi phí, không phải khả năng vận hành; afford + N/to V.",
+      "example": "The company needs an affordable phone system.",
+      "example_translation": "Công ty cần một hệ thống điện thoại có giá phải chăng."
+    }
+  },
+  {
+    "row": 50,
+    "word": "as needed",
+    "pos": "adv.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.zim.vn/anh-viet/as-needed",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khi cần thiết",
+      "explanation": "Chỉ việc được thực hiện tùy theo nhu cầu thực tế.",
+      "collocations": [
+        "replace parts as needed",
+        "adjust the settings as needed",
+        "on an as-needed basis"
+      ],
+      "synonyms": [
+        "as required"
+      ],
+      "word_families": [],
+      "usage_note": "as needed có thể đứng cuối mệnh đề; on an as-needed basis là cụm danh từ chỉ cách thức.",
+      "example": "The technician will replace damaged parts as needed.",
+      "example_translation": "Kỹ thuật viên sẽ thay các linh kiện hỏng khi cần."
+    }
+  },
+  {
+    "row": 51,
+    "word": "be in charge of",
+    "pos": "v.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/in-charge-of",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phụ trách, chịu trách nhiệm về",
+      "explanation": "Có nhiệm vụ quản lý hoặc điều hành một công việc hay nhóm.",
+      "collocations": [
+        "be in charge of inventory",
+        "be in charge of a team",
+        "be in charge of ordering supplies"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be in charge of + N/V-ing; take charge of nhấn mạnh việc tiếp nhận trách nhiệm."
+    }
+  },
+  {
+    "row": 52,
+    "word": "capacity",
+    "pos": "n.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/capacity",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sức chứa; công suất; khả năng",
+      "explanation": "Trong câu về phòng họp, chỉ số người tối đa có thể chứa.",
+      "collocations": [
+        "a seating capacity of 100",
+        "at full capacity",
+        "increase production capacity"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "capacity of + số lượng; capacity to + V khi nói về khả năng."
+    }
+  },
+  {
+    "row": 53,
+    "word": "durable",
+    "pos": "adj.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/durable",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bền, có độ bền cao",
+      "explanation": "Có khả năng chịu sử dụng lâu dài mà không dễ hư hỏng.",
+      "collocations": [
+        "durable materials",
+        "durable furniture",
+        "durable goods"
+      ],
+      "synonyms": [
+        "long-lasting"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "durability",
+          "meaning_vi": "độ bền"
+        }
+      ],
+      "usage_note": "durable mô tả độ bền vật liệu hoặc sản phẩm; không chỉ thời gian dài nói chung."
+    }
+  },
+  {
+    "row": 54,
+    "word": "initiative",
+    "pos": "n.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/initiative",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sáng kiến; tính chủ động",
+      "explanation": "Một kế hoạch mới nhằm giải quyết vấn đề; hoặc khả năng tự bắt đầu hành động.",
+      "collocations": [
+        "take the initiative",
+        "launch an initiative",
+        "a training initiative"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "initiate",
+          "meaning_vi": "khởi xướng"
+        },
+        {
+          "pos": "noun",
+          "word": "initiation",
+          "meaning_vi": "sự khởi đầu"
+        }
+      ],
+      "usage_note": "take the initiative = chủ động hành động; launch an initiative = triển khai sáng kiến.",
+      "example": "Employees are encouraged to take the initiative when problems arise.",
+      "example_translation": "Nhân viên được khuyến khích chủ động khi vấn đề phát sinh."
+    }
+  },
+  {
+    "row": 55,
+    "word": "physically",
+    "pos": "adv.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/physically",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Về mặt thể chất; bằng tác động vật lý",
+      "explanation": "Chỉ khía cạnh liên quan cơ thể hoặc sự hiện diện vật chất.",
+      "collocations": [
+        "physically demanding",
+        "physically present",
+        "physically fit"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "physical",
+          "meaning_vi": "thuộc thể chất, vật lý"
+        }
+      ],
+      "usage_note": "physically bổ nghĩa tính từ hoặc động từ; phân biệt mentally (về tinh thần).",
+      "example": "Moving heavy boxes is physically demanding.",
+      "example_translation": "Di chuyển những thùng hàng nặng đòi hỏi nhiều sức lực."
+    }
+  },
+  {
+    "row": 56,
+    "word": "provider",
+    "pos": "n.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/provider",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhà cung cấp",
+      "explanation": "Cá nhân hoặc tổ chức cung cấp dịch vụ hay hàng hóa.",
+      "collocations": [
+        "internet service provider",
+        "healthcare provider",
+        "service provider"
+      ],
+      "synonyms": [
+        "supplier"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "provide",
+          "meaning_vi": "cung cấp"
+        },
+        {
+          "pos": "noun",
+          "word": "provision",
+          "meaning_vi": "sự cung cấp; điều khoản"
+        }
+      ],
+      "usage_note": "provider thường dùng với dịch vụ; provide someone with something hoặc provide something for someone."
+    }
+  },
+  {
+    "row": 57,
+    "word": "recur",
+    "pos": "v.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/recur",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tái diễn, xảy ra lại",
+      "explanation": "Xảy ra thêm lần nữa, thường sau một khoảng thời gian.",
+      "collocations": [
+        "problems recur",
+        "prevent an error from recurring",
+        "recurring issues"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "recurrence",
+          "meaning_vi": "sự tái diễn"
+        },
+        {
+          "pos": "adjective",
+          "word": "recurring",
+          "meaning_vi": "lặp lại"
+        }
+      ],
+      "usage_note": "Nội động từ; không dùng recur + tân ngữ. recur → recurred → recurring."
+    }
+  },
+  {
+    "row": 58,
+    "word": "reduction",
+    "pos": "n.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/reduction",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự giảm, mức giảm",
+      "explanation": "Việc làm giảm số lượng, mức độ hoặc chi phí; cũng có thể chỉ phần giảm.",
+      "collocations": [
+        "cost reduction",
+        "a reduction in price",
+        "a 20 percent reduction"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "reduce",
+          "meaning_vi": "giảm"
+        },
+        {
+          "pos": "adjective",
+          "word": "reduced",
+          "meaning_vi": "đã giảm"
+        }
+      ],
+      "usage_note": "reduction in + đại lượng; reduction of + lượng giảm hoặc đối tượng cần giảm."
+    }
+  },
+  {
+    "row": 59,
+    "word": "stay on top of",
+    "pos": "v.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/on-top-of?q=on+top+of+it",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Theo sát, nắm bắt và kiểm soát tình hình",
+      "explanation": "Luôn cập nhật thông tin hoặc xử lý công việc để không bị tụt lại.",
+      "collocations": [
+        "stay on top of deadlines",
+        "stay on top of developments",
+        "stay on top of emails"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "stay on top of + N; khác nghĩa đen on top of (ở trên)."
+    }
+  },
+  {
+    "row": 60,
+    "word": "stock",
+    "pos": "v.",
+    "topic": "Office Technology",
+    "source": "https://dictionary.cambridge.org/dictionary/english/stock",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhập hàng, xếp hàng vào nơi trưng bày hoặc lưu trữ",
+      "explanation": "Cung cấp hàng hóa cho một địa điểm hoặc giữ sẵn để bán.",
+      "collocations": [
+        "stock the shelves",
+        "stock office supplies",
+        "stock a store with goods"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "stock",
+          "meaning_vi": "hàng tồn kho; cổ phiếu"
+        }
+      ],
+      "usage_note": "stock + địa điểm + with + hàng hóa; stock up on + hàng hóa = mua dự trữ.",
+      "example": "Staff stock the shelves every Monday.",
+      "example_translation": "Nhân viên bổ sung hàng lên kệ vào mỗi thứ Hai."
+    }
+  },
+  {
+    "row": 73,
+    "word": "diversify",
+    "pos": "v.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/diversify",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đa dạng hóa",
+      "explanation": "Mở rộng sang nhiều loại sản phẩm, hoạt động hoặc nguồn đầu tư.",
+      "collocations": [
+        "diversify investments",
+        "diversify the product range",
+        "diversify into new markets"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "diversification",
+          "meaning_vi": "sự đa dạng hóa"
+        },
+        {
+          "pos": "adjective",
+          "word": "diversified",
+          "meaning_vi": "đã đa dạng hóa"
+        }
+      ],
+      "usage_note": "diversify + O hoặc diversify into + lĩnh vực mới.",
+      "example": "The firm plans to diversify into new business areas.",
+      "example_translation": "Công ty dự định mở rộng sang các lĩnh vực kinh doanh mới."
+    }
+  },
+  {
+    "row": 74,
+    "word": "enterprise",
+    "pos": "n.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/enterprise",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Doanh nghiệp; dự án kinh doanh",
+      "explanation": "Trong ngữ cảnh thương mại, một tổ chức hoặc hoạt động kinh doanh.",
+      "collocations": [
+        "small enterprise",
+        "business enterprise",
+        "launch an enterprise"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "enterprising",
+          "meaning_vi": "có óc kinh doanh, tháo vát"
+        }
+      ],
+      "usage_note": "enterprise có thể chỉ doanh nghiệp hoặc tinh thần dám làm; chú ý ngữ cảnh.",
+      "example": "The new enterprise opened an account with an office supplier.",
+      "example_translation": "Doanh nghiệp mới mở tài khoản mua hàng tại một nhà cung cấp văn phòng phẩm."
+    }
+  },
+  {
+    "row": 75,
+    "word": "essentially",
+    "pos": "adv.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/essentially",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Về cơ bản, xét về bản chất",
+      "explanation": "Nêu đặc điểm quan trọng nhất sau khi bỏ qua chi tiết phụ.",
+      "collocations": [
+        "essentially the same",
+        "essentially unchanged",
+        "essentially a service business"
+      ],
+      "synonyms": [
+        "basically"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "essential",
+          "meaning_vi": "thiết yếu"
+        }
+      ],
+      "usage_note": "essentially không đồng nghĩa với necessarily (nhất thiết)."
+    }
+  },
+  {
+    "row": 76,
+    "word": "everyday",
+    "pos": "adj.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/everyday",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thường ngày, thông thường",
+      "explanation": "Mô tả hoạt động hoặc vật dụng quen thuộc trong cuộc sống hằng ngày.",
+      "collocations": [
+        "everyday tasks",
+        "everyday life",
+        "everyday expenses"
+      ],
+      "synonyms": [
+        "ordinary"
+      ],
+      "word_families": [],
+      "usage_note": "everyday + N là tính từ; every day là cụm trạng ngữ chỉ tần suất.",
+      "example": "Checking inventory is an everyday task.",
+      "example_translation": "Kiểm tra hàng tồn kho là một công việc thường ngày."
+    }
+  },
+  {
+    "row": 77,
+    "word": "function",
+    "pos": "n.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/function",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chức năng, nhiệm vụ",
+      "explanation": "Vai trò hoặc mục đích của một vật, người hay bộ phận.",
+      "collocations": [
+        "the main function",
+        "perform a function",
+        "administrative functions"
+      ],
+      "synonyms": [
+        "role"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "function",
+          "meaning_vi": "hoạt động"
+        },
+        {
+          "pos": "adjective",
+          "word": "functional",
+          "meaning_vi": "có chức năng, hoạt động được"
+        }
+      ],
+      "usage_note": "function of + N; function as + vai trò là cách dùng của động từ."
+    }
+  },
+  {
+    "row": 78,
+    "word": "maintain",
+    "pos": "v.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/maintain",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Duy trì; bảo trì",
+      "explanation": "Giữ một trạng thái, mức độ hoặc thiết bị hoạt động tốt.",
+      "collocations": [
+        "maintain quality",
+        "maintain records",
+        "maintain equipment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "maintenance",
+          "meaning_vi": "sự bảo trì, duy trì"
+        }
+      ],
+      "usage_note": "maintain + O; maintenance of + N. maintain quality và maintain equipment có nét nghĩa khác nhau.",
+      "example": "Technicians maintain the equipment regularly.",
+      "example_translation": "Kỹ thuật viên bảo trì thiết bị thường xuyên."
+    }
+  },
+  {
+    "row": 79,
+    "word": "obtain",
+    "pos": "v.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/obtain",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có được, thu được",
+      "explanation": "Đạt được hoặc nhận được một thứ, thường nhờ thực hiện yêu cầu hay thủ tục.",
+      "collocations": [
+        "obtain permission",
+        "obtain a quotation",
+        "obtain information"
+      ],
+      "synonyms": [
+        "acquire"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "obtainable",
+          "meaning_vi": "có thể có được"
+        }
+      ],
+      "usage_note": "obtain + O; obtain something from someone. Không dùng obtain to do.",
+      "example": "Please obtain a quotation from the supplier.",
+      "example_translation": "Vui lòng lấy báo giá từ nhà cung cấp."
+    }
+  },
+  {
+    "row": 80,
+    "word": "prerequisite",
+    "pos": "adj.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/prerequisite",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiên quyết, bắt buộc phải có trước",
+      "explanation": "Mô tả điều kiện hoặc bước cần đáp ứng trước khi thực hiện việc khác.",
+      "collocations": [
+        "prerequisite skills",
+        "prerequisite courses",
+        "prerequisite knowledge"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "prerequisite",
+          "meaning_vi": "điều kiện tiên quyết"
+        }
+      ],
+      "usage_note": "Tính từ đứng trước danh từ; danh từ: a prerequisite for + N/V-ing. Ví dụ chính dùng tính từ để khớp nhãn thẻ.",
+      "example": "Applicants must complete the prerequisite training courses.",
+      "example_translation": "Ứng viên phải hoàn thành các khóa đào tạo tiên quyết."
+    }
+  },
+  {
+    "row": 81,
+    "word": "quality",
+    "pos": "n.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/quality",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chất lượng; phẩm chất",
+      "explanation": "Mức độ tốt hay đáp ứng yêu cầu của sản phẩm hoặc dịch vụ.",
+      "collocations": [
+        "product quality",
+        "quality control",
+        "improve quality"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "quality thường không đếm được khi nói chất lượng chung; a quality có thể chỉ một phẩm chất."
+    }
+  },
+  {
+    "row": 83,
+    "word": "source",
+    "pos": "n.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/dictionary/english/source",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nguồn, nơi cung cấp",
+      "explanation": "Người, vật hoặc địa điểm cung cấp thông tin, vật liệu hay nguồn lực.",
+      "collocations": [
+        "source of information",
+        "source of income",
+        "reliable source"
+      ],
+      "synonyms": [
+        "origin"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "source",
+          "meaning_vi": "tìm và lấy từ một nguồn"
+        }
+      ],
+      "usage_note": "source of + N; source something from + nhà cung cấp là cách dùng động từ."
+    }
+  },
+  {
+    "row": 84,
+    "word": "stationery",
+    "pos": "n.",
+    "topic": "Ordering Supplies",
+    "source": "https://dictionary.cambridge.org/vi/dictionary/english/stationery",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Văn phòng phẩm",
+      "explanation": "Vật dụng phục vụ viết, in ấn và công việc văn phòng, như giấy hoặc phong bì.",
+      "collocations": [
+        "office stationery",
+        "order stationery",
+        "stationery supplies"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Danh từ không đếm được. stationery (văn phòng phẩm) khác stationary (đứng yên)."
+    }
+  },
+  {
+    "row": 85,
+    "word": "marketing",
+    "pos": "n.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/marketing",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hoạt động tiếp thị",
+      "explanation": "Các hoạt động tìm hiểu nhu cầu, giới thiệu và đưa sản phẩm đến khách hàng.",
+      "collocations": [
+        "marketing campaign",
+        "marketing strategy",
+        "marketing department"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "market",
+          "meaning_vi": "tiếp thị"
+        },
+        {
+          "pos": "noun",
+          "word": "marketer",
+          "meaning_vi": "người làm tiếp thị"
+        }
+      ],
+      "usage_note": "marketing thường không đếm được; advertising chỉ quảng cáo, một phần của marketing."
+    }
+  },
+  {
+    "row": 92,
+    "word": "fad",
+    "pos": "n.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fad",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trào lưu nhất thời",
+      "explanation": "Một hoạt động, sở thích hay phong cách nổi tiếng trong thời gian ngắn.",
+      "collocations": [
+        "a passing fad",
+        "the latest fad",
+        "a fashion fad"
+      ],
+      "synonyms": [
+        "craze"
+      ],
+      "word_families": [],
+      "usage_note": "fad hàm ý ngắn hạn, khác trend có thể kéo dài.",
+      "example": "The product became a short-lived fad among young consumers.",
+      "example_translation": "Sản phẩm trở thành một trào lưu ngắn hạn trong giới tiêu dùng trẻ."
+    }
+  },
+  {
+    "row": 93,
+    "word": "inspiration",
+    "pos": "n.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/inspiration",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cảm hứng; nguồn cảm hứng",
+      "explanation": "Điều thúc đẩy sự sáng tạo hoặc ý tưởng mới.",
+      "collocations": [
+        "a source of inspiration",
+        "draw inspiration from",
+        "find inspiration"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "inspire",
+          "meaning_vi": "truyền cảm hứng"
+        },
+        {
+          "pos": "adjective",
+          "word": "inspiring",
+          "meaning_vi": "truyền cảm hứng"
+        }
+      ],
+      "usage_note": "inspiration from + nguồn; inspiration for + ý tưởng hoặc sản phẩm."
+    }
+  },
+  {
+    "row": 94,
+    "word": "market",
+    "pos": "n.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/market",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thị trường; chợ",
+      "explanation": "Trong kinh doanh, nhóm khách hàng hoặc môi trường mua bán một loại sản phẩm.",
+      "collocations": [
+        "target market",
+        "enter a new market",
+        "market share"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "market",
+          "meaning_vi": "tiếp thị"
+        },
+        {
+          "pos": "noun",
+          "word": "marketing",
+          "meaning_vi": "hoạt động tiếp thị"
+        }
+      ],
+      "usage_note": "market for + sản phẩm; go to the market là đi chợ. Ví dụ chính dùng nghĩa kinh doanh.",
+      "example": "The company entered a new market last year.",
+      "example_translation": "Công ty gia nhập một thị trường mới vào năm ngoái."
+    }
+  },
+  {
+    "row": 95,
+    "word": "persuasion",
+    "pos": "n.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/persuasion",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự thuyết phục",
+      "explanation": "Quá trình tác động đến quyết định hoặc quan điểm của người khác bằng lý lẽ hoặc lời nói.",
+      "collocations": [
+        "power of persuasion",
+        "techniques of persuasion",
+        "gentle persuasion"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "persuade",
+          "meaning_vi": "thuyết phục"
+        },
+        {
+          "pos": "adjective",
+          "word": "persuasive",
+          "meaning_vi": "có sức thuyết phục"
+        }
+      ],
+      "usage_note": "persuade someone to do something; persuade/convince someone that + mệnh đề. convince someone to do something cũng được dùng, đặc biệt trong Anh-Mỹ. Không xếp hạng bằng dấu >."
+    }
+  },
+  {
+    "row": 96,
+    "word": "productive",
+    "pos": "adj.",
+    "topic": "Marketing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/productive",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có năng suất, mang lại kết quả",
+      "explanation": "Tạo ra kết quả hữu ích hoặc sản lượng tốt.",
+      "collocations": [
+        "productive meeting",
+        "productive discussion",
+        "highly productive"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "productivity",
+          "meaning_vi": "năng suất"
+        },
+        {
+          "pos": "verb",
+          "word": "produce",
+          "meaning_vi": "tạo ra"
+        },
+        {
+          "pos": "adjective",
+          "word": "unproductive",
+          "meaning_vi": "không hiệu quả"
+        }
+      ],
+      "usage_note": "productive meeting = cuộc họp mang lại kết quả, không phải sản xuất vật chất."
+    }
+  }
+]

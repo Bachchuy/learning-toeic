@@ -6,6 +6,7 @@ import {describe,it,expect} from "vitest";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {VOCAB_ASSETS,resolveVocabScene} from "@/features/vocab/lib/vocab-asset-catalog";
 import essential from "../src/data/curated-decks/essential-600-words.json";
 import part5 from "../src/data/curated-decks/ets-part5-vocab.json";
@@ -22,7 +23,7 @@ describe("Visual Asset Factory catalogue",()=>{
     for(const a of VOCAB_ASSETS){
       expect(a.label.length).toBeGreaterThan(5);
       for(const source of a.sources){
-        expect(decks[source].some(x=>resolveVocabScene(x.word,x.meaning??"")===a),a.word+" "+source).toBe(true);
+        expect(decks[source].some(x=>x.word.trim().toLowerCase()===a.word.toLowerCase()&&resolveVocabScene(x.word,x.meaning??"")?.scene===a.scene),a.word+" "+source).toBe(true);
       }
     }
     const counts=Object.fromEntries(Object.entries(decks).map(([name,rows])=>[name,rows.filter(row=>resolveVocabScene(row.word,row.meaning??"")).length]));
@@ -56,7 +57,7 @@ describe("Visual Asset Factory catalogue",()=>{
       const renderChecks=await page.locator("svg[role=img]").evaluateAll(nodes=>nodes.map(n=>({label:n.getAttribute("aria-label"),shapes:n.querySelectorAll("path,rect,circle,ellipse,text").length,width:n.getBoundingClientRect().width,height:n.getBoundingClientRect().height})));
       expect(renderChecks.every(x=>x.label&&x.shapes>4&&x.width>0&&x.height>0)).toBe(true);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-      const dir=process.env.CAPTURE_ASSET_FACTORY_DIR;
+      const dir=captureQaEnabled()?process.env.CAPTURE_ASSET_FACTORY_DIR:undefined;
       if(dir){
         fs.mkdirSync(dir,{recursive:true});
         await page.screenshot({path:path.join(dir,"catalogue-1280.jpg"),type:"jpeg",quality:85,fullPage:true});

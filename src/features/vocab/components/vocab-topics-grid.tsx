@@ -172,7 +172,7 @@ export function VocabTopicsGrid({
                     ) : isNotStarted ? (
                       <span className="font-bold text-[#2563EB] flex items-center gap-1 font-mono">
                         <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                        Mới nạp · {top.dueCount} thẻ chờ học
+                        Mới nạp · {top.importedCount} từ đã lưu
                       </span>
                     ) : top.dueCount > 0 ? (
                       <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">

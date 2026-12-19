@@ -1,0 +1,1526 @@
+[
+  {
+    "row": 147,
+    "word": "ability",
+    "pos": "n.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Khả năng, năng lực",
+      "explanation": "Khả năng thực hiện một công việc.",
+      "collocations": [
+        "ability to solve problems",
+        "demonstrate ability",
+        "technical ability"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "able",
+          "meaning_vi": "có khả năng"
+        },
+        {
+          "pos": "noun",
+          "word": "inability",
+          "meaning_vi": "sự thiếu khả năng"
+        }
+      ],
+      "usage_note": "ability to + V; be able to + V.",
+      "example": "Her portfolio demonstrated her ability to design websites.",
+      "example_translation": "Hồ sơ tác phẩm thể hiện năng lực thiết kế website của cô ấy."
+    }
+  },
+  {
+    "row": 149,
+    "word": "background",
+    "pos": "n.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nền tảng, kinh nghiệm",
+      "explanation": "Kiến thức, học vấn hoặc kinh nghiệm trước đó của một người.",
+      "collocations": [
+        "professional background",
+        "background in finance",
+        "educational background"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "background in + lĩnh vực; background information = thông tin nền.",
+      "example": "He has a strong background in accounting.",
+      "example_translation": "Anh ấy có nền tảng vững chắc về kế toán."
+    }
+  },
+  {
+    "row": 150,
+    "word": "be ready for",
+    "pos": "v.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sẵn sàng cho",
+      "explanation": "Đã chuẩn bị để đối mặt với một sự việc.",
+      "collocations": [
+        "be ready for an interview",
+        "be ready for a meeting",
+        "get ready for work"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be ready for + N; be ready to + V. Đây là cụm có be và tính từ ready.",
+      "example": "The applicant was ready for the interview.",
+      "example_translation": "Ứng viên đã sẵn sàng cho buổi phỏng vấn."
+    }
+  },
+  {
+    "row": 151,
+    "word": "call in",
+    "pos": "v.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mời hoặc gọi ai đến",
+      "explanation": "Yêu cầu một người đến để làm việc, tư vấn hoặc trao đổi.",
+      "collocations": [
+        "call in a specialist",
+        "call someone in for an interview",
+        "call in a technician"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "call + người + in; call them in. call in sick là báo nghỉ ốm.",
+      "example": "The manager called three candidates in for a second interview.",
+      "example_translation": "Người quản lý mời ba ứng viên đến phỏng vấn lần hai."
+    }
+  },
+  {
+    "row": 152,
+    "word": "confidence",
+    "pos": "n.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự tự tin; sự tin tưởng",
+      "explanation": "Niềm tin vào năng lực của mình hoặc độ đáng tin của người khác.",
+      "collocations": [
+        "confidence in a colleague",
+        "gain confidence",
+        "build confidence"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "confident",
+          "meaning_vi": "tự tin"
+        },
+        {
+          "pos": "adverb",
+          "word": "confidently",
+          "meaning_vi": "một cách tự tin"
+        }
+      ],
+      "usage_note": "confidence in + N; confident about + vấn đề; không nhầm confidential (bí mật).",
+      "example": "The training helped her gain confidence.",
+      "example_translation": "Khóa đào tạo giúp cô ấy tự tin hơn."
+    }
+  },
+  {
+    "row": 153,
+    "word": "constantly",
+    "pos": "adv.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Liên tục, thường xuyên",
+      "explanation": "Chỉ việc xảy ra liên tiếp hoặc lặp lại rất thường xuyên.",
+      "collocations": [
+        "constantly changing",
+        "constantly improving",
+        "constantly monitor"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "constant",
+          "meaning_vi": "liên tục, không đổi"
+        }
+      ],
+      "usage_note": "constantly bổ nghĩa động từ hoặc tính từ; constant là tính từ.",
+      "example": "The company is constantly improving its hiring process.",
+      "example_translation": "Công ty không ngừng cải thiện quy trình tuyển dụng."
+    }
+  },
+  {
+    "row": 154,
+    "word": "expert",
+    "pos": "n.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chuyên gia",
+      "explanation": "Người có kiến thức hoặc kỹ năng chuyên sâu về một lĩnh vực.",
+      "collocations": [
+        "an expert in cybersecurity",
+        "consult an expert",
+        "technical expert"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "expertise",
+          "meaning_vi": "chuyên môn sâu"
+        },
+        {
+          "pos": "adjective",
+          "word": "expert",
+          "meaning_vi": "thành thạo"
+        }
+      ],
+      "usage_note": "an expert in/on + lĩnh vực; expertise thường không đếm được.",
+      "example": "We consulted an expert in data security.",
+      "example_translation": "Chúng tôi tham vấn một chuyên gia về bảo mật dữ liệu."
+    }
+  },
+  {
+    "row": 155,
+    "word": "follow up",
+    "pos": "v, n.",
+    "topic": "Apply and Interviewing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/follow-up",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "[v] Theo dõi, xử lý tiếp · [n] follow-up: hoạt động tiếp nối",
+      "explanation": "Thực hiện bước tiếp theo sau một sự việc để tiếp tục xử lý hoặc kiểm tra.",
+      "collocations": [
+        "follow up on an application",
+        "follow up an interview with an email",
+        "a follow-up meeting"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Động từ viết follow up; danh từ/tính từ thường viết follow-up. follow up on + vấn đề; follow A up with B. Không có nghĩa bám riết.",
+      "example": "She followed up on her application by email.",
+      "example_translation": "Cô ấy gửi email để hỏi tiếp về hồ sơ ứng tuyển."
+    }
+  },
+  {
+    "row": 156,
+    "word": "hesitant",
+    "pos": "adj.",
+    "topic": "Apply and Interviewing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/hesitant-about",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Do dự, lưỡng lự",
+      "explanation": "Chưa sẵn sàng hành động vì còn lo lắng hoặc thiếu chắc chắn.",
+      "collocations": [
+        "hesitant about accepting an offer",
+        "hesitant to negotiate",
+        "seem hesitant"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "hesitate",
+          "meaning_vi": "do dự"
+        },
+        {
+          "pos": "noun",
+          "word": "hesitation",
+          "meaning_vi": "sự do dự"
+        }
+      ],
+      "usage_note": "hesitant about + N/V-ing; hesitant to + V.",
+      "example": "He was hesitant about accepting the offer.",
+      "example_translation": "Anh ấy còn do dự về việc chấp nhận lời đề nghị."
+    }
+  },
+  {
+    "row": 157,
+    "word": "present",
+    "pos": "v.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Trình bày; trao, giới thiệu",
+      "explanation": "Đưa thông tin hoặc vật ra cho người khác xem xét hay tiếp nhận.",
+      "collocations": [
+        "present a report",
+        "present findings",
+        "present an award to someone"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "presentation",
+          "meaning_vi": "bài trình bày"
+        },
+        {
+          "pos": "noun",
+          "word": "presenter",
+          "meaning_vi": "người trình bày"
+        }
+      ],
+      "usage_note": "present something to someone; động từ present có trọng âm khác tính từ present.",
+      "example": "The analyst presented the findings to the board.",
+      "example_translation": "Chuyên viên phân tích trình bày kết quả với hội đồng quản trị."
+    }
+  },
+  {
+    "row": 158,
+    "word": "weakly",
+    "pos": "adv.",
+    "topic": "Apply and Interviewing",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách yếu ớt",
+      "explanation": "Theo cách thiếu sức mạnh hoặc thiếu sự dứt khoát.",
+      "collocations": [
+        "smile weakly",
+        "speak weakly",
+        "respond weakly"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "weak",
+          "meaning_vi": "yếu"
+        },
+        {
+          "pos": "noun",
+          "word": "weakness",
+          "meaning_vi": "điểm yếu"
+        }
+      ],
+      "usage_note": "weakly bổ nghĩa động từ; weekly = hằng tuần, là từ khác.",
+      "example": "The exhausted speaker smiled weakly.",
+      "example_translation": "Người diễn giả kiệt sức mỉm cười yếu ớt."
+    }
+  },
+  {
+    "row": 171,
+    "word": "appreciation",
+    "pos": "n.",
+    "topic": "Office Procedures",
+    "source": "https://dictionary.cambridge.org/dictionary/english/appreciation",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự cảm kích; sự trân trọng, đánh giá cao",
+      "explanation": "Cảm giác biết ơn hoặc sự nhận ra giá trị của điều gì.",
+      "collocations": [
+        "express appreciation",
+        "appreciation for assistance",
+        "show appreciation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "appreciate",
+          "meaning_vi": "cảm kích, đánh giá cao"
+        },
+        {
+          "pos": "adjective",
+          "word": "appreciative",
+          "meaning_vi": "biết ơn"
+        }
+      ],
+      "usage_note": "appreciation for + sự hỗ trợ; appreciation of + giá trị. Trong tài chính còn chỉ sự tăng giá trị.",
+      "example": "We expressed our appreciation for her assistance.",
+      "example_translation": "Chúng tôi bày tỏ sự cảm kích đối với sự giúp đỡ của cô ấy."
+    }
+  },
+  {
+    "row": 172,
+    "word": "be made of",
+    "pos": "v.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Được làm bằng",
+      "explanation": "Chỉ vật liệu cấu thành một vật.",
+      "collocations": [
+        "be made of wood",
+        "be made of metal",
+        "be made of glass"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be made of + vật liệu còn nhận biết được; be made from thường nhấn mạnh nguyên liệu đã biến đổi. what someone is made of là thành ngữ chỉ phẩm chất.",
+      "example": "The office desks are made of wood.",
+      "example_translation": "Các bàn làm việc được làm bằng gỗ."
+    }
+  },
+  {
+    "row": 173,
+    "word": "bring in",
+    "pos": "v.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đưa vào; mời người tham gia; mang lại",
+      "explanation": "Đưa người, quy định hoặc nguồn thu vào một hoạt động.",
+      "collocations": [
+        "bring in a consultant",
+        "bring in new staff",
+        "bring in revenue"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "bring someone in = mời người đến; bring in revenue = tạo doanh thu. Đại từ: bring them in.",
+      "example": "The firm brought in a consultant to review its procedures.",
+      "example_translation": "Công ty mời một chuyên gia tư vấn đến rà soát quy trình."
+    }
+  },
+  {
+    "row": 174,
+    "word": "casually",
+    "pos": "adv.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách thoải mái, không trang trọng",
+      "explanation": "Theo cách không mang tính nghi thức hoặc không quá nghiêm trang.",
+      "collocations": [
+        "dress casually",
+        "speak casually",
+        "casually mention"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "casual",
+          "meaning_vi": "thoải mái, không trang trọng"
+        }
+      ],
+      "usage_note": "casually không nhất thiết mang nghĩa cẩu thả; tùy ngữ cảnh.",
+      "example": "Employees may dress casually on Fridays.",
+      "example_translation": "Nhân viên có thể ăn mặc thoải mái vào thứ Sáu."
+    }
+  },
+  {
+    "row": 175,
+    "word": "code",
+    "pos": "n.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bộ quy tắc; mã",
+      "explanation": "Trong công sở, tập hợp các quy định về hành vi hoặc cách ăn mặc.",
+      "collocations": [
+        "dress code",
+        "code of conduct",
+        "security code"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "dress code = quy định trang phục; code of conduct = quy tắc ứng xử. Nghĩa mã lập trình khác.",
+      "example": "The company updated its dress code.",
+      "example_translation": "Công ty cập nhật quy định về trang phục."
+    }
+  },
+  {
+    "row": 176,
+    "word": "expose",
+    "pos": "v.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Để lộ; cho tiếp xúc",
+      "explanation": "Làm điều gì được nhìn thấy hoặc khiến người, vật tiếp xúc với một tác nhân.",
+      "collocations": [
+        "expose a weakness",
+        "expose staff to new methods",
+        "be exposed to noise"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "exposure",
+          "meaning_vi": "sự tiếp xúc, phơi nhiễm"
+        }
+      ],
+      "usage_note": "expose A to B; be exposed to + N. Không phải mọi ngữ cảnh đều mang nghĩa tiêu cực.",
+      "example": "The workshop exposed staff to new techniques.",
+      "example_translation": "Buổi tập huấn giúp nhân viên tiếp xúc với các kỹ thuật mới."
+    }
+  },
+  {
+    "row": 177,
+    "word": "glimpse",
+    "pos": "n.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Cái nhìn thoáng qua",
+      "explanation": "Việc nhìn thấy một người hoặc vật trong thời gian rất ngắn.",
+      "collocations": [
+        "catch a glimpse of",
+        "get a glimpse of",
+        "a brief glimpse"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "a glimpse of + N; catch a glimpse of = thoáng thấy, không phải ánh mắt của người khác.",
+      "example": "She caught a glimpse of the new office.",
+      "example_translation": "Cô ấy thoáng nhìn thấy văn phòng mới."
+    }
+  },
+  {
+    "row": 178,
+    "word": "out of",
+    "pos": "adj.",
+    "topic": "Office Procedures",
+    "source": "https://dictionary.cambridge.org/dictionary/english/out-of?topic=creating-and-producing",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hết, không còn",
+      "explanation": "Trong cụm chỉ thiếu hoặc cạn một thứ gì đó.",
+      "collocations": [
+        "be out of stock",
+        "run out of time",
+        "be out of paper"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Lưu ý: out of là cụm giới từ, không phải tính từ độc lập; nhãn cũ cần chuẩn hóa riêng. run out of + N = hết thứ gì.",
+      "example": "The printer is out of paper.",
+      "example_translation": "Máy in đã hết giấy."
+    }
+  },
+  {
+    "row": 179,
+    "word": "outdated",
+    "pos": "adj.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lỗi thời, không còn cập nhật",
+      "explanation": "Không còn phù hợp vì thông tin, phương pháp hoặc thiết bị đã cũ.",
+      "collocations": [
+        "outdated information",
+        "outdated software",
+        "outdated procedures"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "outdated khác expired (đã hết hạn) và obsolete (không còn được dùng rộng rãi).",
+      "example": "Please remove outdated addresses from the mailing list.",
+      "example_translation": "Vui lòng xóa các địa chỉ không còn cập nhật khỏi danh sách gửi thư."
+    }
+  },
+  {
+    "row": 180,
+    "word": "practice",
+    "pos": "v.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thực hành, luyện tập",
+      "explanation": "Lặp lại hoạt động để cải thiện kỹ năng.",
+      "collocations": [
+        "practice answering calls",
+        "practice a presentation",
+        "practice regularly"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "practice",
+          "meaning_vi": "sự luyện tập"
+        },
+        {
+          "pos": "adjective",
+          "word": "practical",
+          "meaning_vi": "thực tiễn"
+        }
+      ],
+      "usage_note": "practice + N/V-ing. Anh-Mỹ dùng practice cho động từ; Anh-Anh thường viết practise.",
+      "example": "She practiced answering interview questions.",
+      "example_translation": "Cô ấy luyện trả lời các câu hỏi phỏng vấn."
+    }
+  },
+  {
+    "row": 181,
+    "word": "reinforce",
+    "pos": "v.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Củng cố, tăng cường",
+      "explanation": "Làm kiến thức, hành vi hoặc kết cấu vững chắc hơn.",
+      "collocations": [
+        "reinforce learning",
+        "reinforce a message",
+        "reinforce safety procedures"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "reinforcement",
+          "meaning_vi": "sự củng cố"
+        }
+      ],
+      "usage_note": "reinforce + N trực tiếp; reinforce learning through practice = củng cố kiến thức qua luyện tập.",
+      "example": "Short quizzes reinforce what employees have learned.",
+      "example_translation": "Các bài kiểm tra ngắn củng cố những gì nhân viên đã học."
+    }
+  },
+  {
+    "row": 182,
+    "word": "verbally",
+    "pos": "adv.",
+    "topic": "Office Procedures",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bằng lời nói, bằng miệng",
+      "explanation": "Thông qua lời nói thay vì văn bản trong ngữ cảnh công việc.",
+      "collocations": [
+        "agree verbally",
+        "confirm verbally",
+        "communicate verbally"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "verbal",
+          "meaning_vi": "bằng lời nói"
+        }
+      ],
+      "usage_note": "verbally đối lập in writing trong nhiều ngữ cảnh công sở; verbal đôi khi còn chỉ ngôn từ nói chung.",
+      "example": "The manager confirmed the arrangement verbally.",
+      "example_translation": "Người quản lý xác nhận thỏa thuận bằng lời nói."
+    }
+  },
+  {
+    "row": 320,
+    "word": "assemble",
+    "pos": "v.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tập hợp; lắp ráp",
+      "explanation": "Đưa người hoặc các thành phần lại với nhau.",
+      "collocations": [
+        "assemble a team",
+        "assemble documents",
+        "assemble equipment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "assembly",
+          "meaning_vi": "sự tập hợp, lắp ráp"
+        }
+      ],
+      "usage_note": "assemble có thể là nội động từ (staff assemble) hoặc ngoại động từ (assemble equipment).",
+      "example": "Please assemble the documents before mailing them.",
+      "example_translation": "Vui lòng tập hợp các tài liệu trước khi gửi."
+    }
+  },
+  {
+    "row": 321,
+    "word": "beforehand",
+    "pos": "adv.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Trước đó, từ trước",
+      "explanation": "Trước thời điểm diễn ra một hoạt động đã được nhắc tới.",
+      "collocations": [
+        "prepare beforehand",
+        "notify someone beforehand",
+        "check beforehand"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "beforehand là trạng từ; before có thể là giới từ hoặc liên từ.",
+      "example": "Prepare the address labels beforehand.",
+      "example_translation": "Hãy chuẩn bị nhãn địa chỉ từ trước."
+    }
+  },
+  {
+    "row": 322,
+    "word": "complication",
+    "pos": "n.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Vấn đề phát sinh; biến chứng",
+      "explanation": "Vấn đề khiến tình huống trở nên khó giải quyết hơn.",
+      "collocations": [
+        "unexpected complication",
+        "avoid complications",
+        "technical complications"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "complicate",
+          "meaning_vi": "làm phức tạp"
+        },
+        {
+          "pos": "adjective",
+          "word": "complicated",
+          "meaning_vi": "phức tạp"
+        }
+      ],
+      "usage_note": "Trong y khoa complication có nghĩa biến chứng; trong công việc là trở ngại phát sinh.",
+      "example": "A complication delayed the delivery of the documents.",
+      "example_translation": "Một vấn đề phát sinh làm chậm việc giao tài liệu."
+    }
+  },
+  {
+    "row": 323,
+    "word": "courier",
+    "pos": "n.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người hoặc dịch vụ chuyển phát",
+      "explanation": "Người hoặc đơn vị chuyển giao tài liệu và kiện hàng.",
+      "collocations": [
+        "courier service",
+        "send by courier",
+        "hire a courier"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "by courier không cần mạo từ; a courier = một người hoặc đơn vị chuyển phát.",
+      "example": "We sent the signed contract by courier.",
+      "example_translation": "Chúng tôi gửi hợp đồng đã ký bằng dịch vụ chuyển phát."
+    }
+  },
+  {
+    "row": 324,
+    "word": "express",
+    "pos": "adj.",
+    "topic": "Correspondence",
+    "source": "https://dictionary.cambridge.org/dictionary/english/express?topic=the-postal-system",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hỏa tốc, nhanh",
+      "explanation": "Chỉ dịch vụ vận chuyển hoặc giao nhận ưu tiên tốc độ.",
+      "collocations": [
+        "express delivery",
+        "express mail",
+        "express service"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Tính từ express đứng trước danh từ; động từ express = bày tỏ, là nét nghĩa khác.",
+      "example": "We selected express delivery for the urgent documents.",
+      "example_translation": "Chúng tôi chọn giao hàng hỏa tốc cho các tài liệu khẩn."
+    }
+  },
+  {
+    "row": 325,
+    "word": "fold",
+    "pos": "v.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gấp, gập",
+      "explanation": "Làm một phần vật liệu nằm chồng lên phần khác.",
+      "collocations": [
+        "fold a letter",
+        "fold in half",
+        "fold the paper neatly"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "folded",
+          "meaning_vi": "đã gấp"
+        }
+      ],
+      "usage_note": "fold something in half = gấp đôi; fold up = gấp gọn.",
+      "example": "Fold the letter before placing it in the envelope.",
+      "example_translation": "Hãy gấp lá thư trước khi bỏ vào phong bì."
+    }
+  },
+  {
+    "row": 326,
+    "word": "layout",
+    "pos": "n.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bố cục, cách sắp xếp",
+      "explanation": "Cách bố trí các thành phần trên trang hoặc trong một không gian.",
+      "collocations": [
+        "page layout",
+        "document layout",
+        "office layout"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "layout là danh từ viết liền; lay out là cụm động từ.",
+      "example": "The designer improved the layout of the brochure.",
+      "example_translation": "Nhà thiết kế cải thiện bố cục tờ giới thiệu."
+    }
+  },
+  {
+    "row": 327,
+    "word": "mention",
+    "pos": "v.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đề cập, nhắc đến",
+      "explanation": "Nói hoặc viết về một điều, thường không đi sâu vào chi tiết.",
+      "collocations": [
+        "mention a deadline",
+        "mention something in an email",
+        "mention that a document is missing"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "mention",
+          "meaning_vi": "sự đề cập"
+        }
+      ],
+      "usage_note": "mention + N/that-clause; không dùng mention about + N như cấu trúc thông thường.",
+      "example": "Please mention the delivery date in your email.",
+      "example_translation": "Vui lòng đề cập ngày giao hàng trong email."
+    }
+  },
+  {
+    "row": 328,
+    "word": "petition",
+    "pos": "n.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đơn kiến nghị, thỉnh cầu",
+      "explanation": "Văn bản yêu cầu một cơ quan hoặc người có thẩm quyền thực hiện việc gì.",
+      "collocations": [
+        "sign a petition",
+        "submit a petition",
+        "collect signatures for a petition"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "petition",
+          "meaning_vi": "kiến nghị, thỉnh cầu"
+        }
+      ],
+      "usage_note": "petition for + điều yêu cầu; petition against + điều phản đối.",
+      "example": "Employees submitted a petition requesting safer working conditions.",
+      "example_translation": "Nhân viên nộp đơn kiến nghị yêu cầu điều kiện làm việc an toàn hơn."
+    }
+  },
+  {
+    "row": 329,
+    "word": "proof",
+    "pos": "n.",
+    "topic": "Correspondence",
+    "source": "https://dictionary.cambridge.org/dictionary/english/proof",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bằng chứng; bản in thử",
+      "explanation": "Thông tin chứng minh một điều; trong xuất bản là bản để kiểm tra trước khi in chính thức.",
+      "collocations": [
+        "proof of payment",
+        "proof of delivery",
+        "check a proof"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "prove",
+          "meaning_vi": "chứng minh"
+        },
+        {
+          "pos": "verb",
+          "word": "proofread",
+          "meaning_vi": "đọc soát lỗi"
+        }
+      ],
+      "usage_note": "proof of + N; proof thường không đếm được khi nói bằng chứng nói chung; a proof có thể là bản in thử.",
+      "example": "Please keep the receipt as proof of payment.",
+      "example_translation": "Vui lòng giữ biên lai làm bằng chứng thanh toán."
+    }
+  },
+  {
+    "row": 331,
+    "word": "revise",
+    "pos": "v.",
+    "topic": "Correspondence",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sửa đổi, chỉnh sửa",
+      "explanation": "Thay đổi nội dung để cải thiện hoặc cập nhật.",
+      "collocations": [
+        "revise a draft",
+        "revise a proposal",
+        "revise a document"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "revision",
+          "meaning_vi": "sự sửa đổi, bản sửa"
+        },
+        {
+          "pos": "adjective",
+          "word": "revised",
+          "meaning_vi": "đã sửa đổi"
+        }
+      ],
+      "usage_note": "revise + N; Anh-Anh còn dùng revise với nghĩa ôn bài. proofread chỉ đọc soát lỗi, không đồng nghĩa hoàn toàn.",
+      "example": "We revised the draft before sending it to the client.",
+      "example_translation": "Chúng tôi chỉnh sửa bản dự thảo trước khi gửi khách hàng."
+    }
+  },
+  {
+    "row": 405,
+    "word": "abundant",
+    "pos": "adj.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dồi dào, phong phú",
+      "explanation": "Có với số lượng lớn hoặc nhiều hơn mức cần thiết.",
+      "collocations": [
+        "abundant resources",
+        "abundant opportunities",
+        "abundant supply"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "abundance",
+          "meaning_vi": "sự dồi dào"
+        }
+      ],
+      "usage_note": "abundant + N; an abundance of + N.",
+      "example": "Job opportunities are abundant in the region.",
+      "example_translation": "Cơ hội việc làm rất dồi dào trong khu vực."
+    }
+  },
+  {
+    "row": 406,
+    "word": "accomplishment",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thành tựu, thành tích",
+      "explanation": "Kết quả có giá trị đạt được nhờ nỗ lực.",
+      "collocations": [
+        "major accomplishment",
+        "professional accomplishments",
+        "a sense of accomplishment"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "accomplish",
+          "meaning_vi": "hoàn thành, đạt được"
+        },
+        {
+          "pos": "adjective",
+          "word": "accomplished",
+          "meaning_vi": "thành thạo"
+        }
+      ],
+      "usage_note": "an accomplishment đếm được khi chỉ thành tựu; accomplish + nhiệm vụ/mục tiêu.",
+      "example": "List your major accomplishments on your résumé.",
+      "example_translation": "Hãy liệt kê các thành tựu chính trong hồ sơ xin việc."
+    }
+  },
+  {
+    "row": 407,
+    "word": "bring together",
+    "pos": "v.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tập hợp, quy tụ",
+      "explanation": "Đưa những người hoặc nguồn lực khác nhau vào cùng một hoạt động.",
+      "collocations": [
+        "bring together specialists",
+        "bring people together",
+        "bring together ideas"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "bring + người/vật + together; bring together + cụm danh từ.",
+      "example": "The project brings together experts from several departments.",
+      "example_translation": "Dự án quy tụ chuyên gia từ nhiều phòng ban."
+    }
+  },
+  {
+    "row": 408,
+    "word": "candidate",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Ứng viên; thí sinh",
+      "explanation": "Người được xem xét cho một vị trí hoặc tham gia kỳ tuyển chọn.",
+      "collocations": [
+        "qualified candidate",
+        "candidate for a position",
+        "shortlist candidates"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "candidacy",
+          "meaning_vi": "việc ứng cử, tư cách ứng viên"
+        }
+      ],
+      "usage_note": "candidate for + vị trí; applicant nhấn mạnh người đã nộp đơn.",
+      "example": "The committee interviewed four candidates for the position.",
+      "example_translation": "Hội đồng phỏng vấn bốn ứng viên cho vị trí đó."
+    }
+  },
+  {
+    "row": 409,
+    "word": "come up with",
+    "pos": "v.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nghĩ ra, đưa ra",
+      "explanation": "Tạo ra một ý tưởng, giải pháp hoặc phương án.",
+      "collocations": [
+        "come up with an idea",
+        "come up with a solution",
+        "come up with a plan"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "come up with + N; không tách cụm với đại từ: come up with it.",
+      "example": "The team came up with a new recruitment strategy.",
+      "example_translation": "Nhóm đưa ra một chiến lược tuyển dụng mới."
+    }
+  },
+  {
+    "row": 410,
+    "word": "commensurate",
+    "pos": "adj.",
+    "topic": "Job Ads & Recruitment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/commensurate-with",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tương xứng",
+      "explanation": "Có mức độ tương ứng với một yếu tố khác, như kinh nghiệm hoặc trách nhiệm.",
+      "collocations": [
+        "commensurate with experience",
+        "commensurate with responsibility",
+        "commensurate with qualifications"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be commensurate with + N; dùng trong văn phong trang trọng, đặc biệt khi nói mức lương.",
+      "example": "Salary will be commensurate with experience.",
+      "example_translation": "Mức lương sẽ tương xứng với kinh nghiệm."
+    }
+  },
+  {
+    "row": 411,
+    "word": "match",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người hoặc vật phù hợp; sự tương hợp",
+      "explanation": "Người hay vật có đặc điểm đáp ứng một yêu cầu.",
+      "collocations": [
+        "a good match for the role",
+        "a perfect match",
+        "find a suitable match"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "match",
+          "meaning_vi": "phù hợp, ghép cặp"
+        }
+      ],
+      "usage_note": "a match for + người/vị trí; match cũng có nghĩa trận đấu. Không nhất thiết chỉ người ngang tài.",
+      "example": "Her experience makes her a good match for the position.",
+      "example_translation": "Kinh nghiệm khiến cô ấy phù hợp với vị trí này."
+    }
+  },
+  {
+    "row": 412,
+    "word": "profile",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hồ sơ tóm tắt, bản mô tả đặc điểm",
+      "explanation": "Tập hợp thông tin chính về một người, vị trí hoặc tổ chức.",
+      "collocations": [
+        "candidate profile",
+        "job profile",
+        "professional profile"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "profile không nhất thiết là tiểu sử đầy đủ; job profile mô tả đặc điểm và yêu cầu công việc.",
+      "example": "The recruiter reviewed each candidate's profile.",
+      "example_translation": "Người tuyển dụng xem xét hồ sơ của từng ứng viên."
+    }
+  },
+  {
+    "row": 413,
+    "word": "qualification",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/qualification",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bằng cấp, chứng chỉ; điều kiện năng lực",
+      "explanation": "Bằng chứng về học vấn, kỹ năng hoặc điều kiện cần cho một công việc.",
+      "collocations": [
+        "professional qualifications",
+        "required qualifications",
+        "meet the qualifications"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "qualify",
+          "meaning_vi": "đủ điều kiện"
+        },
+        {
+          "pos": "adjective",
+          "word": "qualified",
+          "meaning_vi": "đủ điều kiện"
+        }
+      ],
+      "usage_note": "qualification for + công việc; be qualified for + vị trí; qualified to + V.",
+      "example": "Please list your professional qualifications on the application.",
+      "example_translation": "Vui lòng liệt kê các bằng cấp và chứng chỉ nghề nghiệp trong đơn."
+    }
+  },
+  {
+    "row": 414,
+    "word": "recruit",
+    "pos": "n.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người mới được tuyển",
+      "explanation": "Người vừa gia nhập một tổ chức hoặc được tuyển vào làm việc.",
+      "collocations": [
+        "new recruits",
+        "train recruits",
+        "welcome new recruits"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "recruit",
+          "meaning_vi": "tuyển dụng"
+        },
+        {
+          "pos": "noun",
+          "word": "recruitment",
+          "meaning_vi": "việc tuyển dụng"
+        },
+        {
+          "pos": "noun",
+          "word": "recruiter",
+          "meaning_vi": "người tuyển dụng"
+        }
+      ],
+      "usage_note": "Danh từ recruit đếm được; động từ recruit + người. recruitment là quá trình tuyển dụng.",
+      "example": "The new recruits attended an orientation session.",
+      "example_translation": "Những nhân viên mới tham dự một buổi định hướng."
+    }
+  },
+  {
+    "row": 416,
+    "word": "time-consuming",
+    "pos": "adj.",
+    "topic": "Job Ads & Recruitment",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tốn nhiều thời gian",
+      "explanation": "Đòi hỏi một khoảng thời gian đáng kể để hoàn thành.",
+      "collocations": [
+        "time-consuming task",
+        "time-consuming process",
+        "time-consuming paperwork"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "time-consuming là tính từ ghép; không mặc định hoạt động tốn thời gian là vô ích.",
+      "example": "Manual data entry is a time-consuming task.",
+      "example_translation": "Nhập dữ liệu thủ công là công việc tốn nhiều thời gian."
+    }
+  },
+  {
+    "row": 603,
+    "word": "achievement",
+    "pos": "n.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thành tựu, thành tích",
+      "explanation": "Kết quả đạt được sau quá trình nỗ lực.",
+      "collocations": [
+        "major achievement",
+        "academic achievement",
+        "recognize achievements"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "achieve",
+          "meaning_vi": "đạt được"
+        },
+        {
+          "pos": "adjective",
+          "word": "achievable",
+          "meaning_vi": "có thể đạt được"
+        }
+      ],
+      "usage_note": "achieve a goal; an achievement = một thành tựu. Tránh kết hợp gain achievements thiếu tự nhiên.",
+      "example": "The award recognizes her professional achievements.",
+      "example_translation": "Giải thưởng ghi nhận những thành tựu nghề nghiệp của cô ấy."
+    }
+  },
+  {
+    "row": 604,
+    "word": "contribute",
+    "pos": "v.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đóng góp; góp phần",
+      "explanation": "Cung cấp tiền, thời gian hoặc công sức, hoặc góp phần tạo ra kết quả.",
+      "collocations": [
+        "contribute to a project",
+        "contribute funds",
+        "contribute to success"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "contribution",
+          "meaning_vi": "sự đóng góp"
+        },
+        {
+          "pos": "noun",
+          "word": "contributor",
+          "meaning_vi": "người đóng góp"
+        }
+      ],
+      "usage_note": "contribute something to + mục tiêu; contribute to + N/V-ing.",
+      "example": "Everyone contributed to the success of the project.",
+      "example_translation": "Mọi người đều góp phần vào thành công của dự án."
+    }
+  },
+  {
+    "row": 605,
+    "word": "dedication",
+    "pos": "n.",
+    "topic": "Promotions, Pensions & Award",
+    "source": "https://dictionary.cambridge.org/dictionary/english/dedication-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự tận tâm, cống hiến",
+      "explanation": "Sự gắn bó và nỗ lực bền bỉ dành cho một mục tiêu.",
+      "collocations": [
+        "dedication to work",
+        "dedication to improving quality",
+        "show dedication"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "dedicate",
+          "meaning_vi": "dành, cống hiến"
+        },
+        {
+          "pos": "adjective",
+          "word": "dedicated",
+          "meaning_vi": "tận tâm"
+        }
+      ],
+      "usage_note": "dedication to + N/V-ing; be dedicated to + N/V-ing.",
+      "example": "Her dedication to improving quality impressed the team.",
+      "example_translation": "Sự tận tâm của cô ấy đối với việc cải thiện chất lượng gây ấn tượng với nhóm."
+    }
+  },
+  {
+    "row": 606,
+    "word": "look forward to",
+    "pos": "v.",
+    "topic": "Promotions, Pensions & Award",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/look-forward-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Mong chờ, háo hức đón đợi",
+      "explanation": "Cảm thấy vui hoặc mong muốn một sự kiện tương lai xảy ra.",
+      "collocations": [
+        "look forward to the meeting",
+        "look forward to hearing from you",
+        "look forward to working together"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "to là giới từ: look forward to + N/V-ing, không dùng to + V nguyên mẫu.",
+      "example": "We look forward to working with you.",
+      "example_translation": "Chúng tôi mong chờ được làm việc cùng bạn."
+    }
+  },
+  {
+    "row": 607,
+    "word": "look to",
+    "pos": "v.",
+    "topic": "Promotions, Pensions & Award",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/look-to-for",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trông cậy vào, kỳ vọng ở",
+      "explanation": "Dựa vào một người hoặc tổ chức để nhận sự hỗ trợ hay hướng dẫn.",
+      "collocations": [
+        "look to a supervisor for guidance",
+        "look to experts for advice",
+        "look to management to act"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "look to someone for + N; look to someone to + V. Khác look forward to + V-ing.",
+      "example": "Employees look to their supervisor for guidance.",
+      "example_translation": "Nhân viên trông cậy vào người giám sát để được hướng dẫn."
+    }
+  },
+  {
+    "row": 608,
+    "word": "loyal",
+    "pos": "adj.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Trung thành, gắn bó",
+      "explanation": "Tiếp tục ủng hộ hoặc gắn bó với người, tổ chức hoặc thương hiệu.",
+      "collocations": [
+        "loyal employee",
+        "loyal customer",
+        "loyal to the company"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "loyalty",
+          "meaning_vi": "lòng trung thành"
+        },
+        {
+          "pos": "adverb",
+          "word": "loyally",
+          "meaning_vi": "một cách trung thành"
+        }
+      ],
+      "usage_note": "be loyal to + N; customer loyalty = lòng trung thành của khách hàng.",
+      "example": "The company rewards loyal employees.",
+      "example_translation": "Công ty khen thưởng những nhân viên gắn bó lâu dài."
+    }
+  },
+  {
+    "row": 609,
+    "word": "merit",
+    "pos": "n.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Giá trị, phẩm chất xứng đáng; công lao",
+      "explanation": "Phẩm chất hoặc thành tích khiến một người hay đề xuất đáng được công nhận.",
+      "collocations": [
+        "on merit",
+        "academic merit",
+        "merits of a proposal"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "meritorious",
+          "meaning_vi": "đáng khen thưởng"
+        }
+      ],
+      "usage_note": "on merit = dựa trên năng lực hoặc giá trị thực; merits of + N = ưu điểm.",
+      "example": "Promotions are based on merit rather than seniority.",
+      "example_translation": "Việc thăng chức dựa trên năng lực và thành tích thay vì thâm niên."
+    }
+  },
+  {
+    "row": 610,
+    "word": "obviously",
+    "pos": "adv.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Rõ ràng, hiển nhiên",
+      "explanation": "Chỉ nhận định được coi là dễ nhận thấy hoặc suy ra.",
+      "collocations": [
+        "obviously different",
+        "obviously necessary",
+        "obviously affected"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "obvious",
+          "meaning_vi": "rõ ràng"
+        }
+      ],
+      "usage_note": "obviously có thể bổ nghĩa cả mệnh đề; không dùng để biến một giả định thành sự thật.",
+      "example": "The error was obviously serious.",
+      "example_translation": "Sai sót rõ ràng là nghiêm trọng."
+    }
+  },
+  {
+    "row": 611,
+    "word": "productive",
+    "pos": "adj.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Có năng suất, đem lại kết quả hữu ích",
+      "explanation": "Tạo ra kết quả hoặc sản lượng tốt.",
+      "collocations": [
+        "productive meeting",
+        "productive discussion",
+        "highly productive"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "productivity",
+          "meaning_vi": "năng suất"
+        },
+        {
+          "pos": "adjective",
+          "word": "unproductive",
+          "meaning_vi": "không hiệu quả"
+        },
+        {
+          "pos": "verb",
+          "word": "produce",
+          "meaning_vi": "tạo ra"
+        }
+      ],
+      "usage_note": "productive meeting = cuộc họp có kết quả; productivity là danh từ.",
+      "example": "The team had a productive discussion about staff development.",
+      "example_translation": "Nhóm có một cuộc thảo luận hiệu quả về phát triển nhân sự."
+    }
+  },
+  {
+    "row": 613,
+    "word": "recognition",
+    "pos": "n.",
+    "topic": "Promotions, Pensions & Award",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự ghi nhận, công nhận; nhận diện",
+      "explanation": "Trong công việc, sự công nhận thành tích hoặc đóng góp.",
+      "collocations": [
+        "receive recognition",
+        "recognition for achievements",
+        "in recognition of service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "recognize",
+          "meaning_vi": "ghi nhận, nhận ra"
+        },
+        {
+          "pos": "adjective",
+          "word": "recognizable",
+          "meaning_vi": "có thể nhận ra"
+        }
+      ],
+      "usage_note": "recognition for + thành tích; in recognition of + đóng góp; face recognition là nhận diện khuôn mặt.",
+      "example": "She received recognition for her contribution to the project.",
+      "example_translation": "Cô ấy được ghi nhận vì đóng góp cho dự án."
+    }
+  }
+]

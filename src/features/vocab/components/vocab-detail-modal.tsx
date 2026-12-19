@@ -5,9 +5,9 @@ import { VocabIllustration } from "./vocab-visual";
 import type { VocabEntry, WordFamilyMember } from "@/features/vocab/types";
 import {
   getPosBadgeInfo,
-  generateNaturalExplanation,
   resolveDualDetails,
 } from "@/core/vocab";
+import { learningMetadata } from "@/core/vocab-content-quality";
 import { resolvePhonetic } from "@/core/phonetic";
 import { playPronunciation, playDualPronunciation } from "@/lib/audio";
 import { AudioSpeakerButton } from "@/components/ui/audio-speaker-button";
@@ -54,7 +54,7 @@ export function VocabDetailModal({
 
   const card = entry.card;
   const isDue = card?.due && new Date(card.due) <= new Date();
-  const metadata = entry.metadata;
+  const metadata = learningMetadata(entry.metadata);
 
   // Format ngày hẹn ôn kế tiếp (Asia/Ho_Chi_Minh)
   const formatDueDate = (dateStr?: string) => {
@@ -107,10 +107,12 @@ export function VocabDetailModal({
 
   const stateInfo = getFSRSStateLabel(card?.state);
 
-  const toeicExample = metadata?.toeic_example || entry.context_sentence;
+  const toeicExample = metadata?.toeic_example?.trim() ? metadata.toeic_example : entry.context_sentence;
 
-  const toeicExampleTrans =
-    metadata?.toeic_example_translation || entry.context_translation;
+  // Never pair a translation from one example with a different sentence.
+  const toeicExampleTrans = metadata?.toeic_example?.trim()
+    ? metadata.toeic_example_translation || (metadata.toeic_example === entry.context_sentence ? entry.context_translation : undefined)
+    : entry.context_translation;
 
   const dualDetails = resolveDualDetails(
     entry.word,
@@ -144,19 +146,7 @@ export function VocabDetailModal({
   );
   const topicDisplay = metadata?.topic || "TOEIC Essential Vocabulary";
 
-  const isOldBoilerplate =
-    metadata?.detailed_explanation?.includes("Thuật ngữ chuyên môn") ||
-    metadata?.detailed_explanation?.includes(
-      "thường xuyên xuất hiện trong các bài thi TOEIC"
-    ) ||
-    metadata?.detailed_explanation?.includes(
-      "thường xuất hiện trong các bài thi TOEIC"
-    );
-
-  const detailedExplanation =
-    metadata?.detailed_explanation && !isOldBoilerplate
-      ? metadata.detailed_explanation
-      : generateNaturalExplanation(entry.word, entry.meaning, posInfo.category);
+  const detailedExplanation = metadata?.detailed_explanation;
 
   const wordFamily: WordFamilyMember[] = metadata?.word_family || [];
 
@@ -243,7 +233,7 @@ export function VocabDetailModal({
                     type="button"
                     onClick={handleSpeak}
                     className="p-1.5 rounded-full bg-blue-50 text-blue-600 hover:bg-blue-100 transition-colors cursor-pointer"
-                    title="Nghe phát âm chuẩn"
+                    title="Nghe phát âm"
                     aria-label={`Nghe phát âm từ ${entry.word}`}
                   >
                     <Volume2 className="w-5 h-5" />
@@ -394,9 +384,9 @@ export function VocabDetailModal({
                 <VocabIllustration word={entry.word} meaning={entry.meaning}/>
 
                 {/* Diễn giải ngữ nghĩa học thuật */}
-                <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-2xl pt-1">
+                {detailedExplanation && <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-2xl pt-1">
                   {detailedExplanation}
-                </p>
+                </p>}
               </div>
 
               {/* FSRS Status Badge */}
@@ -420,7 +410,7 @@ export function VocabDetailModal({
               {metadata?.is_essential_600 && (
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  Chuẩn Barron&apos;s 600 Words
+                  Có trong bộ 600 từ
                 </span>
               )}
             </div>
@@ -430,6 +420,33 @@ export function VocabDetailModal({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             {/* Cột trái: Lexical breakdown */}
             <div className="lg:col-span-7 space-y-6">
+              {/* Ví dụ trong ngữ cảnh */}
+              {toeicExample && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+                      <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Ví dụ trong ngữ cảnh</span>
+                    </div>
+                    {dualDetails.isDual && dualDetails.primaryRole && (
+                      <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
+                        💡 Vai trò trong câu: {dualDetails.primaryRole === "verb" ? "Động từ" : "Danh từ"}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/40 space-y-2">
+                    <div className="text-sm font-semibold text-slate-900 leading-relaxed">
+                      &ldquo;{toeicExample}&rdquo;
+                    </div>
+                    {toeicExampleTrans && (
+                      <div className="text-xs text-slate-600 italic leading-relaxed pt-1.5 border-t border-blue-100/70">
+                        {toeicExampleTrans}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* Từ cùng gốc (Word Family) */}
               {wordFamily.length > 0 && (
                 <div className="space-y-3">
@@ -449,7 +466,7 @@ export function VocabDetailModal({
                         <div className="text-sm font-bold text-slate-900">
                           {item.word}
                         </div>
-                        <div className="text-xs text-slate-600 line-clamp-1">
+                        <div className="text-xs text-slate-600 break-words">
                           {item.meaning_vi}
                         </div>
                       </div>
@@ -499,37 +516,10 @@ export function VocabDetailModal({
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-amber-700">
                     <Lightbulb className="w-3.5 h-3.5 text-amber-600" />
-                    <span>Bí kíp & Cách dùng TOEIC</span>
+                    <span>Cách dùng</span>
                   </div>
                   <div className="text-xs sm:text-sm text-amber-950 font-medium leading-relaxed bg-amber-50/80 p-3.5 rounded-xl border border-amber-200/80">
                     {usageNote}
-                  </div>
-                </div>
-              )}
-
-              {/* Ví dụ trong đề thi */}
-              {toeicExample && (
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
-                      <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                      <span>Câu ví dụ trong đề thi</span>
-                    </div>
-                    {dualDetails.isDual && dualDetails.primaryRole && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-indigo-50 text-indigo-700 border border-indigo-200">
-                        💡 Vai trò trong câu: {dualDetails.primaryRole === "verb" ? "Động từ" : "Danh từ"}
-                      </span>
-                    )}
-                  </div>
-                  <div className="p-4 rounded-xl border border-blue-100 bg-blue-50/40 space-y-2">
-                    <div className="text-sm font-semibold text-slate-900 leading-relaxed">
-                      &ldquo;{toeicExample}&rdquo;
-                    </div>
-                    {toeicExampleTrans && (
-                      <div className="text-xs text-slate-600 italic leading-relaxed pt-1.5 border-t border-blue-100/70">
-                        {toeicExampleTrans}
-                      </div>
-                    )}
                   </div>
                 </div>
               )}

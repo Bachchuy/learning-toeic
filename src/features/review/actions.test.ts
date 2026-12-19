@@ -16,7 +16,8 @@ vi.mock("@/features/practice/actions", () => ({
   trackEventAction: (...args: unknown[]) => mockTrackEventAction(...args),
 }));
 
-import { getReviewCardsAction } from "./actions";
+import { getReviewCardsAction, submitCardRatingAction } from "./actions";
+import {normalizeReviewTopic} from "@/core/review-scope";
 
 interface NotebookFixture {
   id: string;
@@ -74,10 +75,11 @@ function getFieldValue(row: NotebookFixture | ReviewCardFixture, column: string)
   if (column === "name" && "name" in row) return row.name;
   if (!("vocab_entries" in row)) return undefined;
   if (column === "due") return row.due;
+  if (column === "state") return row.state;
   if (column === "last_review") return row.last_review;
   if (column === "vocab_entries.notebook_id") return row.vocab_entries.notebook_id;
-  if (column === "vocab_entries.metadata->>topic") {
-    return row.vocab_entries.metadata?.topic;
+  if (column === "vocab_entries.review_topic") {
+    return normalizeReviewTopic(row.vocab_entries.metadata?.topic);
   }
   return undefined;
 }
@@ -256,12 +258,99 @@ const DEFAULT_NOTEBOOKS: NotebookFixture[] = [
   { id: "nb-toeic", user_id: "user-1", name: "600 Essential Words" },
 ];
 
-describe("review server actions — excludeDeck across cram fallback & upcoming-date queries", () => {
+describe("review mutation — no phantom success",()=>{
+  it("rejects assisted positive ratings before accessing authentication or RPC",async()=>{
+    mockGetOptionalUser.mockClear();
+    mockCreateAdminClient.mockClear();
+    for(const evidence of ["typed-miss","typed-assisted","flashcard-assisted"] as const){
+      expect((await submitCardRatingAction("card-1",3,1,evidence)).success).toBe(false);
+    }
+    expect(mockGetOptionalUser).not.toHaveBeenCalled();
+    expect(mockCreateAdminClient).not.toHaveBeenCalled();
+  });
+  it("rejects stale and future reviews before accessing the trusted RPC",async()=>{
+    const card=makeCardFixture({id:"card-1",word:"hotel",meaning:"khách sạn",notebookId:null,topic:"Travel",due:"2099-01-01T00:00:00.000Z"});
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    mockCreateAdminClient.mockClear();
+    expect((await submitCardRatingAction("card-1",3,0,"typed-exact")).success).toBe(false);
+    expect((await submitCardRatingAction("card-1",3,1,"typed-exact")).success).toBe(false);
+    expect(mockCreateAdminClient).not.toHaveBeenCalled();
+  });
+  it("sends the persisted step and expected version to the new RPC",async()=>{
+    const card={...makeCardFixture({id:"card-1",word:"hotel",meaning:"khách sạn",notebookId:null,topic:"Travel",due:"2020-01-01T00:00:00.000Z"}),state:0,reps:0,stability:0,difficulty:0,last_review:null,learning_steps:0};
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const rpc=vi.fn().mockResolvedValue({data:{success:true},error:null});
+    mockCreateAdminClient.mockReturnValue({rpc});
+    const res=await submitCardRatingAction("card-1",3,0,"typed-exact");
+    expect(res.success).toBe(true);
+    expect(rpc).toHaveBeenCalledWith("record_card_review_v2",expect.objectContaining({p_expected_reps:0,p_new_reps:1,p_new_learning_steps:1,p_new_state:1}));
+  });
+  it("preserves committed success when analytics throws and maps CAS errors without leaking SQL details",async()=>{
+    const card={...makeCardFixture({id:"card-1",word:"hotel",meaning:"khách sạn",notebookId:null,topic:"Travel",due:"2020-01-01T00:00:00.000Z"}),state:0,reps:0,stability:0,difficulty:0,last_review:null,learning_steps:0};
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const rpc=vi.fn().mockResolvedValueOnce({data:{success:true},error:null}).mockResolvedValueOnce({data:{success:false,error:"STALE_CARD"},error:null}).mockResolvedValueOnce({data:null,error:{code:"XX000",message:"private SQL detail"}});
+    mockCreateAdminClient.mockReturnValue({rpc});
+    mockTrackEventAction.mockRejectedValueOnce(new Error("telemetry offline"));
+    expect(await submitCardRatingAction("card-1",3,0,"typed-exact")).toMatchObject({success:true,nextDue:expect.any(String)});
+    expect(await submitCardRatingAction("card-1",3,0,"typed-exact")).toEqual({success:false,error:"Thẻ đã được cập nhật. Hãy tải lại phiên."});
+    expect((await submitCardRatingAction("card-1",3,0,"typed-exact")).error).not.toContain("private SQL detail");
+  });
+  it("does not report a calculated schedule or log analytics when the legacy RPC returns an idempotent no-op",async()=>{
+    const card=makeCardFixture({id:"card-1",word:"hotel",meaning:"khách sạn",notebookId:null,topic:"Travel",due:"2020-01-01T00:00:00.000Z"});
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const rpc=vi.fn().mockResolvedValue({data:{success:true,idempotent:true},error:null});
+    mockCreateAdminClient.mockReturnValue({rpc});
+    mockTrackEventAction.mockClear();
+    const result=await submitCardRatingAction("card-1",3,1,"typed-exact");
+    expect(result.success).toBe(false);
+    expect(result.nextDue).toBeUndefined();
+    expect(mockTrackEventAction).not.toHaveBeenCalled();
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("review server actions — strict due scope and explicit free practice", () => {
+  it("separates new enrollment from scheduled due cards and caps new batches",async()=>{
+    const card=makeCardFixture({id:"due",word:"hotel",meaning:"khách sạn",notebookId:null,topic:"Travel",due:"2020-01-01T00:00:00.000Z"});
+    const fresh=Array.from({length:25},(_,i)=>({...card,id:`new-${i}`,state:0,reps:0,last_review:null}));
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card,...fresh]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    expect((await getReviewCardsAction({limit:100})).cards.map(c=>c.id)).toEqual(["due"]);
+    const newSession=await getReviewCardsAction({newOnly:true,limit:100});
+    expect(newSession.cards).toHaveLength(20);expect(newSession.cards.every(c=>c.state===0)).toBe(true);
+    expect((await getReviewCardsAction({studyAll:true,newOnly:true,limit:100})).cards).toHaveLength(26);
+  });
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it("excludes IT cards from cramQuery and upcomingQuery when topic due query is empty", async () => {
+  it("keeps stored lexical sense and suppresses template metadata rather than replacing it",async()=>{
+    const base=makeCardFixture({id:"sense",word:"bank",meaning:"Bờ sông",notebookId:null,topic:"Travel",due:"2020-01-01T00:00:00.000Z"});
+    const card={...base,vocab_entries:{...base.vocab_entries,part_of_speech:undefined,phonetic:undefined,metadata:{topic:"Travel",detailed_explanation:"Thuật ngữ chuyên môn",synonyms:["factor","element","aspect","component"],collocations:["bank loan"]}}};
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[card]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const result=await getReviewCardsAction();
+    expect(result.cards[0]).toMatchObject({meaning:"Bờ sông",part_of_speech:"",phonetic:"",metadata:{topic:"Travel"}});
+    expect(result.cards[0].metadata?.collocations).toBeUndefined();
+    expect(result.cards[0].metadata?.detailed_explanation).toBeUndefined();
+  });
+  it("uses normalized topic for missing, blank and padded labels in all query paths",async()=>{
+    const make=(id:string,topic:string,due="2020-01-01T00:00:00.000Z")=>makeCardFixture({id,word:id,meaning:"fixture",notebookId:null,topic,due});
+    const missing=make("missing","");delete missing.vocab_entries.metadata?.topic;
+    const mock=createMockSupabase({notebooks:DEFAULT_NOTEBOOKS,reviewCards:[missing,make("blank"," \t "),make("general"," Chung "),make("travel"," Travel "),make("future"," Travel ","2099-01-01T00:00:00.000Z")]});
+    mockGetOptionalUser.mockResolvedValue({user:{id:"user-1"},supabase:mock.supabase});
+    const common=await getReviewCardsAction({topic:"Chung"});
+    expect(common.totalCardsCount).toBe(3);expect(common.cards).toHaveLength(3);
+    const travel=await getReviewCardsAction({topic:"Travel"});
+    expect(travel.totalCardsCount).toBe(2);expect(travel.cards.map(c=>c.id)).toEqual(["travel"]);
+    expect((await getReviewCardsAction({topic:" Travel ",studyAll:true})).cards).toHaveLength(2);
+    expect(normalizeReviewTopic(null)).toBe("Chung");expect(normalizeReviewTopic(7)).toBe("Chung");
+  });
+  it("excludes IT cards from due and upcoming queries without implicit practice", async () => {
     const itCard = makeCardFixture({
       id: "card-it-api",
       word: "endpoint",
@@ -294,8 +383,8 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     const reviewCardQueries = mock.recordedQueries.filter(
       (q) => q.table === "review_cards" && !q.head
     );
-    // Initial cardsQuery, cramQuery fallback, upcomingQuery
-    expect(reviewCardQueries).toHaveLength(3);
+    // Initial due query and upcoming query only.
+    expect(reviewCardQueries).toHaveLength(2);
     for (const query of reviewCardQueries) {
       expect(query.filters).toContainEqual({
         op: "or",
@@ -305,7 +394,7 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     }
   });
 
-  it("keeps non-IT TOEIC cards during topic cram fallback while never letting excluded IT cards re-enter", async () => {
+  it("does not silently return future non-IT cards in a due-only topic", async () => {
     const itCard = makeCardFixture({
       id: "card-it-shared",
       word: "payload",
@@ -340,12 +429,14 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     });
 
     expect(res.totalCardsCount).toBe(1);
-    expect(res.cards.map((c) => c.id)).toEqual(["card-toeic-shared"]);
-    expect(res.cards[0]?.previews?.map((p) => p.rating)).toEqual([1, 2, 3, 4]);
-    expect(res.nextDueFormatted).toBeUndefined();
+    expect(res.cards).toEqual([]);
+    expect(res.nextDueFormatted).toBeDefined();
+    const practice=await getReviewCardsAction({topic:"API",limit:15,studyAll:true,excludeDeck:"it-vocab"});
+    expect(practice.cards.map(c=>c.id)).toEqual(["card-toeic-shared"]);
+    expect(practice.cards[0]?.previews?.map(p=>p.intervalText)).toEqual(Array(4).fill("Không đổi lịch"));
   });
 
-  it("excludes IT cards when Cram fallback triggers by selecting the IT notebookId with excludeDeck=it-vocab", async () => {
+  it("excludes IT cards even when selecting the IT notebook explicitly", async () => {
     const itCard = makeCardFixture({
       id: "card-it-nb",
       word: "deployment",
@@ -447,7 +538,7 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     expect(result.cards.map(c=>c.id)).toEqual(["personal"]);
   });
 
-  it("returns IT cards normally during topic cram fallback when excludeDeck is not set", async () => {
+  it("returns IT cards in explicit free practice when excludeDeck is not set", async () => {
     const itCard = makeCardFixture({
       id: "card-it-opt-in",
       word: "endpoint",
@@ -469,7 +560,7 @@ describe("review server actions — excludeDeck across cram fallback & upcoming-
     const res = await getReviewCardsAction({
       topic: "API",
       limit: 15,
-      studyAll: false,
+      studyAll: true,
     });
 
     expect(res.cards.map((c) => c.id)).toEqual(["card-it-opt-in"]);

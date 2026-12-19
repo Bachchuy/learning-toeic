@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {getGrammarLessonByCode,buildLessonMicroModules,getGrammarLessonSummaries} from "@/core/grammarLessons";
 
 const require=createRequire(import.meta.url);
@@ -60,7 +61,7 @@ describe("Visual Learning V2 — real curriculum, isolated Chromium",()=>{
       expect(await atlas.getByText("Tương lai hoàn thành tiếp diễn",{exact:true}).count()).toBe(1);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
       await atlas.locator("summary").click();
-      const dir=process.env.CAPTURE_VISUAL_LEARNING_DIR;
+      const dir=captureQaEnabled()?process.env.CAPTURE_VISUAL_LEARNING_DIR:undefined;
       if(dir){fs.mkdirSync(dir,{recursive:true});await page.screenshot({path:path.join(dir,"tense-"+width+".jpg"),type:"jpeg",quality:85,animations:"disabled"});}
       const a11y=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
       expect(a11y.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);

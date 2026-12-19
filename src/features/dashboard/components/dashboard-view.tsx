@@ -144,6 +144,7 @@ export function DashboardView({ summary }: { summary: DashboardSummaryResult }) 
                 <span className="font-mono text-3xl font-bold tabular-nums text-text-primary">{dueCardsCount}</span>
                 <span className="text-sm text-text-secondary">thẻ đến hạn hiện tại</span>
               </div>
+              {typeof summary.newReviewCardsCount==="number"&&summary.newReviewCardsCount>0&&<div className="space-y-1"><p className="text-sm text-text-secondary">{summary.newReviewCardsCount} thẻ mới chưa có lịch</p><Link href="/vocab/guided" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline">Học từ mới có hướng dẫn</Link><Link href={`/review?newOnly=true&limit=10${reviewScopeSuffix(summary.includeItVocab)}`} className="block min-h-11 text-sm font-medium text-primary underline">Khởi tạo lịch cho tối đa 10 thẻ mới</Link></div>}
               {reviewedToday !== null && <p className="text-sm text-text-secondary">{reviewedToday} lượt ôn đã ghi nhận hôm nay</p>}
               {dueCardsCount > 0 && primary.kind === "review" ? (
                 <p className="text-sm text-text-secondary">Đề xuất ôn tập ở đầu trang.</p>

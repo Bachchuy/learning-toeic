@@ -1,0 +1,813 @@
+[
+  {
+    "row": 220,
+    "word": "conference",
+    "pos": "n.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-context-query-retrieved",
+    "patch": {
+      "meaning": "Hội nghị",
+      "explanation": "Sự kiện họp có tổ chức để trao đổi về một chủ đề.",
+      "collocations": [
+        "annual conference",
+        "conference attendees",
+        "conference sessions"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "conference là danh từ đếm được; xuất hiện trong ngữ cảnh bài 5, không phải mục Words to Learn."
+    }
+  },
+  {
+    "row": 223,
+    "word": "association",
+    "pos": "n.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Hiệp hội; sự liên hệ",
+      "explanation": "Tổ chức gồm những người hoặc nhóm có mối quan tâm chung; cũng có nghĩa sự liên hệ.",
+      "collocations": [
+        "professional association",
+        "form an association",
+        "trade association"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "associate",
+          "meaning_vi": "liên hệ; kết giao"
+        },
+        {
+          "pos": "adjective",
+          "word": "associated",
+          "meaning_vi": "có liên quan"
+        }
+      ],
+      "usage_note": "Trong tên tổ chức, association thường chỉ hiệp hội."
+    }
+  },
+  {
+    "row": 226,
+    "word": "hold",
+    "pos": "v.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Tổ chức; có sức chứa",
+      "explanation": "Tiến hành một sự kiện hoặc có đủ chỗ cho một số người.",
+      "collocations": [
+        "hold a conference",
+        "hold a seminar",
+        "hold a meeting"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "hold + sự kiện = tổ chức; hold + số người = có sức chứa."
+    }
+  },
+  {
+    "row": 227,
+    "word": "location",
+    "pos": "n.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Địa điểm, vị trí",
+      "explanation": "Nơi một hoạt động diễn ra hoặc nơi một vật được đặt.",
+      "collocations": [
+        "central location",
+        "convenient location",
+        "meeting location"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "location of + sự kiện; location không nhất thiết là địa chỉ cụ thể."
+    }
+  },
+  {
+    "row": 228,
+    "word": "overcrowded",
+    "pos": "adj.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Quá đông, chật chội",
+      "explanation": "Có nhiều người hơn mức không gian có thể đáp ứng thoải mái.",
+      "collocations": [
+        "overcrowded rooms",
+        "become overcrowded",
+        "overcrowded conditions"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "overcrowded nhấn mạnh mức quá đông, không chỉ đơn thuần đông người."
+    }
+  },
+  {
+    "row": 231,
+    "word": "session",
+    "pos": "n.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Phiên họp; buổi làm việc",
+      "explanation": "Một khoảng thời gian dành cho hoạt động có tổ chức.",
+      "collocations": [
+        "morning session",
+        "conference session",
+        "special session"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "session có thể là một phần của hội nghị; không nhất thiết là toàn bộ sự kiện."
+    }
+  },
+  {
+    "row": 232,
+    "word": "take part in",
+    "pos": "v.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Tham gia, tham dự",
+      "explanation": "Tham gia vào một hoạt động cùng những người khác.",
+      "collocations": [
+        "take part in a meeting",
+        "take part in a discussion",
+        "take part in a conference"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "take part in + N/V-ing; không bỏ giới từ in."
+    }
+  },
+  {
+    "row": 269,
+    "word": "adhere to",
+    "pos": "v.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Tuân thủ",
+      "explanation": "Làm theo quy tắc, hướng dẫn hoặc cam kết.",
+      "collocations": [
+        "adhere to rules",
+        "adhere to guidelines",
+        "adhere to an agenda"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "adherence",
+          "meaning_vi": "sự tuân thủ"
+        }
+      ],
+      "usage_note": "adhere to + N; trong nghĩa tuân thủ, to là giới từ."
+    }
+  },
+  {
+    "row": 270,
+    "word": "agenda",
+    "pos": "n.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Chương trình nghị sự",
+      "explanation": "Danh sách các nội dung cần thảo luận tại cuộc họp; cũng có thể chỉ những ưu tiên của một tổ chức.",
+      "collocations": [
+        "meeting agenda",
+        "agenda item",
+        "follow the agenda"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "on the agenda = nằm trong chương trình nghị sự; set the agenda = định ra nội dung ưu tiên."
+    }
+  },
+  {
+    "row": 272,
+    "word": "conclude",
+    "pos": "v.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Kết thúc; kết luận",
+      "explanation": "Khép lại một hoạt động hoặc đi đến kết luận sau khi xem xét.",
+      "collocations": [
+        "conclude a meeting",
+        "conclude that",
+        "conclusive evidence"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "conclusion",
+          "meaning_vi": "kết luận; sự kết thúc"
+        },
+        {
+          "pos": "adjective",
+          "word": "conclusive",
+          "meaning_vi": "mang tính quyết định"
+        }
+      ],
+      "usage_note": "conclude + sự kiện; conclude that + mệnh đề."
+    }
+  },
+  {
+    "row": 273,
+    "word": "go ahead",
+    "pos": "n.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Sự cho phép tiến hành",
+      "explanation": "Sự chấp thuận để bắt đầu hoặc tiếp tục một kế hoạch.",
+      "collocations": [
+        "get the go-ahead",
+        "give the go-ahead",
+        "wait for the go-ahead"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Danh từ thường viết go-ahead; động từ go ahead with + N. Giữ headword cũ để bảo toàn định danh."
+    }
+  },
+  {
+    "row": 274,
+    "word": "goal",
+    "pos": "n.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Mục tiêu",
+      "explanation": "Kết quả mà một người hay tổ chức muốn đạt được.",
+      "collocations": [
+        "annual goals",
+        "reach a goal",
+        "financial goals"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "goal of + hoạt động; goal là danh từ đếm được."
+    }
+  },
+  {
+    "row": 275,
+    "word": "lengthy",
+    "pos": "adj.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Dài, kéo dài",
+      "explanation": "Kéo dài về thời gian hoặc có độ dài đáng kể.",
+      "collocations": [
+        "lengthy discussion",
+        "lengthy report",
+        "lengthy presentation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "length",
+          "meaning_vi": "độ dài"
+        },
+        {
+          "pos": "verb",
+          "word": "lengthen",
+          "meaning_vi": "kéo dài"
+        }
+      ],
+      "usage_note": "lengthy thường nhấn mạnh độ dài, đôi khi hàm ý mất nhiều thời gian."
+    }
+  },
+  {
+    "row": 277,
+    "word": "periodically",
+    "pos": "adv.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Định kỳ; thỉnh thoảng",
+      "explanation": "Diễn ra lặp lại theo từng thời điểm.",
+      "collocations": [
+        "meet periodically",
+        "check periodically",
+        "periodic updates"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "period",
+          "meaning_vi": "giai đoạn"
+        },
+        {
+          "pos": "adjective",
+          "word": "periodic",
+          "meaning_vi": "định kỳ"
+        }
+      ],
+      "usage_note": "periodically bổ nghĩa động từ; periodic là tính từ."
+    }
+  },
+  {
+    "row": 278,
+    "word": "priority",
+    "pos": "n.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Điều ưu tiên; mức độ ưu tiên",
+      "explanation": "Việc được coi là quan trọng hơn các việc khác.",
+      "collocations": [
+        "set priorities",
+        "top priority",
+        "give priority to"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "prioritize",
+          "meaning_vi": "xếp thứ tự ưu tiên"
+        }
+      ],
+      "usage_note": "priority có thể đếm được khi chỉ một việc ưu tiên."
+    }
+  },
+  {
+    "row": 279,
+    "word": "progress",
+    "pos": "n.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Sự tiến triển, tiến bộ",
+      "explanation": "Sự chuyển biến theo hướng đạt mục tiêu hoặc cải thiện tình trạng.",
+      "collocations": [
+        "make progress",
+        "progress report",
+        "show progress"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "progress",
+          "meaning_vi": "tiến triển"
+        },
+        {
+          "pos": "noun",
+          "word": "progression",
+          "meaning_vi": "sự tiến triển"
+        },
+        {
+          "pos": "adjective",
+          "word": "progressive",
+          "meaning_vi": "tiến triển dần; tiến bộ"
+        }
+      ],
+      "usage_note": "progress trong nghĩa tiến triển thường không đếm được; make progress, không dùng make a progress."
+    }
+  },
+  {
+    "row": 280,
+    "word": "waste",
+    "pos": "v.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, pp. 167–172",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Lãng phí",
+      "explanation": "Sử dụng tiền, thời gian hoặc tài nguyên không hợp lý.",
+      "collocations": [
+        "waste time",
+        "waste money",
+        "waste energy"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "waste + N; waste money on + N/V-ing; a waste of time là cụm danh từ."
+    }
+  },
+  {
+    "row": 443,
+    "word": "compile",
+    "pos": "v.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Tổng hợp, tập hợp",
+      "explanation": "Thu thập và sắp xếp thông tin từ nhiều nguồn thành một tập hợp.",
+      "collocations": [
+        "compile a list",
+        "compile orders",
+        "compile data"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "compilation",
+          "meaning_vi": "bản tổng hợp; sự tổng hợp"
+        }
+      ],
+      "usage_note": "compile + danh sách hoặc dữ liệu; không nhất thiết tạo mới từng mục."
+    }
+  },
+  {
+    "row": 445,
+    "word": "discount",
+    "pos": "n.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Khoản giảm giá",
+      "explanation": "Phần giá được giảm so với mức giá thông thường.",
+      "collocations": [
+        "offer a discount",
+        "cash discount",
+        "amount of the discount"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "discount",
+          "meaning_vi": "giảm giá"
+        }
+      ],
+      "usage_note": "discount on + sản phẩm; discount cũng có thể là động từ."
+    }
+  },
+  {
+    "row": 446,
+    "word": "efficient",
+    "pos": "adj.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Có hiệu suất cao; hiệu quả về nguồn lực",
+      "explanation": "Hoàn thành công việc với ít lãng phí thời gian, công sức hoặc tài nguyên.",
+      "collocations": [
+        "efficient processing",
+        "efficient workflow",
+        "work efficiently"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "efficiency",
+          "meaning_vi": "hiệu suất"
+        },
+        {
+          "pos": "adverb",
+          "word": "efficiently",
+          "meaning_vi": "một cách hiệu quả"
+        }
+      ],
+      "usage_note": "efficient nhấn mạnh sử dụng nguồn lực; effective nhấn mạnh đạt kết quả."
+    }
+  },
+  {
+    "row": 447,
+    "word": "estimate",
+    "pos": "v.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Ước tính",
+      "explanation": "Tính gần đúng giá trị, số lượng hoặc chi phí khi chưa có con số chính xác.",
+      "collocations": [
+        "estimate costs",
+        "estimate losses",
+        "estimate the number of hours"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "estimate",
+          "meaning_vi": "số liệu ước tính"
+        },
+        {
+          "pos": "noun",
+          "word": "estimation",
+          "meaning_vi": "sự ước tính"
+        }
+      ],
+      "usage_note": "estimate X at + con số; estimate cũng là danh từ chỉ số liệu ước tính."
+    }
+  },
+  {
+    "row": 449,
+    "word": "mistake",
+    "pos": "n.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Lỗi, sai sót",
+      "explanation": "Điều không đúng do nhầm lẫn hoặc thực hiện sai.",
+      "collocations": [
+        "make a mistake",
+        "by mistake",
+        "mistake on an invoice"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "mistake",
+          "meaning_vi": "nhầm lẫn"
+        },
+        {
+          "pos": "adjective",
+          "word": "mistaken",
+          "meaning_vi": "nhầm lẫn; sai"
+        }
+      ],
+      "usage_note": "make a mistake, không dùng do a mistake; mistaken là tính từ hoặc phân từ."
+    }
+  },
+  {
+    "row": 451,
+    "word": "promptly",
+    "pos": "adv.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Nhanh chóng; đúng lúc",
+      "explanation": "Thực hiện một việc không chậm trễ hoặc đúng thời điểm yêu cầu.",
+      "collocations": [
+        "reply promptly",
+        "pay promptly",
+        "deal with promptly"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "prompt",
+          "meaning_vi": "nhanh chóng; đúng lúc"
+        },
+        {
+          "pos": "noun",
+          "word": "promptness",
+          "meaning_vi": "sự nhanh chóng"
+        }
+      ],
+      "usage_note": "promptly bổ nghĩa động từ; prompt payment dùng tính từ prompt."
+    }
+  },
+  {
+    "row": 452,
+    "word": "rectify",
+    "pos": "v.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Khắc phục, sửa cho đúng",
+      "explanation": "Sửa một lỗi hoặc đưa tình trạng trở lại đúng như cần thiết.",
+      "collocations": [
+        "rectify a mistake",
+        "rectify a problem",
+        "rectify the situation"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "rectify + tân ngữ; thường dùng khi sửa lỗi hoặc khắc phục vấn đề."
+    }
+  },
+  {
+    "row": 453,
+    "word": "terms",
+    "pos": "n.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Điều khoản, điều kiện",
+      "explanation": "Các điều kiện được quy định trong giao dịch hoặc thỏa thuận.",
+      "collocations": [
+        "payment terms",
+        "terms of payment",
+        "terms of an agreement"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Trong ngữ cảnh hợp đồng, terms thường ở dạng số nhiều."
+    }
+  },
+  {
+    "row": 596,
+    "word": "gather",
+    "pos": "v.",
+    "topic": "Business Planning",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 4, pp. 19–24",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Thu thập; suy ra",
+      "explanation": "Tập hợp thông tin từ các nguồn hoặc đi đến nhận định từ thông tin có sẵn.",
+      "collocations": [
+        "gather information",
+        "gather data",
+        "gather that"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "gather + N = thu thập; gather that + mệnh đề = hiểu hoặc suy ra."
+    }
+  },
+  {
+    "row": 597,
+    "word": "offer",
+    "pos": "n.",
+    "topic": "Business Planning",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 4, pp. 19–24",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Lời đề nghị; đề xuất",
+      "explanation": "Một đề nghị được đưa ra để người khác cân nhắc hoặc chấp thuận.",
+      "collocations": [
+        "accept an offer",
+        "make an offer",
+        "an offer to help"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "offer",
+          "meaning_vi": "đề nghị; cung cấp"
+        }
+      ],
+      "usage_note": "an offer to + V; offer cũng có thể là động từ."
+    }
+  },
+  {
+    "row": 598,
+    "word": "primarily",
+    "pos": "adv.",
+    "topic": "Business Planning",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 4, pp. 19–24",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Chủ yếu, trước hết",
+      "explanation": "Nhấn mạnh yếu tố quan trọng nhất hoặc mục đích chính.",
+      "collocations": [
+        "primarily concerned with",
+        "think primarily of",
+        "primarily focused on"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "primary",
+          "meaning_vi": "chính; chủ yếu"
+        }
+      ],
+      "usage_note": "primarily là trạng từ; primary là tính từ."
+    }
+  },
+  {
+    "row": 599,
+    "word": "risk",
+    "pos": "n.",
+    "topic": "Business Planning",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 4, pp. 19–24",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Rủi ro, nguy cơ",
+      "explanation": "Khả năng xảy ra tổn thất hoặc thiệt hại.",
+      "collocations": [
+        "minimize risk",
+        "take a risk",
+        "primary risk"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "risk of + N/V-ing; động từ risk + V-ing."
+    }
+  },
+  {
+    "row": 602,
+    "word": "substitution",
+    "pos": "n.",
+    "topic": "Business Planning",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 4, pp. 19–24",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Sự thay thế",
+      "explanation": "Việc dùng một người hoặc vật thay cho người hoặc vật khác.",
+      "collocations": [
+        "substitution of A for B",
+        "substitution for",
+        "substitute for"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "substitute",
+          "meaning_vi": "thay thế"
+        },
+        {
+          "pos": "noun",
+          "word": "substitute",
+          "meaning_vi": "người hoặc vật thay thế"
+        }
+      ],
+      "usage_note": "substitution of A for B = dùng A thay B; chú ý chiều thay thế."
+    }
+  }
+]

@@ -22,7 +22,7 @@ export function ListeningStudio(){
   return <article className="mx-auto max-w-3xl min-w-0 space-y-4">
     <header className="space-y-2">
       <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">Luyện nghe tiếng Anh</h1>
-      <p className="text-sm leading-relaxed text-[#475569]">Bài mẫu công sở tự soạn · TTS cục bộ · Tự luyện không tính điểm TOEIC.</p>
+      <p className="text-sm leading-relaxed text-[#475569]">Bài mẫu công sở tự soạn · TTS · Tự luyện không tính điểm TOEIC.</p>
     </header>
     <div className="space-y-3">
       <details className="rounded-lg border border-border-default bg-white px-3">
@@ -46,7 +46,7 @@ export function ListeningStudio(){
           {MODES.map(({id,label,Icon})=><button key={id} type="button" aria-pressed={mode===id} onClick={()=>setMode(id)} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border p-2 text-xs font-semibold ${mode===id?"border-[#2563EB] bg-[#EFF6FF] text-[#1D4ED8]":"border-[#8190A6] bg-white text-[#475569]"}`}><Icon className="size-4 shrink-0" aria-hidden="true"/>{label}</button>)}
         </div>
         <LessonSession key={lesson.id+mode} lesson={lesson} mode={mode}/>
-        <details className="rounded-lg border border-border-default bg-white px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Thông tin về bài mẫu và âm thanh</summary><p className="pb-3 text-sm leading-relaxed text-text-secondary">Part 1 chưa có ảnh được duyệt. Bài mẫu không lấy từ đề thi đang sử dụng. Không ghi vào lịch sử thi, ARM, FSRS hoặc lưu bài gõ trên máy chủ. Đổi bài/chế độ sẽ bắt đầu lại. TTS cần giọng tiếng Anh cục bộ, không phải bản ghi giọng người thật.</p></details>
+        <details className="rounded-lg border border-border-default bg-white px-3"><summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-text-secondary">Thông tin về bài mẫu và âm thanh</summary><p className="pb-3 text-sm leading-relaxed text-text-secondary">Part 1 chưa có ảnh được duyệt. Bài mẫu không lấy từ đề thi đang sử dụng. Không ghi vào lịch sử thi, ARM, FSRS hoặc lưu bài gõ trên máy chủ. Đổi bài/chế độ sẽ bắt đầu lại. Âm thanh ưu tiên giọng tiếng Anh của trình duyệt và tự chuyển sang <code>/api/audio/tts</code> (chỉ gửi câu bài mẫu) khi không có giọng tiếng Anh cục bộ hoặc lỗi phát; đây không phải bản ghi giọng người thật.</p></details>
       </div>
     </div>
   </article>;
@@ -81,7 +81,7 @@ function LessonSession({lesson,mode}:{lesson:PracticeListeningLesson;mode:Mode})
       <span className="font-mono text-sm">Câu {line+1}/{lesson.lines.length}</span>
       <Button variant="secondary" disabled={line===lesson.lines.length-1} onClick={()=>next(line+1)} aria-label="Câu nghe tiếp theo"><ArrowRight className="size-4" aria-hidden="true"/></Button>
     </div>}
-    <ListeningAudioPlayer key={all?"all":line} title={all?"Nghe toàn đoạn":`Nghe câu ${line+1}`} segments={audioSegments} localOnly/>
+    <ListeningAudioPlayer key={all?"all":line} title={all?"Nghe toàn đoạn":`Nghe câu ${line+1}`} segments={audioSegments}/>
     {mode==="dictation"&&<section aria-label="Chép chính tả" className="space-y-3">
       <label htmlFor="dictation-answer" className="block text-sm font-semibold">Nội dung bạn nghe được</label>
       <textarea id="dictation-answer" lang="en" maxLength={1000} rows={4} value={answer} disabled={!!result} onChange={e=>setAnswer(e.target.value)} placeholder="Type what you hear..." className="w-full rounded-lg border border-[#8190A6] bg-white p-3 text-base leading-relaxed"/>

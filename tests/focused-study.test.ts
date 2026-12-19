@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {getGrammarLessonSummaries,getGrammarLessonByCode,buildLessonMicroModules} from "@/core/grammarLessons";
 import {buildStudyScreens} from "@/features/learn/lib/lesson-flow";
 import {getDiscoveryKey} from "@/features/learn/components/grammar-discovery-study";
@@ -45,8 +46,8 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
    const route=p.getByLabel("Test route");
    // The harness controls are not part of the production UI.
    await p.addStyleTag({content:'#test-route,label[for="test-route"]{position:fixed;left:-9999px;top:0}'});
-   const out=path.join(process.env.TEMP??process.cwd(),"toeic-p05");fs.mkdirSync(out,{recursive:true});
-   async function capture(name:string){await p.screenshot({path:path.join(out,name+"-"+width+".jpg"),type:"jpeg",quality:35});}
+   const out=path.join(process.env.TEMP??process.cwd(),"toeic-p05");
+   async function capture(name:string){if(!captureQaEnabled())return;fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,name+"-"+width+".jpg"),type:"jpeg",quality:35});}
    async function goto(tag:string,part:number,step:string){
     await route.selectOption(tag,{force:true});await p.evaluate(({part,step})=>{history.replaceState(null,"","/?part="+part+"&step="+step);window.dispatchEvent(new PopStateEvent("popstate"));},{part,step});
     await p.locator(`[data-guided-study][data-guided-topic="${tag}"][data-guided-part="${part}"][data-guided-screen="${step}"]`).waitFor();
@@ -423,8 +424,8 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
    await p.route("http://focused-study.test/",route=>route.fulfill({contentType:"text/html",body:'<html lang="vi"><head><title>Focused Study</title></head><body><div id="root"></div></body></html>'}));await p.goto("http://focused-study.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
    const route=p.getByLabel("Test route");await route.waitFor();
    const noOverflow=async()=>expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-   const output=path.resolve("docs/qa/rc07-focused-study");fs.mkdirSync(output,{recursive:true});
-   const capture=async(name:string)=>{await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(output,`${name}-${width}.jpg`),type:"jpeg",quality:55});};
+   const output=path.resolve("docs/qa/rc07-focused-study");
+   const capture=async(name:string)=>{if(!captureQaEnabled())return;fs.mkdirSync(output,{recursive:true});await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(output,`${name}-${width}.jpg`),type:"jpeg",quality:55});};
    const audit=async(name:string)=>{const a=await new AxeBuilder({page:p}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),`${name} at ${width}px`).toEqual([]);};
    await p.locator("#next-roadmap-step-heading").waitFor();await noOverflow();await capture("roadmap");await audit("roadmap");
    const stage=p.getByRole("button",{name:/Chặng 1:/});

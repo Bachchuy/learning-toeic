@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import type { ReviewCardItem } from "../types";
+import { allowedRecallRatings, evidenceLabel, type RecallEvidence, type ReviewRating } from "@/core/review-evidence";
 import { VocabIllustration,VocabConnections,resolveVocabScene } from "@/features/vocab/components/vocab-visual";
+import { learningMetadata } from "@/core/vocab-content-quality";
 import { resolvePhonetic } from "@/core/phonetic";
 import {
   getPosBadgeInfo,
-  generateNaturalExplanation,
   resolveDualDetails,
 } from "@/core/vocab";
 import { playPronunciation, playDualPronunciation } from "@/lib/audio";
@@ -18,7 +19,9 @@ import {
 
 interface FlashcardModeCardProps {
   card: ReviewCardItem;
-  onRateCard: (rating: 1 | 2 | 3 | 4) => void;
+  onRateCard: (rating: ReviewRating,evidence: RecallEvidence) => void;
+  practiceOnly?: boolean;
+  priorExposure?: boolean;
   isPending?: boolean;
   autoPlayAudio?: boolean;
 }
@@ -28,9 +31,13 @@ export function FlashcardModeCard({
   onRateCard,
   isPending = false,
   autoPlayAudio = false,
+  practiceOnly = false,
+  priorExposure = false,
 }: FlashcardModeCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const evidence:RecallEvidence=showHint||priorExposure?"flashcard-assisted":"flashcard-self";
+  const allowed=useMemo(()=>practiceOnly?[1,2,3,4]:allowedRecallRatings(evidence),[practiceOnly,evidence]);
 
   const dualDetails = resolveDualDetails(
     card.word,
@@ -71,19 +78,8 @@ export function FlashcardModeCard({
   );
   const posInfo = getPosBadgeInfo(card.part_of_speech, card.meaning, card.word);
 
-  const isOldBoilerplate =
-    card.metadata?.detailed_explanation?.includes("Thuật ngữ chuyên môn") ||
-    card.metadata?.detailed_explanation?.includes(
-      "thường xuyên xuất hiện trong các bài thi TOEIC"
-    ) ||
-    card.metadata?.detailed_explanation?.includes(
-      "thường xuất hiện trong các bài thi TOEIC"
-    );
-
-  const detailedExplanation =
-    card.metadata?.detailed_explanation && !isOldBoilerplate
-      ? card.metadata.detailed_explanation
-      : generateNaturalExplanation(card.word, card.meaning, posInfo.category);
+  const metadata = learningMetadata(card.metadata);
+  const detailedExplanation = metadata?.detailed_explanation;
 
   // Phím tắt Space để lật thẻ, 1-4 để chấm điểm
   useEffect(() => {
@@ -106,16 +102,14 @@ export function FlashcardModeCard({
           setIsFlipped(true);
         }
       } else if (isFlipped && !isPending) {
-        if (e.key === "1") onRateCard(1);
-        else if (e.key === "2") onRateCard(2);
-        else if (e.key === "3") onRateCard(3);
-        else if (e.key === "4") onRateCard(4);
+        const rating=Number(e.key) as ReviewRating;
+        if([1,2,3,4].includes(rating)&&allowed.includes(rating))onRateCard(rating,evidence);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isFlipped, isPending, handlePlayAudio, onRateCard]);
+  }, [isFlipped, isPending, handlePlayAudio, onRateCard, allowed, evidence]);
 
   // Format câu có bôi đậm từ vựng (dành cho mặt sau) với underline tinh tế
   const renderHighlightedSentence = (sentence: string, word: string) => {
@@ -373,11 +367,6 @@ export function FlashcardModeCard({
             ) : (
               /* Từ loại đơn */
               <div className="my-3 pt-3 border-t border-slate-100 text-center space-y-2">
-                <div className="inline-flex items-center gap-2">
-                  <span className="whitespace-nowrap inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-xs font-semibold bg-slate-100 text-slate-700">
-                    {posInfo.shortBadge}
-                  </span>
-                </div>
                 <p className="text-xl sm:text-2xl font-semibold text-slate-900">
                   {card.meaning}
                 </p>
@@ -414,7 +403,7 @@ export function FlashcardModeCard({
               </div>
             )}
             {resolveVocabScene(card.word,card.meaning)&&<details className="mx-auto max-w-xl rounded-lg border border-border-default p-3 text-left"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold text-primary">Xem minh họa nét nghĩa</summary><VocabIllustration word={card.word} meaning={card.meaning}/></details>}
-            <VocabConnections metadata={card.metadata}/>
+            <VocabConnections metadata={metadata}/>
           </div>
         )}
       </div>
@@ -436,7 +425,7 @@ export function FlashcardModeCard({
         ) : (
           <div className="space-y-2">
             <div className="text-xs text-center text-[#475569]">
-              Đánh giá mức độ nhớ của bạn (Phím 1 - 4):
+              {practiceOnly?"Tự đánh giá khi luyện tự do":evidenceLabel(evidence)+ (allowed.length===1?" · Chỉ chọn Lại":" · Đánh giá trước khi lật thẻ")}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {card.previews?.map((p) => {
@@ -449,8 +438,8 @@ export function FlashcardModeCard({
                   <button
                     key={p.rating}
                     type="button"
-                    disabled={isPending}
-                    onClick={() => onRateCard(p.rating)}
+                    disabled={isPending||!allowed.includes(p.rating)}
+                    onClick={() => onRateCard(p.rating,evidence)}
                     className="group flex flex-col items-center justify-center min-h-[60px] p-2.5 rounded-lg bg-white border border-border-input hover:bg-bg-muted transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <div className="flex items-center gap-1.5">

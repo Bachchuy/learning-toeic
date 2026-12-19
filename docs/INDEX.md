@@ -249,7 +249,7 @@ Routes / quyền / render mode
   └─► 06-architecture.md  §6.3
 
   (auth)   /login                      — công khai
-  App      /, /practice/new, /vocab, /stats, /profile, /learn, /exam, /reading/[id]
+  App      /, /study, /practice/new, /vocab, /stats, /profile, /learn, /exam, /reading/[id], /listening
   Focused  /practice/[id], /exam/[slug], /review  — ẩn nav
   Admin    /admin/review               — role=admin
 
@@ -258,6 +258,9 @@ Quy tắc code / Server Component mặc định / reducer / form
 
 Cấu trúc thư mục / app / features / core / lib / supabase
   └─► 06-architecture.md  §6.5
+
+Bản đồ route → feature → tests và phân loại evidence docs/qa/
+  └─► LEARNING_PROJECT_MAP.md
 
 Data model / bảng / RPC / view
   └─► 06-architecture.md  §6.6

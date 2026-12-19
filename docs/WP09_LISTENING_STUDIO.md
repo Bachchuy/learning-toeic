@@ -17,3 +17,7 @@ PRE_FLIGHT_LITE: checked brief, hierarchy, action, direction, density, responsiv
 - Docker Desktop daemon unavailable at preflight (same blocker as WP-08). No authenticated local E2E, visual screenshot review, manual WCAG, real audio playback, actual mobile browser or content quality sign-off this pass. No new dependency, migration, commit, push or deployment. Worktree removed after build.
 
 Status: READY FOR OWNER REVIEW — scoped pilot, not full Listening production acceptance.
+
+## Post-pilot update (2026-12-19)
+- Owner approved removing the strict `localOnly` lock on `/listening` so browsers without local OS English voices (or where `speechSynthesis` errors) can play sample audio reliably: `ListeningAudioPlayer` now prefers local English voice → online browser English voice → authenticated `/api/audio/tts` fallback (sending only pre-authored sample lesson sentences, never learner dictation input). Pause/resume and speed controls now track fallback playback cleanly.
+- Updated `src/features/listening/components/listening-studio.test.ts` to verify all three tiers (no English voice fallback, `speechSynthesis` error fallback, and local voice preference).

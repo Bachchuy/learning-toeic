@@ -72,7 +72,7 @@ export function VisualLearningStudio({includeIT=false}:{includeIT?:boolean}){
       <Link href="/vocab/visual/journey" className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-input bg-white px-3 py-2 text-sm font-semibold studio-accent ${focusStyle}`}>Thử hành trình học bằng hình <ArrowRight size={16} aria-hidden="true"/></Link>
     </header>
     <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)]">
-      <aside className="space-y-3">
+      <aside aria-label="Chọn chế độ và bối cảnh" className="space-y-3">
         <div role="group" aria-label="Chế độ học" className="grid grid-cols-2 gap-2 lg:grid-cols-1">
           {VISUAL_MODES.map(m=>{const Icon=modeIcons[m.id];return <button key={m.id} type="button" aria-pressed={mode===m.id} onClick={()=>changeMode(m.id)} className={`min-h-16 min-w-0 rounded-xl border p-2.5 text-left text-sm font-semibold lg:p-3 ${focusStyle} ${mode===m.id?"border-[var(--studio-accent)] bg-[var(--studio-tint)] studio-accent":"border-border-input bg-white text-text-primary"}`}><span className="flex items-center gap-2"><Icon className="size-5 shrink-0 studio-accent" aria-hidden="true"/><span>{m.title}</span></span>{mode===m.id&&<span className="mt-1 hidden text-xs font-medium lg:block">Đang chọn</span>}</button>})}
         </div>

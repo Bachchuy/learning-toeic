@@ -27,5 +27,8 @@ ETS states permission is required to reproduce its copyrighted material includin
 ## Required register fields per asset
 asset ID/path; content type; source URL/reference; author/rightsholder; creation/import date; license or permission document; permitted distribution/commercial use, territory, duration; attribution requirements; media derivative rights; approval reviewer/date; disposition (approved / replace / restricted / hold).
 
+## V06B follow-up (2026-12-13)
+See `docs/V06B_CONTENT_PROVENANCE_GATE.md`: structural audit confirms 3,233 rows with preserved ordered headwords/topics, 548 Essential editorial changes and 212 IT IPA-only changes. WordNet and CMUdict evidence/licenses retained for their respective source contributions; no blanket clearance of curated decks. V05A/B inherit deck HOLD; V05C/D original pilot content pending independent review. No change to the prior rights decision.
+
 ## Release decision
 No distribution of unverified assets in a public beta; if rights are unavailable, build an explicitly approved original/licensed corpus and ensure unapproved assets are excluded from served data, seed scripts, static bundles and distributed repository copies. Do not assume disabling a UI link alone excludes an asset. Owner to decide scope and obtain appropriate legal advice. No assets were deleted or changed in this pass.

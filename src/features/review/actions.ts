@@ -1,18 +1,20 @@
 "use server";
 
 import { getOptionalUser } from "@/shared/auth";
+import {isScheduledDue,isNewReviewCard,reviewWorkload,type ReviewWorkload} from "@/core/review-workload";
+import { isRatingAllowed, type RecallEvidence } from "@/core/review-evidence";
 import { createAdminClient } from "@/lib/supabase/admin";
 import {
   previewFSRSRatings,
+  FSRS_SHORT_LABELS,
   calculateFSRSReview,
   type DBCardRow,
-  type RatingPreview,
 } from "@/core/fsrs";
 import { trackEventAction } from "@/features/practice/actions";
-import { enrichVocabMetadata } from "@/core/vocabDictionary";
+import { learningMetadata } from "@/core/vocab-content-quality";
 import type { VocabMetadata } from "@/features/vocab/types";
 import type { ReviewCardItem, ReviewFilterOptions, ReviewTopicInfo } from "./types";
-import { IT_NOTEBOOK_NAME, excludeNotebookFilter } from "@/core/review-scope";
+import { IT_NOTEBOOK_NAME, excludeNotebookFilter, normalizeReviewTopic } from "@/core/review-scope";
 
 /**
  * Server Action: Lấy danh sách thẻ từ vựng đến hạn ôn tập (FSRS Spaced Repetition)
@@ -48,8 +50,9 @@ export async function getReviewCardsAction(
       : optionsOrNotebookId || {};
 
   const { notebookId, topic, limit = 20, studyAll = false, excludeDeck } = options;
+  const newOnly=!studyAll&&options.newOnly===true;
   const safeLimit = Number.isFinite(limit)
-    ? Math.min(100, Math.max(1, Math.trunc(limit)))
+    ? Math.min(newOnly?20:100, Math.max(1, Math.trunc(limit)))
     : 20;
 
   const now = new Date();
@@ -89,7 +92,7 @@ export async function getReviewCardsAction(
     countQuery = countQuery.eq("vocab_entries.notebook_id", notebookId);
   }
   if (topic) {
-    countQuery = countQuery.eq("vocab_entries.metadata->>topic", topic);
+    countQuery = countQuery.eq("vocab_entries.review_topic", normalizeReviewTopic(topic));
   }
   if (excludedNotebookId) {
     countQuery = countQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
@@ -112,6 +115,7 @@ export async function getReviewCardsAction(
       last_review,
       reps,
       lapses,
+      learning_steps,
       vocab_entries!inner (
         id,
         word,
@@ -131,7 +135,7 @@ export async function getReviewCardsAction(
     cardsQuery = cardsQuery.eq("vocab_entries.notebook_id", notebookId);
   }
   if (topic) {
-    cardsQuery = cardsQuery.eq("vocab_entries.metadata->>topic", topic);
+    cardsQuery = cardsQuery.eq("vocab_entries.review_topic", normalizeReviewTopic(topic));
   }
   if (excludedNotebookId) {
     cardsQuery = cardsQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
@@ -143,15 +147,14 @@ export async function getReviewCardsAction(
       .order("last_review", { ascending: true, nullsFirst: true })
       .limit(safeLimit);
   } else {
-    // Mặc định: Lấy các thẻ đến hạn theo FSRS
-    cardsQuery = cardsQuery
+    // Explicit new enrollment or previously scheduled due cards.
+    cardsQuery = (newOnly?cardsQuery.eq("state",0):cardsQuery.neq("state",0))
       .lte("due", now.toISOString())
       .order("due", { ascending: true })
       .limit(safeLimit);
   }
 
-  const { data: initialData, error } = await cardsQuery;
-  let data = initialData;
+  const { data, error } = await cardsQuery;
 
   if (error) {
     console.error("Lỗi getReviewCardsAction:", JSON.stringify(error, null, 2), error);
@@ -164,64 +167,17 @@ export async function getReviewCardsAction(
     };
   }
 
-  // Nếu người dùng chọn học riêng một bộ thẻ hoặc chủ đề mà chưa có thẻ nào đến hạn,
-  // tự động lấy tối đa số thẻ (limit) của nhóm này để học tự do / củng cố (Cram Mode)
-  if ((notebookId || topic) && (!data || data.length === 0)) {
-    let cramQuery = supabase
-      .from("review_cards")
-      .select(`
-        id,
-        vocab_entry_id,
-        user_id,
-        state,
-        stability,
-        difficulty,
-        due,
-        last_review,
-        reps,
-        lapses,
-        vocab_entries!inner (
-          id,
-          word,
-          lemma,
-          meaning,
-          context_sentence,
-          context_translation,
-          part_of_speech,
-          phonetic,
-          metadata,
-          notebook_id
-        )
-      `)
-      .eq("user_id", user.id)
-      .order("last_review", { ascending: true, nullsFirst: true })
-      .limit(safeLimit);
-
-    if (notebookId) {
-      cramQuery = cramQuery.eq("vocab_entries.notebook_id", notebookId);
-    }
-    if (topic) {
-      cramQuery = cramQuery.eq("vocab_entries.metadata->>topic", topic);
-    }
-    if (excludedNotebookId) {
-      cramQuery = cramQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
-    }
-
-    const { data: cramData, error: cramError } = await cramQuery;
-    if (cramError) return { cards: [], totalCardsCount: totalCardsCount ?? 0, error: "Không thể tải thẻ ôn tự do." };
-
-    if (cramData && cramData.length > 0) {
-      data = cramData;
-    }
-  }
+  // Không tự chuyển phiên đến hạn thành luyện tập tự do.
+  // Người học phải chủ động chọn studyAll.
 
   // 3. Nếu không có thẻ nào đến hạn, tìm thời điểm thẻ sớm nhất kế tiếp
   let nextDueFormatted: string | undefined;
-  if (!data || data.length === 0) {
+  if ((!data || data.length === 0)&&!studyAll&&!newOnly) {
     let upcomingQuery = supabase
       .from("review_cards")
       .select("due, vocab_entries!inner(notebook_id, metadata)")
       .eq("user_id", user.id)
+      .neq("state",0)
       .gt("due", now.toISOString())
       .order("due", { ascending: true })
       .limit(1);
@@ -230,7 +186,7 @@ export async function getReviewCardsAction(
       upcomingQuery = upcomingQuery.eq("vocab_entries.notebook_id", notebookId);
     }
     if (topic) {
-      upcomingQuery = upcomingQuery.eq("vocab_entries.metadata->>topic", topic);
+      upcomingQuery = upcomingQuery.eq("vocab_entries.review_topic", normalizeReviewTopic(topic));
     }
     if (excludedNotebookId) {
       upcomingQuery = upcomingQuery.or(excludeNotebookFilter(excludedNotebookId), { referencedTable: "vocab_entries" });
@@ -261,6 +217,7 @@ export async function getReviewCardsAction(
     last_review?: string | null;
     reps: number;
     lapses: number;
+    learning_steps: number;
     vocab_entries: {
       id: string;
       word: string;
@@ -292,31 +249,19 @@ export async function getReviewCardsAction(
         last_review: row.last_review,
         reps: row.reps,
         lapses: row.lapses,
+        learning_steps: row.learning_steps,
       };
 
-      const previews = previewFSRSRatings(dbCard, now);
+      // Practice buttons are self-assessments only; do not predict a changed due date.
+      const previews = studyAll ? ([1,2,3,4] as const).map((rating)=>({
+        rating, ratingLabel: FSRS_SHORT_LABELS[rating], intervalText: "Không đổi lịch", due: new Date(row.due)
+      })) : previewFSRSRatings(dbCard, now);
 
-      const isOldBoilerplate =
-        vocab.metadata?.detailed_explanation?.includes("Thuật ngữ chuyên môn") ||
-        vocab.metadata?.detailed_explanation?.includes(
-          "thường xuyên xuất hiện trong các bài thi TOEIC"
-        );
-
-      const enriched = enrichVocabMetadata(
-        vocab.word,
-        vocab.meaning,
-        vocab.context_sentence
-      );
-
-      const metadata =
-        vocab.metadata && Object.keys(vocab.metadata).length > 0 && !isOldBoilerplate
-          ? vocab.metadata
-          : enriched.metadata;
-
-      const partOfSpeech = vocab.part_of_speech || enriched.part_of_speech || "";
-      const phonetic =
-        vocab.phonetic || metadata.phonetic || enriched.phonetic || "";
-
+      // Keep the saved sense authoritative. No word-only dictionary lookup may
+      // replace the metadata of a polysemous word or regenerate template content.
+      const metadata=learningMetadata(vocab.metadata)??{};
+      const partOfSpeech=vocab.part_of_speech||"";
+      const phonetic=vocab.phonetic||metadata.phonetic||"";
       return {
         id: row.id,
         vocab_entry_id: row.vocab_entry_id,
@@ -328,7 +273,7 @@ export async function getReviewCardsAction(
         context_translation: vocab.context_translation,
         part_of_speech: partOfSpeech,
         phonetic,
-        audio_url: metadata.audio_url || (vocab.metadata as Record<string, unknown> | undefined)?.audio_url as string || "",
+        audio_url: metadata.audio_url || "",
         metadata,
         state: row.state,
         stability: Number(row.stability) || 0,
@@ -337,6 +282,7 @@ export async function getReviewCardsAction(
         last_review: row.last_review,
         reps: row.reps,
         lapses: row.lapses,
+        learning_steps: row.learning_steps,
         previews,
       };
     });
@@ -358,15 +304,18 @@ export async function getReviewCardsAction(
  */
 export async function submitCardRatingAction(
   cardId: string,
-  rating: 1 | 2 | 3 | 4
+  rating: 1 | 2 | 3 | 4,
+  expectedReps: number,
+  evidence: RecallEvidence
 ): Promise<{
   success: boolean;
   nextDue?: string;
-  isShortTermLearningStep?: boolean;
-  updatedPreviews?: RatingPreview[];
   error?: string;
 }> {
   // 0. Kiểm tra tham số rating hợp lệ (chỉ chấp nhận 1, 2, 3, 4)
+  if(typeof cardId!=="string"||!cardId.trim()||cardId.length>100)return {success:false,error:"Mã thẻ không hợp lệ."};
+  if(!isRatingAllowed(evidence,rating))return {success:false,error:"Đánh giá không phù hợp với bằng chứng nhớ từ. Hãy luyện tự do hoặc chọn Lại."};
+  if (!Number.isSafeInteger(expectedReps) || expectedReps < 0) return {success:false,error:"Phiên ôn đã cũ. Hãy tải lại phiên."};
   if (!rating || ![1, 2, 3, 4].includes(rating)) {
     return { success: false, error: "Đánh giá thẻ không hợp lệ (chỉ chấp nhận 1, 2, 3, 4)." };
   }
@@ -390,6 +339,9 @@ export async function submitCardRatingAction(
   }
 
   const now = new Date();
+  if (cardRow.reps !== expectedReps) return {success:false,error:"Thẻ đã được cập nhật. Hãy tải lại phiên."};
+  if (!Number.isFinite(new Date(cardRow.due).getTime())) return {success:false,error:"Lịch ôn của thẻ không hợp lệ. Hãy tải lại phiên."};
+  if (new Date(cardRow.due).getTime() > now.getTime()) return {success:false,error:"Thẻ chưa đến hạn. Hãy quay lại đúng lịch hoặc luyện tự do."};
   const dbCard: DBCardRow = {
     id: cardRow.id,
     user_id: cardRow.user_id,
@@ -401,24 +353,26 @@ export async function submitCardRatingAction(
     last_review: cardRow.last_review,
     reps: cardRow.reps,
     lapses: cardRow.lapses,
+    learning_steps: cardRow.learning_steps,
   };
 
   // 2. Tính toán lịch ôn kế tiếp với ts-fsrs trên server (D-22 & D-24)
-  const { updatedCard, reviewLog, nextDue } = calculateFSRSReview(
+  const { updatedCard, nextDue } = calculateFSRSReview(
     dbCard,
     rating,
     now
   );
 
   // 3. THỰC THI GIAO DỊCH NGUYÊN TỬ (ATOMIC TRANSACTION) TRÊN POSTGRESQL (P0.2)
-  // Gọi RPC record_card_review_atomic qua createAdminClient (service_role)
+  // Gọi RPC record_card_review_v2 qua createAdminClient (service_role)
   // để cập nhật review_cards và INSERT card_reviews trong cùng 1 transaction.
   const adminClient = createAdminClient();
   const { data: atomicResult, error: atomicError } = await adminClient.rpc(
-    "record_card_review_atomic",
+    "record_card_review_v2",
     {
       p_card_id: cardId,
       p_user_id: user.id,
+      p_expected_reps: expectedReps,
       p_new_state: updatedCard.state,
       p_new_stability: updatedCard.stability,
       p_new_difficulty: updatedCard.difficulty,
@@ -427,63 +381,41 @@ export async function submitCardRatingAction(
       p_new_reps: updatedCard.reps,
       p_new_lapses: updatedCard.lapses,
       p_rating: rating,
-      p_state_before: reviewLog.state_before,
-      p_stability_before: reviewLog.stability_before,
-      p_difficulty_before: reviewLog.difficulty_before,
-      p_reviewed_at: reviewLog.reviewed_at,
-      p_expected_last_review: dbCard.last_review ? new Date(dbCard.last_review).toISOString() : null,
+      p_new_learning_steps: updatedCard.learning_steps,
     }
   );
 
-  const res = atomicResult as { success?: boolean; error?: string; message?: string } | null;
+  const res = atomicResult as { success?: boolean; idempotent?: boolean; error?: string; message?: string } | null;
+
+  // Legacy RPC may report a no-op as success without returning the committed card.
+  // Never display a newly calculated schedule or count an uncommitted review.
+  if (res?.idempotent) return { success: false, error: "Thẻ vừa được cập nhật. Hãy tải lại phiên để đồng bộ lịch ôn." };
 
   if (atomicError || !res?.success) {
-    console.error("[FSRS_Review] Lỗi giao dịch nguyên tử:", atomicError || res?.message);
-    return {
-      success: false,
-      error: res?.message || atomicError?.message || "Không thể lưu kết quả ôn tập. Vui lòng thử lại.",
-    };
+    console.error("[FSRS_Review] Lỗi giao dịch nguyên tử:", atomicError?.code || res?.error || "UNKNOWN");
+    const message = res?.error==="STALE_CARD" ? "Thẻ đã được cập nhật. Hãy tải lại phiên."
+      : res?.error==="NOT_DUE" ? "Thẻ chưa đến hạn hoặc lịch đã thay đổi. Hãy tải lại phiên."
+      : res?.error==="NOT_FOUND" ? "Không tìm thấy thẻ ôn tập này."
+      : "Không thể lưu kết quả ôn tập. Hãy tải lại phiên trước khi thử lại.";
+    return {success:false,error:message};
   }
 
   // 4. Ghi sự kiện analytics (không ảnh hưởng đến tính nguyên tử của dữ liệu)
-  await trackEventAction("review_started", {
-    card_id: cardId,
-    rating,
-  });
+  try { await trackEventAction("review_started", {card_id:cardId,rating}); }
+  catch { /* A committed review must not become a failed response due to telemetry. */ }
 
-  // Kiểm tra xem thẻ có đang ở bước học ngắn hạn không (đến hạn trong vòng 15 phút) (OQ-2)
-  const isShortTermLearningStep =
-    nextDue.getTime() - now.getTime() < 15 * 60 * 1000;
-
-  let updatedPreviews: RatingPreview[] | undefined;
-  if (rating === 1 || isShortTermLearningStep) {
-    const nextDbCard: DBCardRow = {
-      ...dbCard,
-      state: updatedCard.state,
-      stability: updatedCard.stability,
-      difficulty: updatedCard.difficulty,
-      due: updatedCard.due,
-      last_review: updatedCard.last_review,
-      reps: updatedCard.reps,
-      lapses: updatedCard.lapses,
-    };
-    updatedPreviews = previewFSRSRatings(nextDbCard, now);
-  }
-
-  return {
-    success: true,
-    nextDue: nextDue.toISOString(),
-    isShortTermLearningStep,
-    updatedPreviews,
-  };
+  // The committed schedule is the only result. Do not calculate unused previews
+  // after a successful transaction (a post-commit exception can appear as failure).
+  return { success: true, nextDue: nextDue.toISOString() };
 }
 
 /**
  * Server Action: Lấy danh sách các chủ điểm (Topics) từ vựng của người dùng kèm số lượng thẻ
  * Giúp người học chia nhỏ kho từ vựng lớn (1000+ từ) thành các chủ đề nhỏ 10-15 từ
  */
-export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: string): Promise<{
+export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: string, activeTopic?:string): Promise<{
   topics: ReviewTopicInfo[];
+  workload?:ReviewWorkload;
   error?: string;
 }> {
   const { user, supabase } = await getOptionalUser();
@@ -550,12 +482,12 @@ export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: s
     from += PAGE_SIZE;
   }
 
-  const map = new Map<string, { totalCount: number; dueCount: number; learnedCount: number }>();
+  const map = new Map<string, { totalCount: number; dueCount: number; learnedCount: number; newCount:number }>();
 
   for (const item of allRows) {
-    const topic = item.metadata?.topic?.trim() || "Chung";
+    const topic = normalizeReviewTopic(item.metadata?.topic);
     if (!map.has(topic)) {
-      map.set(topic, { totalCount: 0, dueCount: 0, learnedCount: 0 });
+      map.set(topic, { totalCount: 0, dueCount: 0, learnedCount: 0,newCount:0 });
     }
     const stat = map.get(topic)!;
     stat.totalCount += 1;
@@ -567,7 +499,8 @@ export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: s
       : [];
 
     const firstCard = cards[0];
-    if (firstCard && (!firstCard.due || firstCard.due <= now)) {
+    if(isNewReviewCard(firstCard))stat.newCount++;
+    if (isScheduledDue(firstCard,Date.parse(now))) {
       stat.dueCount += 1;
     }
     if (
@@ -585,8 +518,10 @@ export async function getReviewTopicsAction(notebookId?: string, excludeDeck?: s
       totalCount: stat.totalCount,
       dueCount: stat.dueCount,
       learnedCount: stat.learnedCount,
+      newCount:stat.newCount,
     }))
     .sort((a, b) => b.dueCount - a.dueCount || a.name.localeCompare(b.name));
 
-  return { topics };
+  const scopedCards=allRows.filter(row=>!activeTopic||normalizeReviewTopic(row.metadata?.topic)===normalizeReviewTopic(activeTopic)).flatMap(row=>Array.isArray(row.review_cards)?row.review_cards:row.review_cards?[row.review_cards]:[]);
+  return {topics,workload:reviewWorkload(scopedCards,Date.parse(now))};
 }

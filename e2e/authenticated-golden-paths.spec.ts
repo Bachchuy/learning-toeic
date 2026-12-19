@@ -131,30 +131,21 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     expect(card).not.toBeNull();
 
     await signInViaUi(page);
-    await expect(page.getByTestId("daily-primary-action")).toHaveAttribute("href", "/review?limit=1&excludeDeck=it-vocab");
-    await expect(page.getByRole("heading", { name: "Ôn 1 thẻ từ vựng" })).toBeVisible();
-    await assertNoHorizontalOverflow(page, "/ (due review)");
-
-    const now = new Date();
-    const { data: review, error: reviewError } = await adminClient!.rpc("record_card_review_atomic", {
-      p_card_id: card!.id,
-      p_user_id: testUserId,
-      p_new_state: 2,
-      p_new_stability: 4.8,
-      p_new_difficulty: 4.2,
-      p_new_due: new Date(now.getTime() + 86400000).toISOString(),
-      p_new_last_review: now.toISOString(),
-      p_new_reps: card!.reps + 1,
-      p_new_lapses: card!.lapses,
-      p_rating: 3,
-      p_state_before: card!.state,
-      p_stability_before: card!.stability,
-      p_difficulty_before: card!.difficulty,
-      p_reviewed_at: now.toISOString(),
-    });
-    expect(reviewError).toBeNull();
-    expect(review?.success).toBe(true);
-
+    // A newly saved word is not part of the default scheduled queue.
+    await expect(page.getByText("1 thẻ mới chưa có lịch")).toBeVisible();
+    await page.getByRole("link",{name:"Khởi tạo lịch cho tối đa 10 thẻ mới"}).click();
+    await expect(page).toHaveURL(/newOnly=true/);
+    await expect(page.getByText("Synthetic streak fixture",{exact:true})).toBeVisible();
+    await page.getByPlaceholder("Nhập từ tiếng Anh...").fill(word);
+    await page.getByRole("button",{name:/Kiểm tra đáp án/}).click();
+    await page.getByRole("button",{name:/\[3\]\s*Tốt/}).click();
+    await expect(page.getByText(/Bạn vừa hoàn tất 1 lượt ôn theo lịch FSRS/)).toBeVisible();
+    const {data:updated,error:updateError}=await adminClient!.from("review_cards").select("state,reps,learning_steps").eq("id",card!.id).single();
+    expect(updateError).toBeNull();
+    expect(updated).toMatchObject({state:1,reps:card!.reps+1,learning_steps:1});
+    const {count:logs,error:logError}=await adminClient!.from("card_reviews").select("id",{count:"exact",head:true}).eq("card_id",card!.id);
+    expect(logError).toBeNull();expect(logs).toBe(1);
+    await page.goto("/");
     await page.reload();
     await expect(page.getByTestId("daily-primary-action")).toHaveAttribute("href", "/learn/word_form");
     await expect(page.getByText("1 lượt ôn đã ghi nhận hôm nay")).toBeVisible();
@@ -282,7 +273,7 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     const before=await counts();
     await signInViaUi(page);
     await page.goto("/vocab");
-    await page.getByRole("link",{name:/Mở Visual Studio/}).click();
+    await page.getByRole("link",{name:/Học bằng hình/}).click();
     await expect(page).toHaveURL(/\/vocab\/visual$/);
     await page.getByRole("link",{name:/Thử hành trình học bằng hình/}).click();
     await expect(page).toHaveURL(/\/vocab\/visual\/journey$/);
@@ -323,6 +314,7 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     await signInViaUi(page);
     await page.goto("/vocab");
     await expect(page.getByRole("heading", { name: "Sổ từ vựng" })).toBeVisible();
+    await page.getByRole("group",{name:"Khu học từ vựng"}).getByRole("button",{name:"Sổ của tôi",exact:true}).click();
     const book = page.getByRole("heading", { name: "600 từ vựng thiết yếu cho TOEIC", exact: true }).locator("xpath=ancestor::div[.//button][1]");
     await book.getByRole("button", { name: "Mở xem các chủ điểm" }).click();
     const topic = page.getByRole("heading", { name: /Hợp đồng/ }).locator("xpath=ancestor::div[.//button][1]");
@@ -334,7 +326,7 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     expect(url.searchParams.get("notebookId")).toBe(first.id);
     expect(url.searchParams.get("topic")).toBe("Contracts");
     await assertNoHorizontalOverflow(page, "/vocab topic scope");
-    await page.getByRole("button", { name: "Thư viện", exact: false }).last().click();
+    await page.getByRole("group",{name:"Khu học từ vựng"}).getByRole("button",{name:"Khám phá",exact:true}).click();
     const imported = page.getByRole("heading", { name: "600 từ vựng thiết yếu cho TOEIC", exact: true }).locator("xpath=ancestor::div[.//button][1]");
     await imported.getByRole("button", { name: "Xem danh sách từ trong Sổ từ cá nhân" }).click();
     await expect(page.getByRole("button", { name: "scopealpha", exact: true })).toBeVisible();
@@ -361,12 +353,13 @@ test.describe.serial("Authenticated Golden Paths (Dogfood Bot — 360px & 1280px
     await page.getByRole("button",{name:/Lật thẻ xem nghĩa/}).click();
     await expect(page.getByText("Synthetic personal meaning",{exact:true}).first()).toBeVisible();
     await page.getByRole("button",{name:/4.*Dễ/i}).click();
-    await expect(page.getByRole("heading",{name:/Hoàn thành chủ đề/})).toBeVisible();
+    await expect(page.getByRole("heading",{name:/Hoàn thành phiên khởi tạo lịch/})).toBeVisible();
     const personalId = words!.find(w=>w.word==="scopedpersonal")!.id;
     const {data: card, error: cardError} = await adminClient!.from("review_cards").select("reps").eq("vocab_entry_id",personalId).single();
     expect(cardError).toBeNull();
     expect(card!.reps).toBeGreaterThan(0);
     await page.goto("/vocab");
+    await page.getByRole("group",{name:"Khu học từ vựng"}).getByRole("button",{name:"Sổ của tôi",exact:true}).click();
     const toggle = page.getByRole("switch",{name:"Gộp sổ IT vào lịch ôn chung"});
     await expect(toggle).toHaveAttribute("aria-checked","false");
     await toggle.click();

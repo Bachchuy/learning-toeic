@@ -1,0 +1,584 @@
+[
+  {
+    "row": 63,
+    "word": "hire",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/hire",
+    "patch": {
+      "meaning": "Tuyển dụng, thuê người làm việc",
+      "explanation": "Tuyển người vào làm việc, thường sau quá trình xét tuyển.",
+      "collocations": [
+        "hire staff",
+        "hire a new employee",
+        "be hired for a position"
+      ],
+      "synonyms": [
+        "recruit",
+        "employ"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "hire",
+          "meaning_vi": "người mới được tuyển (new hire)"
+        },
+        {
+          "pos": "verb",
+          "word": "hire",
+          "meaning_vi": "tuyển dụng"
+        },
+        {
+          "pos": "noun",
+          "word": "hiring",
+          "meaning_vi": "việc tuyển dụng"
+        }
+      ],
+      "usage_note": "hire + người; hire someone to do something. Trong ngữ cảnh tuyển dụng, không dịch thành tiền trả công."
+    }
+  },
+  {
+    "row": 99,
+    "word": "deadline",
+    "pos": "n.",
+    "topic": "Taxes",
+    "source": "https://dictionary.cambridge.org/dictionary/english/deadline",
+    "patch": {
+      "meaning": "Hạn chót",
+      "explanation": "Thời điểm cuối cùng để hoàn thành hoặc nộp một việc.",
+      "collocations": [
+        "meet a deadline",
+        "miss a deadline",
+        "extend the deadline"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "deadline",
+          "meaning_vi": "hạn chót"
+        }
+      ],
+      "usage_note": "deadline for + danh từ/V-ing; meet a deadline = hoàn thành đúng hạn.",
+      "example": "The deadline for filing the tax return is next Friday.",
+      "example_translation": "Hạn chót nộp tờ khai thuế là thứ Sáu tới."
+    }
+  },
+  {
+    "row": 107,
+    "word": "refund",
+    "pos": "n, v.",
+    "topic": "Taxes",
+    "source": "https://dictionary.cambridge.org/dictionary/english/refund",
+    "patch": {
+      "meaning": "[n] Khoản tiền hoàn lại · [v] Hoàn tiền",
+      "explanation": "Trong câu ví dụ, refund là danh từ chỉ khoản thuế được hoàn.",
+      "collocations": [
+        "tax refund",
+        "request a refund",
+        "receive a refund",
+        "refund the purchase price"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "refund",
+          "meaning_vi": "khoản hoàn tiền"
+        },
+        {
+          "pos": "verb",
+          "word": "refund",
+          "meaning_vi": "hoàn tiền"
+        },
+        {
+          "pos": "adjective",
+          "word": "refundable",
+          "meaning_vi": "có thể được hoàn lại"
+        }
+      ],
+      "usage_note": "a refund of + khoản tiền; refund + khoản tiền. Phân biệt danh từ và động từ."
+    }
+  },
+  {
+    "row": 119,
+    "word": "schedule",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://dictionary.cambridge.org/dictionary/english/schedule",
+    "patch": {
+      "meaning": "Lịch trình, lịch biểu",
+      "explanation": "Danh từ chỉ kế hoạch về thời gian diễn ra các hoạt động.",
+      "collocations": [
+        "on schedule",
+        "behind schedule",
+        "ahead of schedule"
+      ],
+      "synonyms": [
+        "timetable"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "schedule",
+          "meaning_vi": "lịch trình"
+        },
+        {
+          "pos": "verb",
+          "word": "schedule",
+          "meaning_vi": "lên lịch"
+        },
+        {
+          "pos": "adjective",
+          "word": "scheduled",
+          "meaning_vi": "đã được lên lịch"
+        }
+      ],
+      "usage_note": "on schedule = đúng tiến độ; behind schedule = chậm tiến độ. Không dùng định nghĩa động từ thay cho nghĩa danh từ."
+    }
+  },
+  {
+    "row": 148,
+    "word": "apply",
+    "pos": "v.",
+    "topic": "Apply and Interviewing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/apply",
+    "patch": {
+      "meaning": "Nộp đơn, ứng tuyển",
+      "explanation": "Trong tuyển dụng, apply là gửi yêu cầu chính thức để được xét một vị trí.",
+      "collocations": [
+        "apply for a job",
+        "apply to a company",
+        "apply for a position"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "apply",
+          "meaning_vi": "nộp đơn"
+        },
+        {
+          "pos": "noun",
+          "word": "application",
+          "meaning_vi": "đơn ứng tuyển"
+        },
+        {
+          "pos": "noun",
+          "word": "applicant",
+          "meaning_vi": "người nộp đơn"
+        }
+      ],
+      "usage_note": "apply for + vị trí; apply to + tổ chức. apply a rule là áp dụng quy tắc, khác nghĩa."
+    }
+  },
+  {
+    "row": 312,
+    "word": "budget",
+    "pos": "n.",
+    "topic": "Accounting",
+    "source": "https://dictionary.cambridge.org/dictionary/english/budget",
+    "patch": {
+      "meaning": "Ngân sách",
+      "explanation": "Khoản tiền dự kiến có thể sử dụng và kế hoạch phân bổ khoản tiền đó.",
+      "collocations": [
+        "set a budget",
+        "stay within budget",
+        "exceed the budget"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "budget",
+          "meaning_vi": "ngân sách"
+        },
+        {
+          "pos": "verb",
+          "word": "budget",
+          "meaning_vi": "lập ngân sách"
+        },
+        {
+          "pos": "adjective",
+          "word": "budgetary",
+          "meaning_vi": "thuộc ngân sách"
+        }
+      ],
+      "usage_note": "a budget for + khoản mục; within budget = trong phạm vi ngân sách.",
+      "example": "The company allocated a larger budget to staff training.",
+      "example_translation": "Công ty phân bổ ngân sách lớn hơn cho đào tạo nhân viên."
+    }
+  },
+  {
+    "row": 369,
+    "word": "approach",
+    "pos": "v.",
+    "topic": "Theater",
+    "source": "https://dictionary.cambridge.org/dictionary/english/approach",
+    "patch": {
+      "meaning": "Tiến gần, tiếp cận",
+      "explanation": "Trong câu ví dụ, động từ diễn tả sự tiến lại gần về không gian hoặc thời gian.",
+      "collocations": [
+        "approach the entrance",
+        "approach the deadline",
+        "approach a customer"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "approach",
+          "meaning_vi": "tiến gần, tiếp cận"
+        },
+        {
+          "pos": "noun",
+          "word": "approach",
+          "meaning_vi": "cách tiếp cận, sự tiến gần"
+        },
+        {
+          "pos": "adjective",
+          "word": "approachable",
+          "meaning_vi": "dễ gần"
+        }
+      ],
+      "usage_note": "approach + tân ngữ trực tiếp; an approach to + danh từ/V-ing là cấu trúc của danh từ.",
+      "example": "As the deadline approaches, the team is reviewing the final report.",
+      "example_translation": "Khi hạn chót đến gần, nhóm đang rà soát báo cáo cuối cùng."
+    }
+  },
+  {
+    "row": 381,
+    "word": "appointment",
+    "pos": "n.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/appointment",
+    "patch": {
+      "meaning": "Cuộc hẹn",
+      "explanation": "Cuộc gặp đã được sắp xếp vào một thời điểm nhất định.",
+      "collocations": [
+        "make an appointment",
+        "cancel an appointment",
+        "an appointment with a doctor"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "appointment",
+          "meaning_vi": "cuộc hẹn"
+        }
+      ],
+      "usage_note": "appointment with + người; appointment for + thời điểm hoặc mục đích. Nghĩa bổ nhiệm là nét nghĩa khác."
+    }
+  },
+  {
+    "row": 415,
+    "word": "submit",
+    "pos": "v.",
+    "topic": "Job Ads & Recruitment",
+    "source": "https://dictionary.cambridge.org/dictionary/english/submit",
+    "patch": {
+      "meaning": "Nộp, đệ trình",
+      "explanation": "Gửi tài liệu hoặc đề xuất để người có trách nhiệm xem xét.",
+      "collocations": [
+        "submit a résumé",
+        "submit an application",
+        "submit a report"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "submit",
+          "meaning_vi": "nộp, đệ trình"
+        },
+        {
+          "pos": "noun",
+          "word": "submission",
+          "meaning_vi": "việc nộp; tài liệu nộp"
+        }
+      ],
+      "usage_note": "submit + tài liệu + to + người hoặc cơ quan tiếp nhận."
+    }
+  },
+  {
+    "row": 423,
+    "word": "delay",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/delay",
+    "patch": {
+      "meaning": "Trì hoãn, làm chậm",
+      "explanation": "Dời việc thực hiện hoặc thời điểm xảy ra sang muộn hơn.",
+      "collocations": [
+        "delay a decision",
+        "delay announcing the results",
+        "delay the departure"
+      ],
+      "synonyms": [
+        "postpone"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "delay",
+          "meaning_vi": "trì hoãn"
+        },
+        {
+          "pos": "noun",
+          "word": "delay",
+          "meaning_vi": "sự chậm trễ"
+        },
+        {
+          "pos": "adjective",
+          "word": "delayed",
+          "meaning_vi": "bị trì hoãn"
+        }
+      ],
+      "usage_note": "delay + danh từ hoặc V-ing. Không dùng delay to do để diễn tả trì hoãn việc làm đó."
+    }
+  },
+  {
+    "row": 444,
+    "word": "customer",
+    "pos": "n.",
+    "topic": "Invoice",
+    "source": "https://dictionary.cambridge.org/dictionary/english/customer",
+    "patch": {
+      "meaning": "Khách hàng",
+      "explanation": "Người hoặc tổ chức mua hàng hóa hay dịch vụ.",
+      "collocations": [
+        "regular customer",
+        "customer service",
+        "attract new customers"
+      ],
+      "synonyms": [
+        "buyer"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "customer",
+          "meaning_vi": "khách hàng"
+        }
+      ],
+      "usage_note": "Danh từ đếm được; customer khác consumer (người tiêu dùng) vì không nhất thiết là người sử dụng cuối cùng."
+    }
+  },
+  {
+    "row": 450,
+    "word": "order",
+    "pos": "n.",
+    "topic": "Invoice",
+    "source": "https://dictionary.cambridge.org/dictionary/english/order",
+    "patch": {
+      "meaning": "Đơn đặt hàng",
+      "explanation": "Yêu cầu cung cấp một mặt hàng hoặc dịch vụ.",
+      "collocations": [
+        "place an order",
+        "process an order",
+        "cancel an order"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "order",
+          "meaning_vi": "đơn đặt hàng"
+        },
+        {
+          "pos": "verb",
+          "word": "order",
+          "meaning_vi": "đặt hàng"
+        }
+      ],
+      "usage_note": "place an order for + hàng hóa; order còn có nghĩa mệnh lệnh hoặc thứ tự, không phải nét nghĩa đang học."
+    }
+  },
+  {
+    "row": 455,
+    "word": "available",
+    "pos": "adj.",
+    "topic": "Music",
+    "source": "https://dictionary.cambridge.org/dictionary/english/available",
+    "patch": {
+      "meaning": "Có sẵn, còn trống",
+      "explanation": "Có thể nhận, mua hoặc sử dụng được; với người có thể chỉ sự rảnh rỗi.",
+      "collocations": [
+        "available rooms",
+        "available for purchase",
+        "available upon request"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "available",
+          "meaning_vi": "có sẵn"
+        },
+        {
+          "pos": "noun",
+          "word": "availability",
+          "meaning_vi": "tình trạng có sẵn"
+        },
+        {
+          "pos": "adjective",
+          "word": "unavailable",
+          "meaning_vi": "không có sẵn"
+        }
+      ],
+      "usage_note": "available có thể đứng sau danh từ: the only room available; available for + mục đích."
+    }
+  },
+  {
+    "row": 496,
+    "word": "confirm",
+    "pos": "v.",
+    "topic": "Hotels",
+    "source": "https://dictionary.cambridge.org/dictionary/english/confirm",
+    "patch": {
+      "meaning": "Xác nhận",
+      "explanation": "Làm rõ hoặc thông báo rằng một thông tin hay thỏa thuận là chắc chắn.",
+      "collocations": [
+        "confirm a booking",
+        "confirm in writing",
+        "confirm the details"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "confirm",
+          "meaning_vi": "xác nhận"
+        },
+        {
+          "pos": "noun",
+          "word": "confirmation",
+          "meaning_vi": "sự xác nhận"
+        },
+        {
+          "pos": "adjective",
+          "word": "confirmed",
+          "meaning_vi": "đã được xác nhận"
+        }
+      ],
+      "usage_note": "confirm + danh từ hoặc mệnh đề that; confirmation of + nội dung xác nhận."
+    }
+  },
+  {
+    "row": 503,
+    "word": "reservation",
+    "pos": "n.",
+    "topic": "Hotels",
+    "source": "https://dictionary.cambridge.org/dictionary/english/reservation",
+    "patch": {
+      "meaning": "Sự đặt chỗ trước, chỗ đã đặt",
+      "explanation": "Việc thu xếp để giữ chỗ hoặc phòng cho một thời điểm trong tương lai.",
+      "collocations": [
+        "make a reservation",
+        "confirm a reservation",
+        "cancel a reservation"
+      ],
+      "synonyms": [
+        "booking"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "reservation",
+          "meaning_vi": "việc đặt chỗ"
+        },
+        {
+          "pos": "verb",
+          "word": "reserve",
+          "meaning_vi": "đặt trước"
+        },
+        {
+          "pos": "adjective",
+          "word": "reserved",
+          "meaning_vi": "đã được giữ chỗ"
+        }
+      ],
+      "usage_note": "reservation for + số người/thời điểm; make a reservation at + địa điểm. Reservation cũng có nghĩa sự dè dặt, khác nét nghĩa này."
+    }
+  },
+  {
+    "row": 530,
+    "word": "contract",
+    "pos": "n.",
+    "topic": "Contracts",
+    "source": "https://dictionary.cambridge.org/dictionary/english/contract",
+    "patch": {
+      "meaning": "Hợp đồng",
+      "explanation": "Thỏa thuận có tính ràng buộc giữa các bên.",
+      "collocations": [
+        "sign a contract",
+        "renew a contract",
+        "breach of contract"
+      ],
+      "synonyms": [
+        "agreement"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "contract",
+          "meaning_vi": "hợp đồng"
+        },
+        {
+          "pos": "noun",
+          "word": "contractor",
+          "meaning_vi": "nhà thầu"
+        },
+        {
+          "pos": "adjective",
+          "word": "contractual",
+          "meaning_vi": "thuộc hợp đồng"
+        }
+      ],
+      "usage_note": "contract with + bên ký kết; contract for + công việc/dịch vụ. Động từ contract có cách dùng và trọng âm khác."
+    }
+  },
+  {
+    "row": 614,
+    "word": "value",
+    "pos": "v.",
+    "topic": "Promotions, Pensions & Award",
+    "source": "https://dictionary.cambridge.org/dictionary/english/value",
+    "patch": {
+      "meaning": "Định giá; coi trọng",
+      "explanation": "Trong ví dụ, value nghĩa là xác định giá trị bằng tiền của một vật.",
+      "collocations": [
+        "value an asset",
+        "value something at a price",
+        "highly value someone's contribution"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "value",
+          "meaning_vi": "định giá; coi trọng"
+        },
+        {
+          "pos": "noun",
+          "word": "value",
+          "meaning_vi": "giá trị"
+        },
+        {
+          "pos": "noun",
+          "word": "valuation",
+          "meaning_vi": "sự định giá"
+        },
+        {
+          "pos": "adjective",
+          "word": "valuable",
+          "meaning_vi": "có giá trị"
+        }
+      ],
+      "usage_note": "value something at + số tiền = định giá; value someone's advice = coi trọng lời khuyên.",
+      "example": "The appraiser valued the painting at $7,000.",
+      "example_translation": "Chuyên gia định giá bức tranh ở mức 7.000 đô la."
+    }
+  }
+]

@@ -25,6 +25,7 @@ interface ReviewPageProps {
     topic?: string;
     limit?: string;
     studyAll?: string;
+    newOnly?: string;
     excludeDeck?: string;
   }>;
 }
@@ -32,26 +33,28 @@ interface ReviewPageProps {
 export default async function ReviewPage({ searchParams }: ReviewPageProps) {
   await requireUser({ redirectTo: "/review" });
 
-  const { notebookId, topic, limit, studyAll, excludeDeck: requestedExcludeDeck } = (await searchParams) || {};
+  const { notebookId, topic, limit, studyAll, newOnly, excludeDeck: requestedExcludeDeck } = (await searchParams) || {};
   const includeIt = includesItVocab((await cookies()).get(IT_REVIEW_COOKIE)?.value);
   const excludeDeck = requestedExcludeDeck === "it-vocab" || (!notebookId && !includeIt) ? "it-vocab" : undefined;
-  const parsedLimit = parseReviewLimit(limit); // Mặc định 15 từ mỗi phiên (Micro-learning), giới hạn 1..100
   const isStudyAll = studyAll === "true";
+  const isNewOnly=!isStudyAll&&newOnly==="true";
+  const parsedLimit=Math.min(isNewOnly?20:100,parseReviewLimit(limit));
 
   const [
     { cards, nextDueFormatted, totalCardsCount, notebookName, topicName, error },
     notebooks,
-    { topics },
+    { topics,workload },
   ] = await Promise.all([
     getReviewCardsAction({
       notebookId,
       topic,
       limit: parsedLimit,
       studyAll: isStudyAll,
+      newOnly: isNewOnly,
       excludeDeck,
     }),
     getNotebooksAction(),
-    getReviewTopicsAction(notebookId, excludeDeck),
+    getReviewTopicsAction(notebookId, excludeDeck,topic),
   ]);
 
   const filterKey = buildReviewFilterKey({
@@ -59,6 +62,7 @@ export default async function ReviewPage({ searchParams }: ReviewPageProps) {
     topic,
     limit: parsedLimit,
     studyAll: isStudyAll,
+    newOnly: isNewOnly,
     excludeDeck,
   });
 
@@ -76,9 +80,11 @@ export default async function ReviewPage({ searchParams }: ReviewPageProps) {
       currentTopic={topic}
       currentLimit={parsedLimit}
       currentStudyAll={isStudyAll}
+      currentNewOnly={isNewOnly}
       currentExcludeDeck={excludeDeck}
       notebooks={notebooks}
       topics={topics}
+      workload={workload}
     />
   );
 }

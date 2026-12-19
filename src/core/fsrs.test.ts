@@ -89,6 +89,17 @@ describe("FSRS Core Engine (§4.6b, D-22, D-23, D-24)", () => {
     expect(result.reviewLog.reviewed_at).toBe(mockNow.toISOString());
   });
 
+  it("round-trips learning steps through persisted fields and graduates on the second due Good",()=>{
+    const first=calculateFSRSReview(newCard,3,mockNow);
+    expect(first.updatedCard.state).toBe(1);
+    expect(first.updatedCard.learning_steps).toBe(1);
+    const restored={...newCard,...JSON.parse(JSON.stringify(first.updatedCard))};
+    expect(dbCardToFSRSCard(restored).learning_steps).toBe(1);
+    const second=calculateFSRSReview(restored,3,first.nextDue);
+    expect(second.updatedCard.state).toBe(2);
+    expect(second.updatedCard.learning_steps).toBe(0);
+    expect(second.nextDue.getTime()-first.nextDue.getTime()).toBeGreaterThanOrEqual(86400000);
+  });
   it("increments lapses when rated Again (Rating 1) during review state", () => {
     const reviewingCard: DBCardRow = {
       ...newCard,

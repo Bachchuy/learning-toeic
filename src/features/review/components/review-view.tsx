@@ -27,6 +27,9 @@ import {
 import type { ReviewCardItem, ReviewSessionSummary, ReviewTopicInfo } from "../types";
 import type { Notebook } from "@/features/vocab/types";
 import { submitCardRatingAction, getReviewCardsAction } from "../actions";
+import { isRatingAllowed, type RecallEvidence } from "@/core/review-evidence";
+import type {ReviewWorkload} from "@/core/review-workload";
+import {ReviewWorkloadPanel} from "./review-workload-panel";
 import { buildReviewFilterKey, buildReviewUrl } from "../review-config";
 import { ReviewHeader, type ReviewStudyMode } from "./review-header";
 import { ShortcutsModal } from "./shortcuts-modal";
@@ -49,6 +52,8 @@ interface ReviewViewProps {
   currentTopic?: string;
   currentLimit?: number;
   currentStudyAll?: boolean;
+  currentNewOnly?:boolean;
+  workload?:ReviewWorkload;
   currentExcludeDeck?: string;
   notebooks?: Notebook[];
   topics?: ReviewTopicInfo[];
@@ -66,6 +71,8 @@ export function ReviewView({
   currentTopic,
   currentLimit = 15,
   currentStudyAll = false,
+  currentNewOnly = false,
+  workload,
   currentExcludeDeck,
   notebooks = [],
   topics = [],
@@ -83,12 +90,15 @@ export function ReviewView({
       topic: activeTopic || undefined,
       limit: currentLimit,
       studyAll: currentStudyAll,
+      newOnly:currentNewOnly,
       excludeDeck: currentExcludeDeck,
     });
 
   const [queue, setQueue] = useState<ReviewCardItem[]>(initialCards);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [currentMode, setCurrentMode] = useState<ReviewStudyMode>("typing");
+  const [selectedMode, setCurrentMode] = useState<ReviewStudyMode>("typing");
+  const currentMode = currentStudyAll || selectedMode==="typing" || selectedMode==="flashcard" ? selectedMode : "typing";
+  const [exposedTurn,setExposedTurn]=useState<string|null>(null);
   const [isLoadingTopic, setIsLoadingTopic] = useState(false);
   const [isMobileTopicsOpen, setIsMobileTopicsOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -99,7 +109,7 @@ export function ReviewView({
   // Phân biệt rạch ròi giữa THẺ DUY NHẤT (Unique Cards) và LƯỢT DUYỆT (Review Turns)
   // Tổng số thẻ duy nhất trong phiên ôn hiện tại (mẫu số cố định, không bị phình to khi bấm Lại)
   const [totalSessionCards, setTotalSessionCards] = useState<number>(() => initialCards.length);
-  // Tập hợp các thẻ đã ghi nhớ thành công (Good/Easy và không bị re-queue học ngắn hạn)
+  // Tập hợp các thẻ đã hoàn tất lượt đánh giá trong phiên, không phải mastery
   const [completedCardIds, setCompletedCardIds] = useState<Set<string>>(() => new Set<string>());
 
   // Phím tắt bàn phím hỗ trợ WCAG 2.1 AA (§5.9 & D-22): "Space" lật thẻ, "1", "2", "3", "4" chấm thẻ FSRS
@@ -142,6 +152,12 @@ export function ReviewView({
   }
 
   const currentCard: ReviewCardItem | undefined = queue[currentIndex];
+  const turnKey=currentCard?`${resolvedFilterKey}:${currentCard.id}:${currentIndex}`:null;
+  function selectMode(mode:ReviewStudyMode){
+    if(mode===currentMode || (!currentStudyAll&&mode!=="typing"&&mode!=="flashcard"))return;
+    if(turnKey)setExposedTurn(turnKey);
+    setCurrentMode(mode);
+  }
 
   // Ôn lại cấu hình hiện tại (ưu tiên điều hướng URL nếu chưa bật studyAll, hoặc nạp lại tại chỗ nếu URL đã khớp)
   const handleReplayCurrentSession = (forceStudyAll = true) => {
@@ -150,6 +166,7 @@ export function ReviewView({
       topic: activeTopic || undefined,
       limit: currentLimit,
       studyAll: forceStudyAll,
+      newOnly:!forceStudyAll&&currentNewOnly,
       excludeDeck: currentExcludeDeck,
     };
     const targetKey = buildReviewFilterKey(targetConfig);
@@ -195,7 +212,7 @@ export function ReviewView({
 
     if (selectedName === activeTopic) {
       if (queue.length > 0 && !isSessionComplete) return;
-      handleReplayCurrentSession(true);
+      handleReplayCurrentSession(currentStudyAll);
       return;
     }
 
@@ -204,6 +221,7 @@ export function ReviewView({
       topic: selectedName || undefined,
       limit: currentLimit,
       studyAll: currentStudyAll,
+      newOnly:currentNewOnly,
       excludeDeck: currentExcludeDeck,
     };
     setRatingError(null);
@@ -222,15 +240,19 @@ export function ReviewView({
 
   // Xử lý gửi đánh giá thẻ (1=Again, 2=Hard, 3=Good, 4=Easy)
   const handleRate = useCallback(
-    (rating: 1 | 2 | 3 | 4) => {
+    (rating: 1 | 2 | 3 | 4, evidence?: RecallEvidence) => {
       if (!currentCard || isPending || ratingInFlight.current) return;
+      if(!currentStudyAll&&(!evidence||!isRatingAllowed(evidence,rating)))return;
       ratingInFlight.current = true;
 
       setRatingError(null);
 
       startTransition(async () => {
         try {
-          const res = await submitCardRatingAction(currentCard.id, rating);
+          // Explicit free practice never calls the scheduling mutation.
+          const res: Awaited<ReturnType<typeof submitCardRatingAction>> = currentStudyAll
+            ? { success: true }
+            : await submitCardRatingAction(currentCard.id, rating, currentCard.reps, evidence!);
 
           if (!res.success) {
             setRatingError(res.error || "Không thể chấm thẻ lúc này.");
@@ -251,33 +273,11 @@ export function ReviewView({
             };
           });
 
-          // Cập nhật tập hợp thẻ đã thuộc thành công (Mastered Cards)
-          // Nếu đánh giá tốt (Good 3 / Easy 4) và không phải bước học ngắn hạn (< 15 phút),
-          // thẻ được công nhận đã hoàn thành phiên. Nếu chọn Lại (1) hoặc học ngắn hạn,
-          // loại bỏ khỏi completedCardIds để tiếp tục học củng cố.
-          if (rating !== 1 && !res.isShortTermLearningStep) {
-            setCompletedCardIds((prev) => new Set(prev).add(currentCard.id));
-          } else {
-            setCompletedCardIds((prev) => {
-              const next = new Set(prev);
-              next.delete(currentCard.id);
-              return next;
-            });
-          }
-
-          // Xử lý hàng đợi OQ-2: Nếu chọn Again (1) hoặc đang ở bước học ngắn hạn,
-          // xếp lại thẻ vào cuối hàng đợi kèm previews FSRS vừa cập nhật để hiển thị khoảng lặp chính xác
-          if (rating === 1 || res.isShortTermLearningStep) {
-            const refreshedCard: ReviewCardItem = {
-              ...currentCard,
-              previews: res.updatedPreviews ?? currentCard.previews,
-            };
-            setQueue((prevQueue) => [...prevQueue, refreshedCard]);
-          }
-
-          // Chuyển sang thẻ tiếp theo
+          // A committed scheduled turn is complete for this session, not proof of mastery.
+          // Future learning steps return only when due; no immediate requeue.
+          setCompletedCardIds((prev) => new Set(prev).add(currentCard.id));
           const nextIndex = currentIndex + 1;
-          if (nextIndex < queue.length || rating === 1 || res.isShortTermLearningStep) {
+          if (nextIndex < queue.length) {
             setCurrentIndex(nextIndex);
           } else {
             setIsSessionComplete(true);
@@ -290,7 +290,7 @@ export function ReviewView({
         }
       });
     },
-    [currentCard, isPending, currentIndex, queue.length]
+    [currentCard, isPending, currentIndex, queue.length, currentStudyAll]
   );
 
   // Format thời điểm kế tiếp
@@ -307,17 +307,17 @@ export function ReviewView({
   };
 
   // Phân biệt rạch ròi giữa THẺ DUY NHẤT (Unique Cards) và LƯỢT DUYỆT (Review Turns)
-  // 1. Thẻ duy nhất: Cố định mẫu số theo kích thước phiên ban đầu, tử số là số thẻ đã thuộc thành công
+  // 1. Thẻ duy nhất: Cố định mẫu số theo kích thước phiên ban đầu, tử số là số thẻ đã xử lý
   const totalUniqueCards = totalSessionCards > 0 ? totalSessionCards : queue.length;
   const completedCardsCount = isSessionComplete
     ? totalUniqueCards
     : Math.min(totalUniqueCards, completedCardIds.size);
 
-  // 2. Lượt duyệt: Tăng dần theo hàng đợi FSRS (khi bấm 'Lại' thì thêm lượt)
+  // 2. Lượt duyệt: vị trí trong hàng đợi hiện tại
   const currentTurn = queue.length > 0 ? Math.min(currentIndex + 1, queue.length) : 0;
   const totalTurns = queue.length;
 
-  // 3. Tiến độ thực tế (Mastery Progress): Chỉ tăng tịnh tiến theo thẻ đã thuộc, không bị tụt lùi khi thêm lượt
+  // 3. Tiến độ phiên: tỷ lệ thẻ đã xử lý, không đo độ ghi nhớ dài hạn
   const progressPct =
     totalUniqueCards > 0
       ? isSessionComplete
@@ -329,8 +329,10 @@ export function ReviewView({
     <div className="flex min-h-dvh flex-col bg-bg-page">
       {/* 1. Header Đa Năng 5 Chế độ kèm Điều hướng */}
       <ReviewHeader
+        practiceOnly={currentStudyAll}
+        newOnly={currentNewOnly}
         currentMode={currentMode}
-        onSelectMode={setCurrentMode}
+        onSelectMode={selectMode}
         disabled={isPending || isNavigating || isLoadingTopic}
         currentIndex={currentIndex}
         totalCards={totalUniqueCards}
@@ -419,6 +421,9 @@ export function ReviewView({
       <div className="mx-auto w-full max-w-2xl flex-1 px-3 py-3 sm:px-0">
         {/* CỘT PHẢI: VÙNG HỌC TẬP CHÍNH CỦA CHỦ ĐỀ */}
         <section aria-label="Nội dung ôn tập" className="min-w-0 flex-1 w-full flex flex-col items-center">
+          {workload&&!currentStudyAll&&!currentNewOnly&&<details className="mb-3 w-full rounded-xl border border-border-default bg-white p-3"><summary className="cursor-pointer text-sm font-semibold">Xem lịch học và 7 ngày tới (ảnh chụp lúc mở phiên)</summary><div className="pt-3"><ReviewWorkloadPanel workload={workload} newHref={buildReviewUrl({notebookId,topic:activeTopic||undefined,limit:10,studyAll:false,newOnly:true,excludeDeck:currentExcludeDeck})}/></div></details>}
+          {currentNewOnly&&<p className="mb-3 w-full rounded-lg border border-border-default bg-white p-3 text-sm">Khởi tạo lịch FSRS cho thẻ mới · tối đa 20 thẻ mỗi phiên. Nên học có hướng dẫn trước.</p>}
+          {currentStudyAll ? <div role="status" className="mb-3 w-full rounded-lg border border-border-default bg-white p-3 text-sm font-semibold text-text-primary">Luyện tập tự do · Không ghi lượt ôn hoặc thay đổi lịch FSRS.</div> : <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-2 rounded-lg border border-border-default bg-white p-3 text-sm"><span>{currentNewOnly?"Khởi tạo lịch · Gõ từ hoặc tự đánh giá flashcard":"Ôn theo lịch · Gõ từ hoặc tự đánh giá flashcard"}</span><Link className="font-semibold text-primary underline" href={buildReviewUrl({notebookId,topic:activeTopic||undefined,limit:currentLimit,studyAll:true,excludeDeck:currentExcludeDeck})}>Trắc nghiệm / nghe nói (luyện tự do)</Link></div>}
           {ratingError && (
             <div role="alert" className="w-full max-w-2xl mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 flex items-center justify-between">
               <span>{ratingError}</span>
@@ -457,13 +462,14 @@ export function ReviewView({
 
               <div className="space-y-1.5">
                 <h1 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
-                  {activeTopic ? `Hoàn thành chủ đề "${activeTopic}"!` : "Hoàn thành phiên ôn tập!"}
+                  {currentStudyAll ? "Hoàn thành phiên luyện tự do!" : currentNewOnly ? "Hoàn thành phiên khởi tạo lịch!" : "Hoàn thành phiên ôn tập!"}
                 </h1>
                 <p className="text-sm text-[#475569]">
-                  Bạn vừa hoàn tất {sessionSummary.totalReviewed} lượt ôn luyện theo thuật toán ghi nhớ FSRS. Đợt ôn kế tiếp: <span className="font-semibold text-slate-800">{formatTimeDue(sessionSummary.earliestNextDue)}</span>.
+                  {currentStudyAll ? <>Bạn vừa hoàn tất {sessionSummary.totalReviewed} lượt luyện tự do. Lịch ôn FSRS không thay đổi.</> : <>Bạn vừa hoàn tất {sessionSummary.totalReviewed} lượt ôn theo lịch FSRS. Trong các thẻ vừa ôn, hạn gần nhất: <span className="font-semibold text-slate-800">{formatTimeDue(sessionSummary.earliestNextDue)}</span>.</>}
                 </p>
               </div>
 
+              {activeTopic&&<p className="text-sm text-text-secondary">Chủ đề: {activeTopic} · Hoàn thành phiên không có nghĩa đã thành thạo toàn bộ chủ đề.</p>}
               {/* Bảng phân bổ kết quả chấm điểm */}
               <div className="grid grid-cols-2 gap-2 pt-2 sm:grid-cols-4">
                 <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/80 text-center">
@@ -518,7 +524,7 @@ export function ReviewView({
                   className="w-full sm:w-auto px-6 h-11 rounded-xl text-xs font-semibold bg-white border border-[#8190A6] text-[#0F172A] hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4 text-slate-500" />
-                  <span>{activeTopic ? "Ôn lại chủ đề này" : "Ôn lại phiên này"}</span>
+                  <span>Luyện tự do (không đổi lịch)</span>
                 </button>
               </div>
             </div>
@@ -532,7 +538,7 @@ export function ReviewView({
                   </div>
                   <div className="space-y-1.5">
                     <h3 className="text-lg font-bold text-[#0F172A]">
-                      {activeTopic
+                      {currentNewOnly?"Không còn thẻ mới đủ điều kiện khởi tạo lịch":activeTopic
                         ? `Chủ đề "${activeTopic}" không có thẻ đến hạn lúc này`
                         : "Không có thẻ đến hạn lúc này"}
                     </h3>
@@ -545,7 +551,7 @@ export function ReviewView({
                       {nextDueFormatted
                         ? ` (lịch ôn kế tiếp: ${nextDueFormatted})`
                         : ""}
-                      . Bạn có thể bấm <strong className="text-[#0F172A]">Ôn lại trước hạn</strong> để củng cố tự do bất cứ lúc nào!
+                      . Bạn có thể bấm <strong className="text-[#0F172A]">Ôn lại trước hạn</strong> để luyện tự do mà không thay đổi lịch FSRS.
                     </p>
                   </div>
                   <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
@@ -614,6 +620,8 @@ export function ReviewView({
                   key={`${currentCard.id}-${currentIndex}`}
                   card={currentCard}
                   onCardCompleted={handleRate}
+                  practiceOnly={currentStudyAll}
+                  priorExposure={turnKey!==null&&exposedTurn===turnKey}
                   autoPlayAudio={settings.autoPlayAudio}
                   audioSpeed={settings.audioSpeed}
                 />
@@ -625,6 +633,8 @@ export function ReviewView({
                   key={`${currentCard.id}-${currentIndex}`}
                   card={currentCard}
                   onRateCard={handleRate}
+                  practiceOnly={currentStudyAll}
+                  priorExposure={turnKey!==null&&exposedTurn===turnKey}
                   isPending={isPending}
                   autoPlayAudio={settings.autoPlayAudio}
                 />
@@ -692,6 +702,7 @@ export function ReviewView({
         currentTopic={activeTopic || undefined}
         currentLimit={currentLimit}
         currentStudyAll={currentStudyAll}
+        currentNewOnly={currentNewOnly}
         currentExcludeDeck={currentExcludeDeck}
       />
     </div>

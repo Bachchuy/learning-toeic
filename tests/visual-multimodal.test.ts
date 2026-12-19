@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {resolveVocabScene} from "@/features/vocab/components/vocab-visual";
 import essential from "../src/data/curated-decks/essential-600-words.json";
 const require=createRequire(import.meta.url);
@@ -60,8 +61,8 @@ describe("Visual study V3 real browser",()=>{
       await page.addStyleTag({content:css});await page.addScriptTag({content:code});
       const mount=async(mode:string)=>page.evaluate(m=>(window as unknown as {mountStudy:(s:string)=>void}).mountStudy(m),mode);
       const noOverflow=async()=>expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
-      const dir=process.env.CAPTURE_VISUAL_V3_DIR;
-      const review=async(name:string)=>{await noOverflow();const audit=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);const dest=path.resolve("docs/qa/focused-reading");fs.mkdirSync(dest,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dest,`${name}-${width}.jpg`),type:"jpeg",quality:60});};
+      const dir=captureQaEnabled()?process.env.CAPTURE_VISUAL_V3_DIR:undefined;
+      const review=async(name:string)=>{await noOverflow();const audit=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(audit.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);if(captureQaEnabled()){const dest=path.resolve("docs/qa/focused-reading");fs.mkdirSync(dest,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dest,`${name}-${width}.jpg`),type:"jpeg",quality:60});}};
       await mount("vocab");await page.getByRole("button",{name:/Lật thẻ xem nghĩa/}).waitFor();
       expect(await page.getByRole("img",{name:"Tàu hỏa chở khách"}).count()).toBe(0);
       expect(await page.getByText("Tàu hỏa",{exact:true}).count()).toBe(0);

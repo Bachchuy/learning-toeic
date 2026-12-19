@@ -1,0 +1,1881 @@
+[
+  {
+    "row": 136,
+    "word": "complete",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hoàn thành, làm trọn vẹn",
+      "explanation": "Thực hiện đủ các phần cần thiết để kết thúc một việc.",
+      "collocations": [
+        "complete an order",
+        "complete a form",
+        "complete a meal"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "completion",
+          "meaning_vi": "sự hoàn thành"
+        }
+      ],
+      "usage_note": "complete + N; completed là đã hoàn thành.",
+      "example": "Please complete the order form.",
+      "example_translation": "Vui lòng điền hoàn chỉnh biểu mẫu đặt hàng."
+    }
+  },
+  {
+    "row": 137,
+    "word": "excite",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Làm hào hứng, phấn khích",
+      "explanation": "Khiến ai có cảm xúc hào hứng hoặc quan tâm mạnh.",
+      "collocations": [
+        "excite customers",
+        "excite interest",
+        "excite the audience"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "excitement",
+          "meaning_vi": "sự hào hứng"
+        },
+        {
+          "pos": "adjective",
+          "word": "excited",
+          "meaning_vi": "hào hứng"
+        },
+        {
+          "pos": "adjective",
+          "word": "exciting",
+          "meaning_vi": "thú vị"
+        }
+      ],
+      "usage_note": "excited chỉ cảm xúc; exciting chỉ điều gây hào hứng.",
+      "example": "The new menu excited many regular customers.",
+      "example_translation": "Thực đơn mới khiến nhiều khách quen hào hứng."
+    }
+  },
+  {
+    "row": 138,
+    "word": "flavor",
+    "pos": "n.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hương vị",
+      "explanation": "Vị và mùi đặc trưng khi thưởng thức thực phẩm.",
+      "collocations": [
+        "rich flavor",
+        "natural flavor",
+        "enhance the flavor"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "flavor",
+          "meaning_vi": "tạo hương vị"
+        },
+        {
+          "pos": "adjective",
+          "word": "flavorful",
+          "meaning_vi": "đậm đà"
+        }
+      ],
+      "usage_note": "flavor là cách viết Anh-Mỹ; flavour là Anh-Anh.",
+      "example": "Fresh herbs enhance the flavor of the soup.",
+      "example_translation": "Rau thơm tươi làm tăng hương vị món súp."
+    }
+  },
+  {
+    "row": 139,
+    "word": "forget",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": "https://dictionary.cambridge.org/dictionary/english/forget",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Quên",
+      "explanation": "Không nhớ thông tin hoặc không nhớ thực hiện việc cần làm.",
+      "collocations": [
+        "forget to bring",
+        "forget an order",
+        "forget someone's name"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "forgetful",
+          "meaning_vi": "hay quên"
+        }
+      ],
+      "usage_note": "forget to V = quên làm việc cần làm; forget V-ing = quên việc đã làm (thường gặp trong never forget V-ing).",
+      "example": "The waiter forgot to bring the bread.",
+      "example_translation": "Nhân viên phục vụ quên mang bánh mì đến."
+    }
+  },
+  {
+    "row": 140,
+    "word": "ingredient",
+    "pos": "n.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nguyên liệu, thành phần",
+      "explanation": "Một chất hoặc nguyên liệu dùng để làm ra món ăn hoặc sản phẩm.",
+      "collocations": [
+        "fresh ingredients",
+        "main ingredient",
+        "list of ingredients"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "ingredient là danh từ đếm được; ingredient in + món ăn.",
+      "example": "The menu lists the main ingredients in each dish.",
+      "example_translation": "Thực đơn liệt kê nguyên liệu chính của từng món."
+    }
+  },
+  {
+    "row": 141,
+    "word": "judge",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đánh giá, nhận xét",
+      "explanation": "Đưa ra nhận định dựa trên thông tin hoặc tiêu chí.",
+      "collocations": [
+        "judge the quality",
+        "judge by appearance",
+        "judge a competition"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "judgment",
+          "meaning_vi": "sự đánh giá"
+        }
+      ],
+      "usage_note": "judge A by B = đánh giá A dựa trên B; judge cũng là danh từ chỉ giám khảo/thẩm phán.",
+      "example": "Customers often judge a restaurant by its service.",
+      "example_translation": "Khách hàng thường đánh giá nhà hàng dựa trên chất lượng phục vụ."
+    }
+  },
+  {
+    "row": 142,
+    "word": "mix-up",
+    "pos": "n.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự nhầm lẫn",
+      "explanation": "Sai sót do thông tin hoặc các đối tượng bị nhầm với nhau.",
+      "collocations": [
+        "a mix-up with an order",
+        "a booking mix-up",
+        "sort out a mix-up"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Danh từ mix-up có gạch nối; động từ mix up viết rời.",
+      "example": "There was a mix-up with our lunch order.",
+      "example_translation": "Có sự nhầm lẫn với đơn đặt bữa trưa của chúng tôi."
+    }
+  },
+  {
+    "row": 143,
+    "word": "patron",
+    "pos": "n.",
+    "topic": "Eating Out",
+    "source": "https://dictionary.cambridge.org/dictionary/english/patron?q=patrons",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khách hàng, khách đến sử dụng dịch vụ; người bảo trợ",
+      "explanation": "Trong nhà hàng, người tới ăn hoặc sử dụng dịch vụ.",
+      "collocations": [
+        "regular patrons",
+        "restaurant patrons",
+        "serve patrons"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "patron không nhất thiết là khách quen; regular patron mới nhấn mạnh sự thường xuyên.",
+      "example": "The restaurant offers discounts to regular patrons.",
+      "example_translation": "Nhà hàng giảm giá cho khách quen."
+    }
+  },
+  {
+    "row": 144,
+    "word": "predict",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dự đoán",
+      "explanation": "Đưa ra nhận định về sự việc có thể xảy ra trong tương lai.",
+      "collocations": [
+        "predict demand",
+        "predict sales",
+        "predict that demand will rise"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "prediction",
+          "meaning_vi": "sự dự đoán"
+        },
+        {
+          "pos": "adjective",
+          "word": "predictable",
+          "meaning_vi": "có thể dự đoán"
+        }
+      ],
+      "usage_note": "predict + N/that-clause; không hàm ý chắc chắn.",
+      "example": "The manager predicted higher demand during the holiday.",
+      "example_translation": "Người quản lý dự đoán nhu cầu cao hơn trong kỳ nghỉ."
+    }
+  },
+  {
+    "row": 145,
+    "word": "randomly",
+    "pos": "adv.",
+    "topic": "Eating Out",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách ngẫu nhiên",
+      "explanation": "Không theo một thứ tự hoặc tiêu chí lựa chọn cố định.",
+      "collocations": [
+        "select randomly",
+        "randomly assigned",
+        "randomly chosen"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "random",
+          "meaning_vi": "ngẫu nhiên"
+        }
+      ],
+      "usage_note": "randomly là trạng từ; at random cũng diễn tả cách chọn ngẫu nhiên.",
+      "example": "Participants were randomly assigned to tables.",
+      "example_translation": "Những người tham gia được phân ngẫu nhiên vào các bàn."
+    }
+  },
+  {
+    "row": 146,
+    "word": "remind",
+    "pos": "v.",
+    "topic": "Eating Out",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/remember",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhắc nhở; gợi nhớ",
+      "explanation": "Giúp người khác nhớ việc cần làm hoặc khiến họ nhớ đến điều gì.",
+      "collocations": [
+        "remind someone to pay",
+        "remind someone about a booking",
+        "remind someone of a place"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "reminder",
+          "meaning_vi": "lời nhắc"
+        }
+      ],
+      "usage_note": "remind + O + to V; remind + O + of/about + N. remember không cần người nhắc.",
+      "example": "Please remind me to confirm the reservation.",
+      "example_translation": "Vui lòng nhắc tôi xác nhận đặt chỗ."
+    }
+  },
+  {
+    "row": 196,
+    "word": "accustom to",
+    "pos": "v.",
+    "topic": "Cooking As A Career",
+    "source": "https://dictionary.cambridge.org/dictionary/english/accustom",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Làm cho quen với",
+      "explanation": "Giúp một người thích nghi với điều kiện hoặc thói quen mới.",
+      "collocations": [
+        "accustom oneself to long hours",
+        "be accustomed to working late",
+        "get accustomed to a routine"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "accustomed",
+          "meaning_vi": "đã quen"
+        }
+      ],
+      "usage_note": "accustom + O + to + N/V-ing; to là giới từ. Không dùng accustom to thiếu tân ngữ ở dạng chủ động.",
+      "example": "New cooks must accustom themselves to working under pressure.",
+      "example_translation": "Đầu bếp mới phải tập quen với việc làm dưới áp lực."
+    }
+  },
+  {
+    "row": 197,
+    "word": "apprentice",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người học nghề",
+      "explanation": "Người học kỹ năng nghề nghiệp dưới sự hướng dẫn trong quá trình làm việc.",
+      "collocations": [
+        "an apprentice chef",
+        "train apprentices",
+        "take on an apprentice"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "apprenticeship",
+          "meaning_vi": "quá trình học nghề"
+        }
+      ],
+      "usage_note": "apprentice là người; apprenticeship là chương trình hoặc thời gian học nghề.",
+      "example": "The restaurant took on two apprentice chefs.",
+      "example_translation": "Nhà hàng nhận hai đầu bếp học nghề."
+    }
+  },
+  {
+    "row": 198,
+    "word": "culinary",
+    "pos": "adj.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thuộc ẩm thực, nấu ăn",
+      "explanation": "Liên quan đến nghệ thuật hoặc kỹ năng chế biến món ăn.",
+      "collocations": [
+        "culinary skills",
+        "culinary arts",
+        "culinary training"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "culinary là tính từ thường đứng trước danh từ.",
+      "example": "The school offers culinary training for beginners.",
+      "example_translation": "Trường cung cấp chương trình đào tạo ẩm thực cho người mới."
+    }
+  },
+  {
+    "row": 199,
+    "word": "demand",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nhu cầu; yêu cầu",
+      "explanation": "Trong kinh doanh, mức độ khách hàng muốn mua hàng hóa hoặc dịch vụ.",
+      "collocations": [
+        "demand for a product",
+        "high demand",
+        "meet demand"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "demand",
+          "meaning_vi": "yêu cầu"
+        }
+      ],
+      "usage_note": "demand for + hàng hóa/dịch vụ; in demand = được ưa chuộng.",
+      "example": "Demand for takeaway meals increased last month.",
+      "example_translation": "Nhu cầu mua đồ ăn mang đi tăng tháng trước."
+    }
+  },
+  {
+    "row": 200,
+    "word": "incorporate",
+    "pos": "v.",
+    "topic": "Cooking As A Career",
+    "source": "https://dictionary.cambridge.org/dictionary/english/incorporate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Kết hợp, đưa vào",
+      "explanation": "Đưa một thành phần vào một tổng thể hoặc quy trình.",
+      "collocations": [
+        "incorporate herbs into a dish",
+        "incorporate feedback",
+        "incorporate new ideas"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "incorporation",
+          "meaning_vi": "sự kết hợp"
+        }
+      ],
+      "usage_note": "incorporate A into B; incorporate a company có nghĩa thành lập pháp nhân.",
+      "example": "The chef incorporated local ingredients into the new menu.",
+      "example_translation": "Đầu bếp đưa nguyên liệu địa phương vào thực đơn mới."
+    }
+  },
+  {
+    "row": 201,
+    "word": "influx",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lượng lớn người hoặc vật đổ vào",
+      "explanation": "Sự gia tăng số lượng đến một nơi hoặc hệ thống trong một khoảng thời gian.",
+      "collocations": [
+        "an influx of visitors",
+        "an influx of applications",
+        "handle an influx"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "an influx of + N; không dịch cứng thành dòng chảy trong mọi trường hợp.",
+      "example": "The school received an influx of applications.",
+      "example_translation": "Trường tiếp nhận một lượng lớn đơn đăng ký."
+    }
+  },
+  {
+    "row": 202,
+    "word": "method",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Phương pháp, cách thức",
+      "explanation": "Cách thực hiện một công việc có mục đích.",
+      "collocations": [
+        "cooking method",
+        "method of payment",
+        "method for preparing food"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "methodical",
+          "meaning_vi": "có phương pháp"
+        }
+      ],
+      "usage_note": "method of/for + N hoặc V-ing; methodical mô tả cách làm có trình tự.",
+      "example": "The chef demonstrated a new method for preparing vegetables.",
+      "example_translation": "Đầu bếp trình diễn phương pháp mới để chế biến rau."
+    }
+  },
+  {
+    "row": 204,
+    "word": "profession",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nghề nghiệp chuyên môn",
+      "explanation": "Nghề đòi hỏi kiến thức hoặc kỹ năng chuyên môn.",
+      "collocations": [
+        "enter a profession",
+        "the culinary profession",
+        "medical profession"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "professional",
+          "meaning_vi": "chuyên nghiệp"
+        },
+        {
+          "pos": "noun",
+          "word": "professionalism",
+          "meaning_vi": "tính chuyên nghiệp"
+        }
+      ],
+      "usage_note": "profession khác job (công việc cụ thể) và professional (người chuyên nghiệp/tính từ).",
+      "example": "She decided to enter the culinary profession.",
+      "example_translation": "Cô ấy quyết định theo nghề ẩm thực."
+    }
+  },
+  {
+    "row": 205,
+    "word": "relinquish",
+    "pos": "v.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Từ bỏ, nhường lại",
+      "explanation": "Tự nguyện hoặc buộc phải thôi nắm giữ quyền, trách nhiệm hoặc tài sản.",
+      "collocations": [
+        "relinquish control",
+        "relinquish responsibility",
+        "relinquish a claim"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "relinquish + O trực tiếp; sắc thái trang trọng, không mang nghĩa buông thả.",
+      "example": "The owner relinquished control of daily operations.",
+      "example_translation": "Chủ sở hữu nhường lại quyền điều hành hoạt động hằng ngày."
+    }
+  },
+  {
+    "row": 206,
+    "word": "theme",
+    "pos": "n.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chủ đề",
+      "explanation": "Ý tưởng xuyên suốt của sự kiện, tác phẩm hoặc thiết kế.",
+      "collocations": [
+        "central theme",
+        "restaurant theme",
+        "theme of an event"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "themed",
+          "meaning_vi": "theo chủ đề"
+        }
+      ],
+      "usage_note": "theme of + N; themed là tính từ chỉ có chủ đề nhất định.",
+      "example": "Local cuisine is the theme of the festival.",
+      "example_translation": "Ẩm thực địa phương là chủ đề của lễ hội."
+    }
+  },
+  {
+    "row": 207,
+    "word": "draw",
+    "pos": "v.",
+    "topic": "Cooking As A Career",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thu hút, lôi cuốn; vẽ",
+      "explanation": "Trong ngữ cảnh dịch vụ, khiến người khác quan tâm hoặc đến một nơi.",
+      "collocations": [
+        "draw customers",
+        "draw attention",
+        "be drawn to cooking"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "draw + O; be drawn to + N/V-ing = bị thu hút bởi. draw/drew/drawn.",
+      "example": "The festival draws visitors from nearby towns.",
+      "example_translation": "Lễ hội thu hút khách từ các thị trấn lân cận."
+    }
+  },
+  {
+    "row": 332,
+    "word": "burden",
+    "pos": "n.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gánh nặng",
+      "explanation": "Trách nhiệm hoặc chi phí gây áp lực cho người hoặc tổ chức.",
+      "collocations": [
+        "financial burden",
+        "reduce the burden",
+        "a burden on staff"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "burden",
+          "meaning_vi": "đặt gánh nặng lên"
+        }
+      ],
+      "usage_note": "burden on + đối tượng chịu gánh nặng; burden of + trách nhiệm.",
+      "example": "Online ordering reduces the administrative burden on staff.",
+      "example_translation": "Đặt hàng trực tuyến giảm gánh nặng hành chính cho nhân viên."
+    }
+  },
+  {
+    "row": 333,
+    "word": "commonly",
+    "pos": "adv.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thường, phổ biến",
+      "explanation": "Chỉ điều thường xảy ra hoặc được sử dụng rộng rãi.",
+      "collocations": [
+        "commonly used",
+        "commonly available",
+        "commonly served"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "common",
+          "meaning_vi": "phổ biến"
+        }
+      ],
+      "usage_note": "commonly không có nghĩa luôn luôn; during the week thường là các ngày trong tuần tùy ngữ cảnh.",
+      "example": "Rice is commonly served with this dish.",
+      "example_translation": "Cơm thường được phục vụ cùng món này."
+    }
+  },
+  {
+    "row": 334,
+    "word": "delivery",
+    "pos": "n.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Việc giao hàng; hàng được giao",
+      "explanation": "Quá trình đưa hàng hóa đến người nhận.",
+      "collocations": [
+        "food delivery",
+        "delivery charge",
+        "make a delivery"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "deliver",
+          "meaning_vi": "giao hàng"
+        }
+      ],
+      "usage_note": "delivery of + hàng; delivery to + nơi nhận; deliver là động từ.",
+      "example": "The restaurant charges a small fee for delivery.",
+      "example_translation": "Nhà hàng thu một khoản phí nhỏ cho việc giao hàng."
+    }
+  },
+  {
+    "row": 335,
+    "word": "elegance",
+    "pos": "n.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự thanh lịch, tao nhã",
+      "explanation": "Vẻ đẹp tinh tế và trang nhã trong cách trình bày hoặc thiết kế.",
+      "collocations": [
+        "simple elegance",
+        "elegance of the design",
+        "a sense of elegance"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "elegant",
+          "meaning_vi": "thanh lịch"
+        },
+        {
+          "pos": "adverb",
+          "word": "elegantly",
+          "meaning_vi": "một cách thanh lịch"
+        }
+      ],
+      "usage_note": "elegance thường không đếm được; elegant là tính từ.",
+      "example": "The elegance of the dining room impressed our guests.",
+      "example_translation": "Vẻ thanh lịch của phòng ăn gây ấn tượng với khách."
+    }
+  },
+  {
+    "row": 336,
+    "word": "fall to",
+    "pos": "v.",
+    "topic": "Ordering Lunch",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fall-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thuộc về trách nhiệm của",
+      "explanation": "Trở thành nhiệm vụ mà một người phải thực hiện.",
+      "collocations": [
+        "fall to the manager",
+        "fall to an assistant",
+        "the task falls to someone"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "it falls to someone to V; quá khứ fell to, không trộn hiện tại với quá khứ.",
+      "example": "The task of arranging lunch fell to the assistant.",
+      "example_translation": "Nhiệm vụ thu xếp bữa trưa thuộc về người trợ lý."
+    }
+  },
+  {
+    "row": 337,
+    "word": "impress",
+    "pos": "v.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gây ấn tượng",
+      "explanation": "Khiến người khác có đánh giá tích cực hoặc cảm xúc mạnh.",
+      "collocations": [
+        "impress guests",
+        "impress customers",
+        "be impressed by the service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "impression",
+          "meaning_vi": "ấn tượng"
+        },
+        {
+          "pos": "adjective",
+          "word": "impressive",
+          "meaning_vi": "ấn tượng"
+        }
+      ],
+      "usage_note": "impress + O; impress someone with + N; be impressed by/with + N.",
+      "example": "The chef impressed the guests with a creative menu.",
+      "example_translation": "Đầu bếp gây ấn tượng với khách bằng thực đơn sáng tạo."
+    }
+  },
+  {
+    "row": 338,
+    "word": "individual",
+    "pos": "adj.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Riêng lẻ, cá nhân",
+      "explanation": "Liên quan đến từng người hoặc từng đơn vị riêng biệt.",
+      "collocations": [
+        "individual orders",
+        "individual portions",
+        "individual preferences"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "individual",
+          "meaning_vi": "cá nhân"
+        },
+        {
+          "pos": "adverb",
+          "word": "individually",
+          "meaning_vi": "riêng lẻ"
+        }
+      ],
+      "usage_note": "individual đứng trước danh từ; individually là trạng từ.",
+      "example": "Please label each individual order.",
+      "example_translation": "Vui lòng dán nhãn từng đơn hàng riêng biệt."
+    }
+  },
+  {
+    "row": 339,
+    "word": "list",
+    "pos": "n.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Danh sách",
+      "explanation": "Tập hợp các mục được ghi theo một trình tự.",
+      "collocations": [
+        "shopping list",
+        "list of items",
+        "on the list"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "list",
+          "meaning_vi": "liệt kê"
+        }
+      ],
+      "usage_note": "on a list = có trong danh sách; list of + N.",
+      "example": "The assistant prepared a list of lunch orders.",
+      "example_translation": "Người trợ lý lập danh sách các đơn đặt bữa trưa."
+    }
+  },
+  {
+    "row": 340,
+    "word": "multiple",
+    "pos": "adj.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nhiều, gồm nhiều phần",
+      "explanation": "Có nhiều hơn một đối tượng hoặc thành phần.",
+      "collocations": [
+        "multiple orders",
+        "multiple options",
+        "multiple locations"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "multiple + danh từ số nhiều; trong toán multiple là danh từ chỉ bội số.",
+      "example": "The restaurant handles multiple orders at once.",
+      "example_translation": "Nhà hàng xử lý nhiều đơn hàng cùng lúc."
+    }
+  },
+  {
+    "row": 341,
+    "word": "narrow",
+    "pos": "v.",
+    "topic": "Ordering Lunch",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thu hẹp",
+      "explanation": "Làm giảm phạm vi hoặc số lượng lựa chọn.",
+      "collocations": [
+        "narrow the choices",
+        "narrow down the options",
+        "narrow the search"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "narrow",
+          "meaning_vi": "hẹp"
+        }
+      ],
+      "usage_note": "narrow down + N = thu hẹp lựa chọn; narrow cũng là tính từ chỉ hẹp.",
+      "example": "We narrowed down the lunch options to three dishes.",
+      "example_translation": "Chúng tôi thu hẹp lựa chọn bữa trưa còn ba món."
+    }
+  },
+  {
+    "row": 342,
+    "word": "pick up",
+    "pos": "phr.v.",
+    "topic": "Ordering Lunch",
+    "source": "https://dictionary.cambridge.org/vi/dictionary/english/in-store-pickup",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đến lấy, đón; nhặt lên",
+      "explanation": "Trong đặt món, đến nơi bán để lấy đơn đã chuẩn bị.",
+      "collocations": [
+        "pick up an order",
+        "pick up lunch",
+        "pick someone up"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "pick up + N; với đại từ: pick it up. pickup/pick-up là danh từ.",
+      "example": "I'll pick up our lunch order at noon.",
+      "example_translation": "Tôi sẽ đến lấy đơn bữa trưa lúc giữa trưa."
+    }
+  },
+  {
+    "row": 429,
+    "word": "shopping",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Việc mua sắm",
+      "explanation": "Hoạt động lựa chọn và mua hàng.",
+      "collocations": [
+        "go shopping",
+        "online shopping",
+        "shopping trip"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "shop",
+          "meaning_vi": "mua sắm"
+        },
+        {
+          "pos": "noun",
+          "word": "shopper",
+          "meaning_vi": "người mua sắm"
+        }
+      ],
+      "usage_note": "shopping thường không đếm được; go shopping không có to.",
+      "example": "We do our grocery shopping on Saturdays.",
+      "example_translation": "Chúng tôi mua thực phẩm vào các ngày thứ Bảy."
+    }
+  },
+  {
+    "row": 430,
+    "word": "bargain",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Món hời; thỏa thuận",
+      "explanation": "Món hàng có giá thấp so với giá trị hoặc mức giá thông thường.",
+      "collocations": [
+        "a real bargain",
+        "find a bargain",
+        "bargain price"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "bargain",
+          "meaning_vi": "mặc cả"
+        }
+      ],
+      "usage_note": "a bargain = món hời; bargain with someone over a price = mặc cả.",
+      "example": "The jacket was a real bargain during the sale.",
+      "example_translation": "Chiếc áo khoác là một món hời trong đợt giảm giá."
+    }
+  },
+  {
+    "row": 431,
+    "word": "bear",
+    "pos": "v.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chịu đựng; mang, chịu",
+      "explanation": "Chấp nhận hoặc chịu được một điều khó chịu.",
+      "collocations": [
+        "can't bear waiting",
+        "bear the cost",
+        "bear responsibility"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "bearable",
+          "meaning_vi": "có thể chịu được"
+        },
+        {
+          "pos": "adjective",
+          "word": "unbearable",
+          "meaning_vi": "không thể chịu được"
+        }
+      ],
+      "usage_note": "can't bear + N/V-ing/to V; bear/bore/borne trong nghĩa chịu đựng.",
+      "example": "Some customers cannot bear waiting in long lines.",
+      "example_translation": "Một số khách hàng không chịu được việc xếp hàng lâu."
+    }
+  },
+  {
+    "row": 432,
+    "word": "behaviour",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hành vi, cách cư xử",
+      "explanation": "Cách một người hoặc nhóm hành động.",
+      "collocations": [
+        "customer behaviour",
+        "consumer behaviour",
+        "appropriate behaviour"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "behave",
+          "meaning_vi": "cư xử"
+        }
+      ],
+      "usage_note": "behaviour là Anh-Anh; behavior là Anh-Mỹ; thường không đếm được khi nói chung.",
+      "example": "The survey examined consumer behaviour.",
+      "example_translation": "Khảo sát nghiên cứu hành vi người tiêu dùng."
+    }
+  },
+  {
+    "row": 433,
+    "word": "checkout",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": "https://dictionary.cambridge.org/dictionary/english/checkout",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Quầy thanh toán; bước thanh toán",
+      "explanation": "Nơi hoặc bước mà khách hoàn tất việc mua hàng.",
+      "collocations": [
+        "checkout counter",
+        "online checkout",
+        "at the checkout"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "checkout là danh từ viết liền; check out là động từ, cũng có nghĩa trả phòng.",
+      "example": "Customers can pay at the self-service checkout.",
+      "example_translation": "Khách hàng có thể thanh toán tại quầy tự phục vụ."
+    }
+  },
+  {
+    "row": 434,
+    "word": "comfort",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự thoải mái",
+      "explanation": "Trạng thái dễ chịu về thể chất hoặc tinh thần.",
+      "collocations": [
+        "for comfort",
+        "provide comfort",
+        "customer comfort"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "comfortable",
+          "meaning_vi": "thoải mái"
+        },
+        {
+          "pos": "adverb",
+          "word": "comfortably",
+          "meaning_vi": "một cách thoải mái"
+        }
+      ],
+      "usage_note": "comfort thường không đếm được trong nghĩa sự thoải mái; comfortable là tính từ.",
+      "example": "The seats were designed for comfort.",
+      "example_translation": "Ghế được thiết kế để tạo sự thoải mái."
+    }
+  },
+  {
+    "row": 435,
+    "word": "expand",
+    "pos": "v.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mở rộng, phát triển",
+      "explanation": "Tăng quy mô, phạm vi hoặc số lượng.",
+      "collocations": [
+        "expand a business",
+        "expand the product range",
+        "expand into new markets"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "expansion",
+          "meaning_vi": "sự mở rộng"
+        }
+      ],
+      "usage_note": "expand + O hoặc expand into + lĩnh vực/thị trường.",
+      "example": "The retailer plans to expand its product range.",
+      "example_translation": "Nhà bán lẻ dự định mở rộng danh mục sản phẩm."
+    }
+  },
+  {
+    "row": 436,
+    "word": "explore",
+    "pos": "v.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Khám phá, tìm hiểu",
+      "explanation": "Xem xét một nơi, chủ đề hoặc khả năng để hiểu rõ hơn.",
+      "collocations": [
+        "explore options",
+        "explore a market",
+        "explore new products"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "exploration",
+          "meaning_vi": "sự khám phá"
+        }
+      ],
+      "usage_note": "explore + O; không cần giới từ about.",
+      "example": "The company is exploring new retail opportunities.",
+      "example_translation": "Công ty đang tìm hiểu các cơ hội bán lẻ mới."
+    }
+  },
+  {
+    "row": 437,
+    "word": "item",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mặt hàng, món, mục",
+      "explanation": "Một đơn vị riêng lẻ trong danh sách hoặc nhóm hàng hóa.",
+      "collocations": [
+        "individual item",
+        "item on sale",
+        "return an item"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "item đếm được; an item of clothing = một món quần áo.",
+      "example": "Each item has a separate price tag.",
+      "example_translation": "Mỗi mặt hàng có một nhãn giá riêng."
+    }
+  },
+  {
+    "row": 438,
+    "word": "mandatory",
+    "pos": "adj.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bắt buộc",
+      "explanation": "Phải thực hiện hoặc tuân thủ theo quy định.",
+      "collocations": [
+        "mandatory requirement",
+        "mandatory training",
+        "mandatory fee"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "mandatory trái nghĩa optional; be mandatory for + đối tượng.",
+      "example": "Safety training is mandatory for all staff.",
+      "example_translation": "Đào tạo an toàn là bắt buộc đối với mọi nhân viên."
+    }
+  },
+  {
+    "row": 439,
+    "word": "merchandise",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": "https://dictionary.cambridge.org/dictionary/english/merchandise",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hàng hóa để bán",
+      "explanation": "Các sản phẩm được trưng bày hoặc cung cấp cho khách mua.",
+      "collocations": [
+        "display merchandise",
+        "damaged merchandise",
+        "retail merchandise"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "merchandising",
+          "meaning_vi": "hoạt động trưng bày và tiếp thị hàng hóa"
+        }
+      ],
+      "usage_note": "merchandise thường không đếm được; dùng items/pieces of merchandise khi đếm.",
+      "example": "The store displays seasonal merchandise near the entrance.",
+      "example_translation": "Cửa hàng trưng bày hàng hóa theo mùa gần lối vào."
+    }
+  },
+  {
+    "row": 440,
+    "word": "strictly",
+    "pos": "adv.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách nghiêm ngặt; chỉ giới hạn",
+      "explanation": "Theo cách tuân thủ chặt chẽ hoặc giới hạn trong phạm vi nhất định.",
+      "collocations": [
+        "strictly enforce",
+        "strictly prohibited",
+        "strictly limited"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "strict",
+          "meaning_vi": "nghiêm ngặt"
+        }
+      ],
+      "usage_note": "strictly bổ nghĩa động từ hoặc tính từ; strictly for staff = chỉ dành cho nhân viên.",
+      "example": "The store strictly enforces its return policy.",
+      "example_translation": "Cửa hàng thực thi nghiêm ngặt chính sách trả hàng."
+    }
+  },
+  {
+    "row": 441,
+    "word": "trend",
+    "pos": "n.",
+    "topic": "Shopping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xu hướng",
+      "explanation": "Hướng thay đổi hoặc khuynh hướng phổ biến theo thời gian.",
+      "collocations": [
+        "market trend",
+        "sales trend",
+        "trend toward online shopping"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "trendy",
+          "meaning_vi": "hợp xu hướng"
+        }
+      ],
+      "usage_note": "trend toward(s) + N/V-ing; không đồng nhất trend với fad nhất thời.",
+      "example": "The report identifies a trend toward online shopping.",
+      "example_translation": "Báo cáo nhận diện xu hướng chuyển sang mua sắm trực tuyến."
+    }
+  },
+  {
+    "row": 493,
+    "word": "advanced",
+    "pos": "adj.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tiên tiến; nâng cao",
+      "explanation": "Có trình độ phát triển hoặc mức độ phức tạp cao.",
+      "collocations": [
+        "advanced technology",
+        "advanced security system",
+        "advanced training"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "advance",
+          "meaning_vi": "tiến lên"
+        },
+        {
+          "pos": "noun",
+          "word": "advancement",
+          "meaning_vi": "sự tiến bộ"
+        }
+      ],
+      "usage_note": "advanced khác advance booking (đặt trước); không dùng advanced thay advance trong cụm này.",
+      "example": "The hotel installed an advanced security system.",
+      "example_translation": "Khách sạn lắp đặt hệ thống an ninh tiên tiến."
+    }
+  },
+  {
+    "row": 494,
+    "word": "chain",
+    "pos": "n.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chuỗi; dây xích",
+      "explanation": "Trong kinh doanh, nhóm cơ sở thuộc cùng một hệ thống hoặc thương hiệu.",
+      "collocations": [
+        "hotel chain",
+        "restaurant chain",
+        "retail chain"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "chain of + N; hotel chain = chuỗi khách sạn, không phải một khách sạn riêng.",
+      "example": "The hotel chain opened a new branch.",
+      "example_translation": "Chuỗi khách sạn mở một cơ sở mới."
+    }
+  },
+  {
+    "row": 497,
+    "word": "expect",
+    "pos": "v.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dự kiến, mong đợi",
+      "explanation": "Cho rằng một sự việc có khả năng xảy ra hoặc yêu cầu một kết quả.",
+      "collocations": [
+        "expect to arrive",
+        "expect guests to arrive",
+        "expect a response"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "expectation",
+          "meaning_vi": "sự kỳ vọng"
+        },
+        {
+          "pos": "adjective",
+          "word": "expected",
+          "meaning_vi": "dự kiến"
+        }
+      ],
+      "usage_note": "expect + to V; expect + O + to V; expect that + mệnh đề. Khác hope về mức độ kỳ vọng.",
+      "example": "We expect the guests to arrive before dinner.",
+      "example_translation": "Chúng tôi dự kiến khách sẽ đến trước bữa tối."
+    }
+  },
+  {
+    "row": 498,
+    "word": "housekeeper",
+    "pos": "n.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nhân viên buồng phòng; người quản lý việc nhà",
+      "explanation": "Trong khách sạn, người đảm nhiệm hoặc giám sát việc dọn dẹp và chăm sóc phòng.",
+      "collocations": [
+        "hotel housekeeper",
+        "housekeeping staff",
+        "hire a housekeeper"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "housekeeping",
+          "meaning_vi": "công việc buồng phòng"
+        }
+      ],
+      "usage_note": "housekeeper không mặc nhiên là quản gia; housekeeping là công việc buồng phòng.",
+      "example": "The housekeeper checked the rooms before guests arrived.",
+      "example_translation": "Nhân viên buồng phòng kiểm tra các phòng trước khi khách đến."
+    }
+  },
+  {
+    "row": 499,
+    "word": "notify",
+    "pos": "v.",
+    "topic": "Hotels",
+    "source": "https://dictionary.cambridge.org/dictionary/english/notify",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thông báo chính thức",
+      "explanation": "Cho người hoặc tổ chức biết thông tin cần thiết.",
+      "collocations": [
+        "notify guests",
+        "notify someone of a change",
+        "notify the hotel that arrival is delayed"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "notification",
+          "meaning_vi": "thông báo"
+        }
+      ],
+      "usage_note": "notify + O + of/about + N; notify + O + that-clause.",
+      "example": "Please notify the hotel of any changes to your arrival time.",
+      "example_translation": "Vui lòng thông báo cho khách sạn mọi thay đổi về giờ đến."
+    }
+  },
+  {
+    "row": 500,
+    "word": "preclude",
+    "pos": "v.",
+    "topic": "Hotels",
+    "source": "https://dictionary.cambridge.org/dictionary/english/preclude-from",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Ngăn cản, loại trừ khả năng",
+      "explanation": "Khiến điều gì không thể xảy ra hoặc không thể thực hiện.",
+      "collocations": [
+        "preclude a possibility",
+        "preclude someone from entering",
+        "preclude further changes"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "preclude + N; preclude someone from V-ing. Sắc thái trang trọng.",
+      "example": "The booking conditions preclude guests from changing the dates.",
+      "example_translation": "Điều kiện đặt phòng không cho phép khách thay đổi ngày."
+    }
+  },
+  {
+    "row": 501,
+    "word": "quote",
+    "pos": "v.",
+    "topic": "Hotels",
+    "source": "https://dictionary.cambridge.org/dictionary/english/quote",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Báo giá; trích dẫn",
+      "explanation": "Trong dịch vụ, đưa ra một mức giá cho công việc hoặc sản phẩm.",
+      "collocations": [
+        "quote a price",
+        "quote a rate",
+        "quote someone a price"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "quotation",
+          "meaning_vi": "báo giá; trích dẫn"
+        },
+        {
+          "pos": "noun",
+          "word": "quote",
+          "meaning_vi": "mức báo giá"
+        }
+      ],
+      "usage_note": "quote someone a price = báo giá cho ai; quote a passage = trích dẫn đoạn văn.",
+      "example": "The hotel quoted us a rate for a double room.",
+      "example_translation": "Khách sạn báo cho chúng tôi giá một phòng đôi."
+    }
+  },
+  {
+    "row": 502,
+    "word": "rate",
+    "pos": "n.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mức giá, tỷ lệ",
+      "explanation": "Trong khách sạn, mức tiền tính theo đơn vị thời gian hoặc dịch vụ.",
+      "collocations": [
+        "room rate",
+        "nightly rate",
+        "discounted rate"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "rate thường gắn với đơn vị: per night, per hour; không đồng nhất với tổng chi phí.",
+      "example": "The nightly rate includes breakfast.",
+      "example_translation": "Giá phòng mỗi đêm bao gồm bữa sáng."
+    }
+  },
+  {
+    "row": 504,
+    "word": "service",
+    "pos": "n.",
+    "topic": "Hotels",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dịch vụ; sự phục vụ",
+      "explanation": "Hoạt động đáp ứng nhu cầu của khách hàng.",
+      "collocations": [
+        "room service",
+        "customer service",
+        "prompt service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "serve",
+          "meaning_vi": "phục vụ"
+        }
+      ],
+      "usage_note": "service có thể đếm được khi chỉ từng dịch vụ, không đếm được khi nói chất lượng phục vụ chung.",
+      "example": "The food was excellent, but the service was slow.",
+      "example_translation": "Món ăn rất ngon, nhưng việc phục vụ chậm."
+    }
+  },
+  {
+    "row": 555,
+    "word": "appeal",
+    "pos": "n.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sức hấp dẫn; lời kêu gọi",
+      "explanation": "Trong lựa chọn nhà hàng, đặc điểm khiến một nơi thu hút khách.",
+      "collocations": [
+        "broad appeal",
+        "have appeal",
+        "increase the appeal"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "appealing",
+          "meaning_vi": "hấp dẫn"
+        },
+        {
+          "pos": "verb",
+          "word": "appeal",
+          "meaning_vi": "thu hút"
+        }
+      ],
+      "usage_note": "appeal to + đối tượng ở dạng động từ; danh từ appeal còn chỉ lời kêu gọi hoặc kháng cáo.",
+      "example": "The affordable menu adds to the restaurant's appeal.",
+      "example_translation": "Thực đơn giá phải chăng làm tăng sức hấp dẫn của nhà hàng."
+    }
+  },
+  {
+    "row": 556,
+    "word": "arrive",
+    "pos": "v.",
+    "topic": "Selecting A Restaurant",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/at-in-and-to-movement",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đến nơi",
+      "explanation": "Tới một địa điểm sau khi di chuyển.",
+      "collocations": [
+        "arrive at the restaurant",
+        "arrive in Hanoi",
+        "arrive on time"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "arrival",
+          "meaning_vi": "sự đến nơi"
+        }
+      ],
+      "usage_note": "arrive at + điểm cụ thể; arrive in + khu vực lớn; arrive home không có giới từ.",
+      "example": "We arrived at the restaurant before noon.",
+      "example_translation": "Chúng tôi đến nhà hàng trước giữa trưa."
+    }
+  },
+  {
+    "row": 557,
+    "word": "compromise",
+    "pos": "n.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự thỏa hiệp, phương án dung hòa",
+      "explanation": "Thỏa thuận đạt được khi các bên điều chỉnh một phần mong muốn.",
+      "collocations": [
+        "reach a compromise",
+        "find a compromise",
+        "a reasonable compromise"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "compromise",
+          "meaning_vi": "thỏa hiệp"
+        }
+      ],
+      "usage_note": "compromise between A and B; compromise on + vấn đề là cấu trúc động từ.",
+      "example": "The group reached a compromise on where to eat.",
+      "example_translation": "Nhóm đạt được thỏa thuận dung hòa về nơi ăn uống."
+    }
+  },
+  {
+    "row": 558,
+    "word": "daringly",
+    "pos": "adv.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách táo bạo",
+      "explanation": "Theo cách thể hiện sự sẵn sàng thử điều mới hoặc mạo hiểm.",
+      "collocations": [
+        "dress daringly",
+        "act daringly",
+        "daringly different"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "daring",
+          "meaning_vi": "táo bạo"
+        }
+      ],
+      "usage_note": "daringly là trạng từ khá ít gặp; daring là tính từ chỉ sự táo bạo.",
+      "example": "The chef daringly combined two unusual flavors.",
+      "example_translation": "Đầu bếp táo bạo kết hợp hai hương vị khác lạ."
+    }
+  },
+  {
+    "row": 559,
+    "word": "familiar",
+    "pos": "adj.",
+    "topic": "Selecting A Restaurant",
+    "source": "https://dictionary.cambridge.org/dictionary/english/familiar?q=familiar+with",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Quen thuộc; biết rõ",
+      "explanation": "Đã biết hoặc nhận ra do từng gặp hay trải nghiệm.",
+      "collocations": [
+        "familiar dishes",
+        "familiar with the menu",
+        "familiar to customers"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "familiarity",
+          "meaning_vi": "sự quen thuộc"
+        },
+        {
+          "pos": "adjective",
+          "word": "unfamiliar",
+          "meaning_vi": "xa lạ"
+        }
+      ],
+      "usage_note": "be familiar with + điều mình biết; be familiar to + người nhận ra.",
+      "example": "The staff are familiar with the menu.",
+      "example_translation": "Nhân viên hiểu rõ thực đơn."
+    }
+  },
+  {
+    "row": 560,
+    "word": "guide",
+    "pos": "n.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hướng dẫn viên; tài liệu hướng dẫn",
+      "explanation": "Người hoặc tài liệu cung cấp chỉ dẫn, thông tin.",
+      "collocations": [
+        "restaurant guide",
+        "travel guide",
+        "guide to local cuisine"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "guide",
+          "meaning_vi": "hướng dẫn"
+        },
+        {
+          "pos": "noun",
+          "word": "guidance",
+          "meaning_vi": "sự hướng dẫn"
+        }
+      ],
+      "usage_note": "guide to + chủ đề; guidebook chỉ sách hướng dẫn, không phải người.",
+      "example": "We consulted a restaurant guide before booking.",
+      "example_translation": "Chúng tôi tham khảo cẩm nang nhà hàng trước khi đặt chỗ."
+    }
+  },
+  {
+    "row": 561,
+    "word": "majority",
+    "pos": "n.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đa số, phần lớn",
+      "explanation": "Phần lớn hơn một nửa của một nhóm.",
+      "collocations": [
+        "the majority of guests",
+        "a large majority",
+        "by a majority"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "the majority of + N; hòa hợp động từ tùy đơn vị được nhấn mạnh.",
+      "example": "The majority of guests chose the vegetarian option.",
+      "example_translation": "Đa số khách chọn món chay."
+    }
+  },
+  {
+    "row": 562,
+    "word": "mix",
+    "pos": "n,v.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "[n] Sự pha trộn · [v] Trộn, kết hợp",
+      "explanation": "Kết hợp nhiều thành phần để tạo nên tổng thể.",
+      "collocations": [
+        "a mix of flavors",
+        "mix ingredients",
+        "mix A with B"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "mixture",
+          "meaning_vi": "hỗn hợp"
+        },
+        {
+          "pos": "adjective",
+          "word": "mixed",
+          "meaning_vi": "pha trộn"
+        }
+      ],
+      "usage_note": "a mix of + N là danh từ; mix A with B là động từ.",
+      "example": "The dish offers a pleasant mix of sweet and sour flavors.",
+      "example_translation": "Món ăn có sự kết hợp dễ chịu giữa vị ngọt và chua."
+    }
+  },
+  {
+    "row": 563,
+    "word": "rely",
+    "pos": "v.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dựa vào, tin cậy",
+      "explanation": "Phụ thuộc vào người hoặc nguồn thông tin để hành động.",
+      "collocations": [
+        "rely on reviews",
+        "rely on someone for advice",
+        "rely on someone to help"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "reliable",
+          "meaning_vi": "đáng tin cậy"
+        },
+        {
+          "pos": "noun",
+          "word": "reliability",
+          "meaning_vi": "độ tin cậy"
+        }
+      ],
+      "usage_note": "rely on/upon + N; rely on someone to V.",
+      "example": "We rely on customer feedback to improve our menu.",
+      "example_translation": "Chúng tôi dựa vào phản hồi của khách để cải thiện thực đơn."
+    }
+  },
+  {
+    "row": 564,
+    "word": "secure",
+    "pos": "adj.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "An toàn, chắc chắn",
+      "explanation": "Được bảo vệ khỏi nguy cơ hoặc có cảm giác yên tâm.",
+      "collocations": [
+        "secure payment",
+        "secure location",
+        "feel secure"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "security",
+          "meaning_vi": "sự an toàn"
+        },
+        {
+          "pos": "adverb",
+          "word": "securely",
+          "meaning_vi": "một cách an toàn"
+        }
+      ],
+      "usage_note": "secure là tính từ; động từ secure còn có nghĩa giành được hoặc bảo đảm.",
+      "example": "The restaurant uses a secure payment system.",
+      "example_translation": "Nhà hàng sử dụng hệ thống thanh toán an toàn."
+    }
+  },
+  {
+    "row": 565,
+    "word": "subjective",
+    "pos": "adj.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chủ quan",
+      "explanation": "Dựa trên cảm nhận hoặc quan điểm cá nhân thay vì chỉ dữ kiện khách quan.",
+      "collocations": [
+        "subjective opinion",
+        "subjective judgment",
+        "highly subjective"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "subjectivity",
+          "meaning_vi": "tính chủ quan"
+        },
+        {
+          "pos": "adverb",
+          "word": "subjectively",
+          "meaning_vi": "một cách chủ quan"
+        }
+      ],
+      "usage_note": "subjective đối lập objective (khách quan); không tự động có nghĩa sai.",
+      "example": "Restaurant reviews can be highly subjective.",
+      "example_translation": "Các đánh giá nhà hàng có thể rất chủ quan."
+    }
+  },
+  {
+    "row": 566,
+    "word": "suggestion",
+    "pos": "n.",
+    "topic": "Selecting A Restaurant",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gợi ý, đề xuất",
+      "explanation": "Ý tưởng được đưa ra để người khác cân nhắc.",
+      "collocations": [
+        "make a suggestion",
+        "offer a suggestion",
+        "suggestion for improvement"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "suggest",
+          "meaning_vi": "đề xuất"
+        }
+      ],
+      "usage_note": "suggestion for + N/V-ing; suggest + V-ing/that-clause; không dùng suggest someone to V.",
+      "example": "Thank you for your suggestion about the menu.",
+      "example_translation": "Cảm ơn bạn vì gợi ý về thực đơn."
+    }
+  }
+]

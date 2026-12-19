@@ -1,0 +1,892 @@
+[
+  {
+    "row": 12,
+    "word": "apprehensive",
+    "pos": "adj.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/apprehensive",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Lo lắng, e ngại",
+      "explanation": "Lo rằng điều không mong muốn có thể xảy ra.",
+      "collocations": [
+        "apprehensive about the outcome",
+        "feel apprehensive",
+        "apprehensive about signing a lease"
+      ],
+      "synonyms": [
+        "anxious",
+        "worried"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "apprehension",
+          "meaning_vi": "sự lo ngại"
+        }
+      ],
+      "usage_note": "apprehensive about + N/V-ing; apprehensive that + mệnh đề. Không có nghĩa tiếp thu nhanh trong ngữ cảnh này."
+    }
+  },
+  {
+    "row": 13,
+    "word": "circumstance",
+    "pos": "n.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/circumstance",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hoàn cảnh, tình huống",
+      "explanation": "Điều kiện hoặc sự việc ảnh hưởng tới một tình huống.",
+      "collocations": [
+        "under the circumstances",
+        "in difficult circumstances",
+        "circumstances beyond our control"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Thường dùng số nhiều circumstances khi nói về hoàn cảnh chung.",
+      "example": "Under the current economic circumstances, they cannot afford to buy the property.",
+      "example_translation": "Trong hoàn cảnh kinh tế hiện nay, họ không đủ khả năng mua bất động sản."
+    }
+  },
+  {
+    "row": 14,
+    "word": "condition",
+    "pos": "n.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/condition",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tình trạng; điều kiện",
+      "explanation": "Trong ngữ cảnh bất động sản, condition chỉ tình trạng của tài sản.",
+      "collocations": [
+        "in good condition",
+        "in poor condition",
+        "terms and conditions"
+      ],
+      "synonyms": [
+        "state"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "conditional",
+          "meaning_vi": "có điều kiện"
+        }
+      ],
+      "usage_note": "in + tính từ + condition nói về tình trạng; on condition that nói về điều kiện.",
+      "example": "The office is in good condition except for a few minor defects.",
+      "example_translation": "Văn phòng ở tình trạng tốt, ngoại trừ vài khiếm khuyết nhỏ."
+    }
+  },
+  {
+    "row": 15,
+    "word": "due to",
+    "pos": "prep.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/due",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Do, bởi vì",
+      "explanation": "Dẫn vào nguyên nhân của một sự việc.",
+      "collocations": [
+        "due to high demand",
+        "due to bad weather",
+        "due to a technical fault"
+      ],
+      "synonyms": [
+        "because of",
+        "owing to"
+      ],
+      "word_families": [],
+      "usage_note": "due to + cụm danh từ; because + mệnh đề. Không nhầm với be due to + V (dự kiến).",
+      "example": "Due to low interest rates, demand for office space has increased.",
+      "example_translation": "Do lãi suất thấp, nhu cầu thuê mặt bằng văn phòng đã tăng."
+    }
+  },
+  {
+    "row": 16,
+    "word": "fluctuate",
+    "pos": "v.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fluctuate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Dao động, biến động",
+      "explanation": "Tăng giảm theo thời gian, không giữ nguyên mức.",
+      "collocations": [
+        "prices fluctuate",
+        "fluctuate between two levels",
+        "fluctuate sharply"
+      ],
+      "synonyms": [
+        "vary"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "fluctuation",
+          "meaning_vi": "sự dao động"
+        }
+      ],
+      "usage_note": "Nội động từ: prices fluctuate; fluctuation in prices.",
+      "example": "Exchange rates fluctuate throughout the week.",
+      "example_translation": "Tỷ giá biến động trong suốt tuần."
+    }
+  },
+  {
+    "row": 17,
+    "word": "get out of",
+    "pos": "v.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/get-out-of",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Rời khỏi; thoát khỏi hoặc tránh một nghĩa vụ",
+      "explanation": "Trong ngữ cảnh này, rời khỏi một địa điểm hoặc thoát khỏi một cam kết.",
+      "collocations": [
+        "get out of the building",
+        "get out of a contract",
+        "get out of paying a fee"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "get out of + N/V-ing. Nghĩa phụ thuộc vào tân ngữ.",
+      "example": "The tenant tried to get out of the lease before it expired.",
+      "example_translation": "Bên thuê cố gắng thoát khỏi hợp đồng thuê trước khi hết hạn."
+    }
+  },
+  {
+    "row": 18,
+    "word": "indicator",
+    "pos": "n.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/indicator",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chỉ báo, dấu hiệu",
+      "explanation": "Thông tin hoặc dấu hiệu giúp nhận biết tình trạng hay xu hướng.",
+      "collocations": [
+        "economic indicator",
+        "performance indicator",
+        "an indicator of demand"
+      ],
+      "synonyms": [
+        "sign"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "indicate",
+          "meaning_vi": "chỉ ra"
+        },
+        {
+          "pos": "noun",
+          "word": "indication",
+          "meaning_vi": "dấu hiệu"
+        }
+      ],
+      "usage_note": "indicator of + N; không đồng nhất mọi chỉ báo với bằng chứng chắc chắn."
+    }
+  },
+  {
+    "row": 19,
+    "word": "lease",
+    "pos": "n,v.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lease",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "[n] Hợp đồng thuê · [v] Thuê hoặc cho thuê theo hợp đồng",
+      "explanation": "Thỏa thuận cho phép sử dụng tài sản trong một thời hạn đổi lấy khoản thanh toán; động từ chỉ việc thuê hoặc cho thuê.",
+      "collocations": [
+        "sign a lease",
+        "renew a lease",
+        "lease office space",
+        "lease equipment to a customer"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "lessee",
+          "meaning_vi": "bên thuê"
+        },
+        {
+          "pos": "noun",
+          "word": "lessor",
+          "meaning_vi": "bên cho thuê"
+        }
+      ],
+      "usage_note": "lease something from someone = thuê từ ai; lease something to someone = cho ai thuê. Lessee và lessor là thuật ngữ pháp lý."
+    }
+  },
+  {
+    "row": 20,
+    "word": "lock into",
+    "pos": "v.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lock",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Ràng buộc vào một cam kết khó thay đổi",
+      "explanation": "Làm cho ai khó thoát khỏi một thỏa thuận hoặc phương án.",
+      "collocations": [
+        "lock someone into a contract",
+        "be locked into a fixed rate",
+        "lock oneself into a long-term agreement"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "lock + người + into + N; thường gặp dạng bị động be locked into. Không nhất thiết tuyệt đối không thể thay đổi."
+    }
+  },
+  {
+    "row": 21,
+    "word": "occupy",
+    "pos": "v.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/occupy",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chiếm dụng, sử dụng một không gian",
+      "explanation": "Sử dụng hoặc ở trong một địa điểm; cũng có thể chiếm thời gian.",
+      "collocations": [
+        "occupy office space",
+        "occupy a building",
+        "occupy a seat"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "occupant",
+          "meaning_vi": "người đang sử dụng hoặc ở tại một nơi"
+        },
+        {
+          "pos": "noun",
+          "word": "occupancy",
+          "meaning_vi": "tình trạng hoặc tỷ lệ sử dụng chỗ"
+        }
+      ],
+      "usage_note": "occupy + tân ngữ trực tiếp; occupied rooms = phòng đang được sử dụng.",
+      "example": "Our company has occupied this office for five years.",
+      "example_translation": "Công ty chúng tôi đã sử dụng văn phòng này được năm năm."
+    }
+  },
+  {
+    "row": 22,
+    "word": "option",
+    "pos": "n.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/option",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Lựa chọn, phương án",
+      "explanation": "Một trong các khả năng có thể lựa chọn.",
+      "collocations": [
+        "consider the options",
+        "have the option to renew",
+        "an alternative option"
+      ],
+      "synonyms": [
+        "choice"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "optional",
+          "meaning_vi": "không bắt buộc"
+        }
+      ],
+      "usage_note": "option to + V; option of + V-ing."
+    }
+  },
+  {
+    "row": 23,
+    "word": "subject to",
+    "pos": "adj.",
+    "topic": "Renting and Leasing",
+    "source": "https://dictionary.cambridge.org/dictionary/english/subject-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chịu sự điều chỉnh; tùy thuộc vào",
+      "explanation": "Chịu tác động của quy định hoặc phụ thuộc vào một điều kiện.",
+      "collocations": [
+        "subject to approval",
+        "subject to change",
+        "subject to local regulations"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be subject to + N/V-ing. subject to approval = tùy thuộc vào việc phê duyệt; không nhầm với subject someone to something.",
+      "example": "The rental agreement is subject to local regulations.",
+      "example_translation": "Hợp đồng thuê chịu sự điều chỉnh của các quy định địa phương."
+    }
+  },
+  {
+    "row": 25,
+    "word": "conform",
+    "pos": "v.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/conform",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tuân theo, phù hợp với",
+      "explanation": "Đáp ứng tiêu chuẩn, quy tắc hoặc thông lệ.",
+      "collocations": [
+        "conform to safety standards",
+        "conform to regulations",
+        "conform to specifications"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "conformity",
+          "meaning_vi": "sự phù hợp"
+        },
+        {
+          "pos": "adjective",
+          "word": "conforming",
+          "meaning_vi": "phù hợp"
+        }
+      ],
+      "usage_note": "conform to + tiêu chuẩn; comply with + quy định. Không dùng conform như ngoại động từ trong nghĩa này."
+    }
+  },
+  {
+    "row": 26,
+    "word": "defect",
+    "pos": "n.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/defect",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khuyết tật, lỗi sản phẩm",
+      "explanation": "Điểm bất thường làm sản phẩm không đạt yêu cầu.",
+      "collocations": [
+        "manufacturing defect",
+        "detect a defect",
+        "a defect in the material"
+      ],
+      "synonyms": [
+        "flaw",
+        "fault"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "defective",
+          "meaning_vi": "bị lỗi"
+        }
+      ],
+      "usage_note": "defect in + bộ phận; defective + danh từ. Động từ defect (đào ngũ) là nghĩa khác.",
+      "example": "The technician discovered a defect in the cable.",
+      "example_translation": "Kỹ thuật viên phát hiện một lỗi ở dây cáp."
+    }
+  },
+  {
+    "row": 27,
+    "word": "enhance",
+    "pos": "v.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/enhance",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nâng cao, cải thiện",
+      "explanation": "Làm chất lượng, giá trị hoặc hiệu quả tốt hơn.",
+      "collocations": [
+        "enhance product quality",
+        "enhance performance",
+        "enhance the company's reputation"
+      ],
+      "synonyms": [
+        "improve"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "enhancement",
+          "meaning_vi": "sự cải thiện"
+        }
+      ],
+      "usage_note": "enhance + tân ngữ; không nhất thiết làm tăng số lượng."
+    }
+  },
+  {
+    "row": 28,
+    "word": "garment",
+    "pos": "n.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/garment",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Một món quần áo, sản phẩm may mặc",
+      "explanation": "Một vật dụng mặc trên người.",
+      "collocations": [
+        "garment factory",
+        "finished garments",
+        "garment production"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Danh từ đếm được: a garment, several garments; clothing thường không đếm được.",
+      "example": "The factory inspects every garment before packaging.",
+      "example_translation": "Nhà máy kiểm tra từng sản phẩm may mặc trước khi đóng gói."
+    }
+  },
+  {
+    "row": 29,
+    "word": "inspect",
+    "pos": "v.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/inspect",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Kiểm tra kỹ, kiểm định",
+      "explanation": "Xem xét một vật hoặc địa điểm để phát hiện vấn đề hoặc xác nhận tình trạng.",
+      "collocations": [
+        "inspect the equipment",
+        "inspect goods for defects",
+        "carry out an inspection"
+      ],
+      "synonyms": [
+        "examine"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "inspection",
+          "meaning_vi": "việc kiểm tra"
+        },
+        {
+          "pos": "noun",
+          "word": "inspector",
+          "meaning_vi": "người kiểm tra"
+        }
+      ],
+      "usage_note": "inspect + vật + for + lỗi cần tìm.",
+      "example": "The technicians inspect every safety device before shipment.",
+      "example_translation": "Các kỹ thuật viên kiểm tra từng thiết bị an toàn trước khi giao hàng."
+    }
+  },
+  {
+    "row": 30,
+    "word": "perceptive",
+    "pos": "adj.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/perceptive",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tinh ý, nhạy bén",
+      "explanation": "Có khả năng nhận ra hoặc hiểu những điều không dễ thấy.",
+      "collocations": [
+        "a perceptive manager",
+        "a perceptive observation",
+        "a perceptive comment"
+      ],
+      "synonyms": [
+        "insightful"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "perception",
+          "meaning_vi": "sự nhận thức"
+        },
+        {
+          "pos": "adverb",
+          "word": "perceptively",
+          "meaning_vi": "một cách tinh ý"
+        }
+      ],
+      "usage_note": "Dùng để đánh giá khả năng nhận xét hoặc hiểu tình huống; không đồng nghĩa với mọi nghĩa của intelligent."
+    }
+  },
+  {
+    "row": 32,
+    "word": "take back",
+    "pos": "v.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/take-back",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đem trả lại; lấy lại",
+      "explanation": "Đưa vật trở về nơi đã lấy; cũng có thể rút lại lời nói.",
+      "collocations": [
+        "take a product back",
+        "take back defective goods",
+        "take back a remark"
+      ],
+      "synonyms": [
+        "return"
+      ],
+      "word_families": [],
+      "usage_note": "Với đại từ: take it back, không dùng take back it.",
+      "example": "The customer took the defective appliance back to the store.",
+      "example_translation": "Khách hàng đem thiết bị bị lỗi trả lại cửa hàng."
+    }
+  },
+  {
+    "row": 33,
+    "word": "throw out",
+    "pos": "v.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/throw-out",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Vứt bỏ; đuổi ra ngoài",
+      "explanation": "Loại bỏ vật không cần thiết hoặc buộc người rời khỏi một nơi.",
+      "collocations": [
+        "throw out damaged goods",
+        "throw out old documents",
+        "be thrown out of a building"
+      ],
+      "synonyms": [
+        "discard"
+      ],
+      "word_families": [],
+      "usage_note": "Với đại từ: throw it out. Dùng discard trong văn bản trang trọng về loại bỏ vật.",
+      "example": "The workers threw out the damaged packaging.",
+      "example_translation": "Công nhân vứt bỏ bao bì đã hư hỏng."
+    }
+  },
+  {
+    "row": 34,
+    "word": "uniformly",
+    "pos": "adv.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/uniformly",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Một cách đồng đều, nhất quán",
+      "explanation": "Theo cùng một cách hoặc mức độ trong toàn bộ phạm vi.",
+      "collocations": [
+        "uniformly applied",
+        "uniformly distributed",
+        "uniformly high quality"
+      ],
+      "synonyms": [
+        "consistently"
+      ],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "uniform",
+          "meaning_vi": "đồng đều"
+        },
+        {
+          "pos": "noun",
+          "word": "uniformity",
+          "meaning_vi": "tính đồng đều"
+        }
+      ],
+      "usage_note": "Trạng từ bổ nghĩa động từ hoặc tính từ; uniformly applied không có nghĩa đồng phục."
+    }
+  },
+  {
+    "row": 35,
+    "word": "wrinkle",
+    "pos": "n.",
+    "topic": "Quality Control",
+    "source": "https://dictionary.cambridge.org/dictionary/english/wrinkle",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nếp nhăn, vết nhăn",
+      "explanation": "Nếp gấp nhỏ trên da, vải hoặc bề mặt vật liệu.",
+      "collocations": [
+        "a wrinkle in the fabric",
+        "remove wrinkles",
+        "smooth out wrinkles"
+      ],
+      "synonyms": [
+        "crease"
+      ],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "wrinkle",
+          "meaning_vi": "làm nhăn, bị nhăn"
+        },
+        {
+          "pos": "adjective",
+          "word": "wrinkled",
+          "meaning_vi": "bị nhăn"
+        }
+      ],
+      "usage_note": "Trong may mặc, wrinkle chỉ nếp nhăn trên vải.",
+      "example": "The inspector noticed a wrinkle in the fabric.",
+      "example_translation": "Nhân viên kiểm tra nhận thấy một nếp nhăn trên vải."
+    }
+  },
+  {
+    "row": 61,
+    "word": "conduct",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/conduct",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiến hành, tổ chức",
+      "explanation": "Thực hiện một hoạt động có tổ chức, chẳng hạn khảo sát hoặc phỏng vấn.",
+      "collocations": [
+        "conduct an interview",
+        "conduct a survey",
+        "conduct an investigation"
+      ],
+      "synonyms": [
+        "carry out"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "conduct",
+          "meaning_vi": "hành vi, cách cư xử"
+        }
+      ],
+      "usage_note": "conduct + hoạt động. Danh từ conduct mang nghĩa hành vi và có trọng âm khác; không đồng nhất hai nghĩa."
+    }
+  },
+  {
+    "row": 62,
+    "word": "generate",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/generate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tạo ra, phát sinh",
+      "explanation": "Làm xuất hiện một kết quả, sự quan tâm, nguồn thu hoặc năng lượng.",
+      "collocations": [
+        "generate interest",
+        "generate revenue",
+        "generate ideas"
+      ],
+      "synonyms": [
+        "produce",
+        "create"
+      ],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "generation",
+          "meaning_vi": "sự tạo ra; thế hệ"
+        },
+        {
+          "pos": "noun",
+          "word": "generator",
+          "meaning_vi": "thiết bị tạo ra"
+        }
+      ],
+      "usage_note": "generate interest = tạo sự quan tâm, không phải tạo lợi ích trong câu ví dụ.",
+      "example": "The new training program generated considerable interest among employees.",
+      "example_translation": "Chương trình đào tạo mới thu hút sự quan tâm đáng kể của nhân viên."
+    }
+  },
+  {
+    "row": 64,
+    "word": "keep up with",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/keep-up-with",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Theo kịp, bắt kịp",
+      "explanation": "Duy trì tốc độ hoặc mức độ hiểu biết tương ứng với sự thay đổi.",
+      "collocations": [
+        "keep up with technology",
+        "keep up with demand",
+        "keep up with new developments"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "keep up with + người/vật/sự thay đổi; không có nghĩa chắc chắn đạt mục tiêu."
+    }
+  },
+  {
+    "row": 65,
+    "word": "look up to",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/look-up-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Kính trọng, ngưỡng mộ",
+      "explanation": "Đánh giá cao một người và coi họ là tấm gương.",
+      "collocations": [
+        "look up to a mentor",
+        "look up to a colleague",
+        "someone to look up to"
+      ],
+      "synonyms": [
+        "admire",
+        "respect"
+      ],
+      "word_families": [],
+      "usage_note": "Cụm cố định look up to + người; look up a word = tra từ, nghĩa khác."
+    }
+  },
+  {
+    "row": 66,
+    "word": "mentor",
+    "pos": "n.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/mentor",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Người cố vấn, người hướng dẫn",
+      "explanation": "Người có kinh nghiệm giúp người khác phát triển trong học tập hoặc công việc.",
+      "collocations": [
+        "a career mentor",
+        "assign a mentor",
+        "seek advice from a mentor"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "mentor",
+          "meaning_vi": "cố vấn, hướng dẫn"
+        },
+        {
+          "pos": "noun",
+          "word": "mentoring",
+          "meaning_vi": "hoạt động cố vấn"
+        }
+      ],
+      "usage_note": "mentor to/for + người hoặc nhóm; phân biệt mentor với người quản lý trực tiếp.",
+      "example": "Each new employee is assigned a mentor.",
+      "example_translation": "Mỗi nhân viên mới được phân một người cố vấn."
+    }
+  },
+  {
+    "row": 69,
+    "word": "set up",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/set-up",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sắp xếp, thiết lập, thành lập",
+      "explanation": "Chuẩn bị một hoạt động hoặc tạo lập một hệ thống, tổ chức.",
+      "collocations": [
+        "set up a meeting",
+        "set up an account",
+        "set up a company"
+      ],
+      "synonyms": [
+        "arrange",
+        "establish"
+      ],
+      "word_families": [],
+      "usage_note": "set up a meeting = sắp xếp cuộc họp; với đại từ: set it up. Danh từ setup hoặc set-up chỉ cách bố trí."
+    }
+  },
+  {
+    "row": 70,
+    "word": "success",
+    "pos": "n.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/success",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự thành công; người hoặc việc thành công",
+      "explanation": "Việc đạt được mục tiêu; cũng có thể chỉ một người hoặc việc đạt kết quả tốt.",
+      "collocations": [
+        "achieve success",
+        "a great success",
+        "the success of a project"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "succeed",
+          "meaning_vi": "thành công"
+        },
+        {
+          "pos": "adjective",
+          "word": "successful",
+          "meaning_vi": "thành công"
+        },
+        {
+          "pos": "adverb",
+          "word": "successfully",
+          "meaning_vi": "một cách thành công"
+        }
+      ],
+      "usage_note": "success in + N/V-ing; succeed in + V-ing. success có thể đếm được khi chỉ một việc thành công."
+    }
+  },
+  {
+    "row": 71,
+    "word": "training",
+    "pos": "n.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/training",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự đào tạo, huấn luyện",
+      "explanation": "Quá trình học kỹ năng cần thiết cho công việc.",
+      "collocations": [
+        "staff training",
+        "on-the-job training",
+        "receive training"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "train",
+          "meaning_vi": "đào tạo"
+        },
+        {
+          "pos": "noun",
+          "word": "trainer",
+          "meaning_vi": "người đào tạo"
+        },
+        {
+          "pos": "noun",
+          "word": "trainee",
+          "meaning_vi": "người đang được đào tạo"
+        }
+      ],
+      "usage_note": "Thường không đếm được: receive training; dùng a training course/session khi đếm khóa hoặc buổi học."
+    }
+  },
+  {
+    "row": 72,
+    "word": "update",
+    "pos": "v.",
+    "topic": "Hiring and Training",
+    "source": "https://dictionary.cambridge.org/dictionary/english/update",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cập nhật; thông báo thông tin mới",
+      "explanation": "Bổ sung thông tin mới vào tài liệu hoặc cho người khác biết tình hình mới nhất.",
+      "collocations": [
+        "update a document",
+        "update someone on progress",
+        "update the records"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "update",
+          "meaning_vi": "bản cập nhật, thông tin mới"
+        },
+        {
+          "pos": "adjective",
+          "word": "updated",
+          "meaning_vi": "đã cập nhật"
+        }
+      ],
+      "usage_note": "update someone on + chủ đề; update + hệ thống/tài liệu. Hai cách dùng khác nhau.",
+      "example": "The HR manager updated employees on the new policy.",
+      "example_translation": "Trưởng phòng nhân sự thông báo cho nhân viên về chính sách mới."
+    }
+  }
+]

@@ -1,0 +1,3116 @@
+[
+  {
+    "row": 110,
+    "word": "museum",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "03800563"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bảo tàng",
+      "explanation": "Nơi lưu giữ và trưng bày hiện vật có giá trị văn hóa, lịch sử hoặc khoa học.",
+      "collocations": [
+        "visit a museum",
+        "museum admission",
+        "museum exhibits"
+      ],
+      "usage_note": "Danh từ đếm được: a museum.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 111,
+    "word": "acquire",
+    "pos": "v.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "02210855"
+      ],
+      [
+        "verb",
+        "00524682"
+      ],
+      [
+        "verb",
+        "00094460"
+      ],
+      [
+        "verb",
+        "02695378"
+      ],
+      [
+        "verb",
+        "02288295"
+      ],
+      [
+        "verb",
+        "00597915"
+      ],
+      [
+        "verb",
+        "00545557"
+      ]
+    ],
+    "patch": {
+      "meaning": "Có được; tiếp thu",
+      "explanation": "Có được tài sản, kiến thức hoặc kỹ năng qua mua, học hoặc nỗ lực.",
+      "collocations": [
+        "acquire knowledge",
+        "acquire skills",
+        "acquire a painting"
+      ],
+      "usage_note": "acquire + tân ngữ; acquisition là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 112,
+    "word": "admire",
+    "pos": "v.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01827858"
+      ],
+      [
+        "verb",
+        "02164694"
+      ]
+    ],
+    "patch": {
+      "meaning": "Ngưỡng mộ; thưởng ngoạn",
+      "explanation": "Cảm thấy kính trọng hoặc đánh giá cao vẻ đẹp, phẩm chất.",
+      "collocations": [
+        "admire someone's work",
+        "admire a painting",
+        "admire someone for their courage"
+      ],
+      "usage_note": "admire someone for + N/V-ing.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 113,
+    "word": "collection",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "07951464"
+      ],
+      [
+        "noun",
+        "06591442"
+      ],
+      [
+        "noun",
+        "06513764"
+      ],
+      [
+        "noun",
+        "01014066"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bộ sưu tập; sự thu thập",
+      "explanation": "Nhóm vật được tập hợp hoặc hoạt động thu thập.",
+      "collocations": [
+        "art collection",
+        "permanent collection",
+        "collection of photographs"
+      ],
+      "usage_note": "a collection of + N; collector là người sưu tập.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 114,
+    "word": "criticism",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "06710546"
+      ],
+      [
+        "noun",
+        "05734018"
+      ],
+      [
+        "noun",
+        "06374587"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự phê bình; lời chỉ trích",
+      "explanation": "Nhận xét đánh giá, có thể chỉ ra khuyết điểm hoặc phân tích tác phẩm.",
+      "collocations": [
+        "constructive criticism",
+        "art criticism",
+        "face criticism"
+      ],
+      "usage_note": "criticism of + đối tượng.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 115,
+    "word": "express",
+    "pos": "v.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "06265475"
+      ],
+      [
+        "noun",
+        "03306385"
+      ],
+      [
+        "noun",
+        "01106460"
+      ],
+      [
+        "verb",
+        "00943837"
+      ],
+      [
+        "verb",
+        "00940384"
+      ],
+      [
+        "verb",
+        "01061017"
+      ],
+      [
+        "verb",
+        "01061481"
+      ],
+      [
+        "verb",
+        "02144460"
+      ],
+      [
+        "verb",
+        "01351754"
+      ],
+      [
+        "verb",
+        "01031756"
+      ],
+      [
+        "adj",
+        "00941148"
+      ],
+      [
+        "adj",
+        "00977699"
+      ],
+      [
+        "adv",
+        "00334790"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bày tỏ, diễn đạt",
+      "explanation": "Truyền đạt cảm xúc, suy nghĩ hoặc ý tưởng.",
+      "collocations": [
+        "express concern",
+        "express an opinion",
+        "express appreciation"
+      ],
+      "usage_note": "express + O; expression là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 117,
+    "word": "leisure",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "15137676"
+      ],
+      [
+        "noun",
+        "01065286"
+      ]
+    ],
+    "patch": {
+      "meaning": "Thời gian rảnh rỗi",
+      "explanation": "Thời gian không bị ràng buộc bởi công việc hoặc nghĩa vụ.",
+      "collocations": [
+        "leisure time",
+        "leisure activities",
+        "at your leisure"
+      ],
+      "usage_note": "at your leisure = khi thuận tiện; permanent collection = bộ sưu tập thường trực.",
+      "example_translation": "Chúng ta có thể đến xem bộ sưu tập thường trực khi nào thuận tiện.",
+      "synonyms": [],
+      "word_families": [],
+      "example": "We can go to the permanent collection at our leisure."
+    },
+    "original_example": "We can go to the permanent collection at our leisure.",
+    "original_example_translation": "Chúng tôi có thể đi góp nhặt/sưu tập thường xuyên vào lúc chúng tôi rảnh rỗi."
+  },
+  {
+    "row": 118,
+    "word": "respond",
+    "pos": "v.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00717358"
+      ],
+      [
+        "verb",
+        "00815686"
+      ],
+      [
+        "verb",
+        "00718737"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phản hồi; phản ứng",
+      "explanation": "Trả lời hoặc có phản ứng với một sự việc.",
+      "collocations": [
+        "respond to feedback",
+        "respond promptly",
+        "respond to an inquiry"
+      ],
+      "usage_note": "respond to + N; response là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 120,
+    "word": "significant",
+    "pos": "adj.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adj",
+        "02161432"
+      ],
+      [
+        "adj",
+        "00625055"
+      ],
+      [
+        "adj",
+        "02165655"
+      ],
+      [
+        "adj",
+        "01497387"
+      ]
+    ],
+    "patch": {
+      "meaning": "Quan trọng; đáng kể",
+      "explanation": "Có tầm quan trọng hoặc mức độ đủ lớn để đáng chú ý.",
+      "collocations": [
+        "significant increase",
+        "significant change",
+        "significant contribution"
+      ],
+      "usage_note": "significant không nhất thiết chỉ kích thước; significantly là trạng từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 121,
+    "word": "specialize",
+    "pos": "v.",
+    "topic": "Museums",
+    "source": "https://dictionary.cambridge.org/dictionary/english/specialize",
+    "evidence": "dictionary-search-result-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00437449"
+      ],
+      [
+        "verb",
+        "01021973"
+      ],
+      [
+        "verb",
+        "00437732"
+      ],
+      [
+        "verb",
+        "02446164"
+      ],
+      [
+        "verb",
+        "00119266"
+      ]
+    ],
+    "patch": {
+      "meaning": "Chuyên về",
+      "explanation": "Tập trung vào một lĩnh vực chuyên môn hoặc hoạt động.",
+      "collocations": [
+        "specialize in restoration",
+        "specialize in law",
+        "specialize in designing exhibits"
+      ],
+      "usage_note": "specialize in + N/V-ing; Anh-Anh cũng viết specialise.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 122,
+    "word": "spectrum",
+    "pos": "n.",
+    "topic": "Museums",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "11420831"
+      ],
+      [
+        "noun",
+        "05128219"
+      ]
+    ],
+    "patch": {
+      "meaning": "Quang phổ; dải, phạm vi",
+      "explanation": "Dải các thành phần của sóng hoặc một phạm vi gồm nhiều mức độ, loại.",
+      "collocations": [
+        "visible spectrum",
+        "a broad spectrum of views",
+        "opposite ends of the spectrum"
+      ],
+      "usage_note": "Nghĩa vật lý khác nghĩa phạm vi trừu tượng.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 183,
+    "word": "movie",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "06613686"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bộ phim",
+      "explanation": "Tác phẩm hình ảnh chuyển động được trình chiếu.",
+      "collocations": [
+        "watch a movie",
+        "movie theater",
+        "movie director"
+      ],
+      "usage_note": "movie thông dụng trong Anh-Mỹ; film cũng thường dùng.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 184,
+    "word": "attainment",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00062806"
+      ],
+      [
+        "noun",
+        "00048656"
+      ],
+      [
+        "noun",
+        "05637558"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự đạt được; thành tựu",
+      "explanation": "Việc đạt một mục tiêu hoặc năng lực sau nỗ lực.",
+      "collocations": [
+        "attainment of a goal",
+        "educational attainment",
+        "level of attainment"
+      ],
+      "usage_note": "attainment of + N; attain là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 185,
+    "word": "combine",
+    "pos": "v.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "03075634"
+      ],
+      [
+        "noun",
+        "08236621"
+      ],
+      [
+        "noun",
+        "07373803"
+      ],
+      [
+        "verb",
+        "02631163"
+      ],
+      [
+        "verb",
+        "00193486"
+      ],
+      [
+        "verb",
+        "01461328"
+      ],
+      [
+        "verb",
+        "02309008"
+      ],
+      [
+        "verb",
+        "02377938"
+      ],
+      [
+        "verb",
+        "01385170"
+      ],
+      [
+        "verb",
+        "00394813"
+      ]
+    ],
+    "patch": {
+      "meaning": "Kết hợp",
+      "explanation": "Đưa các yếu tố hoặc hoạt động lại với nhau.",
+      "collocations": [
+        "combine techniques",
+        "combine A with B",
+        "combine resources"
+      ],
+      "usage_note": "combine A with B; combination là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 186,
+    "word": "continue",
+    "pos": "v.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "02684924"
+      ],
+      [
+        "verb",
+        "00781000"
+      ],
+      [
+        "verb",
+        "02679899"
+      ],
+      [
+        "verb",
+        "01995549"
+      ],
+      [
+        "verb",
+        "02410175"
+      ],
+      [
+        "verb",
+        "02747922"
+      ],
+      [
+        "verb",
+        "02747709"
+      ],
+      [
+        "verb",
+        "02727462"
+      ],
+      [
+        "verb",
+        "02687916"
+      ],
+      [
+        "verb",
+        "00118523"
+      ]
+    ],
+    "patch": {
+      "meaning": "Tiếp tục, duy trì",
+      "explanation": "Không dừng hoặc bắt đầu lại hoạt động đang thực hiện.",
+      "collocations": [
+        "continue working",
+        "continue to improve",
+        "continue a discussion"
+      ],
+      "usage_note": "continue + V-ing hoặc to V.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 187,
+    "word": "description",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "06724763"
+      ],
+      [
+        "noun",
+        "07201365"
+      ],
+      [
+        "noun",
+        "05840076"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự mô tả; bản mô tả",
+      "explanation": "Thông tin bằng lời trình bày đặc điểm của một vật hoặc sự việc.",
+      "collocations": [
+        "detailed description",
+        "job description",
+        "description of a scene"
+      ],
+      "usage_note": "description of + N; describe là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 188,
+    "word": "disperse",
+    "pos": "v.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01376245"
+      ],
+      [
+        "verb",
+        "02030424"
+      ],
+      [
+        "verb",
+        "00330565"
+      ],
+      [
+        "verb",
+        "02028994"
+      ],
+      [
+        "verb",
+        "01616608"
+      ],
+      [
+        "verb",
+        "00968211"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phân tán; giải tán",
+      "explanation": "Làm cho các thành phần tách ra nhiều hướng hoặc tự tản đi.",
+      "collocations": [
+        "disperse a crowd",
+        "crowds disperse",
+        "disperse throughout an area"
+      ],
+      "usage_note": "Có thể dùng nội hoặc ngoại động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 189,
+    "word": "entertainment",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00429048"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự giải trí; hoạt động giải trí",
+      "explanation": "Hoạt động mang lại sự thích thú cho người xem hoặc tham gia.",
+      "collocations": [
+        "live entertainment",
+        "provide entertainment",
+        "entertainment industry"
+      ],
+      "usage_note": "Thường không đếm được trong nghĩa giải trí nói chung.",
+      "example_translation": "Khách sạn không có hoạt động giải trí dành cho con em của khách.",
+      "example": "There was no entertainment for the guests' children at the hotel.",
+      "synonyms": [],
+      "word_families": []
+    },
+    "original_example": "There was not entertainment for children of guests at the hotel.",
+    "original_example_translation": "Không có trò giải trí nào cho những vị khách trẻ em ở khách sạn."
+  },
+  {
+    "row": 190,
+    "word": "influence",
+    "pos": "v.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05194151"
+      ],
+      [
+        "noun",
+        "00157081"
+      ],
+      [
+        "noun",
+        "05692910"
+      ],
+      [
+        "noun",
+        "11414608"
+      ],
+      [
+        "noun",
+        "10461747"
+      ],
+      [
+        "verb",
+        "02536557"
+      ],
+      [
+        "verb",
+        "00701040"
+      ],
+      [
+        "verb",
+        "00776523"
+      ]
+    ],
+    "patch": {
+      "meaning": "Ảnh hưởng, tác động",
+      "explanation": "Làm thay đổi suy nghĩ, hành vi hoặc kết quả.",
+      "collocations": [
+        "influence decisions",
+        "influence behavior",
+        "influence public opinion"
+      ],
+      "usage_note": "Động từ influence + O; danh từ influence on + N. Ví dụ cũ dùng danh từ.",
+      "example": "My father's advice influenced my decisions.",
+      "example_translation": "Lời khuyên của cha tôi đã ảnh hưởng đến các quyết định của tôi.",
+      "synonyms": [],
+      "word_families": []
+    },
+    "original_example": "My father was the biggest influence on my character.",
+    "original_example_translation": "Bố tôi là người ảnh hưởng lớn nhất tới tính cách tôi."
+  },
+  {
+    "row": 191,
+    "word": "range",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05125377"
+      ],
+      [
+        "noun",
+        "08628921"
+      ],
+      [
+        "noun",
+        "08629199"
+      ],
+      [
+        "noun",
+        "09403734"
+      ],
+      [
+        "noun",
+        "04053218"
+      ],
+      [
+        "noun",
+        "08399586"
+      ],
+      [
+        "noun",
+        "08000304"
+      ],
+      [
+        "noun",
+        "05623628"
+      ],
+      [
+        "noun",
+        "04330340"
+      ],
+      [
+        "verb",
+        "02727039"
+      ],
+      [
+        "verb",
+        "01881180"
+      ],
+      [
+        "verb",
+        "02741149"
+      ],
+      [
+        "verb",
+        "02690384"
+      ],
+      [
+        "verb",
+        "01474209"
+      ],
+      [
+        "verb",
+        "01576165"
+      ],
+      [
+        "verb",
+        "01204439"
+      ],
+      [
+        "verb",
+        "00658052"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phạm vi; một loạt",
+      "explanation": "Giới hạn hoặc tập hợp nhiều loại khác nhau.",
+      "collocations": [
+        "a wide range of films",
+        "price range",
+        "range of options"
+      ],
+      "usage_note": "a range of + danh từ số nhiều; range from A to B là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 192,
+    "word": "release",
+    "pos": "v.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "04073208"
+      ],
+      [
+        "noun",
+        "00095502"
+      ],
+      [
+        "noun",
+        "13549672"
+      ],
+      [
+        "noun",
+        "06747484"
+      ],
+      [
+        "noun",
+        "00216174"
+      ],
+      [
+        "noun",
+        "07333649"
+      ],
+      [
+        "noun",
+        "06552814"
+      ],
+      [
+        "noun",
+        "04073425"
+      ],
+      [
+        "noun",
+        "01264447"
+      ],
+      [
+        "noun",
+        "00329619"
+      ],
+      [
+        "noun",
+        "00213694"
+      ],
+      [
+        "noun",
+        "00210940"
+      ],
+      [
+        "verb",
+        "01474550"
+      ],
+      [
+        "verb",
+        "02421374"
+      ],
+      [
+        "verb",
+        "01436518"
+      ],
+      [
+        "verb",
+        "00967625"
+      ],
+      [
+        "verb",
+        "00104868"
+      ],
+      [
+        "verb",
+        "00069295"
+      ],
+      [
+        "verb",
+        "02494047"
+      ],
+      [
+        "verb",
+        "02316304"
+      ],
+      [
+        "verb",
+        "01757994"
+      ],
+      [
+        "verb",
+        "00269682"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phát hành; công bố",
+      "explanation": "Đưa sản phẩm hoặc thông tin ra công chúng.",
+      "collocations": [
+        "release an album",
+        "release a film",
+        "release a statement"
+      ],
+      "usage_note": "release + O; release date = ngày phát hành.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 193,
+    "word": "representation",
+    "pos": "n.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05926676"
+      ],
+      [
+        "noun",
+        "04076846"
+      ],
+      [
+        "noun",
+        "01217499"
+      ],
+      [
+        "noun",
+        "14000403"
+      ],
+      [
+        "noun",
+        "08337108"
+      ],
+      [
+        "noun",
+        "07203388"
+      ],
+      [
+        "noun",
+        "06893885"
+      ],
+      [
+        "noun",
+        "06739782"
+      ],
+      [
+        "noun",
+        "05187711"
+      ],
+      [
+        "noun",
+        "00898518"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự thể hiện; sự đại diện",
+      "explanation": "Cách một đối tượng được mô tả hoặc việc đại diện cho ai đó.",
+      "collocations": [
+        "visual representation",
+        "representation of poverty",
+        "accurate representation"
+      ],
+      "usage_note": "representation of + đối tượng; represent là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 194,
+    "word": "separately",
+    "pos": "adv.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adv",
+        "00207668"
+      ]
+    ],
+    "patch": {
+      "meaning": "Riêng biệt",
+      "explanation": "Không cùng nhau hoặc không gộp chung.",
+      "collocations": [
+        "sit separately",
+        "pay separately",
+        "consider separately"
+      ],
+      "usage_note": "separately là trạng từ; separate là tính từ hoặc động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 195,
+    "word": "successive",
+    "pos": "adj.",
+    "topic": "Movies",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adj",
+        "01667729"
+      ]
+    ],
+    "patch": {
+      "meaning": "Liên tiếp, kế tiếp",
+      "explanation": "Xảy ra lần lượt mà không có khoảng xen giữa đáng kể.",
+      "collocations": [
+        "successive years",
+        "successive wins",
+        "successive stages"
+      ],
+      "usage_note": "successive đứng trước danh từ; không đồng nghĩa successful.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 281,
+    "word": "media",
+    "pos": "n.",
+    "topic": "Media",
+    "source": "https://dictionary.cambridge.org/dictionary/english/media",
+    "evidence": "dictionary-search-result-retrieved",
+    "wordnet_offsets": [],
+    "patch": {
+      "meaning": "Các phương tiện truyền thông",
+      "explanation": "Các kênh phổ biến tin tức và thông tin tới công chúng.",
+      "collocations": [
+        "mass media",
+        "media coverage",
+        "social media"
+      ],
+      "usage_note": "the media chỉ truyền thông nói chung; media coverage = mức độ đưa tin.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 282,
+    "word": "assignment",
+    "pos": "n.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00730247"
+      ],
+      [
+        "noun",
+        "06545528"
+      ],
+      [
+        "noun",
+        "00164345"
+      ],
+      [
+        "noun",
+        "13254237"
+      ],
+      [
+        "noun",
+        "00796586"
+      ],
+      [
+        "noun",
+        "00163779"
+      ]
+    ],
+    "patch": {
+      "meaning": "Nhiệm vụ; bài tập được giao",
+      "explanation": "Công việc mà một người được giao thực hiện.",
+      "collocations": [
+        "complete an assignment",
+        "reporting assignment",
+        "submit an assignment"
+      ],
+      "usage_note": "turn in an assignment = nộp bài; assign là động từ.",
+      "example_translation": "Bài được giao này phải nộp trước nửa đêm.",
+      "synonyms": [],
+      "word_families": [],
+      "example": "This assignment has to be turned in before midnight."
+    },
+    "original_example": "This assignment has to be turned in before midnight.",
+    "original_example_translation": "Công việc được giao này phải được thực hiện trước nửa đêm."
+  },
+  {
+    "row": 283,
+    "word": "choose",
+    "pos": "v.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00674607"
+      ],
+      [
+        "verb",
+        "00679389"
+      ],
+      [
+        "verb",
+        "00679937"
+      ]
+    ],
+    "patch": {
+      "meaning": "Chọn, lựa chọn",
+      "explanation": "Quyết định lấy một phương án trong số các lựa chọn.",
+      "collocations": [
+        "choose an option",
+        "choose between alternatives",
+        "choose to participate"
+      ],
+      "usage_note": "choose–chose–chosen; choose to V.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 284,
+    "word": "constantly",
+    "pos": "adv.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adv",
+        "00020476"
+      ],
+      [
+        "adv",
+        "00020280"
+      ]
+    ],
+    "patch": {
+      "meaning": "Liên tục, không ngừng",
+      "explanation": "Xảy ra thường xuyên hoặc không gián đoạn.",
+      "collocations": [
+        "constantly changing",
+        "constantly updated",
+        "constantly looking for"
+      ],
+      "usage_note": "constantly là trạng từ; constant là tính từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 285,
+    "word": "constitute",
+    "pos": "v.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "02620587"
+      ],
+      [
+        "verb",
+        "02396205"
+      ],
+      [
+        "verb",
+        "02621395"
+      ],
+      [
+        "verb",
+        "01647229"
+      ]
+    ],
+    "patch": {
+      "meaning": "Cấu thành; tạo nên",
+      "explanation": "Là thành phần tạo nên một tổng thể hoặc được xem là một điều gì đó.",
+      "collocations": [
+        "constitute a majority",
+        "constitute a violation",
+        "constitute a risk"
+      ],
+      "usage_note": "constitute + O; không dùng constitute of trong cấu trúc chủ động này.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 286,
+    "word": "decision",
+    "pos": "n.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00162632"
+      ],
+      [
+        "noun",
+        "05838176"
+      ],
+      [
+        "noun",
+        "07293678"
+      ],
+      [
+        "noun",
+        "07293546"
+      ],
+      [
+        "noun",
+        "04863969"
+      ]
+    ],
+    "patch": {
+      "meaning": "Quyết định",
+      "explanation": "Lựa chọn hoặc kết luận đạt được sau khi cân nhắc.",
+      "collocations": [
+        "make a decision",
+        "reach a decision",
+        "final decision"
+      ],
+      "usage_note": "make a decision; decide to V.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 287,
+    "word": "disseminate",
+    "pos": "v.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00968211"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phổ biến, truyền bá",
+      "explanation": "Làm cho thông tin hoặc ý tưởng được nhiều người biết đến.",
+      "collocations": [
+        "disseminate information",
+        "disseminate findings",
+        "disseminate news"
+      ],
+      "usage_note": "disseminate + thông tin; dissemination là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 288,
+    "word": "impact",
+    "pos": "n.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "07338552"
+      ],
+      [
+        "noun",
+        "11414411"
+      ],
+      [
+        "noun",
+        "00157957"
+      ],
+      [
+        "noun",
+        "01172252"
+      ],
+      [
+        "verb",
+        "01343482"
+      ],
+      [
+        "verb",
+        "00137313"
+      ]
+    ],
+    "patch": {
+      "meaning": "Tác động, ảnh hưởng",
+      "explanation": "Hệ quả hoặc ảnh hưởng đáng kể của một sự kiện.",
+      "collocations": [
+        "have an impact on",
+        "economic impact",
+        "significant impact"
+      ],
+      "usage_note": "Danh từ impact on + N; impact cũng có thể là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 289,
+    "word": "in-depth",
+    "pos": "adj.",
+    "topic": "Media",
+    "source": "https://dictionary.cambridge.org/dictionary/english/in-depth",
+    "evidence": "dictionary-search-result-retrieved",
+    "wordnet_offsets": [],
+    "patch": {
+      "meaning": "Chuyên sâu, kỹ lưỡng",
+      "explanation": "Xem xét một chủ đề với nhiều chi tiết thay vì chỉ bề mặt.",
+      "collocations": [
+        "in-depth analysis",
+        "in-depth coverage",
+        "in-depth interview"
+      ],
+      "usage_note": "in-depth trước danh từ; discuss in depth không gạch nối.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 290,
+    "word": "investigate",
+    "pos": "v.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00789138"
+      ],
+      [
+        "verb",
+        "00785962"
+      ]
+    ],
+    "patch": {
+      "meaning": "Điều tra, khảo sát",
+      "explanation": "Tìm hiểu sự kiện hoặc vấn đề một cách có hệ thống.",
+      "collocations": [
+        "investigate a complaint",
+        "investigate the facts",
+        "investigate an incident"
+      ],
+      "usage_note": "investigate + O; investigation là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 291,
+    "word": "link",
+    "pos": "n.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "13792692"
+      ],
+      [
+        "noun",
+        "03673971"
+      ],
+      [
+        "noun",
+        "14419164"
+      ],
+      [
+        "noun",
+        "13870805"
+      ],
+      [
+        "noun",
+        "13654777"
+      ],
+      [
+        "noun",
+        "06586471"
+      ],
+      [
+        "noun",
+        "06261260"
+      ],
+      [
+        "noun",
+        "04042795"
+      ],
+      [
+        "noun",
+        "03674270"
+      ],
+      [
+        "verb",
+        "00713167"
+      ],
+      [
+        "verb",
+        "01354673"
+      ],
+      [
+        "verb",
+        "02622234"
+      ],
+      [
+        "verb",
+        "01492052"
+      ]
+    ],
+    "patch": {
+      "meaning": "Mối liên hệ; liên kết",
+      "explanation": "Sự kết nối giữa người, vật hoặc sự kiện.",
+      "collocations": [
+        "a link between A and B",
+        "direct link",
+        "establish a link"
+      ],
+      "usage_note": "link between A and B; link A to B là cấu trúc động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 292,
+    "word": "subscribe",
+    "pos": "v.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "02299110"
+      ],
+      [
+        "verb",
+        "00996485"
+      ],
+      [
+        "verb",
+        "00806314"
+      ],
+      [
+        "verb",
+        "02299269"
+      ],
+      [
+        "verb",
+        "02209745"
+      ]
+    ],
+    "patch": {
+      "meaning": "Đăng ký nhận hoặc sử dụng định kỳ",
+      "explanation": "Đăng ký để được nhận nội dung hoặc sử dụng một dịch vụ.",
+      "collocations": [
+        "subscribe to a magazine",
+        "subscribe to a channel",
+        "subscribe to a service"
+      ],
+      "usage_note": "subscribe to + N; subscription là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 293,
+    "word": "thorough",
+    "pos": "adj.",
+    "topic": "Media",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adj",
+        "00311505"
+      ],
+      [
+        "adj",
+        "00522463"
+      ]
+    ],
+    "patch": {
+      "meaning": "Kỹ lưỡng, toàn diện",
+      "explanation": "Thực hiện cẩn thận và bao quát đầy đủ chi tiết cần thiết.",
+      "collocations": [
+        "thorough research",
+        "thorough examination",
+        "thorough review"
+      ],
+      "usage_note": "thorough là tính từ; thoroughly là trạng từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 368,
+    "word": "action",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00037396"
+      ],
+      [
+        "noun",
+        "14006945"
+      ],
+      [
+        "noun",
+        "00952963"
+      ],
+      [
+        "noun",
+        "13518963"
+      ],
+      [
+        "noun",
+        "06373513"
+      ],
+      [
+        "noun",
+        "04835950"
+      ],
+      [
+        "noun",
+        "02677718"
+      ],
+      [
+        "noun",
+        "01181902"
+      ],
+      [
+        "noun",
+        "01182312"
+      ],
+      [
+        "noun",
+        "00576451"
+      ],
+      [
+        "verb",
+        "02582042"
+      ],
+      [
+        "verb",
+        "01640855"
+      ]
+    ],
+    "patch": {
+      "meaning": "Hành động; diễn biến",
+      "explanation": "Việc được thực hiện hoặc chuỗi diễn biến trong tác phẩm.",
+      "collocations": [
+        "take action",
+        "action film",
+        "dramatic action"
+      ],
+      "usage_note": "take action = hành động; action film là phim hành động.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 370,
+    "word": "audience",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "08221897"
+      ],
+      [
+        "noun",
+        "08222293"
+      ],
+      [
+        "noun",
+        "14484778"
+      ],
+      [
+        "noun",
+        "07143624"
+      ]
+    ],
+    "patch": {
+      "meaning": "Khán giả, người nghe",
+      "explanation": "Nhóm người xem, nghe một buổi biểu diễn hoặc nội dung.",
+      "collocations": [
+        "live audience",
+        "target audience",
+        "large audience"
+      ],
+      "usage_note": "audience chỉ tập thể; nói millions of viewers khi đếm từng người.",
+      "example": "The programme attracts a large audience around the world.",
+      "example_translation": "Chương trình thu hút đông đảo khán giả trên khắp thế giới.",
+      "synonyms": [],
+      "word_families": []
+    },
+    "original_example": "Millions of audiences all over the world enjoy this programme.",
+    "original_example_translation": "Hàng triệu khán giả trên toàn thế giới yêu thích chương trình này."
+  },
+  {
+    "row": 371,
+    "word": "creative",
+    "pos": "adj.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adj",
+        "00643250"
+      ],
+      [
+        "adj",
+        "00585202"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sáng tạo",
+      "explanation": "Có khả năng tạo ra ý tưởng hoặc tác phẩm mới.",
+      "collocations": [
+        "creative ideas",
+        "creative team",
+        "creative approach"
+      ],
+      "usage_note": "creative là tính từ; creativity là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 372,
+    "word": "dialogue",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "07136206"
+      ],
+      [
+        "noun",
+        "07010541"
+      ],
+      [
+        "noun",
+        "06366391"
+      ],
+      [
+        "noun",
+        "07148192"
+      ]
+    ],
+    "patch": {
+      "meaning": "Lời thoại; cuộc đối thoại",
+      "explanation": "Lời nói trao đổi giữa các nhân vật hoặc người tham gia.",
+      "collocations": [
+        "write dialogue",
+        "film dialogue",
+        "open a dialogue"
+      ],
+      "usage_note": "dialogue between + các bên; trong phim chỉ lời thoại.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 373,
+    "word": "element",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05868954"
+      ],
+      [
+        "noun",
+        "03081021"
+      ],
+      [
+        "noun",
+        "14622893"
+      ],
+      [
+        "noun",
+        "08568579"
+      ],
+      [
+        "noun",
+        "14840755"
+      ],
+      [
+        "noun",
+        "13934465"
+      ],
+      [
+        "noun",
+        "13877408"
+      ]
+    ],
+    "patch": {
+      "meaning": "Yếu tố, thành phần",
+      "explanation": "Một phần cấu thành của một tổng thể.",
+      "collocations": [
+        "key element",
+        "essential element",
+        "element of surprise"
+      ],
+      "usage_note": "element of + tổng thể.",
+      "example_translation": "Khán giả là một yếu tố thiết yếu của sân khấu biểu diễn trực tiếp.",
+      "synonyms": [],
+      "word_families": [],
+      "example": "The audience is an essential element of live theater."
+    },
+    "original_example": "The audience is an essential element of live theater.",
+    "original_example_translation": "Khán giả là một yếu tố thiết yếu của nhà hát sống (nhà hát trực tiếp)."
+  },
+  {
+    "row": 374,
+    "word": "experience",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05758059"
+      ],
+      [
+        "noun",
+        "05984584"
+      ],
+      [
+        "noun",
+        "07285403"
+      ],
+      [
+        "verb",
+        "02110220"
+      ],
+      [
+        "verb",
+        "00596644"
+      ],
+      [
+        "verb",
+        "02108026"
+      ],
+      [
+        "verb",
+        "01771535"
+      ],
+      [
+        "verb",
+        "00121046"
+      ]
+    ],
+    "patch": {
+      "meaning": "Kinh nghiệm; trải nghiệm",
+      "explanation": "Kiến thức, kỹ năng tích lũy từ thực tế hoặc một sự việc đã trải qua.",
+      "collocations": [
+        "work experience",
+        "experience in teaching",
+        "a memorable experience"
+      ],
+      "usage_note": "Kinh nghiệm thường không đếm được; trải nghiệm cụ thể đếm được.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 375,
+    "word": "occur",
+    "pos": "v.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00339934"
+      ],
+      [
+        "verb",
+        "00723349"
+      ],
+      [
+        "verb",
+        "02612368"
+      ]
+    ],
+    "patch": {
+      "meaning": "Xảy ra; xuất hiện",
+      "explanation": "Diễn ra hoặc phát sinh t���i một thời điểm.",
+      "collocations": [
+        "occur unexpectedly",
+        "occur during an event",
+        "occur frequently"
+      ],
+      "usage_note": "occur là nội động từ; occurred, occurring.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 376,
+    "word": "perform",
+    "pos": "v.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01712704"
+      ],
+      [
+        "verb",
+        "02374764"
+      ],
+      [
+        "verb",
+        "01714208"
+      ],
+      [
+        "verb",
+        "02561995"
+      ]
+    ],
+    "patch": {
+      "meaning": "Biểu diễn; thực hiện",
+      "explanation": "Trình diễn trước khán giả hoặc tiến hành một nhiệm vụ.",
+      "collocations": [
+        "perform on stage",
+        "perform a play",
+        "perform a task"
+      ],
+      "usage_note": "performance là danh từ; performer là người biểu diễn.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 377,
+    "word": "rehearse",
+    "pos": "v.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01723224"
+      ]
+    ],
+    "patch": {
+      "meaning": "Tập dượt, diễn tập",
+      "explanation": "Luyện tập trước khi biểu diễn hoặc thực hiện chính thức.",
+      "collocations": [
+        "rehearse a scene",
+        "rehearse a performance",
+        "rehearse for a show"
+      ],
+      "usage_note": "rehearsal là danh từ; rehearse + cảnh hoặc tiết mục.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 378,
+    "word": "review",
+    "pos": "n.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05747582"
+      ],
+      [
+        "noun",
+        "06410391"
+      ],
+      [
+        "noun",
+        "00143251"
+      ],
+      [
+        "noun",
+        "13411533"
+      ],
+      [
+        "noun",
+        "07019866"
+      ],
+      [
+        "noun",
+        "06597758"
+      ],
+      [
+        "noun",
+        "06469377"
+      ],
+      [
+        "noun",
+        "01197258"
+      ],
+      [
+        "noun",
+        "00897811"
+      ],
+      [
+        "noun",
+        "00879271"
+      ],
+      [
+        "verb",
+        "00696189"
+      ],
+      [
+        "verb",
+        "00855512"
+      ],
+      [
+        "verb",
+        "00696700"
+      ],
+      [
+        "verb",
+        "00696852"
+      ],
+      [
+        "verb",
+        "00696414"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bài nhận xét; đánh giá",
+      "explanation": "Bài viết đánh giá tác phẩm hoặc việc xem xét lại.",
+      "collocations": [
+        "positive review",
+        "film review",
+        "write a review"
+      ],
+      "usage_note": "review of + tác phẩm; review cũng là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 379,
+    "word": "sell out",
+    "pos": "v.",
+    "topic": "Theater",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "02247584"
+      ],
+      [
+        "verb",
+        "00936763"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bán hết; hết vé",
+      "explanation": "Không còn hàng hoặc vé vì tất cả đã được bán.",
+      "collocations": [
+        "tickets sell out",
+        "sell out quickly",
+        "sold-out show"
+      ],
+      "usage_note": "tickets sold out = vé đã hết; sold-out là tính từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 392,
+    "word": "event",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "00029378"
+      ],
+      [
+        "noun",
+        "13943400"
+      ],
+      [
+        "noun",
+        "11453860"
+      ],
+      [
+        "noun",
+        "11410625"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự kiện",
+      "explanation": "Hoạt động hoặc sự việc diễn ra tại một thời điểm.",
+      "collocations": [
+        "organize an event",
+        "special event",
+        "annual event"
+      ],
+      "usage_note": "event đếm được; event venue = địa điểm tổ chức.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 393,
+    "word": "assist",
+    "pos": "v.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "01207609"
+      ],
+      [
+        "noun",
+        "00558008"
+      ],
+      [
+        "verb",
+        "02547586"
+      ],
+      [
+        "verb",
+        "02414710"
+      ],
+      [
+        "verb",
+        "02540670"
+      ]
+    ],
+    "patch": {
+      "meaning": "Hỗ trợ, giúp đỡ",
+      "explanation": "Giúp một người thực hiện nhiệm vụ hoặc đạt mục đích.",
+      "collocations": [
+        "assist customers",
+        "assist with arrangements",
+        "assist someone in planning"
+      ],
+      "usage_note": "assist someone with + N; assist someone in + V-ing.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 394,
+    "word": "coordinate",
+    "pos": "v.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "06010930"
+      ],
+      [
+        "verb",
+        "00404642"
+      ],
+      [
+        "verb",
+        "02437905"
+      ],
+      [
+        "verb",
+        "02438228"
+      ],
+      [
+        "verb",
+        "00466053"
+      ],
+      [
+        "adj",
+        "00890874"
+      ]
+    ],
+    "patch": {
+      "meaning": "Phối hợp, điều phối",
+      "explanation": "Sắp xếp các hoạt động để chúng hoạt động ăn khớp.",
+      "collocations": [
+        "coordinate activities",
+        "coordinate with a team",
+        "coordinate an event"
+      ],
+      "usage_note": "coordinate A with B; coordination là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 395,
+    "word": "dimension",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05093581"
+      ],
+      [
+        "noun",
+        "05849040"
+      ],
+      [
+        "noun",
+        "06011446"
+      ],
+      [
+        "noun",
+        "05091194"
+      ],
+      [
+        "verb",
+        "00922142"
+      ],
+      [
+        "verb",
+        "00143065"
+      ]
+    ],
+    "patch": {
+      "meaning": "Kích thước; khía cạnh",
+      "explanation": "Độ dài, rộng, cao hoặc một phương diện của vấn đề.",
+      "collocations": [
+        "room dimensions",
+        "measure dimensions",
+        "physical dimensions"
+      ],
+      "usage_note": "dimensions thường dùng số nhiều khi nói kích thước phòng.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 396,
+    "word": "exact",
+    "pos": "adj.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01017826"
+      ],
+      [
+        "verb",
+        "00756076"
+      ],
+      [
+        "adj",
+        "00914421"
+      ],
+      [
+        "adj",
+        "00631798"
+      ]
+    ],
+    "patch": {
+      "meaning": "Chính xác",
+      "explanation": "Khớp hoàn toàn với sự thật hoặc giá trị yêu cầu.",
+      "collocations": [
+        "exact number",
+        "exact date",
+        "exact location"
+      ],
+      "usage_note": "exact là tính từ; exactly là trạng từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 397,
+    "word": "general",
+    "pos": "adj.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "10123844"
+      ],
+      [
+        "noun",
+        "10125561"
+      ],
+      [
+        "noun",
+        "05818388"
+      ],
+      [
+        "verb",
+        "00752193"
+      ],
+      [
+        "adj",
+        "01101391"
+      ],
+      [
+        "adj",
+        "00783840"
+      ],
+      [
+        "adj",
+        "00487198"
+      ],
+      [
+        "adj",
+        "01426077"
+      ],
+      [
+        "adj",
+        "01839663"
+      ],
+      [
+        "adj",
+        "00527188"
+      ]
+    ],
+    "patch": {
+      "meaning": "Chung, khái quát",
+      "explanation": "Liên quan đến tổng thể thay vì chi tiết cụ thể.",
+      "collocations": [
+        "general idea",
+        "general information",
+        "general requirements"
+      ],
+      "usage_note": "general idea = hình dung khái quát; generally là trạng từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 398,
+    "word": "ideally",
+    "pos": "adv.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adv",
+        "00195428"
+      ]
+    ],
+    "patch": {
+      "meaning": "Trong điều kiện lý tưởng",
+      "explanation": "Diễn tả điều mong muốn nhất nếu điều kiện cho phép.",
+      "collocations": [
+        "ideally located",
+        "ideally suited",
+        "ideally placed"
+      ],
+      "usage_note": "ideally là trạng từ; ideal là tính từ hoặc danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 399,
+    "word": "lead time",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://dictionary.cambridge.org/dictionary/english/lead-time",
+    "evidence": "dictionary-search-result-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "15289524"
+      ]
+    ],
+    "patch": {
+      "meaning": "Thời gian cần chuẩn bị hoặc xử lý trước khi hoàn tất",
+      "explanation": "Khoảng thời gian từ lúc bắt đầu hoặc đặt yêu cầu đến khi hoàn thành hoặc giao hàng.",
+      "collocations": [
+        "production lead time",
+        "reduce lead time",
+        "reservation lead time"
+      ],
+      "usage_note": "Không đồng nghĩa deadline; lead time là khoảng thời gian.",
+      "example_translation": "Thời gian cần thiết để đặt chỗ là không thực tế.",
+      "synonyms": [],
+      "word_families": [],
+      "example": "The lead time for reservations is unrealistic."
+    },
+    "original_example": "The lead time for reservations is unrealistic.",
+    "original_example_translation": "Khoảng thời gian cho quá trình đặt chỗ diễn ra là phi thực tế."
+  },
+  {
+    "row": 400,
+    "word": "plan",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05898568"
+      ],
+      [
+        "noun",
+        "05728678"
+      ],
+      [
+        "noun",
+        "03954199"
+      ],
+      [
+        "verb",
+        "00705227"
+      ],
+      [
+        "verb",
+        "00704690"
+      ],
+      [
+        "verb",
+        "01638368"
+      ],
+      [
+        "verb",
+        "01639714"
+      ]
+    ],
+    "patch": {
+      "meaning": "Kế hoạch",
+      "explanation": "Các bước dự kiến để đạt một mục tiêu hoặc thực hiện hoạt động.",
+      "collocations": [
+        "make a plan",
+        "event plan",
+        "business plan"
+      ],
+      "usage_note": "a plan for + N; plan to V là cấu trúc động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 401,
+    "word": "proximity",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05085867"
+      ],
+      [
+        "noun",
+        "08642517"
+      ],
+      [
+        "noun",
+        "06250771"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự gần kề",
+      "explanation": "Mức độ gần nhau về không gian hoặc thời gian.",
+      "collocations": [
+        "close proximity",
+        "proximity to a station",
+        "in proximity to"
+      ],
+      "usage_note": "proximity to + N; không đồng nghĩa approximation.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 402,
+    "word": "regulate",
+    "pos": "v.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00299341"
+      ],
+      [
+        "verb",
+        "02511551"
+      ],
+      [
+        "verb",
+        "00701040"
+      ],
+      [
+        "verb",
+        "00234988"
+      ]
+    ],
+    "patch": {
+      "meaning": "Điều tiết; quản lý bằng quy định",
+      "explanation": "Kiểm soát hoạt động theo quy tắc hoặc điều chỉnh mức độ.",
+      "collocations": [
+        "regulate activities",
+        "regulate temperature",
+        "regulated by law"
+      ],
+      "usage_note": "regulation là danh từ; regulate + O.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 403,
+    "word": "site",
+    "pos": "n.",
+    "topic": "Events",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "08651247"
+      ],
+      [
+        "noun",
+        "08622950"
+      ],
+      [
+        "noun",
+        "06359193"
+      ],
+      [
+        "verb",
+        "02333689"
+      ]
+    ],
+    "patch": {
+      "meaning": "Địa điểm; khu đất",
+      "explanation": "Nơi một công trình hoặc sự kiện tọa lạc hoặc dự kiến diễn ra.",
+      "collocations": [
+        "event site",
+        "construction site",
+        "historic site"
+      ],
+      "usage_note": "site khác sight (cảnh nhìn, thị giác).",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 454,
+    "word": "music",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "07020895"
+      ],
+      [
+        "noun",
+        "05718556"
+      ],
+      [
+        "noun",
+        "00543233"
+      ],
+      [
+        "noun",
+        "05718935"
+      ],
+      [
+        "noun",
+        "01162529"
+      ]
+    ],
+    "patch": {
+      "meaning": "Âm nhạc",
+      "explanation": "Nghệ thuật tổ chức âm thanh của giọng hát hoặc nhạc cụ.",
+      "collocations": [
+        "listen to music",
+        "live music",
+        "set a poem to music"
+      ],
+      "usage_note": "music thường không đếm được; a piece of music.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 456,
+    "word": "broaden",
+    "pos": "v.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "00317569"
+      ],
+      [
+        "verb",
+        "00540235"
+      ],
+      [
+        "verb",
+        "00436404"
+      ],
+      [
+        "verb",
+        "00317468"
+      ]
+    ],
+    "patch": {
+      "meaning": "Mở rộng",
+      "explanation": "Làm cho phạm vi, kiến thức hoặc sở thích trở nên rộng hơn.",
+      "collocations": [
+        "broaden knowledge",
+        "broaden tastes",
+        "broaden horizons"
+      ],
+      "usage_note": "broad là tính từ; broaden là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 457,
+    "word": "category",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "07997703"
+      ],
+      [
+        "noun",
+        "05838765"
+      ]
+    ],
+    "patch": {
+      "meaning": "Loại, nhóm",
+      "explanation": "Nhóm các đối tượng có đặc điểm chung.",
+      "collocations": [
+        "product category",
+        "music category",
+        "fall into a category"
+      ],
+      "usage_note": "category đếm được; categorize là động từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 458,
+    "word": "disparate",
+    "pos": "adj.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "adj",
+        "02066836"
+      ],
+      [
+        "adj",
+        "01199476"
+      ]
+    ],
+    "patch": {
+      "meaning": "Khác biệt rõ rệt",
+      "explanation": "Gồm các yếu tố khác nhau đáng kể về tính chất hoặc loại.",
+      "collocations": [
+        "disparate groups",
+        "disparate styles",
+        "disparate elements"
+      ],
+      "usage_note": "disparate nhấn mạnh sự khác biệt; cut across = trải qua nhiều nhóm.",
+      "example_translation": "Ca khúc tôn giáo xuất hiện xuyên suốt nhiều thể loại âm nhạc khác biệt.",
+      "synonyms": [],
+      "word_families": [],
+      "example": "Religious song cut across disparate categories of music."
+    },
+    "original_example": "Religious song cut across disparate categories of music.",
+    "original_example_translation": "Bài hát tôn giáo (thánh ca) tách hẳn ra làm thể loại âm nhạc khác biệt."
+  },
+  {
+    "row": 459,
+    "word": "divide",
+    "pos": "v.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "13982692"
+      ],
+      [
+        "noun",
+        "08679369"
+      ],
+      [
+        "verb",
+        "02467662"
+      ],
+      [
+        "verb",
+        "00642098"
+      ],
+      [
+        "verb",
+        "02621853"
+      ],
+      [
+        "verb",
+        "01557774"
+      ],
+      [
+        "verb",
+        "02031158"
+      ],
+      [
+        "verb",
+        "01556921"
+      ]
+    ],
+    "patch": {
+      "meaning": "Chia, phân tách",
+      "explanation": "Tách một tổng thể thành phần hoặc tạo ranh giới giữa các vật.",
+      "collocations": [
+        "divide into groups",
+        "divide A from B",
+        "divide equally"
+      ],
+      "usage_note": "divide A into B; division là danh từ.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 460,
+    "word": "favor",
+    "pos": "v.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "01226941"
+      ],
+      [
+        "noun",
+        "05156319"
+      ],
+      [
+        "noun",
+        "06200617"
+      ],
+      [
+        "noun",
+        "07500414"
+      ],
+      [
+        "noun",
+        "03894762"
+      ],
+      [
+        "verb",
+        "02400037"
+      ],
+      [
+        "verb",
+        "00692143"
+      ],
+      [
+        "verb",
+        "02464725"
+      ],
+      [
+        "verb",
+        "02453692"
+      ]
+    ],
+    "patch": {
+      "meaning": "Ưu ái, thiên về",
+      "explanation": "Thích hoặc ưu tiên một lựa chọn hơn những lựa chọn khác.",
+      "collocations": [
+        "favor one option",
+        "favor a composer",
+        "favor a proposal"
+      ],
+      "usage_note": "Anh-Anh viết favour; favor + O.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 461,
+    "word": "instinct",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05622723"
+      ],
+      [
+        "adj",
+        "01085442"
+      ]
+    ],
+    "patch": {
+      "meaning": "Bản năng",
+      "explanation": "Xu hướng hành động tự nhiên không cần học qua hướng dẫn.",
+      "collocations": [
+        "natural instinct",
+        "follow your instincts",
+        "survival instinct"
+      ],
+      "usage_note": "instinctive là tính từ; không đồng nghĩa hoàn toàn với skill.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 462,
+    "word": "prefer",
+    "pos": "v.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "verb",
+        "01826498"
+      ],
+      [
+        "verb",
+        "00679389"
+      ],
+      [
+        "verb",
+        "02400037"
+      ],
+      [
+        "verb",
+        "02400251"
+      ]
+    ],
+    "patch": {
+      "meaning": "Thích hơn, ưu tiên",
+      "explanation": "Thích một phương án hơn một phương án khác.",
+      "collocations": [
+        "prefer A to B",
+        "prefer reading to watching",
+        "prefer to listen"
+      ],
+      "usage_note": "prefer A to B; prefer to V rather than V.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 463,
+    "word": "reason",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "09178999"
+      ],
+      [
+        "noun",
+        "06739990"
+      ],
+      [
+        "noun",
+        "05651680"
+      ],
+      [
+        "noun",
+        "14379829"
+      ],
+      [
+        "noun",
+        "06740402"
+      ],
+      [
+        "noun",
+        "05819149"
+      ],
+      [
+        "verb",
+        "00634472"
+      ],
+      [
+        "verb",
+        "00772189"
+      ],
+      [
+        "verb",
+        "00632627"
+      ]
+    ],
+    "patch": {
+      "meaning": "Lý do; nguyên nhân",
+      "explanation": "Căn cứ giải thích vì sao một sự việc hoặc quyết định xảy ra.",
+      "collocations": [
+        "reason for a decision",
+        "reason why",
+        "good reason"
+      ],
+      "usage_note": "reason for + N/V-ing; reason why + mệnh đề.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 464,
+    "word": "relaxation",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "13549488"
+      ],
+      [
+        "noun",
+        "13549311"
+      ],
+      [
+        "noun",
+        "07515974"
+      ],
+      [
+        "noun",
+        "07443210"
+      ],
+      [
+        "noun",
+        "01064148"
+      ],
+      [
+        "noun",
+        "00873798"
+      ],
+      [
+        "noun",
+        "00355691"
+      ]
+    ],
+    "patch": {
+      "meaning": "Sự thư giãn",
+      "explanation": "Trạng thái hoặc hoạt động giúp giảm căng thẳng và nghỉ ngơi.",
+      "collocations": [
+        "relaxation techniques",
+        "time for relaxation",
+        "music for relaxation"
+      ],
+      "usage_note": "relax là động từ; relaxing là tính từ chỉ tác dụng thư giãn.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 465,
+    "word": "taste",
+    "pos": "n.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "05715283"
+      ],
+      [
+        "noun",
+        "07498210"
+      ],
+      [
+        "noun",
+        "05749619"
+      ],
+      [
+        "noun",
+        "07288024"
+      ],
+      [
+        "noun",
+        "07578879"
+      ],
+      [
+        "noun",
+        "05658226"
+      ],
+      [
+        "noun",
+        "00882702"
+      ],
+      [
+        "verb",
+        "02194286"
+      ],
+      [
+        "verb",
+        "02191546"
+      ],
+      [
+        "verb",
+        "01195299"
+      ],
+      [
+        "verb",
+        "02194495"
+      ],
+      [
+        "verb",
+        "02192992"
+      ],
+      [
+        "verb",
+        "00597061"
+      ]
+    ],
+    "patch": {
+      "meaning": "Gu, thị hiếu; vị giác",
+      "explanation": "Sở thích hoặc khả năng đánh giá thẩm mỹ; cũng là cảm giác vị.",
+      "collocations": [
+        "taste in music",
+        "good taste",
+        "personal taste"
+      ],
+      "usage_note": "taste in + lĩnh vực; taste of + vị của vật.",
+      "synonyms": [],
+      "word_families": []
+    }
+  },
+  {
+    "row": 466,
+    "word": "urge",
+    "pos": "v.",
+    "topic": "Music",
+    "source": "https://wordnet.princeton.edu/",
+    "evidence": "wordnet-sense-retrieved",
+    "wordnet_offsets": [
+      [
+        "noun",
+        "09180431"
+      ],
+      [
+        "noun",
+        "07490451"
+      ],
+      [
+        "verb",
+        "00765649"
+      ],
+      [
+        "verb",
+        "00875141"
+      ],
+      [
+        "verb",
+        "00858781"
+      ]
+    ],
+    "patch": {
+      "meaning": "Thúc giục, khuyến nghị mạnh mẽ",
+      "explanation": "Khuyến khích hoặc yêu cầu ai làm một việc với mức độ mạnh.",
+      "collocations": [
+        "urge someone to act",
+        "urge caution",
+        "urge immediate action"
+      ],
+      "usage_note": "urge someone to V; urge cũng là danh từ chỉ thôi thúc.",
+      "synonyms": [],
+      "word_families": []
+    }
+  }
+]

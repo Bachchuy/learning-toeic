@@ -71,9 +71,9 @@ export const CURATED_DECKS: CuratedDeckMeta[] = [
     englishTitle: "ETS TOEIC Vocabulary (1.700+ Words)",
     subtitle: "Build Your Advanced English Foundation",
     description:
-      "Kho 1.700+ từ vựng then chốt xuất hiện liên tục trong đề thi ETS (ETS 2020 - 2026), trọng tâm vào từ loại và ngữ cảnh thương mại thực chiến.",
+      "Kho 1.725 mục từ vựng luyện TOEIC, tập trung vào từ loại và ngữ cảnh thương mại. Nguồn học liệu chưa được xác minh độc lập.",
     totalCards: etsVocabData.length,
-    badge: "ĐỀ THI THẬT",
+    badge: "LUYỆN TOEIC",
     badgeType: "pro",
     color: "#0F172A",
     icon: "award",
@@ -82,10 +82,10 @@ export const CURATED_DECKS: CuratedDeckMeta[] = [
   {
     id: "common-idioms",
     title: "Thành Ngữ TOEIC Phổ Biến",
-    englishTitle: "Common TOEIC Idioms & Collocations (114 Idioms)",
+    englishTitle: "Common TOEIC Idioms & Collocations (115 entries)",
     subtitle: "Master Figurative Language & Boost Band Score",
     description:
-      "114 thành ngữ và cụm động từ công sở điểm 800+ xuất hiện trong Part 3, 4, 7 để làm nhanh các câu hỏi ngữ cảnh.",
+      "115 thành ngữ và cụm động từ công sở giúp luyện hiểu ngữ cảnh trong bài nghe và đọc.",
     totalCards: commonIdiomsData.length,
     badge: "MỤC TIÊU 800+",
     badgeType: "accent",

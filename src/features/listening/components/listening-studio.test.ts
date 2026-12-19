@@ -8,6 +8,7 @@ import {Scanner} from "@tailwindcss/oxide";
 const require=createRequire(import.meta.url);
 import type {Browser} from "@playwright/test";
 import {bundleBrowserHarness,launchTestChromium} from "../../../../tests/helpers/chromium-react-harness";
+import {captureQaEnabled} from "../../../../tests/helpers/qa-capture";
 import {LISTENING_LESSONS} from "@/data/listening-practice";
 
 describe("starter listening corpus",()=>{
@@ -35,25 +36,44 @@ describe("Listening Studio browser interaction",()=>{
     browser=await launchTestChromium();
   },30000);
   afterAll(async()=>{await browser?.close();});
-  it.each([360,768,1280])("supports dictation, quiz, self-review and local-only TTS at %dpx",async width=>{
+  it.each([360,768,1280])("supports dictation, quiz, self-review and TTS fallback at %dpx",async width=>{
     const context=await browser.newContext({viewport:{width,height:900},reducedMotion:"reduce"});const page=await context.newPage();
     const requests:string[]=[];
     page.on("request",r=>requests.push(r.url()));
     try{
       await page.setContent('<html lang="vi"><head><title>Listening Studio</title></head><body><div id="root"></div></body></html>');await page.addStyleTag({content:css});
-      const audit=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);const dir=path.resolve("docs/qa/focused-listening");fs.mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dir,`${name}-${width}.jpg`),type:"jpeg",quality:60});};
+      const audit=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);if(captureQaEnabled()){const dir=path.resolve("docs/qa/focused-listening");fs.mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dir,`${name}-${width}.jpg`),type:"jpeg",quality:60});}};
       await page.evaluate(()=>{
-        const state={voices:[{name:"Remote",lang:"en-US",localService:false}],spoken:[] as Array<{text:string;rate:number;voice:string}>,cancelled:0};
+        const state={
+          voices:[] as Array<{name:string;lang:string;localService:boolean}>,
+          spoken:[] as Array<{text:string;rate:number;voice:string}>,
+          audioUrls:[] as string[],
+          failSpeech:false,
+          silentEnd:false,
+          cancelled:0,
+        };
         // Native utterance.voice requires a browser-created SpeechSynthesisVoice.
-        // Stub both interfaces so this test exercises the app, not the OS voice registry.
+        // Stub speechSynthesis and Audio so this test exercises fallback ordering offline.
         Object.defineProperty(window,"SpeechSynthesisUtterance",{configurable:true,value:class {
-          text:string;rate=1;pitch=1;lang="";voice:unknown=null;onend?:()=>void;
+          text:string;rate=1;pitch=1;lang="";voice:unknown=null;onstart?:()=>void;onend?:()=>void;onerror?:()=>void;
           constructor(text:string){this.text=text;}
         }});
         Object.defineProperty(window,"speechSynthesis",{configurable:true,value:{
+          speaking:false,
+          pending:false,
           getVoices:()=>state.voices,
           cancel:()=>{state.cancelled++;},
-          speak:(u:SpeechSynthesisUtterance)=>{state.spoken.push({text:u.text,rate:u.rate,voice:u.voice?.name??""});queueMicrotask(()=>u.onend?.({} as SpeechSynthesisEvent));},
+          speak:(u:SpeechSynthesisUtterance)=>{
+            if(state.failSpeech){queueMicrotask(()=>u.onerror?.({} as SpeechSynthesisErrorEvent));return;}
+            if(state.silentEnd){queueMicrotask(()=>u.onend?.({} as SpeechSynthesisEvent));return;}
+            state.spoken.push({text:u.text,rate:u.rate,voice:u.voice?.name??""});
+            queueMicrotask(()=>{u.onstart?.({} as SpeechSynthesisEvent);u.onend?.({} as SpeechSynthesisEvent);});
+          },
+        }});
+        Object.defineProperty(window,"Audio",{configurable:true,value:class {
+          src="";currentTime=0;playbackRate=1;paused=true;ended=false;onended:(()=>void)|null=null;onerror:(()=>void)|null=null;
+          play(){state.audioUrls.push(this.src);this.paused=false;queueMicrotask(()=>{this.ended=true;this.onended?.();});return Promise.resolve();}
+          pause(){this.paused=true;}
         }});
         Object.assign(window,{__listeningState:state});
       });
@@ -70,13 +90,24 @@ describe("Listening Studio browser interaction",()=>{
       expect(await page.getByRole("button",{name:"Mở lời thoại & bản dịch"}).count()).toBe(0);
       await audit("dictation");
       expect(await page.getByText("When will the new office chairs arrive?",{exact:true}).count()).toBe(0);
+      // 1. No English browser voice -> falls back cleanly to /api/audio/tts with sample text.
       await page.getByRole("button",{name:"Nghe đoạn audio"}).click();
-      await page.getByText(/Chưa có giọng tiếng Anh cục bộ/).waitFor();
-      await page.evaluate(()=>{const s=(window as unknown as {__listeningState:{voices:unknown[]}}).__listeningState;s.voices.push({name:"Local English",lang:"en-GB",localService:true});});
+      await expect.poll(()=>page.evaluate(()=>(window as unknown as {__listeningState:{audioUrls:string[]}}).__listeningState.audioUrls)).toEqual(["/api/audio/tts?text=When%20will%20the%20new%20office%20chairs%20arrive%3F"]);
+      // 2. Remote English voice exists, but speechSynthesis errors -> falls back to /api/audio/tts.
+      await page.evaluate(()=>{const s=(window as unknown as {__listeningState:{voices:unknown[];failSpeech:boolean;audioUrls:string[]}}).__listeningState;s.voices.push({name:"Remote",lang:"en-US",localService:false});s.failSpeech=true;s.audioUrls=[];});
+      await page.getByRole("button",{name:"Nghe đoạn audio"}).click();
+      await expect.poll(()=>page.evaluate(()=>(window as unknown as {__listeningState:{audioUrls:string[]}}).__listeningState.audioUrls)).toEqual(["/api/audio/tts?text=When%20will%20the%20new%20office%20chairs%20arrive%3F"]);
+      // 3. Silent speechSynthesis completion (onend without onstart) -> falls back to /api/audio/tts.
+      await page.evaluate(()=>{const s=(window as unknown as {__listeningState:{failSpeech:boolean;silentEnd:boolean;audioUrls:string[]}}).__listeningState;s.failSpeech=false;s.silentEnd=true;s.audioUrls=[];});
+      await page.getByRole("button",{name:"Nghe đoạn audio"}).click();
+      await expect.poll(()=>page.evaluate(()=>(window as unknown as {__listeningState:{audioUrls:string[]}}).__listeningState.audioUrls)).toEqual(["/api/audio/tts?text=When%20will%20the%20new%20office%20chairs%20arrive%3F"]);
+      // 4. Local English voice exists -> preferred over remote voice with zero extra /api/audio/tts calls.
+      await page.evaluate(()=>{const s=(window as unknown as {__listeningState:{voices:unknown[];failSpeech:boolean;silentEnd:boolean;audioUrls:string[]}}).__listeningState;s.voices.push({name:"Local English",lang:"en-GB",localService:true});s.failSpeech=false;s.silentEnd=false;s.audioUrls=[];});
       await page.getByRole("button",{name:"0.85x"}).click();
       await page.getByRole("button",{name:"Nghe đoạn audio"}).click();
-      const spoken=await page.evaluate(()=>(window as unknown as {__listeningState:{spoken:unknown[]}}).__listeningState.spoken);
+      const {spoken,audioUrls}=await page.evaluate(()=>(window as unknown as {__listeningState:{spoken:unknown[];audioUrls:string[]}}).__listeningState);
       expect(spoken).toEqual([{text:"When will the new office chairs arrive?",rate:.85,voice:"Local English"}]);
+      expect(audioUrls).toEqual([]);
       await input.fill("When will the new chairs arrive?");
       await page.getByRole("button",{name:"Đối chiếu bài gõ"}).click();
       await page.getByText("Khớp 6/7 · Thay 0 · Thiếu 1 · Thừa 0",{exact:true}).waitFor();

@@ -1,0 +1,710 @@
+[
+  {
+    "row": 110,
+    "word": "museum",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/museum",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A building or institution dedicated to the acquisition, conservation, study, exhibition, and educational interpretation of objects having scientific, historical, cultural or artistic value."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 111,
+    "word": "acquire",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/acquire",
+    "senses": [
+      {
+        "pos": "verb",
+        "definitions": [
+          "To get.",
+          "To gain, usually by one's own exertions; to get as one's own",
+          "To contract.",
+          "To sample signals and convert them into digital values."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 112,
+    "word": "admire",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/admire",
+    "senses": [
+      {
+        "pos": "verb",
+        "definitions": [
+          "To be amazed at; to view with surprise; to marvel at.",
+          "To regard with wonder and delight.",
+          "To look upon with an elevated feeling of pleasure, as something which calls out approbation, esteem, love or reverence.",
+          "To estimate or value highly; to hold in high esteem."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 113,
+    "word": "collection",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/collection",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A set of items or amount of material procured or gathered together.",
+          "Multiple related objects associated as a group.",
+          "The activity of collecting.",
+          "A set of sets."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 114,
+    "word": "criticism",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/criticism",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "The act of criticising; a critical judgment passed or expressed",
+          "A critical observation or detailed examination and review."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 115,
+    "word": "express",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/express",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A mode of transportation, often a train, that travels quickly or directly.",
+          "A service that allows mail or money to be sent rapidly from one destination to another.",
+          "An express rifle.",
+          "A clear image or representation; an expression; a plain declaration."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "definitions": [
+          "Moving or operating quickly, as a train not making local stops.",
+          "Specific or precise; directly and distinctly stated; not merely implied.",
+          "Truly depicted; exactly resembling.",
+          "(retail) Providing a more limited but presumably faster service than a full or complete dealer of the same kind or type."
+        ]
+      },
+      {
+        "pos": "noun",
+        "definitions": [
+          "The action of conveying some idea using words or actions; communication, expression.",
+          "A specific statement or instruction."
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To convey or communicate; to make known or explicit.",
+          "To press, squeeze out (especially said of milk).",
+          "To translate messenger RNA into protein.",
+          "To transcribe deoxyribonucleic acid into messenger RNA."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 116,
+    "word": "fashion",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/fashion",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A current (constantly changing) trend, favored for frivolous rather than practical, logical, or intellectual reasons.",
+          "Popular trends.",
+          "A style or manner in which something is done.",
+          "The make or form of anything; the style, shape, appearance, or mode of structure; pattern, model; workmanship; execution."
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To make, build or construct, especially in a crude or improvised way.",
+          "To make in a standard manner; to work.",
+          "To fit, adapt, or accommodate to.",
+          "To forge or counterfeit."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 117,
+    "word": "leisure",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/leisure",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "Freedom provided by the cessation of activities.",
+          "Free time, time free from work or duties.",
+          "Time at one's command, free from engagement; convenient opportunity; hence, convenience; ease."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 118,
+    "word": "respond",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/respond",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A response.",
+          "A versicle or short anthem chanted at intervals during the reading of a lection.",
+          "A half-pillar, pilaster, or any corresponding device engaged in a wall to receive the impost of an arch."
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To say something in return; to answer; to reply.",
+          "To act in return; to carry out an action or in return to a force or stimulus; to do something in response.",
+          "To correspond with; to suit.",
+          "To satisfy; to answer."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 120,
+    "word": "significant",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/significant",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "That which has significance; a sign; a token; a symbol."
+        ]
+      },
+      {
+        "pos": "adjective",
+        "definitions": [
+          "Signifying something; carrying meaning.",
+          "Having a covert or hidden meaning.",
+          "Having a noticeable or major effect; notable.",
+          "Reasonably large in number or amount."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 121,
+    "word": "specialize",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/specialize",
+    "senses": [
+      {
+        "pos": "verb",
+        "definitions": [
+          "To make distinct or separate, particularly:",
+          "To become distinct or separate, particularly:"
+        ]
+      }
+    ]
+  },
+  {
+    "row": 122,
+    "word": "spectrum",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/spectrum",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A range; a continuous, infinite, one-dimensional set, possibly bounded by extremes.",
+          "Specifically, a range of colours representing light (electromagnetic radiation) of contiguous frequencies; hence electromagnetic spectrum, visible spectrum, ultraviolet spectrum, etc.",
+          "The autism spectrum.",
+          "The pattern of absorption or emission of radiation produced by a substance when subjected to energy (radiation, heat, electricity, etc.)."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 183,
+    "word": "movie",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/movie",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A recorded sequence of images displayed on a screen at a rate sufficiently fast to create the appearance of motion.",
+          "(usually plural) A cinema."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 184,
+    "word": "attainment",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/attainment",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "The act of attaining; the act of arriving at or reaching; the act of obtaining by exertion or effort.",
+          "That which is attained, or obtained by exertion; acquisition; acquirement."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 185,
+    "word": "combine",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/combine",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A combine harvester",
+          "A combination"
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To bring (two or more things or activities) together; to unite.",
+          "To have two or more things or properties that function together.",
+          "To come together; to unite.",
+          "In the game of casino, to play a card which will take two or more cards whose aggregate number of pips equals those of the card played."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 186,
+    "word": "continue",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/continue",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "An option allowing a gamer to resume play after game over, when all lives have been lost.",
+          "A statement which causes a loop to start executing the next iteration, skipping the statements following it."
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To proceed with (doing an activity); to prolong (an activity).",
+          "To make last; to prolong.",
+          "To retain (someone or something) in a given state, position, etc.",
+          "To remain in a given place or condition; to remain in connection with; to abide; to stay."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 187,
+    "word": "description",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/description",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "A sketch or account of anything in words; a portraiture or representation in language; an enumeration of the essential qualities of a thing or species.",
+          "The act of describing; a delineation by marks or signs.",
+          "A set of characteristics by which someone or something can be recognized.",
+          "A scientific documentation of a taxon for the purpose of introducing it to science."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 188,
+    "word": "disperse",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/disperse",
+    "senses": [
+      {
+        "pos": "verb",
+        "definitions": [
+          "To scatter in different directions",
+          "To break up and disappear; to dissipate",
+          "To disseminate",
+          "To separate rays of light etc. according to wavelength; to refract"
+        ]
+      },
+      {
+        "pos": "adjective",
+        "definitions": [
+          "Scattered or spread out."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 189,
+    "word": "entertainment",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/entertainment",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "An activity designed to give pleasure, enjoyment, diversion, amusement, or relaxation to an audience, no matter whether the audience participates passively as in watching opera or a movie, or actively as in games.",
+          "A show put on for the enjoyment or amusement of others.",
+          "Maintenance or support.",
+          "Admission into service; service."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 190,
+    "word": "influence",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/influence",
+    "senses": [
+      {
+        "pos": "noun",
+        "definitions": [
+          "The power to affect, control or manipulate something or someone; the ability to change the development of fluctuating things such as conduct, thoughts or decisions.",
+          "An action exerted by a person or thing with such power on another to cause change.",
+          "A person or thing exerting such power or action.",
+          "An element believed to determine someone's character or individual tendencies, caused by the position of the stars and planets at the time of one's birth."
+        ]
+      },
+      {
+        "pos": "verb",
+        "definitions": [
+          "To have an effect on by using gentle or subtle action; to exert an influence upon; to modify, bias, or sway; to persuade or induce.",
+          "To exert, make use of one's influence.",
+          "To cause to flow in or into; infuse; instill."
+        ]
+      }
+    ]
+  },
+  {
+    "row": 191,
+    "word": "range",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/range",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 192,
+    "word": "release",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/release",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 193,
+    "word": "representation",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/representation",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 194,
+    "word": "separately",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/separately",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 195,
+    "word": "successive",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/successive",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 281,
+    "word": "media",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/media",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 282,
+    "word": "assignment",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/assignment",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 283,
+    "word": "choose",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/choose",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 284,
+    "word": "constantly",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/constantly",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 285,
+    "word": "constitute",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/constitute",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 286,
+    "word": "decision",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/decision",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 287,
+    "word": "disseminate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/disseminate",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 288,
+    "word": "impact",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/impact",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 289,
+    "word": "in-depth",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/in-depth",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 290,
+    "word": "investigate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/investigate",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 291,
+    "word": "link",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/link",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 292,
+    "word": "subscribe",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/subscribe",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 293,
+    "word": "thorough",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/thorough",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 368,
+    "word": "action",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/action",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 370,
+    "word": "audience",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/audience",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 371,
+    "word": "creative",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/creative",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 372,
+    "word": "dialogue",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/dialogue",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 373,
+    "word": "element",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/element",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 374,
+    "word": "experience",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/experience",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 375,
+    "word": "occur",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/occur",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 376,
+    "word": "perform",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/perform",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 377,
+    "word": "rehearse",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/rehearse",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 378,
+    "word": "review",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/review",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 379,
+    "word": "sell out",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/sell%20out",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 392,
+    "word": "event",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/event",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 393,
+    "word": "assist",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/assist",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 394,
+    "word": "coordinate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/coordinate",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 395,
+    "word": "dimension",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/dimension",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 396,
+    "word": "exact",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/exact",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 397,
+    "word": "general",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/general",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 398,
+    "word": "ideally",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/ideally",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 399,
+    "word": "lead time",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/lead%20time",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 400,
+    "word": "plan",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/plan",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 401,
+    "word": "proximity",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/proximity",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 402,
+    "word": "regulate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/regulate",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 403,
+    "word": "site",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/site",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 404,
+    "word": "stage",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/stage",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 454,
+    "word": "music",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/music",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 456,
+    "word": "broaden",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/broaden",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 457,
+    "word": "category",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/category",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 458,
+    "word": "disparate",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/disparate",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 459,
+    "word": "divide",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/divide",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 460,
+    "word": "favor",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/favor",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 461,
+    "word": "instinct",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/instinct",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 462,
+    "word": "prefer",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/prefer",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 463,
+    "word": "reason",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/reason",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 464,
+    "word": "relaxation",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/relaxation",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 465,
+    "word": "taste",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/taste",
+    "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+    "row": 466,
+    "word": "urge",
+    "url": "https://api.dictionaryapi.dev/api/v2/entries/en/urge",
+    "error": "HTTP Error 429: Too Many Requests"
+  }
+]

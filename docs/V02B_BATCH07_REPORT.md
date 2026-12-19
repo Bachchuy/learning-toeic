@@ -1,0 +1,9 @@
+# V02B — Batch 07 hospitality and shopping vocabulary
+
+67 previously flagged source rows revised: Eating Out 11, Cooking As A Career 11, Ordering Lunch 11, Shopping 13, Hotels 9, Selecting A Restaurant 12. Cumulative 328/548 known-template cohort edited (59.85%); 220 remain. Inventory confirms all 615 Essential rows and 3233 aggregate rows retained. Guarded batch tool preserves headword, row order, POS label, topic, IPA and media. No database changes.
+
+## Editorial evidence
+V02B_BATCH07.json stores exact row/POS/topic identity, authored patch and evidence status. 14 relevant Cambridge dictionary or grammar search results retrieved, 53 editorially corrected but reference-pending. All 67 sentence/translation pairs newly authored. No synonym lists padded. Corrections include forget to bring vs forget bringing, excite subject-verb agreement, accustom oneself to + V-ing, apprentice vs apprenticeship, influx of applications, fall to tense consistency, checkout vs check out, merchandise mass noun, quote a rate, service was slow vs poor, notify someone of a change, preclude someone from V-ing, arrive at/in, familiar with/to and suggest + V-ing/that-clause. Search excerpts support selected senses/structures, not comprehensive validation of every field.
+
+## Acceptance
+Batch 06 job-108 strict TypeScript and ESLint exit 0. Batch 07 job-109 runs ten focused unit suites, diff check, typecheck and strict lint. Record observed results separately. Tests assert 325 distinct V02B ledger IDs, counts, six topic signature clearances, exact edits, 67 paired examples and reference-state distinction. No UI changes, production DB writes, commit/push/deploy. Previously imported cards, rights, missing IPA (212), residual lexical errors and reference-pending rows remain open. Signature clearance is not academic certification.

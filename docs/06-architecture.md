@@ -47,8 +47,10 @@
 | --- | --- | --- | --- |
 | `/login` | Công khai | Client Form + Server Action | auth |
 | `/terms`, `/privacy` | Công khai | Server | (đề xuất, cho dòng pháp lý) |
-| `/` | Đăng nhập | Server | stats, review, practice |
+| `/` | Đăng nhập | Server | dashboard, stats |
+| `/study` | Đăng nhập | Server hub điều hướng | study, learn, practice, reading, listening, exam |
 | `/practice/new` | Đăng nhập | Client + Server Action | practice |
+| `/listening` | Đăng nhập | Server + Client Studio | listening |
 | `/practice/[sessionId]` | Chủ phiên | Server lấy dữ liệu + Client Runner | practice, explanation, vocab |
 | `/practice/[sessionId]/result` | Chủ phiên | Server + Client cho Drill | practice |
 | `/vocab` | Đăng nhập | Server + Client (tìm kiếm, sửa tại chỗ) | vocab |
