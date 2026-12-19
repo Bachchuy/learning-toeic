@@ -1,0 +1,1424 @@
+[
+  {
+    "row": 257,
+    "word": "aware",
+    "pos": "adj.",
+    "topic": "Dentist's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/aware",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhận thức được, biết rõ",
+      "explanation": "Biết một thông tin hoặc nhận ra một tình trạng.",
+      "collocations": [
+        "aware of the risks",
+        "aware of the appointment",
+        "aware that changes are possible"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "awareness",
+          "meaning_vi": "sự nhận thức"
+        },
+        {
+          "pos": "adjective",
+          "word": "unaware",
+          "meaning_vi": "không biết"
+        }
+      ],
+      "usage_note": "be aware of + N; be aware that + mệnh đề.",
+      "example": "The receptionist made patients aware of the new booking procedure.",
+      "example_translation": "Nhân viên lễ tân giúp bệnh nhân nắm được quy trình đặt lịch mới."
+    }
+  },
+  {
+    "row": 258,
+    "word": "catch up",
+    "pos": "v.",
+    "topic": "Dentist's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/catch-up",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bắt kịp; làm bù việc tồn đọng",
+      "explanation": "Đạt lại tiến độ hoặc hoàn thành công việc chưa làm kịp.",
+      "collocations": [
+        "catch up on paperwork",
+        "catch up with colleagues",
+        "catch up on missed work"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "catch up on + việc tồn đọng; catch up with + người hoặc tiến độ.",
+      "example": "The assistant caught up on paperwork between appointments.",
+      "example_translation": "Người trợ lý xử lý giấy tờ tồn đọng giữa các cuộc hẹn."
+    }
+  },
+  {
+    "row": 259,
+    "word": "distraction",
+    "pos": "n.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự sao nhãng; điều làm phân tâm",
+      "explanation": "Điều chuyển sự chú ý khỏi việc đang thực hiện hoặc khỏi một cảm giác khó chịu.",
+      "collocations": [
+        "avoid distractions",
+        "a distraction from noise",
+        "minimize distractions"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "distract",
+          "meaning_vi": "làm phân tâm"
+        },
+        {
+          "pos": "adjective",
+          "word": "distracting",
+          "meaning_vi": "gây mất tập trung"
+        }
+      ],
+      "usage_note": "distraction from + N; distract someone from + N/V-ing.",
+      "example": "The waiting room offers magazines as a distraction.",
+      "example_translation": "Phòng chờ có tạp chí để khách giải khuây."
+    }
+  },
+  {
+    "row": 260,
+    "word": "encouragement",
+    "pos": "n.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự động viên, khích lệ",
+      "explanation": "Lời nói hoặc hành động giúp người khác có thêm tự tin và động lực.",
+      "collocations": [
+        "offer encouragement",
+        "words of encouragement",
+        "receive encouragement"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "encourage",
+          "meaning_vi": "khích lệ"
+        },
+        {
+          "pos": "adjective",
+          "word": "encouraging",
+          "meaning_vi": "đáng khích lệ"
+        }
+      ],
+      "usage_note": "encouragement thường không đếm được; encourage someone to V.",
+      "example": "The assistant offered words of encouragement to the nervous patient.",
+      "example_translation": "Người trợ lý nói lời động viên bệnh nhân đang lo lắng."
+    }
+  },
+  {
+    "row": 261,
+    "word": "evident",
+    "pos": "adj.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Rõ ràng, dễ nhận thấy",
+      "explanation": "Có thể nhận ra từ thông tin hoặc dấu hiệu hiện có.",
+      "collocations": [
+        "clearly evident",
+        "evident from the records",
+        "it is evident that"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "evidently",
+          "meaning_vi": "rõ ràng"
+        }
+      ],
+      "usage_note": "evident from + căn cứ; it is evident that + mệnh đề.",
+      "example": "It was evident from the records that the appointment had been rescheduled.",
+      "example_translation": "Hồ sơ cho thấy rõ cuộc hẹn đã được dời lịch."
+    }
+  },
+  {
+    "row": 262,
+    "word": "habit",
+    "pos": "n.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thói quen",
+      "explanation": "Hành vi được thực hiện thường xuyên và trở thành nếp.",
+      "collocations": [
+        "form a habit",
+        "break a habit",
+        "a habit of checking"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "habitual",
+          "meaning_vi": "thành thói quen"
+        }
+      ],
+      "usage_note": "habit of + V-ing; in the habit of + V-ing.",
+      "example": "She has a habit of checking her calendar every morning.",
+      "example_translation": "Cô ấy có thói quen kiểm tra lịch mỗi sáng."
+    }
+  },
+  {
+    "row": 263,
+    "word": "illuminate",
+    "pos": "v.",
+    "topic": "Dentist's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/illuminate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chiếu sáng; làm sáng tỏ",
+      "explanation": "Chiếu ánh sáng lên một nơi hoặc làm điều khó hiểu trở nên rõ ràng.",
+      "collocations": [
+        "illuminate an area",
+        "illuminate the examination room",
+        "illuminate an issue"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "illumination",
+          "meaning_vi": "sự chiếu sáng"
+        }
+      ],
+      "usage_note": "illuminate + O; back teeth = răng phía sau, không phải răng đen.",
+      "example": "The examination lamp illuminates the back teeth.",
+      "example_translation": "Đèn khám chiếu sáng các răng phía sau."
+    }
+  },
+  {
+    "row": 264,
+    "word": "irritate",
+    "pos": "v.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gây kích ứng; làm khó chịu",
+      "explanation": "Gây cảm giác khó chịu về thể chất hoặc khiến ai bực mình.",
+      "collocations": [
+        "irritate the skin",
+        "irritate sensitive tissue",
+        "irritate customers"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "irritation",
+          "meaning_vi": "sự kích ứng; sự khó chịu"
+        }
+      ],
+      "usage_note": "irritate + O; irritation có thể là kích ứng thể chất hoặc bực bội.",
+      "example": "The report describes materials that may irritate sensitive tissue.",
+      "example_translation": "Báo cáo mô tả các vật liệu có thể gây kích ứng mô nhạy cảm."
+    }
+  },
+  {
+    "row": 265,
+    "word": "overview",
+    "pos": "n.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tổng quan, bản trình bày khái quát",
+      "explanation": "Thông tin tóm lược những điểm chính của một chủ đề.",
+      "collocations": [
+        "provide an overview",
+        "brief overview",
+        "overview of the procedure"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "an overview of + N; không đồng nghĩa với examination (việc khám hoặc kiểm tra).",
+      "example": "The dentist provided an overview of the proposed treatment.",
+      "example_translation": "Nha sĩ trình bày tổng quan về phương án điều trị đề xuất."
+    }
+  },
+  {
+    "row": 266,
+    "word": "position",
+    "pos": "n.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Vị trí; tư thế; chức vụ",
+      "explanation": "Địa điểm, cách bố trí hoặc vị trí công việc của một người hay vật.",
+      "collocations": [
+        "adjust the position",
+        "sitting position",
+        "apply for a position"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "position",
+          "meaning_vi": "đặt vào vị trí"
+        }
+      ],
+      "usage_note": "position of + vật/người; position as + chức vụ; dựa vào ngữ cảnh.",
+      "example": "The assistant adjusted the position of the examination chair.",
+      "example_translation": "Người trợ lý điều chỉnh vị trí ghế khám."
+    }
+  },
+  {
+    "row": 267,
+    "word": "regularly",
+    "pos": "adv.",
+    "topic": "Dentist's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thường xuyên, đều đặn",
+      "explanation": "Lặp lại theo khoảng thời gian hoặc lịch tương đối đều.",
+      "collocations": [
+        "check regularly",
+        "regularly scheduled",
+        "update regularly"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "regular",
+          "meaning_vi": "đều đặn"
+        },
+        {
+          "pos": "noun",
+          "word": "regularity",
+          "meaning_vi": "tính đều đặn"
+        }
+      ],
+      "usage_note": "regularly có thể nhấn mạnh tính đều đặn; không đồng nghĩa continuously.",
+      "example": "The clinic regularly updates its appointment records.",
+      "example_translation": "Phòng khám cập nhật hồ sơ lịch hẹn thường xuyên."
+    }
+  },
+  {
+    "row": 268,
+    "word": "restore",
+    "pos": "v.",
+    "topic": "Dentist's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/restore",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khôi phục, phục hồi",
+      "explanation": "Đưa một vật, hệ thống hoặc trạng thái trở lại tình trạng trước đó.",
+      "collocations": [
+        "restore function",
+        "restore damaged equipment",
+        "restore access"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "restoration",
+          "meaning_vi": "sự phục hồi"
+        }
+      ],
+      "usage_note": "restore + O; restore something to + trạng thái.",
+      "example": "The technician restored the equipment to working order.",
+      "example_translation": "Kỹ thuật viên khôi phục thiết bị về trạng thái hoạt động."
+    }
+  },
+  {
+    "row": 294,
+    "word": "hospital",
+    "pos": "n.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bệnh viện",
+      "explanation": "Cơ sở cung cấp dịch vụ chăm sóc, khám hoặc điều trị cho người bệnh.",
+      "collocations": [
+        "hospital staff",
+        "hospital ward",
+        "be admitted to hospital"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "hospitalize",
+          "meaning_vi": "cho nhập viện"
+        },
+        {
+          "pos": "noun",
+          "word": "hospitalization",
+          "meaning_vi": "việc nhập viện"
+        }
+      ],
+      "usage_note": "in hospital (Anh-Anh) hoặc in the hospital (Anh-Mỹ) có thể chỉ đang nằm viện; hospital là danh từ đếm được.",
+      "example": "The hospital opened a new outpatient department.",
+      "example_translation": "Bệnh viện mở một khoa khám ngoại trú mới."
+    }
+  },
+  {
+    "row": 295,
+    "word": "admit",
+    "pos": "v.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/dictionary/english/admit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cho nhập viện; thừa nhận",
+      "explanation": "Trong bệnh viện, tiếp nhận một bệnh nhân để điều trị nội trú.",
+      "collocations": [
+        "admit a patient",
+        "be admitted to hospital",
+        "admit a mistake"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "admission",
+          "meaning_vi": "việc tiếp nhận; sự thừa nhận"
+        }
+      ],
+      "usage_note": "admit someone to + nơi; admit + V-ing/that-clause mang nghĩa thừa nhận.",
+      "example": "The hospital admitted the patient for observation.",
+      "example_translation": "Bệnh viện tiếp nhận bệnh nhân để theo dõi."
+    }
+  },
+  {
+    "row": 296,
+    "word": "authorize",
+    "pos": "v.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/dictionary/english/authorize",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cho phép chính thức, ủy quyền",
+      "explanation": "Trao quyền thực hiện công việc theo thẩm quyền.",
+      "collocations": [
+        "authorize a procedure",
+        "authorize someone to act",
+        "authorize access"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "authorization",
+          "meaning_vi": "sự cho phép"
+        },
+        {
+          "pos": "adjective",
+          "word": "authorized",
+          "meaning_vi": "được ủy quyền"
+        }
+      ],
+      "usage_note": "authorize + O + to V; authorize + N; không tự suy ra quy định bảo mật cụ thể.",
+      "example": "Only designated staff are authorized to access the records.",
+      "example_translation": "Chỉ nhân viên được chỉ định mới có quyền truy cập hồ sơ."
+    }
+  },
+  {
+    "row": 297,
+    "word": "designate",
+    "pos": "v.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/dictionary/english-vietnamese/designate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chỉ định, quy định là",
+      "explanation": "Chọn một người hoặc nơi cho một mục đích cụ thể.",
+      "collocations": [
+        "designate an area",
+        "designate a person as coordinator",
+        "designated entrance"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "designation",
+          "meaning_vi": "sự chỉ định"
+        },
+        {
+          "pos": "adjective",
+          "word": "designated",
+          "meaning_vi": "được chỉ định"
+        }
+      ],
+      "usage_note": "designate A as B; designated for + mục đích.",
+      "example": "The hospital designated this entrance for visitors.",
+      "example_translation": "Bệnh viện quy định lối vào này dành cho khách thăm."
+    }
+  },
+  {
+    "row": 298,
+    "word": "escort",
+    "pos": "n.ph.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/escort",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Người hộ tống, người đi cùng",
+      "explanation": "Người đi cùng để hướng dẫn hoặc bảo đảm an toàn cho người khác.",
+      "collocations": [
+        "a staff escort",
+        "arrange an escort",
+        "wait for an escort"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "escort",
+          "meaning_vi": "hộ tống"
+        }
+      ],
+      "usage_note": "escort ở đây là danh từ đếm được, không phải cụm danh từ cố định; nhãn n.ph. cũ cần rà soát riêng.",
+      "example": "The visitor waited for an escort near the reception desk.",
+      "example_translation": "Khách thăm chờ người hướng dẫn gần quầy lễ tân."
+    }
+  },
+  {
+    "row": 299,
+    "word": "identify",
+    "pos": "v.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nhận diện, xác định",
+      "explanation": "Nhận biết danh tính hoặc xác định một đối tượng, vấn đề.",
+      "collocations": [
+        "identify a patient",
+        "identify a problem",
+        "identify the cause"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "identification",
+          "meaning_vi": "sự nhận diện"
+        },
+        {
+          "pos": "adjective",
+          "word": "identifiable",
+          "meaning_vi": "có thể nhận diện"
+        }
+      ],
+      "usage_note": "identify + O; identify A as B = xác định A là B.",
+      "example": "Staff used identification numbers to identify the records.",
+      "example_translation": "Nhân viên dùng mã định danh để xác định hồ sơ."
+    }
+  },
+  {
+    "row": 300,
+    "word": "mission",
+    "pos": "n.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sứ mệnh, nhiệm vụ",
+      "explanation": "Mục đích chính mà một tổ chức hoặc nhóm hướng tới.",
+      "collocations": [
+        "hospital mission",
+        "mission statement",
+        "fulfill a mission"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "mission of + tổ chức; mission to + V diễn tả mục tiêu.",
+      "example": "The hospital published a revised mission statement.",
+      "example_translation": "Bệnh viện công bố tuyên bố sứ mệnh đã chỉnh sửa."
+    }
+  },
+  {
+    "row": 301,
+    "word": "permit",
+    "pos": "v.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/let-allow-or-permit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cho phép",
+      "explanation": "Cho quyền thực hiện một hành động hoặc cho phép sự việc xảy ra.",
+      "collocations": [
+        "permit visitors to enter",
+        "permit access",
+        "permit smoking"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "permission",
+          "meaning_vi": "sự cho phép"
+        },
+        {
+          "pos": "noun",
+          "word": "permit",
+          "meaning_vi": "giấy phép"
+        }
+      ],
+      "usage_note": "permit + O + to V; permit + V-ing khi không nêu người thực hiện; danh từ permit là giấy phép.",
+      "example": "The hospital permits visitors to enter during designated hours.",
+      "example_translation": "Bệnh viện cho phép khách vào thăm trong giờ quy định."
+    }
+  },
+  {
+    "row": 302,
+    "word": "pertinent",
+    "pos": "adj.",
+    "topic": "Hospitals",
+    "source": "https://dictionary.cambridge.org/dictionary/english/pertinent",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có liên quan, thích đáng",
+      "explanation": "Liên quan trực tiếp đến vấn đề đang được xem xét.",
+      "collocations": [
+        "pertinent information",
+        "pertinent questions",
+        "pertinent to the case"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "pertinent to + N; sắc thái trang trọng; không đồng nghĩa với thẳng thắn.",
+      "example": "Please include all information pertinent to the request.",
+      "example_translation": "Vui lòng đưa vào mọi thông tin liên quan đến yêu cầu."
+    }
+  },
+  {
+    "row": 303,
+    "word": "procedure",
+    "pos": "n.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Quy trình, thủ tục; thủ thuật",
+      "explanation": "Trình tự bước thực hiện công việc; trong y tế có thể chỉ một can thiệp chuyên môn.",
+      "collocations": [
+        "follow a procedure",
+        "admission procedure",
+        "medical procedure"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "procedural",
+          "meaning_vi": "thuộc quy trình"
+        }
+      ],
+      "usage_note": "procedure for + hoạt động; medical procedure có thể là thủ thuật, không luôn là thủ tục hành chính.",
+      "example": "The nurse explained the admission procedure to the patient.",
+      "example_translation": "Điều dưỡng giải thích thủ tục nhập viện cho bệnh nhân."
+    }
+  },
+  {
+    "row": 304,
+    "word": "result",
+    "pos": "n.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kết quả",
+      "explanation": "Thông tin hoặc kết quả thu được từ một hoạt động.",
+      "collocations": [
+        "test results",
+        "review the results",
+        "result of an examination"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "result",
+          "meaning_vi": "dẫn đến; phát sinh"
+        }
+      ],
+      "usage_note": "result of + N; result from/in là cấu trúc động từ, phân biệt nguyên nhân và hệ quả.",
+      "example": "The laboratory sent the test results to the clinic.",
+      "example_translation": "Phòng xét nghiệm gửi kết quả xét nghiệm đến phòng khám."
+    }
+  },
+  {
+    "row": 305,
+    "word": "statement",
+    "pos": "n.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tuyên bố; bản kê",
+      "explanation": "Văn bản hoặc lời trình bày thông tin, trong thanh toán có thể là bản kê khoản phí.",
+      "collocations": [
+        "billing statement",
+        "issue a statement",
+        "monthly statement"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "state",
+          "meaning_vi": "nêu, tuyên bố"
+        }
+      ],
+      "usage_note": "statement of + thông tin; statement có thể là bản kê, không chỉ bản trình bày.",
+      "example": "The hospital issued a detailed billing statement.",
+      "example_translation": "Bệnh viện phát hành bản kê viện phí chi tiết."
+    }
+  },
+  {
+    "row": 306,
+    "word": "usually",
+    "pos": "adv.",
+    "topic": "Hospitals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thường, thông thường",
+      "explanation": "Chỉ điều xảy ra trong phần lớn trường hợp.",
+      "collocations": [
+        "usually arrive",
+        "usually available",
+        "usually take place"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "usual",
+          "meaning_vi": "thông thường"
+        }
+      ],
+      "usage_note": "usually thường đứng trước động từ thường, sau be; không có nghĩa luôn luôn.",
+      "example": "The clinic usually opens at eight.",
+      "example_translation": "Phòng khám thường mở cửa lúc tám giờ."
+    }
+  },
+  {
+    "row": 380,
+    "word": "annually",
+    "pos": "adv.",
+    "topic": "Doctor's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hằng năm",
+      "explanation": "Xảy ra hoặc được thực hiện mỗi năm.",
+      "collocations": [
+        "review annually",
+        "renew annually",
+        "annually published"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "annual",
+          "meaning_vi": "hằng năm"
+        }
+      ],
+      "usage_note": "annually là trạng từ; annual là tính từ. Không hàm ý khuyến cáo y tế chung.",
+      "example": "The clinic reviews its administrative procedures annually.",
+      "example_translation": "Phòng khám rà soát quy trình hành chính hằng năm."
+    }
+  },
+  {
+    "row": 382,
+    "word": "assess",
+    "pos": "v.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/assess",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Đánh giá",
+      "explanation": "Xem xét thông tin để đưa ra nhận định về tình trạng hoặc mức độ.",
+      "collocations": [
+        "assess a condition",
+        "assess needs",
+        "assess the situation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "assessment",
+          "meaning_vi": "sự đánh giá"
+        }
+      ],
+      "usage_note": "assess + O; assess whether + mệnh đề; assessment of + N.",
+      "example": "The staff assessed the patient's needs before arranging the appointment.",
+      "example_translation": "Nhân viên đánh giá nhu cầu của bệnh nhân trước khi thu xếp cuộc hẹn."
+    }
+  },
+  {
+    "row": 383,
+    "word": "diagnose",
+    "pos": "v.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/diagnose",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chẩn đoán",
+      "explanation": "Xác định bệnh hoặc vấn đề dựa trên việc xem xét các dấu hiệu và thông tin.",
+      "collocations": [
+        "diagnose a condition",
+        "diagnose a disease",
+        "be diagnosed with a condition"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "diagnosis",
+          "meaning_vi": "sự chẩn đoán"
+        },
+        {
+          "pos": "adjective",
+          "word": "diagnostic",
+          "meaning_vi": "thuộc chẩn đoán"
+        }
+      ],
+      "usage_note": "diagnose + bệnh; diagnose someone with + bệnh; diagnose a condition as + tên bệnh. Viết chẩn đoán, không phải chuẩn đoán.",
+      "example": "The specialist used the test results to diagnose the condition.",
+      "example_translation": "Bác sĩ chuyên khoa sử dụng kết quả xét nghiệm để chẩn đoán tình trạng bệnh."
+    }
+  },
+  {
+    "row": 384,
+    "word": "effective",
+    "pos": "adj.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/effective",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có hiệu quả; có hiệu lực",
+      "explanation": "Đạt được kết quả mong muốn hoặc bắt đầu áp dụng theo quy định.",
+      "collocations": [
+        "effective treatment",
+        "effective communication",
+        "effective from Monday"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "effectiveness",
+          "meaning_vi": "tính hiệu quả"
+        },
+        {
+          "pos": "adverb",
+          "word": "effectively",
+          "meaning_vi": "một cách hiệu quả"
+        }
+      ],
+      "usage_note": "effective = đạt kết quả; efficient = sử dụng nguồn lực hiệu quả; effective from + mốc thời gian.",
+      "example": "The new booking policy is effective from Monday.",
+      "example_translation": "Chính sách đặt lịch mới có hiệu lực từ thứ Hai."
+    }
+  },
+  {
+    "row": 385,
+    "word": "instrument",
+    "pos": "n.",
+    "topic": "Doctor's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Dụng cụ, thiết bị chuyên dụng",
+      "explanation": "Công cụ dùng để thực hiện hoặc đo lường một việc.",
+      "collocations": [
+        "medical instrument",
+        "surgical instruments",
+        "measuring instrument"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "instrument là danh t��� đếm được; musical instrument = nhạc cụ.",
+      "example": "The technician checked the instruments before the session.",
+      "example_translation": "Kỹ thuật viên kiểm tra các dụng cụ trước buổi làm việc."
+    }
+  },
+  {
+    "row": 386,
+    "word": "manage",
+    "pos": "v.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/manage?q=manage-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Quản lý; xoay xở làm được",
+      "explanation": "Điều hành nguồn lực hoặc thành công trong việc thực hiện một điều khó.",
+      "collocations": [
+        "manage a clinic",
+        "manage appointments",
+        "manage to complete a task"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "management",
+          "meaning_vi": "sự quản lý"
+        },
+        {
+          "pos": "noun",
+          "word": "manager",
+          "meaning_vi": "người quản lý"
+        }
+      ],
+      "usage_note": "manage + O = quản lý; manage to V = xoay xở làm được.",
+      "example": "The receptionist managed to reschedule all the appointments.",
+      "example_translation": "Nhân viên lễ tân xoay xở dời lịch được tất cả các cuộc hẹn."
+    }
+  },
+  {
+    "row": 387,
+    "word": "prevent",
+    "pos": "v.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/word-patterns-prevent",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Ngăn chặn, phòng ngừa",
+      "explanation": "Làm cho sự việc không xảy ra hoặc ngăn người khác thực hiện hành động.",
+      "collocations": [
+        "prevent errors",
+        "prevent delays",
+        "prevent someone from entering"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "prevention",
+          "meaning_vi": "sự phòng ngừa"
+        },
+        {
+          "pos": "adjective",
+          "word": "preventive",
+          "meaning_vi": "mang tính phòng ngừa"
+        }
+      ],
+      "usage_note": "prevent + N; prevent someone from V-ing; không dùng prevent to V.",
+      "example": "The new checks help prevent errors in appointment records.",
+      "example_translation": "Các bước kiểm tra mới giúp ngăn ngừa lỗi trong hồ sơ lịch hẹn."
+    }
+  },
+  {
+    "row": 388,
+    "word": "recommendation",
+    "pos": "n.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/recommendation",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Khuyến nghị, đề xuất",
+      "explanation": "Ý kiến về một phương án đáng xem xét hoặc nên thực hiện.",
+      "collocations": [
+        "make a recommendation",
+        "recommendation for improvement",
+        "follow recommendations"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "recommend",
+          "meaning_vi": "khuyến nghị"
+        },
+        {
+          "pos": "adjective",
+          "word": "recommended",
+          "meaning_vi": "được khuyến nghị"
+        }
+      ],
+      "usage_note": "recommendation for/on + N; recommend + V-ing/that-clause.",
+      "example": "The committee made recommendations for improving the booking system.",
+      "example_translation": "Ủy ban đưa ra khuyến nghị cải thiện hệ thống đặt lịch."
+    }
+  },
+  {
+    "row": 389,
+    "word": "record",
+    "pos": "n.",
+    "topic": "Doctor's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hồ sơ, bản ghi",
+      "explanation": "Thông tin được lưu lại để tham khảo hoặc làm bằng chứng.",
+      "collocations": [
+        "medical record",
+        "keep a record of",
+        "update records"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "record",
+          "meaning_vi": "ghi lại"
+        },
+        {
+          "pos": "noun",
+          "word": "recording",
+          "meaning_vi": "bản ghi âm hoặc hình"
+        }
+      ],
+      "usage_note": "record of + N; danh từ record và động từ record khác trọng âm.",
+      "example": "The clinic keeps an electronic record of each appointment.",
+      "example_translation": "Phòng khám lưu bản ghi điện tử của từng cuộc hẹn."
+    }
+  },
+  {
+    "row": 390,
+    "word": "refer",
+    "pos": "v.",
+    "topic": "Doctor's Office",
+    "source": "https://dictionary.cambridge.org/dictionary/english/refer-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Chuyển đến, giới thiệu đến; đề cập",
+      "explanation": "Trong y tế, chuyển người bệnh đến chuyên gia hoặc dịch vụ khác để được đánh giá.",
+      "collocations": [
+        "refer a patient to a specialist",
+        "refer to a report",
+        "refer a case for review"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "referral",
+          "meaning_vi": "việc chuyển tuyến; giấy giới thiệu"
+        }
+      ],
+      "usage_note": "refer A to B = chuyển A đến B; refer to + N = đề cập hoặc tham khảo. refer không có nghĩa quy lỗi trong mọi ngữ cảnh.",
+      "example": "The doctor referred the patient to a specialist.",
+      "example_translation": "Bác sĩ chuyển bệnh nhân đến bác sĩ chuyên khoa."
+    }
+  },
+  {
+    "row": 391,
+    "word": "serious",
+    "pos": "adj.",
+    "topic": "Doctor's Office",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nghiêm trọng; nghiêm túc",
+      "explanation": "Có mức độ đáng quan tâm hoặc thái độ không đùa cợt.",
+      "collocations": [
+        "serious condition",
+        "serious concern",
+        "serious problem"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "seriously",
+          "meaning_vi": "một cách nghiêm túc; nghiêm trọng"
+        }
+      ],
+      "usage_note": "serious illness = bệnh nghiêm trọng; serious about + N/V-ing = nghiêm túc về.",
+      "example": "The report identified a serious problem with the booking system.",
+      "example_translation": "Báo cáo xác định một vấn đề nghiêm trọng trong hệ thống đặt lịch."
+    }
+  },
+  {
+    "row": 579,
+    "word": "consult",
+    "pos": "v.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/dictionary/english/consult",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hỏi ý kiến, tham vấn; tra cứu",
+      "explanation": "Tìm lời khuyên từ người có chuyên môn hoặc thông tin từ nguồn tham khảo.",
+      "collocations": [
+        "consult a pharmacist",
+        "consult a specialist",
+        "consult a reference"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "consultation",
+          "meaning_vi": "buổi tham vấn"
+        },
+        {
+          "pos": "noun",
+          "word": "consultant",
+          "meaning_vi": "chuyên gia tư vấn"
+        }
+      ],
+      "usage_note": "consult + O; consult with someone cũng dùng khi trao đổi ý kiến.",
+      "example": "The manager consulted the pharmacist about the labeling process.",
+      "example_translation": "Người quản lý tham vấn dược sĩ về quy trình dán nhãn."
+    }
+  },
+  {
+    "row": 580,
+    "word": "control",
+    "pos": "v.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kiểm soát, điều chỉnh",
+      "explanation": "Giữ một hoạt động hoặc tình trạng trong giới hạn mong muốn.",
+      "collocations": [
+        "control stock levels",
+        "control access",
+        "control costs"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "control",
+          "meaning_vi": "sự kiểm soát"
+        },
+        {
+          "pos": "adjective",
+          "word": "controlled",
+          "meaning_vi": "được kiểm soát"
+        }
+      ],
+      "usage_note": "control + O; be in control of + N là cấu trúc danh từ.",
+      "example": "The pharmacy uses software to control stock levels.",
+      "example_translation": "Nhà thuốc sử dụng phần mềm để kiểm soát lượng tồn kho."
+    }
+  },
+  {
+    "row": 581,
+    "word": "convenient",
+    "pos": "adj.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/dictionary/english/convenient",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thuận tiện",
+      "explanation": "Phù hợp về thời gian, địa điểm hoặc cách thực hiện.",
+      "collocations": [
+        "convenient location",
+        "convenient time",
+        "convenient for customers"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "convenience",
+          "meaning_vi": "sự thuận tiện"
+        },
+        {
+          "pos": "adverb",
+          "word": "conveniently",
+          "meaning_vi": "một cách thuận tiện"
+        }
+      ],
+      "usage_note": "convenient for + người; it is convenient to V; convenience là danh từ.",
+      "example": "The pharmacy is in a convenient location near the clinic.",
+      "example_translation": "Nhà thuốc ở vị trí thuận tiện gần phòng khám."
+    }
+  },
+  {
+    "row": 582,
+    "word": "detect",
+    "pos": "v.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/dictionary/english/detect",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phát hiện",
+      "explanation": "Nhận ra sự hiện diện của một đối tượng hoặc vấn đề chưa được nhận thấy.",
+      "collocations": [
+        "detect an error",
+        "detect a defect",
+        "detect a change"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "detection",
+          "meaning_vi": "sự phát hiện"
+        },
+        {
+          "pos": "noun",
+          "word": "detector",
+          "meaning_vi": "thiết bị phát hiện"
+        }
+      ],
+      "usage_note": "detect + O; detection of + N; không đồng nghĩa với diagnose.",
+      "example": "The inventory software detected an error in the stock records.",
+      "example_translation": "Phần mềm quản lý kho phát hiện một lỗi trong hồ sơ tồn kho."
+    }
+  },
+  {
+    "row": 583,
+    "word": "factor",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Yếu tố, nhân tố",
+      "explanation": "Một điều góp phần ảnh hưởng đến kết quả hoặc quyết định.",
+      "collocations": [
+        "key factor",
+        "risk factor",
+        "factor in a decision"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "factor in + quyết định ở danh từ; factor something in ở động từ là tính đến yếu tố. Yếu tố không nhất thiết là nguyên nhân duy nhất.",
+      "example": "Cost was a key factor in the purchasing decision.",
+      "example_translation": "Chi phí là một yếu tố quan trọng trong quyết định mua hàng."
+    }
+  },
+  {
+    "row": 584,
+    "word": "interaction",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/us/dictionary/english/interaction-with",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự tương tác, tác động qua lại",
+      "explanation": "Việc hai hoặc nhiều người hay vật ảnh hưởng hoặc phản ứng với nhau.",
+      "collocations": [
+        "drug interaction",
+        "interaction between medicines",
+        "interaction with customers"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "interact",
+          "meaning_vi": "tương tác"
+        },
+        {
+          "pos": "adjective",
+          "word": "interactive",
+          "meaning_vi": "có tính tương tác"
+        }
+      ],
+      "usage_note": "interaction between A and B; interaction with + N; không khẳng định tương tác cụ thể nếu không có dữ liệu.",
+      "example": "The training session covered the concept of drug interactions.",
+      "example_translation": "Buổi đào tạo đề cập khái niệm tương tác thuốc."
+    }
+  },
+  {
+    "row": 585,
+    "word": "limit",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/vi/dictionary/learner-english/limit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Giới hạn, mức tối đa hoặc tối thiểu theo quy định",
+      "explanation": "Ranh giới về số lượng, phạm vi hoặc khả năng.",
+      "collocations": [
+        "time limit",
+        "upper limit",
+        "limit on purchases"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "limit",
+          "meaning_vi": "giới hạn"
+        },
+        {
+          "pos": "noun",
+          "word": "limitation",
+          "meaning_vi": "sự hạn chế"
+        }
+      ],
+      "usage_note": "limit on/to + N; within the limits = trong giới hạn; không đồng nghĩa expiration date.",
+      "example": "The store placed a limit on the number of items per order.",
+      "example_translation": "Cửa hàng giới hạn số mặt hàng trong mỗi đơn."
+    }
+  },
+  {
+    "row": 586,
+    "word": "monitor",
+    "pos": "v.",
+    "topic": "Pharmacy",
+    "source": "https://dictionary.cambridge.org/dictionary/english/monitor",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Theo dõi, giám sát",
+      "explanation": "Quan sát và kiểm tra tình trạng trong một khoảng thời gian.",
+      "collocations": [
+        "monitor progress",
+        "monitor stock levels",
+        "monitor changes"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "monitoring",
+          "meaning_vi": "sự theo dõi"
+        },
+        {
+          "pos": "noun",
+          "word": "monitor",
+          "meaning_vi": "thiết bị theo dõi"
+        }
+      ],
+      "usage_note": "monitor + O; monitoring of + N; danh từ monitor còn có nghĩa màn hình hoặc thiết bị theo dõi.",
+      "example": "The pharmacist monitors stock levels throughout the week.",
+      "example_translation": "Dược sĩ theo dõi lượng tồn kho trong suốt tuần."
+    }
+  },
+  {
+    "row": 587,
+    "word": "potential",
+    "pos": "adj.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tiềm năng, có thể xảy ra",
+      "explanation": "Có khả năng trở thành hiện thực trong tương lai.",
+      "collocations": [
+        "potential problem",
+        "potential risk",
+        "potential customer"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "potential",
+          "meaning_vi": "tiềm năng"
+        },
+        {
+          "pos": "adverb",
+          "word": "potentially",
+          "meaning_vi": "có khả năng"
+        }
+      ],
+      "usage_note": "potential + N; không hàm ý điều đó chắc chắn xảy ra; danh từ potential = tiềm năng.",
+      "example": "The review identified potential problems with the labeling process.",
+      "example_translation": "Lượt rà soát xác định các vấn đề tiềm ẩn trong quy trình dán nhãn."
+    }
+  },
+  {
+    "row": 588,
+    "word": "sample",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mẫu, mẫu vật",
+      "explanation": "Một phần đại diện được lấy để kiểm tra hoặc giới thiệu.",
+      "collocations": [
+        "collect a sample",
+        "product sample",
+        "sample of a material"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "sample",
+          "meaning_vi": "lấy mẫu"
+        }
+      ],
+      "usage_note": "sample of + N; sample có thể là mẫu xét nghiệm hoặc mẫu hàng.",
+      "example": "The supplier provided a sample of the packaging material.",
+      "example_translation": "Nhà cung cấp cung cấp mẫu vật liệu đóng gói."
+    }
+  },
+  {
+    "row": 589,
+    "word": "sense",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Giác quan; cảm nhận; ý nghĩa",
+      "explanation": "Khả năng cảm nhận hoặc một cách hiểu của từ, tình huống.",
+      "collocations": [
+        "sense of smell",
+        "sense of responsibility",
+        "in a general sense"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "sense of + N; make sense = hợp lý; không chỉ giới hạn ở giác quan.",
+      "example": "The label uses the word in its general sense.",
+      "example_translation": "Nhãn sử dụng từ đó theo nghĩa thông thường."
+    }
+  },
+  {
+    "row": 590,
+    "word": "volunteer",
+    "pos": "n.",
+    "topic": "Pharmacy",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tình nguyện viên",
+      "explanation": "Người tự nguyện tham gia hoạt động, thường không nhận lương cho công việc đó.",
+      "collocations": [
+        "recruit volunteers",
+        "work as a volunteer",
+        "a research volunteer"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "volunteer",
+          "meaning_vi": "tình nguyện"
+        },
+        {
+          "pos": "adjective",
+          "word": "voluntary",
+          "meaning_vi": "tự nguyện"
+        }
+      ],
+      "usage_note": "volunteer là danh từ đếm được; volunteer to V là động từ chỉ tự nguyện làm việc.",
+      "example": "Volunteers helped visitors find the registration desk.",
+      "example_translation": "Tình nguyện viên giúp khách tìm quầy đăng ký."
+    }
+  }
+]

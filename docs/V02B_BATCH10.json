@@ -1,0 +1,272 @@
+[
+  {
+    "row": 159,
+    "word": "adjacent",
+    "pos": "adj.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Liền kề, sát cạnh",
+      "explanation": "Ở ngay bên cạnh một nơi hoặc vật khác.",
+      "collocations": [
+        "adjacent to the reception area",
+        "adjacent offices",
+        "adjacent buildings"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "adjacent to + N; không dùng adjacent with."
+    }
+  },
+  {
+    "row": 160,
+    "word": "collaboration",
+    "pos": "n.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Sự hợp tác, cộng tác",
+      "explanation": "Việc cùng làm một công việc hoặc dự án với người khác.",
+      "collocations": [
+        "collaboration between departments",
+        "close collaboration",
+        "collaboration with colleagues"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "collaborate",
+          "meaning_vi": "hợp tác"
+        },
+        {
+          "pos": "adjective",
+          "word": "collaborative",
+          "meaning_vi": "mang tính hợp tác"
+        }
+      ],
+      "usage_note": "collaboration with + đối tác; collaboration between + các bên."
+    }
+  },
+  {
+    "row": 161,
+    "word": "concentrate",
+    "pos": "v.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Tập trung",
+      "explanation": "Hướng sự chú ý hoặc nỗ lực vào một công việc.",
+      "collocations": [
+        "concentrate on a task",
+        "concentrate efforts on a project",
+        "concentrate fully"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "concentration",
+          "meaning_vi": "sự tập trung"
+        },
+        {
+          "pos": "adjective",
+          "word": "concentrated",
+          "meaning_vi": "tập trung; cô đặc"
+        }
+      ],
+      "usage_note": "concentrate on + N/V-ing; concentrate efforts on + N."
+    }
+  },
+  {
+    "row": 162,
+    "word": "conducive",
+    "pos": "adj.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Có lợi cho; tạo điều kiện thuận lợi cho",
+      "explanation": "Tạo điều kiện để một kết quả hoặc tình trạng có thể xảy ra.",
+      "collocations": [
+        "conducive to productivity",
+        "conducive to collaboration",
+        "conducive to learning"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "conducive to + N/V-ing; to ở đây là giới từ."
+    }
+  },
+  {
+    "row": 163,
+    "word": "disruption",
+    "pos": "n.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Sự gián đoạn, xáo trộn",
+      "explanation": "Tình trạng làm ngắt quãng hoạt động đang diễn ra bình thường.",
+      "collocations": [
+        "disruption to services",
+        "disruption in production",
+        "minimize disruption"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "disrupt",
+          "meaning_vi": "làm gián đoạn"
+        },
+        {
+          "pos": "adjective",
+          "word": "disruptive",
+          "meaning_vi": "gây gián đoạn"
+        }
+      ],
+      "usage_note": "disruption to/in + hoạt động; disrupt là động từ."
+    }
+  },
+  {
+    "row": 164,
+    "word": "hamper",
+    "pos": "v.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Cản trở, gây trở ngại",
+      "explanation": "Làm cho công việc hoặc tiến trình trở nên khó thực hiện hơn.",
+      "collocations": [
+        "hamper progress",
+        "hamper operations",
+        "hamper someone's ability to work"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "hamper + tân ngữ; hamper không nhất thiết có nghĩa ngăn chặn hoàn toàn."
+    }
+  },
+  {
+    "row": 167,
+    "word": "move up",
+    "pos": "v.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Thăng tiến; tiến lên",
+      "explanation": "Tiến tới vị trí cao hơn, đặc biệt trong tổ chức hoặc công việc.",
+      "collocations": [
+        "move up in the company",
+        "move up the corporate ladder",
+        "move up to a senior position"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "move up in + tổ chức; move up to + vị trí mới. move a meeting up còn có nghĩa dời lịch sớm hơn."
+    }
+  },
+  {
+    "row": 168,
+    "word": "open to",
+    "pos": "adj.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Sẵn sàng tiếp nhận; có khả năng phải chịu",
+      "explanation": "Có thái độ tiếp nhận ý kiến hoặc ở trong tình trạng có thể bị tác động, đánh giá.",
+      "collocations": [
+        "open to suggestions",
+        "open to feedback",
+        "open to criticism"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be open to + N/V-ing; nghĩa tích cực hay bất lợi tùy tân ngữ."
+    }
+  },
+  {
+    "row": 169,
+    "word": "opt",
+    "pos": "v.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Lựa chọn, quyết định chọn",
+      "explanation": "Chọn một phương án trong số những lựa chọn có thể.",
+      "collocations": [
+        "opt for a cheaper plan",
+        "opt to work remotely",
+        "opt for an alternative"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "option",
+          "meaning_vi": "lựa chọn"
+        },
+        {
+          "pos": "adjective",
+          "word": "optional",
+          "meaning_vi": "không bắt buộc"
+        }
+      ],
+      "usage_note": "opt for + N; opt to + động từ nguyên mẫu."
+    }
+  },
+  {
+    "row": 170,
+    "word": "scrutiny",
+    "pos": "n.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "evidence": "notebooklm-source-query-retrieved",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–165 (NotebookLM query)",
+    "patch": {
+      "meaning": "Sự xem xét, kiểm tra kỹ lưỡng",
+      "explanation": "Việc đánh giá hoặc quan sát rất cẩn thận, thường để phát hiện vấn đề.",
+      "collocations": [
+        "close scrutiny",
+        "under scrutiny",
+        "subject to scrutiny"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "scrutinize",
+          "meaning_vi": "xem xét kỹ"
+        }
+      ],
+      "usage_note": "scrutiny thường không đếm được; under scrutiny = đang bị xem xét kỹ."
+    }
+  }
+]

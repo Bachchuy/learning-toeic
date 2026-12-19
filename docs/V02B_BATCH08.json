@@ -1,0 +1,1530 @@
+[
+  {
+    "row": 208,
+    "word": "access",
+    "pos": "n.",
+    "topic": "Computers and the Internet",
+    "source": "https://dictionary.cambridge.org/dictionary/english/access",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Quyền hoặc khả năng truy cập",
+      "explanation": "Khả năng sử dụng một tài nguyên, hệ thống hoặc dịch vụ.",
+      "collocations": [
+        "access to the database",
+        "internet access",
+        "grant access"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "accessible",
+          "meaning_vi": "có thể truy cập"
+        },
+        {
+          "pos": "noun",
+          "word": "accessibility",
+          "meaning_vi": "khả năng tiếp cận"
+        }
+      ],
+      "usage_note": "Danh từ access to + N; động từ access + O trực tiếp.",
+      "example": "Staff have access to the shared database.",
+      "example_translation": "Nhân viên có quyền truy cập cơ sở dữ liệu dùng chung."
+    }
+  },
+  {
+    "row": 209,
+    "word": "allocate",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": "https://dictionary.cambridge.org/dictionary/english/allocate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phân bổ, cấp phát",
+      "explanation": "Chỉ định một phần nguồn lực cho một người hoặc mục đích.",
+      "collocations": [
+        "allocate funds",
+        "allocate resources to a project",
+        "allocate time for training"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "allocation",
+          "meaning_vi": "sự phân bổ"
+        }
+      ],
+      "usage_note": "allocate A to B; allocate funds for + mục đích.",
+      "example": "The manager allocated funds to the software upgrade.",
+      "example_translation": "Người quản lý phân bổ kinh phí cho việc nâng cấp phần mềm."
+    }
+  },
+  {
+    "row": 210,
+    "word": "compatible",
+    "pos": "adj.",
+    "topic": "Computers and the Internet",
+    "source": "https://dictionary.cambridge.org/dictionary/english/compatible",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tương thích, tương hợp",
+      "explanation": "Có khả năng hoạt động cùng nhau hoặc phù hợp với nhau.",
+      "collocations": [
+        "compatible with the system",
+        "compatible devices",
+        "compatible software"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "compatibility",
+          "meaning_vi": "tính tương thích"
+        },
+        {
+          "pos": "adjective",
+          "word": "incompatible",
+          "meaning_vi": "không tương thích"
+        }
+      ],
+      "usage_note": "be compatible with + N; không dùng compatible to trong nghĩa kỹ thuật thông thường.",
+      "example": "The application is compatible with several operating systems.",
+      "example_translation": "Ứng dụng tương thích với một số hệ điều hành."
+    }
+  },
+  {
+    "row": 211,
+    "word": "delete",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xóa",
+      "explanation": "Loại bỏ dữ liệu, văn bản hoặc mục khỏi hệ thống.",
+      "collocations": [
+        "delete a file",
+        "delete a record",
+        "delete unwanted data"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "deletion",
+          "meaning_vi": "việc xóa"
+        }
+      ],
+      "usage_note": "delete + O; không mặc định dữ liệu bị xóa là không thể phục hồi.",
+      "example": "Please delete duplicate records from the list.",
+      "example_translation": "Vui lòng xóa các bản ghi trùng lặp khỏi danh sách."
+    }
+  },
+  {
+    "row": 212,
+    "word": "display",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hiển thị, trưng bày",
+      "explanation": "Đưa thông tin hoặc vật ra để người khác nhìn thấy.",
+      "collocations": [
+        "display information",
+        "display a balance",
+        "display an error message"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "display",
+          "meaning_vi": "màn hình; sự trưng bày"
+        }
+      ],
+      "usage_note": "display + O; on display là đang được trưng bày.",
+      "example": "The screen displays the current account balance.",
+      "example_translation": "Màn hình hiển thị số dư tài khoản hiện tại."
+    }
+  },
+  {
+    "row": 213,
+    "word": "duplicate",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": "https://dictionary.cambridge.org/dictionary/english/duplicate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sao chép, tái tạo",
+      "explanation": "Tạo bản giống hoặc lặp lại một kết quả đã có.",
+      "collocations": [
+        "duplicate a file",
+        "duplicate a record",
+        "duplicate earlier results"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "duplicate",
+          "meaning_vi": "bản sao"
+        },
+        {
+          "pos": "noun",
+          "word": "duplication",
+          "meaning_vi": "sự sao chép"
+        }
+      ],
+      "usage_note": "duplicate success = tái lập thành công, không phải thành công gấp đôi. double = làm tăng gấp đôi.",
+      "example": "The technician duplicated the file for testing.",
+      "example_translation": "Kỹ thuật viên sao chép tệp để kiểm thử."
+    }
+  },
+  {
+    "row": 214,
+    "word": "failure",
+    "pos": "n.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự thất bại; sự cố",
+      "explanation": "Việc không đạt mục tiêu hoặc hệ thống không hoạt động đúng.",
+      "collocations": [
+        "system failure",
+        "equipment failure",
+        "failure to meet a deadline"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "fail",
+          "meaning_vi": "thất bại; gặp sự cố"
+        }
+      ],
+      "usage_note": "failure to V = việc không thực hiện được; failure of + hệ thống.",
+      "example": "A hardware failure interrupted the service.",
+      "example_translation": "Một sự cố phần cứng làm gián đoạn dịch vụ."
+    }
+  },
+  {
+    "row": 215,
+    "word": "figure out",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": "https://dictionary.cambridge.org/dictionary/english/figure-out?q=to+figure+out",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tìm ra, hiểu ra",
+      "explanation": "Tìm được lời giải hoặc hiểu điều gì thông qua suy nghĩ.",
+      "collocations": [
+        "figure out the cause",
+        "figure out how to fix",
+        "figure it out"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "figure out + N hoặc mệnh đề nghi vấn; đại từ đứng giữa: figure it out.",
+      "example": "The team figured out how to resolve the error.",
+      "example_translation": "Nhóm tìm ra cách xử lý lỗi."
+    }
+  },
+  {
+    "row": 216,
+    "word": "ignore",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Phớt lờ, bỏ qua",
+      "explanation": "Không chú ý hoặc không xem xét một thông tin.",
+      "collocations": [
+        "ignore a warning",
+        "ignore an error message",
+        "ignore irrelevant data"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "ignore + O trực tiếp; khác overlook, có thể là vô tình bỏ sót.",
+      "example": "Do not ignore the warning on the screen.",
+      "example_translation": "Đừng bỏ qua cảnh báo trên màn hình."
+    }
+  },
+  {
+    "row": 217,
+    "word": "search",
+    "pos": "n.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Việc tìm kiếm",
+      "explanation": "Hoạt động tìm thông tin hoặc đối tượng.",
+      "collocations": [
+        "database search",
+        "search for a file",
+        "conduct a search"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "search",
+          "meaning_vi": "tìm kiếm"
+        },
+        {
+          "pos": "adjective",
+          "word": "searchable",
+          "meaning_vi": "có thể tìm kiếm"
+        }
+      ],
+      "usage_note": "a search for + đối tượng cần tìm; a search of + nơi hoặc nguồn được tìm.",
+      "example": "A search of the database revealed several duplicate entries.",
+      "example_translation": "Việc tìm kiếm trong cơ sở dữ liệu phát hiện một số mục trùng."
+    }
+  },
+  {
+    "row": 218,
+    "word": "shut down",
+    "pos": "v.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tắt, ngừng hoạt động",
+      "explanation": "Làm hệ thống dừng hoạt động hoặc tự dừng hoạt động.",
+      "collocations": [
+        "shut down a computer",
+        "shut down a server",
+        "shut the system down"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "shutdown",
+          "meaning_vi": "việc ngừng hoạt động"
+        }
+      ],
+      "usage_note": "shut down là động từ; shutdown là danh từ; đại từ: shut it down.",
+      "example": "Please shut down the computer before leaving.",
+      "example_translation": "Vui lòng tắt máy tính trước khi rời đi."
+    }
+  },
+  {
+    "row": 219,
+    "word": "warning",
+    "pos": "n.",
+    "topic": "Computers and the Internet",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Cảnh báo",
+      "explanation": "Thông tin báo trước nguy cơ hoặc vấn đề có thể xảy ra.",
+      "collocations": [
+        "warning message",
+        "issue a warning",
+        "warning about a fault"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "warn",
+          "meaning_vi": "cảnh báo"
+        }
+      ],
+      "usage_note": "warning about/of + nguy cơ; warn someone about + N hoặc warn someone not to V.",
+      "example": "The system displayed a warning about low battery power.",
+      "example_translation": "Hệ thống hiển thị cảnh báo pin yếu."
+    }
+  },
+  {
+    "row": 234,
+    "word": "consequence",
+    "pos": "n.",
+    "topic": "Warranties",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hệ quả, hậu quả",
+      "explanation": "Kết quả phát sinh từ một hành động hoặc sự kiện.",
+      "collocations": [
+        "as a consequence of",
+        "serious consequences",
+        "consequences of misuse"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "consequently",
+          "meaning_vi": "do đó"
+        }
+      ],
+      "usage_note": "as a consequence of + N/V-ing; không nhất thiết luôn tiêu cực.",
+      "example": "Improper use can have serious consequences.",
+      "example_translation": "Sử dụng không đúng cách có thể gây hậu quả nghiêm trọng."
+    }
+  },
+  {
+    "row": 237,
+    "word": "expiration",
+    "pos": "n.",
+    "topic": "Warranties",
+    "source": "https://dictionary.cambridge.org/dictionary/english/expiration",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự hết hạn",
+      "explanation": "Thời điểm hoặc việc một thời hạn hiệu lực kết thúc.",
+      "collocations": [
+        "expiration date",
+        "expiration of a warranty",
+        "before expiration"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "expire",
+          "meaning_vi": "hết hạn"
+        },
+        {
+          "pos": "adjective",
+          "word": "expired",
+          "meaning_vi": "đã hết hạn"
+        }
+      ],
+      "usage_note": "expiration thường gặp trong Anh-Mỹ; expiry phổ biến trong Anh-Anh.",
+      "example": "Check the expiration date of the warranty.",
+      "example_translation": "Hãy kiểm tra ngày hết hạn bảo hành."
+    }
+  },
+  {
+    "row": 238,
+    "word": "frequently",
+    "pos": "adv.",
+    "topic": "Warranties",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thường xuyên",
+      "explanation": "Chỉ hành động xảy ra nhiều lần.",
+      "collocations": [
+        "frequently asked questions",
+        "frequently used",
+        "occur frequently"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "frequent",
+          "meaning_vi": "thường xuyên"
+        },
+        {
+          "pos": "noun",
+          "word": "frequency",
+          "meaning_vi": "tần suất"
+        }
+      ],
+      "usage_note": "frequently là trạng từ, không đồng nghĩa always; frequent là tính từ.",
+      "example": "The website lists frequently asked questions about warranties.",
+      "example_translation": "Website liệt kê các câu hỏi thường gặp về bảo hành."
+    }
+  },
+  {
+    "row": 239,
+    "word": "imply",
+    "pos": "v.",
+    "topic": "Warranties",
+    "source": "https://dictionary.cambridge.org/dictionary/english/imply",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Hàm ý, ngụ ý",
+      "explanation": "Truyền đạt gián tiếp một ý hoặc cho thấy một hệ quả mà không nói rõ.",
+      "collocations": [
+        "imply that a fee applies",
+        "imply a condition",
+        "imply consent"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "implication",
+          "meaning_vi": "hàm ý; hệ quả"
+        }
+      ],
+      "usage_note": "imply là hàm ý từ lời nói/dữ kiện; infer là suy ra từ dữ kiện. Không suy diễn phạm vi bảo hành từ từ imply.",
+      "example": "The notice implies that repairs may require prior approval.",
+      "example_translation": "Thông báo hàm ý rằng việc sửa chữa có thể cần phê duyệt trước."
+    }
+  },
+  {
+    "row": 240,
+    "word": "promise",
+    "pos": "v.",
+    "topic": "Warranties",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hứa, cam kết",
+      "explanation": "Nói rằng mình sẽ thực hiện hoặc bảo đảm một điều.",
+      "collocations": [
+        "promise to deliver",
+        "promise a refund",
+        "promise that repairs will be completed"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "promise",
+          "meaning_vi": "lời hứa"
+        },
+        {
+          "pos": "adjective",
+          "word": "promising",
+          "meaning_vi": "đầy triển vọng"
+        }
+      ],
+      "usage_note": "promise to V; promise someone something; không đồng nhất lời hứa với điều khoản pháp lý.",
+      "example": "The supplier promised to replace the faulty unit.",
+      "example_translation": "Nhà cung cấp hứa thay thiết bị bị lỗi."
+    }
+  },
+  {
+    "row": 244,
+    "word": "variety",
+    "pos": "n.",
+    "topic": "Warranties",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự đa dạng; nhiều loại",
+      "explanation": "Tập hợp nhiều loại hoặc dạng khác nhau.",
+      "collocations": [
+        "a variety of products",
+        "wide variety",
+        "offer variety"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "various",
+          "meaning_vi": "nhiều loại"
+        },
+        {
+          "pos": "verb",
+          "word": "vary",
+          "meaning_vi": "thay đổi"
+        }
+      ],
+      "usage_note": "a variety of + danh từ số nhiều; various là tính từ.",
+      "example": "The manufacturer offers a variety of warranty plans.",
+      "example_translation": "Nhà sản xuất cung cấp nhiều loại gói bảo hành."
+    }
+  },
+  {
+    "row": 245,
+    "word": "anxious",
+    "pos": "adj.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lo lắng; nóng lòng",
+      "explanation": "Cảm thấy bất an hoặc rất mong muốn điều gì xảy ra.",
+      "collocations": [
+        "anxious about the launch",
+        "anxious to see the results",
+        "feel anxious"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "anxiety",
+          "meaning_vi": "sự lo lắng"
+        },
+        {
+          "pos": "adverb",
+          "word": "anxiously",
+          "meaning_vi": "một cách lo lắng"
+        }
+      ],
+      "usage_note": "anxious about + N/V-ing; anxious to V có thể chỉ nóng lòng làm gì.",
+      "example": "The team was anxious about the product launch.",
+      "example_translation": "Nhóm lo lắng về việc ra mắt sản phẩm."
+    }
+  },
+  {
+    "row": 247,
+    "word": "assume",
+    "pos": "v.",
+    "topic": "Product Development",
+    "source": "https://dictionary.cambridge.org/dictionary/english/assume",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Giả định; đảm nhận",
+      "explanation": "Coi một điều là đúng khi chưa xác nhận hoặc tiếp nhận trách nhiệm.",
+      "collocations": [
+        "assume that demand will rise",
+        "assume responsibility",
+        "assume a role"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "assumption",
+          "meaning_vi": "giả định"
+        }
+      ],
+      "usage_note": "assume that + mệnh đề = giả định; assume responsibility = đảm nhận trách nhiệm.",
+      "example": "The designers assumed that users would have internet access.",
+      "example_translation": "Các nhà thiết kế giả định người dùng sẽ có kết nối Internet."
+    }
+  },
+  {
+    "row": 248,
+    "word": "examine",
+    "pos": "v.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xem xét, kiểm tra kỹ",
+      "explanation": "Quan sát hoặc phân tích để tìm thông tin, vấn đề.",
+      "collocations": [
+        "examine a prototype",
+        "examine the results",
+        "examine a defect"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "examination",
+          "meaning_vi": "sự kiểm tra"
+        }
+      ],
+      "usage_note": "examine + O trực tiếp; không cần giới từ about.",
+      "example": "Engineers examined the prototype for defects.",
+      "example_translation": "Các kỹ sư kiểm tra kỹ nguyên mẫu để tìm lỗi."
+    }
+  },
+  {
+    "row": 249,
+    "word": "decade",
+    "pos": "n.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thập kỷ",
+      "explanation": "Khoảng thời gian mười năm.",
+      "collocations": [
+        "over the past decade",
+        "for a decade",
+        "the next decade"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "a decade = mười năm; không nhất thiết bắt đầu ở năm có chữ số cuối là 0.",
+      "example": "The company has developed new products for over a decade.",
+      "example_translation": "Công ty đã phát triển sản phẩm mới hơn một thập kỷ."
+    }
+  },
+  {
+    "row": 250,
+    "word": "experiment",
+    "pos": "n.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thí nghiệm, thử nghiệm",
+      "explanation": "Hoạt động có kế hoạch để kiểm tra giả thuyết hoặc cách làm.",
+      "collocations": [
+        "conduct an experiment",
+        "a controlled experiment",
+        "experiment results"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "experiment",
+          "meaning_vi": "thử nghiệm"
+        },
+        {
+          "pos": "adjective",
+          "word": "experimental",
+          "meaning_vi": "mang tính thử nghiệm"
+        }
+      ],
+      "usage_note": "experiment on/with + đối tượng hoặc phương pháp; danh từ đếm được.",
+      "example": "The team conducted an experiment to compare two materials.",
+      "example_translation": "Nhóm tiến hành thí nghiệm để so sánh hai vật liệu."
+    }
+  },
+  {
+    "row": 251,
+    "word": "logical",
+    "pos": "adj.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hợp lý, có logic",
+      "explanation": "Phù hợp với lập luận hoặc trình tự suy nghĩ nhất quán.",
+      "collocations": [
+        "logical explanation",
+        "logical sequence",
+        "logical conclusion"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "logic",
+          "meaning_vi": "logic"
+        },
+        {
+          "pos": "adverb",
+          "word": "logically",
+          "meaning_vi": "một cách hợp lý"
+        },
+        {
+          "pos": "adjective",
+          "word": "illogical",
+          "meaning_vi": "phi logic"
+        }
+      ],
+      "usage_note": "logical là tính từ; logically là trạng từ.",
+      "example": "The report presents the findings in a logical sequence.",
+      "example_translation": "Báo cáo trình bày kết quả theo trình tự hợp lý."
+    }
+  },
+  {
+    "row": 252,
+    "word": "research",
+    "pos": "v.",
+    "topic": "Product Development",
+    "source": "https://dictionary.cambridge.org/dictionary/english/research",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nghiên cứu",
+      "explanation": "Tìm hiểu có hệ thống để thu thập hoặc đánh giá thông tin.",
+      "collocations": [
+        "research a market",
+        "research customer needs",
+        "research new materials"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "research",
+          "meaning_vi": "nghiên cứu"
+        },
+        {
+          "pos": "noun",
+          "word": "researcher",
+          "meaning_vi": "nhà nghiên cứu"
+        }
+      ],
+      "usage_note": "research + O; research into + chủ đề thường gặp ở dạng danh từ hoặc động từ nội động. Danh từ research thường không đếm được.",
+      "example": "The team researched customer needs before designing the product.",
+      "example_translation": "Nhóm nghiên cứu nhu cầu khách hàng trước khi thiết kế sản phẩm."
+    }
+  },
+  {
+    "row": 253,
+    "word": "responsibility",
+    "pos": "n.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Trách nhiệm",
+      "explanation": "Nghĩa vụ hoặc nhiệm vụ phải thực hiện và chịu trách nhiệm về kết quả.",
+      "collocations": [
+        "take responsibility",
+        "responsibility for testing",
+        "assign responsibility"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "responsible",
+          "meaning_vi": "có trách nhiệm"
+        }
+      ],
+      "usage_note": "responsibility for + N/V-ing; responsibility to V; responsible for + N/V-ing.",
+      "example": "The development team has responsibility for testing the prototype.",
+      "example_translation": "Nhóm phát triển chịu trách nhiệm kiểm thử nguyên mẫu."
+    }
+  },
+  {
+    "row": 254,
+    "word": "solve",
+    "pos": "v.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Giải quyết, tìm lời giải",
+      "explanation": "Tìm cách xử lý một vấn đề hoặc tìm đáp án.",
+      "collocations": [
+        "solve a problem",
+        "solve a puzzle",
+        "solve a technical issue"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "solution",
+          "meaning_vi": "giải pháp"
+        },
+        {
+          "pos": "adjective",
+          "word": "solvable",
+          "meaning_vi": "có thể giải quyết"
+        }
+      ],
+      "usage_note": "solve + O; solution to a problem = giải pháp cho vấn đề.",
+      "example": "The engineers solved the problem with a design change.",
+      "example_translation": "Các kỹ sư giải quyết vấn đề bằng cách thay đổi thiết kế."
+    }
+  },
+  {
+    "row": 255,
+    "word": "supervisor",
+    "pos": "n.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người giám sát, cấp trên trực tiếp",
+      "explanation": "Người theo dõi và hướng dẫn công việc của người khác.",
+      "collocations": [
+        "report to a supervisor",
+        "production supervisor",
+        "immediate supervisor"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "supervise",
+          "meaning_vi": "giám sát"
+        },
+        {
+          "pos": "noun",
+          "word": "supervision",
+          "meaning_vi": "sự giám sát"
+        }
+      ],
+      "usage_note": "supervisor không nhất thiết là giám đốc; supervise là động từ.",
+      "example": "Please report any defects to your supervisor.",
+      "example_translation": "Vui lòng báo mọi lỗi cho người giám sát của bạn."
+    }
+  },
+  {
+    "row": 256,
+    "word": "systematically",
+    "pos": "adv.",
+    "topic": "Product Development",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách có hệ thống",
+      "explanation": "Thực hiện theo trình tự hoặc phương pháp có tổ chức.",
+      "collocations": [
+        "systematically test",
+        "systematically review",
+        "systematically analyze"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "systematic",
+          "meaning_vi": "có hệ thống"
+        }
+      ],
+      "usage_note": "systematically khác automatically: có phương pháp không có nghĩa tự động.",
+      "example": "The engineers systematically tested each component.",
+      "example_translation": "Các kỹ sư kiểm thử từng linh kiện một cách có hệ thống."
+    }
+  },
+  {
+    "row": 480,
+    "word": "disk",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đĩa; thiết bị lưu trữ dạng đĩa",
+      "explanation": "Vật dạng đĩa; trong máy tính thường chỉ phương tiện lưu trữ dạng đĩa, hoặc gọi tắt ổ đĩa.",
+      "collocations": [
+        "hard disk",
+        "disk space",
+        "disk drive"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "disk thường dùng trong máy tính; disc thường dùng cho đĩa quang (compact disc).",
+      "example": "The application requires sufficient disk space.",
+      "example_translation": "Ứng dụng cần đủ dung lượng ổ đĩa."
+    }
+  },
+  {
+    "row": 481,
+    "word": "facilitate",
+    "pos": "v.",
+    "topic": "Electronics",
+    "source": "https://dictionary.cambridge.org/dictionary/english/facilitate",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tạo thuận lợi, hỗ trợ cho",
+      "explanation": "Làm một quá trình dễ thực hiện hơn.",
+      "collocations": [
+        "facilitate communication",
+        "facilitate data exchange",
+        "facilitate the process"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "facilitation",
+          "meaning_vi": "sự hỗ trợ"
+        }
+      ],
+      "usage_note": "facilitate + N/V-ing; thường lấy quá trình hoặc hoạt động làm tân ngữ.",
+      "example": "The new software facilitates communication between teams.",
+      "example_translation": "Phần mềm mới tạo thuận lợi cho giao tiếp giữa các nhóm."
+    }
+  },
+  {
+    "row": 482,
+    "word": "network",
+    "pos": "v.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kết nối thành mạng; xây dựng quan hệ",
+      "explanation": "Kết nối máy tính hoặc thiết bị để trao đổi dữ liệu; cũng chỉ xây dựng quan hệ nghề nghiệp.",
+      "collocations": [
+        "network computers",
+        "network devices",
+        "network with colleagues"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "network",
+          "meaning_vi": "mạng lưới"
+        },
+        {
+          "pos": "noun",
+          "word": "networking",
+          "meaning_vi": "việc kết nối mạng; xây dựng quan hệ"
+        }
+      ],
+      "usage_note": "network + thiết bị hoặc network with + người; không đồng nhất hai nghĩa.",
+      "example": "The technicians networked the office computers.",
+      "example_translation": "Các kỹ thuật viên kết nối các máy tính văn phòng thành mạng."
+    }
+  },
+  {
+    "row": 483,
+    "word": "popularity",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Mức độ phổ biến, sự ưa chuộng",
+      "explanation": "Mức độ một sản phẩm hoặc người được nhiều người biết đến và yêu thích.",
+      "collocations": [
+        "gain popularity",
+        "grow in popularity",
+        "popularity of a product"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "popular",
+          "meaning_vi": "phổ biến"
+        }
+      ],
+      "usage_note": "popularity of + N; popular with/among + nhóm người.",
+      "example": "The device gained popularity among office workers.",
+      "example_translation": "Thiết bị trở nên phổ biến trong giới nhân viên văn phòng."
+    }
+  },
+  {
+    "row": 484,
+    "word": "process",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Quy trình, quá trình",
+      "explanation": "Chuỗi bước hoặc diễn biến dẫn tới một kết quả.",
+      "collocations": [
+        "manufacturing process",
+        "review process",
+        "improve a process"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "process",
+          "meaning_vi": "xử lý"
+        },
+        {
+          "pos": "noun",
+          "word": "processing",
+          "meaning_vi": "việc xử lý"
+        }
+      ],
+      "usage_note": "process of + V-ing/N; in the process of = đang trong quá trình.",
+      "example": "The company simplified its assembly process.",
+      "example_translation": "Công ty đơn giản hóa quy trình lắp ráp."
+    }
+  },
+  {
+    "row": 485,
+    "word": "replace",
+    "pos": "v.",
+    "topic": "Electronics",
+    "source": "https://dictionary.cambridge.org/dictionary/english/replace",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thay thế",
+      "explanation": "Đưa một người hoặc vật khác vào vị trí hoặc chức năng của cái cũ.",
+      "collocations": [
+        "replace a battery",
+        "replace A with B",
+        "replace faulty components"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "replacement",
+          "meaning_vi": "sự thay thế; vật thay thế"
+        },
+        {
+          "pos": "adjective",
+          "word": "replaceable",
+          "meaning_vi": "có thể thay thế"
+        }
+      ],
+      "usage_note": "replace A with B = thay A bằng B; replacement for A = vật thay thế A. plug = phích cắm trong ngữ cảnh điện.",
+      "example": "The technician replaced the faulty plug with a new one.",
+      "example_translation": "Kỹ thuật viên thay phích cắm bị lỗi bằng một cái mới."
+    }
+  },
+  {
+    "row": 486,
+    "word": "revolution",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Cuộc cách mạng; sự thay đổi sâu rộng",
+      "explanation": "Sự thay đổi lớn về cách một lĩnh vực hoạt động.",
+      "collocations": [
+        "digital revolution",
+        "technological revolution",
+        "revolution in manufacturing"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "revolutionary",
+          "meaning_vi": "mang tính cách mạng"
+        }
+      ],
+      "usage_note": "revolution in + lĩnh vực; không dùng cho mọi thay đổi nhỏ.",
+      "example": "The digital revolution changed how businesses communicate.",
+      "example_translation": "Cuộc cách mạng số thay đổi cách doanh nghiệp giao tiếp."
+    }
+  },
+  {
+    "row": 487,
+    "word": "sharp",
+    "pos": "adj.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sắc bén, nhạy bén; sắc, rõ",
+      "explanation": "Trong ngữ cảnh năng lực, có khả năng hiểu hoặc nhận ra nhanh.",
+      "collocations": [
+        "sharp mind",
+        "sharp observation",
+        "sharp image"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "sharply",
+          "meaning_vi": "một cách rõ rệt"
+        },
+        {
+          "pos": "noun",
+          "word": "sharpness",
+          "meaning_vi": "độ sắc nét"
+        }
+      ],
+      "usage_note": "sharp có nhiều nghĩa: sắc, nhạy bén, rõ nét, tăng giảm đột ngột; dựa vào danh từ đi kèm.",
+      "example": "Her sharp analytical skills impressed the team.",
+      "example_translation": "Kỹ năng phân tích nhạy bén của cô ấy gây ấn tượng với nhóm."
+    }
+  },
+  {
+    "row": 488,
+    "word": "skill",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kỹ năng",
+      "explanation": "Khả năng thực hiện một hoạt động thành thạo.",
+      "collocations": [
+        "technical skills",
+        "develop skills",
+        "communication skills"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "skilled",
+          "meaning_vi": "có tay nghề"
+        },
+        {
+          "pos": "adjective",
+          "word": "skillful",
+          "meaning_vi": "khéo léo"
+        }
+      ],
+      "usage_note": "skill in/at + hoạt động; skilled at/in + N/V-ing.",
+      "example": "The technician has strong troubleshooting skills.",
+      "example_translation": "Kỹ thuật viên có kỹ năng xử lý sự cố tốt."
+    }
+  },
+  {
+    "row": 489,
+    "word": "software",
+    "pos": "n.",
+    "topic": "Electronics",
+    "source": "https://dictionary.cambridge.org/grammar/british-grammar/countability-software",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phần mềm",
+      "explanation": "Các chương trình và thành phần phần mềm chạy trên thiết bị.",
+      "collocations": [
+        "install software",
+        "software update",
+        "accounting software"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "software thường không đếm được; a piece of software hoặc a software application khi đếm.",
+      "example": "The company installed new accounting software.",
+      "example_translation": "Công ty cài đặt phần mềm kế toán mới."
+    }
+  },
+  {
+    "row": 490,
+    "word": "store",
+    "pos": "v.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lưu trữ, cất giữ",
+      "explanation": "Giữ dữ liệu hoặc hàng hóa để sử dụng sau.",
+      "collocations": [
+        "store data",
+        "store files securely",
+        "store goods in a warehouse"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "storage",
+          "meaning_vi": "sự lưu trữ"
+        }
+      ],
+      "usage_note": "store + O + in/on + nơi hoặc phương tiện lưu trữ.",
+      "example": "The application stores settings on the device.",
+      "example_translation": "Ứng dụng lưu trữ thiết lập trên thiết bị."
+    }
+  },
+  {
+    "row": 491,
+    "word": "technically",
+    "pos": "adv.",
+    "topic": "Electronics",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Về mặt kỹ thuật; xét đúng quy tắc",
+      "explanation": "Xét theo chi tiết kỹ thuật hoặc định nghĩa chính xác.",
+      "collocations": [
+        "technically possible",
+        "technically feasible",
+        "technically speaking"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "technical",
+          "meaning_vi": "thuộc kỹ thuật"
+        }
+      ],
+      "usage_note": "technically không có nghĩa nghiêm túc; technical là tính từ.",
+      "example": "The proposed upgrade is technically feasible.",
+      "example_translation": "Phương án nâng cấp khả thi về mặt kỹ thuật."
+    }
+  },
+  {
+    "row": 567,
+    "word": "adjustment",
+    "pos": "n.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự điều chỉnh",
+      "explanation": "Thay đổi nhỏ để dữ liệu, thiết bị hoặc quy trình phù hợp hơn.",
+      "collocations": [
+        "make an adjustment",
+        "inventory adjustment",
+        "adjustment to the records"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "adjust",
+          "meaning_vi": "điều chỉnh"
+        },
+        {
+          "pos": "adjective",
+          "word": "adjustable",
+          "meaning_vi": "có thể điều chỉnh"
+        }
+      ],
+      "usage_note": "adjustment to + đối tượng; adjust + O trực tiếp.",
+      "example": "The manager made an adjustment to the inventory records.",
+      "example_translation": "Người quản lý điều chỉnh hồ sơ tồn kho."
+    }
+  },
+  {
+    "row": 568,
+    "word": "automatically",
+    "pos": "adv.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách tự động",
+      "explanation": "Xảy ra hoặc được thực hiện mà không cần thao tác trực tiếp mỗi lần.",
+      "collocations": [
+        "automatically update",
+        "automatically record",
+        "automatically generate"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "automatic",
+          "meaning_vi": "tự động"
+        },
+        {
+          "pos": "noun",
+          "word": "automation",
+          "meaning_vi": "sự tự động hóa"
+        }
+      ],
+      "usage_note": "automatically không đồng nghĩa accurately: tự động không bảo đảm chính xác.",
+      "example": "The system automatically updates the inventory count.",
+      "example_translation": "Hệ thống tự động cập nhật số lượng tồn kho."
+    }
+  },
+  {
+    "row": 569,
+    "word": "crucial",
+    "pos": "adj.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thiết yếu, có tính quyết định",
+      "explanation": "Rất quan trọng đối với kết quả của một việc.",
+      "collocations": [
+        "crucial step",
+        "crucial role",
+        "crucial to success"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "crucial to/for + N; it is crucial to V.",
+      "example": "Accurate records are crucial to inventory management.",
+      "example_translation": "Hồ sơ chính xác rất quan trọng đối với quản lý tồn kho."
+    }
+  },
+  {
+    "row": 570,
+    "word": "discrepancy",
+    "pos": "n.",
+    "topic": "Inventory",
+    "source": "https://dictionary.cambridge.org/dictionary/english/discrepancy",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Sự chênh lệch, không nhất quán",
+      "explanation": "Sự khác nhau giữa hai số liệu hoặc thông tin đáng lẽ phải khớp.",
+      "collocations": [
+        "discrepancy between records",
+        "inventory discrepancy",
+        "resolve discrepancies"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "discrepancy between A and B; thường chỉ sự không khớp cần giải thích.",
+      "example": "The auditor found a discrepancy between the recorded and actual stock levels.",
+      "example_translation": "Kiểm toán viên phát hiện chênh lệch giữa lượng tồn kho ghi sổ và thực tế."
+    }
+  },
+  {
+    "row": 571,
+    "word": "disturb",
+    "pos": "v.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Làm phiền, gây gián đoạn",
+      "explanation": "Làm mất yên tĩnh hoặc cản trở hoạt động đang diễn ra.",
+      "collocations": [
+        "disturb customers",
+        "disturb normal operations",
+        "avoid disturbing staff"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "disturbance",
+          "meaning_vi": "sự gián đoạn, quấy rầy"
+        }
+      ],
+      "usage_note": "disturb + O; do not disturb = xin đừng làm phiền.",
+      "example": "Staff counted stock after closing to avoid disturbing customers.",
+      "example_translation": "Nhân viên kiểm đếm hàng sau giờ đóng cửa để tránh làm phiền khách."
+    }
+  },
+  {
+    "row": 572,
+    "word": "liability",
+    "pos": "n.",
+    "topic": "Inventory",
+    "source": "https://dictionary.cambridge.org/dictionary/english/liability",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nghĩa vụ pháp lý; khoản nợ phải trả; yếu tố bất lợi",
+      "explanation": "Tùy ngữ cảnh, trách nhiệm phải gánh chịu hoặc khoản nghĩa vụ tài chính.",
+      "collocations": [
+        "legal liability",
+        "current liabilities",
+        "liability for damage"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "liable",
+          "meaning_vi": "có trách nhiệm pháp lý; có khả năng"
+        }
+      ],
+      "usage_note": "liability for + thiệt hại; liabilities trong kế toán là nợ phải trả, khác assets.",
+      "example": "The faulty shelves could be a liability for the store.",
+      "example_translation": "Các kệ hàng bị lỗi có thể trở thành yếu tố bất lợi cho cửa hàng."
+    }
+  },
+  {
+    "row": 573,
+    "word": "reflection",
+    "pos": "n.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự phản chiếu; sự phản ánh; sự suy ngẫm",
+      "explanation": "Hình ảnh phản chiếu hoặc dấu hiệu thể hiện một tình trạng.",
+      "collocations": [
+        "reflection in a mirror",
+        "a reflection of demand",
+        "careful reflection"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "reflect",
+          "meaning_vi": "phản chiếu, phản ánh"
+        }
+      ],
+      "usage_note": "a reflection of + N = sự phản ánh; reflection on + vấn đề có thể chỉ suy ngẫm.",
+      "example": "The stock figures are a reflection of recent demand.",
+      "example_translation": "Số liệu tồn kho phản ánh nhu cầu gần đây."
+    }
+  },
+  {
+    "row": 575,
+    "word": "scan",
+    "pos": "v.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Quét; đọc lướt",
+      "explanation": "Dùng thiết bị thu nhận dữ liệu hoặc nhìn nhanh để tìm thông tin.",
+      "collocations": [
+        "scan a barcode",
+        "scan a document",
+        "scan a list for errors"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "scanner",
+          "meaning_vi": "máy quét"
+        },
+        {
+          "pos": "noun",
+          "word": "scanning",
+          "meaning_vi": "việc quét"
+        }
+      ],
+      "usage_note": "scan + O; scan for + đối tượng cần tìm; trong kho scan a barcode = quét mã vạch.",
+      "example": "Please scan each barcode before storing the goods.",
+      "example_translation": "Vui lòng quét từng mã vạch trước khi lưu kho hàng hóa."
+    }
+  },
+  {
+    "row": 576,
+    "word": "subtract",
+    "pos": "v.",
+    "topic": "Inventory",
+    "source": "https://dictionary.cambridge.org/dictionary/english/subtract",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trừ đi",
+      "explanation": "Lấy một lượng ra khỏi một lượng khác.",
+      "collocations": [
+        "subtract A from B",
+        "subtract damaged units from the total",
+        "subtract the returned items from the count"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "subtraction",
+          "meaning_vi": "phép trừ"
+        }
+      ],
+      "usage_note": "subtract A from B nghĩa là B − A, không đảo thứ tự.",
+      "example": "Subtract the damaged units from the total count.",
+      "example_translation": "Hãy trừ số đơn vị bị hỏng khỏi tổng số đã đếm."
+    }
+  },
+  {
+    "row": 577,
+    "word": "tedious",
+    "pos": "adj.",
+    "topic": "Inventory",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tẻ nhạt, nhàm chán vì kéo dài hoặc lặp lại",
+      "explanation": "Gây chán vì cần nhiều thời gian hoặc thao tác lặp đi lặp lại.",
+      "collocations": [
+        "tedious task",
+        "tedious process",
+        "tedious manual work"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "tedious mô tả công việc hoặc quá trình gây chán; không đồng nghĩa difficult.",
+      "example": "Manual inventory counting can be tedious.",
+      "example_translation": "Kiểm đếm tồn kho thủ công có thể rất tẻ nhạt."
+    }
+  },
+  {
+    "row": 578,
+    "word": "verify",
+    "pos": "v.",
+    "topic": "Inventory",
+    "source": "https://dictionary.cambridge.org/dictionary/english/verify?topic=proving-and-disproving",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Xác minh, kiểm chứng",
+      "explanation": "Kiểm tra xem thông tin hoặc kết quả có đúng không.",
+      "collocations": [
+        "verify the figures",
+        "verify a record",
+        "verify that the count is correct"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "verification",
+          "meaning_vi": "sự xác minh"
+        },
+        {
+          "pos": "adjective",
+          "word": "verifiable",
+          "meaning_vi": "có thể kiểm chứng"
+        }
+      ],
+      "usage_note": "verify + N/that-clause; khác merely record (chỉ ghi nhận).",
+      "example": "The supervisor verified the stock count against the records.",
+      "example_translation": "Người giám sát đối chiếu số hàng đã đếm với hồ sơ để xác minh."
+    }
+  }
+]

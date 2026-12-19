@@ -1,0 +1,1670 @@
+[
+  {
+    "row": 124,
+    "word": "coincide",
+    "pos": "v.",
+    "topic": "Car Rentals",
+    "source": "https://dictionary.cambridge.org/dictionary/english/coincide",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trùng thời điểm; trùng khớp",
+      "explanation": "Xảy ra cùng lúc với sự việc khác hoặc có nội dung tương ứng.",
+      "collocations": [
+        "coincide with a holiday",
+        "coincide with a meeting",
+        "coincide with the forecast"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "coincidence",
+          "meaning_vi": "sự trùng hợp"
+        }
+      ],
+      "usage_note": "coincide with + N; nội động từ. Có thể dùng với chủ ngữ số nhiều: The two dates coincide.",
+      "example": "The conference coincides with a public holiday.",
+      "example_translation": "Hội nghị trùng với một ngày nghỉ lễ."
+    }
+  },
+  {
+    "row": 125,
+    "word": "confusion",
+    "pos": "n.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Sự nhầm lẫn, bối rối",
+      "explanation": "Tình trạng không hiểu rõ hoặc lẫn lộn giữa các thông tin.",
+      "collocations": [
+        "avoid confusion",
+        "confusion about the booking",
+        "cause confusion"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "confuse",
+          "meaning_vi": "làm bối rối, nhầm lẫn"
+        },
+        {
+          "pos": "adjective",
+          "word": "confused",
+          "meaning_vi": "bối rối"
+        }
+      ],
+      "usage_note": "confusion about/over + vấn đề; confuse A with B = nhầm A với B.",
+      "example": "Clear instructions help avoid confusion about rental fees.",
+      "example_translation": "Hướng dẫn rõ ràng giúp tránh nhầm lẫn về phí thuê xe."
+    }
+  },
+  {
+    "row": 126,
+    "word": "contact",
+    "pos": "v.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Liên hệ",
+      "explanation": "Trao đổi với người hoặc tổ chức để hỏi hay thông báo thông tin.",
+      "collocations": [
+        "contact customer service",
+        "contact the rental agency",
+        "contact someone by email"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "contact",
+          "meaning_vi": "sự liên hệ"
+        }
+      ],
+      "usage_note": "contact + O trực tiếp; get in contact with + N là cấu trúc danh từ.",
+      "example": "Please contact the rental agency if your plans change.",
+      "example_translation": "Vui lòng liên hệ đơn vị cho thuê xe nếu kế hoạch thay đổi."
+    }
+  },
+  {
+    "row": 127,
+    "word": "disappoint",
+    "pos": "v.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Làm thất vọng",
+      "explanation": "Khiến người khác không hài lòng vì kết quả không như mong đợi.",
+      "collocations": [
+        "disappoint customers",
+        "disappoint visitors",
+        "be disappointed with the service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "disappointment",
+          "meaning_vi": "sự thất vọng"
+        },
+        {
+          "pos": "adjective",
+          "word": "disappointed",
+          "meaning_vi": "thất vọng"
+        },
+        {
+          "pos": "adjective",
+          "word": "disappointing",
+          "meaning_vi": "gây thất vọng"
+        }
+      ],
+      "usage_note": "disappoint + O; disappointed mô tả cảm xúc, disappointing mô tả điều gây thất vọng.",
+      "example": "The unexpected cancellation disappointed many customers.",
+      "example_translation": "Việc hủy bất ngờ khiến nhiều khách hàng thất vọng."
+    }
+  },
+  {
+    "row": 128,
+    "word": "intend",
+    "pos": "v.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Có ý định, dự định",
+      "explanation": "Có kế hoạch hoặc mục đích thực hiện một việc.",
+      "collocations": [
+        "intend to return",
+        "intend to travel",
+        "intend something for someone"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "intention",
+          "meaning_vi": "ý định"
+        },
+        {
+          "pos": "adjective",
+          "word": "intended",
+          "meaning_vi": "được dự định"
+        }
+      ],
+      "usage_note": "intend to + V; be intended for + đối tượng sử dụng.",
+      "example": "We intend to return the car on Monday.",
+      "example_translation": "Chúng tôi dự định trả xe vào thứ Hai."
+    }
+  },
+  {
+    "row": 129,
+    "word": "license",
+    "pos": "n.",
+    "topic": "Car Rentals",
+    "source": "https://dictionary.cambridge.org/dictionary/english/license",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Giấy phép",
+      "explanation": "Văn bản cho phép một hoạt động theo quy định.",
+      "collocations": [
+        "driver's license",
+        "valid license",
+        "renew a license"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "license",
+          "meaning_vi": "cấp phép"
+        },
+        {
+          "pos": "adjective",
+          "word": "licensed",
+          "meaning_vi": "được cấp phép"
+        }
+      ],
+      "usage_note": "license là danh từ trong Anh-Mỹ; Anh-Anh viết licence. Không tự suy ra hạng giấy phép.",
+      "example": "Please bring a valid driver's license when collecting the car.",
+      "example_translation": "Vui lòng mang giấy phép lái xe còn hiệu lực khi nhận xe."
+    }
+  },
+  {
+    "row": 130,
+    "word": "nervously",
+    "pos": "adv.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách lo lắng, căng thẳng",
+      "explanation": "Theo cách thể hiện sự bất an hoặc lo lắng.",
+      "collocations": [
+        "wait nervously",
+        "smile nervously",
+        "speak nervously"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "nervous",
+          "meaning_vi": "lo lắng"
+        },
+        {
+          "pos": "noun",
+          "word": "nervousness",
+          "meaning_vi": "sự lo lắng"
+        }
+      ],
+      "usage_note": "nervously bổ nghĩa động từ; nervous about + N/V-ing.",
+      "example": "The passenger waited nervously for an announcement.",
+      "example_translation": "Hành khách lo lắng chờ thông báo."
+    }
+  },
+  {
+    "row": 131,
+    "word": "optional",
+    "pos": "adj.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tùy chọn, không bắt buộc",
+      "explanation": "Có thể lựa chọn sử dụng hoặc thực hiện nhưng không bị yêu cầu.",
+      "collocations": [
+        "optional equipment",
+        "optional extras",
+        "optional service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "option",
+          "meaning_vi": "lựa chọn"
+        },
+        {
+          "pos": "adverb",
+          "word": "optionally",
+          "meaning_vi": "tùy chọn"
+        }
+      ],
+      "usage_note": "optional khác mandatory (bắt buộc); an optional extra là dịch vụ hoặc thiết bị bổ sung.",
+      "example": "Additional insurance is optional under this rental agreement.",
+      "example_translation": "Theo hợp đồng thuê này, bảo hiểm bổ sung là tùy chọn."
+    }
+  },
+  {
+    "row": 132,
+    "word": "tempt",
+    "pos": "v.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lôi cuốn, khiến muốn làm gì",
+      "explanation": "Làm cho ai muốn có hoặc thực hiện điều gì hấp dẫn.",
+      "collocations": [
+        "tempt customers with discounts",
+        "tempt someone to book",
+        "be tempted to upgrade"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "temptation",
+          "meaning_vi": "sự cám dỗ"
+        },
+        {
+          "pos": "adjective",
+          "word": "tempting",
+          "meaning_vi": "hấp dẫn"
+        }
+      ],
+      "usage_note": "tempt someone to + V; be tempted by + N.",
+      "example": "The discount tempted us to extend the rental period.",
+      "example_translation": "Khoản giảm giá khiến chúng tôi muốn kéo dài thời gian thuê."
+    }
+  },
+  {
+    "row": 133,
+    "word": "thrill",
+    "pos": "n.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Cảm giác phấn khích, thích thú mạnh",
+      "explanation": "Cảm xúc mạnh khi trải nghiệm điều hấp dẫn hoặc bất ngờ.",
+      "collocations": [
+        "the thrill of discovery",
+        "give someone a thrill",
+        "a real thrill"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "thrill",
+          "meaning_vi": "làm phấn khích"
+        },
+        {
+          "pos": "adjective",
+          "word": "thrilling",
+          "meaning_vi": "gây phấn khích"
+        },
+        {
+          "pos": "adjective",
+          "word": "thrilled",
+          "meaning_vi": "rất phấn khích"
+        }
+      ],
+      "usage_note": "the thrill of + N/V-ing; thrilled = rất vui, phấn khích. Không mặc định là sợ hãi.",
+      "example": "The scenic drive was a real thrill for the visitors.",
+      "example_translation": "Chuyến lái xe qua cảnh đẹp mang lại cảm giác phấn khích cho du khách."
+    }
+  },
+  {
+    "row": 134,
+    "word": "tier",
+    "pos": "n.",
+    "topic": "Car Rentals",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tầng, cấp, hạng",
+      "explanation": "Một cấp trong hệ thống được phân theo mức độ hoặc quyền lợi.",
+      "collocations": [
+        "pricing tier",
+        "top tier",
+        "lower tier"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "tiered",
+          "meaning_vi": "phân cấp"
+        }
+      ],
+      "usage_note": "tier of + hệ thống; a two-tier system = hệ thống hai cấp.",
+      "example": "The rental company offers three pricing tiers.",
+      "example_translation": "Công ty cho thuê xe cung cấp ba hạng giá."
+    }
+  },
+  {
+    "row": 344,
+    "word": "deal with",
+    "pos": "v.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xử lý, giải quyết; giao tiếp với",
+      "explanation": "Thực hiện công việc cần thiết đối với một vấn đề hoặc người.",
+      "collocations": [
+        "deal with complaints",
+        "deal with customers",
+        "deal with delays"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "deal with + N; không nhầm make a deal with = đạt thỏa thuận với.",
+      "example": "The airline staff dealt with the complaint promptly.",
+      "example_translation": "Nhân viên hãng hàng không xử lý khiếu nại nhanh chóng."
+    }
+  },
+  {
+    "row": 345,
+    "word": "destination",
+    "pos": "n.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Điểm đến",
+      "explanation": "Nơi mà người hoặc hàng hóa được đưa tới.",
+      "collocations": [
+        "final destination",
+        "popular destination",
+        "reach a destination"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "destination là nơi đến; destiny là số phận.",
+      "example": "The passengers reached their final destination safely.",
+      "example_translation": "Các hành khách đã đến điểm cuối an toàn."
+    }
+  },
+  {
+    "row": 346,
+    "word": "distinguish",
+    "pos": "v.",
+    "topic": "Airlines",
+    "source": "https://dictionary.cambridge.org/dictionary/english/distinguish",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Phân biệt, nhận ra sự khác nhau",
+      "explanation": "Nhận biết sự khác biệt giữa các đối tượng.",
+      "collocations": [
+        "distinguish between two fares",
+        "distinguish A from B",
+        "distinguish different categories"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "distinction",
+          "meaning_vi": "sự phân biệt"
+        },
+        {
+          "pos": "adjective",
+          "word": "distinguishable",
+          "meaning_vi": "có thể phân biệt"
+        }
+      ],
+      "usage_note": "distinguish between A and B hoặc distinguish A from B.",
+      "example": "Passengers should distinguish between refundable and non-refundable tickets.",
+      "example_translation": "Hành khách cần phân biệt vé được hoàn tiền và vé không được hoàn tiền."
+    }
+  },
+  {
+    "row": 347,
+    "word": "economize",
+    "pos": "v.",
+    "topic": "Airlines",
+    "source": "https://dictionary.cambridge.org/dictionary/english/economize",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiết kiệm, giảm chi tiêu",
+      "explanation": "Sử dụng ít tiền hoặc nguồn lực hơn.",
+      "collocations": [
+        "economize on travel",
+        "economize on fuel",
+        "economize where possible"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "economy",
+          "meaning_vi": "sự tiết kiệm; nền kinh tế"
+        },
+        {
+          "pos": "adjective",
+          "word": "economical",
+          "meaning_vi": "tiết kiệm"
+        }
+      ],
+      "usage_note": "economize on + N; economise là cách viết Anh-Anh thường gặp.",
+      "example": "The company economizes on travel by booking flights in advance.",
+      "example_translation": "Công ty tiết kiệm chi phí đi lại bằng cách đặt vé trước."
+    }
+  },
+  {
+    "row": 348,
+    "word": "equivalent",
+    "pos": "adj.",
+    "topic": "Airlines",
+    "source": "https://dictionary.cambridge.org/dictionary/english/equivalent-to",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tương đương",
+      "explanation": "Có giá trị, mức độ hoặc chức năng tương ứng.",
+      "collocations": [
+        "equivalent to a full refund",
+        "equivalent value",
+        "equivalent service"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "equivalence",
+          "meaning_vi": "sự tương đương"
+        },
+        {
+          "pos": "noun",
+          "word": "equivalent",
+          "meaning_vi": "vật tương đương"
+        }
+      ],
+      "usage_note": "be equivalent to + N; tương đương không nhất thiết giống hệt. business class = hạng thương gia.",
+      "example": "The voucher is equivalent to the cost of a one-way ticket.",
+      "example_translation": "Phiếu ưu đãi có giá trị tương đương chi phí một vé một chiều."
+    }
+  },
+  {
+    "row": 349,
+    "word": "excursion",
+    "pos": "n.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chuyến tham quan, du ngoạn ngắn",
+      "explanation": "Chuyến đi ngắn nhằm tham quan hoặc giải trí.",
+      "collocations": [
+        "go on an excursion",
+        "a guided excursion",
+        "a day excursion"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "excursion to + địa điểm; go on an excursion.",
+      "example": "The travel package includes a guided excursion to the museum.",
+      "example_translation": "Gói du lịch bao gồm một chuyến tham quan bảo tàng có hướng dẫn viên."
+    }
+  },
+  {
+    "row": 350,
+    "word": "expense",
+    "pos": "n.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Chi phí, khoản chi",
+      "explanation": "Khoản tiền phải bỏ ra để thực hiện hoạt động.",
+      "collocations": [
+        "travel expenses",
+        "cover expenses",
+        "at one's own expense"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "expensive",
+          "meaning_vi": "đắt tiền"
+        }
+      ],
+      "usage_note": "expenses thường chỉ các khoản chi; at the expense of = đánh đổi bằng điều gì.",
+      "example": "Employees must keep receipts for travel expenses.",
+      "example_translation": "Nhân viên phải giữ biên lai các khoản chi đi lại."
+    }
+  },
+  {
+    "row": 351,
+    "word": "extend",
+    "pos": "v.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Kéo dài, gia hạn, mở rộng",
+      "explanation": "Làm cho phạm vi hoặc thời gian lớn hơn.",
+      "collocations": [
+        "extend a deadline",
+        "extend a stay",
+        "extend the rental period"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "extension",
+          "meaning_vi": "sự gia hạn, phần mở rộng"
+        },
+        {
+          "pos": "adjective",
+          "word": "extended",
+          "meaning_vi": "được kéo dài"
+        }
+      ],
+      "usage_note": "extend by + khoảng tăng; extend until/to + mốc thời gian.",
+      "example": "The airline extended the validity of the voucher by one month.",
+      "example_translation": "Hãng hàng không gia hạn hiệu lực phiếu ưu đãi thêm một tháng."
+    }
+  },
+  {
+    "row": 352,
+    "word": "prospective",
+    "pos": "adj.",
+    "topic": "Airlines",
+    "source": "https://dictionary.cambridge.org/dictionary/english/prospective",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiềm năng, dự kiến trong tương lai",
+      "explanation": "Chỉ người hoặc đối tượng có khả năng trở thành một điều gì đó trong tương lai.",
+      "collocations": [
+        "prospective customers",
+        "prospective passengers",
+        "prospective destinations"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "prospective khác perspective (góc nhìn). Không đồng nghĩa chắc chắn sẽ xảy ra.",
+      "example": "The agency sent its brochure to prospective customers.",
+      "example_translation": "Đại lý gửi tờ giới thiệu tới khách hàng tiềm năng."
+    }
+  },
+  {
+    "row": 353,
+    "word": "situation",
+    "pos": "n.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tình huống, tình hình",
+      "explanation": "Tập hợp các điều kiện hoặc sự việc tại một thời điểm.",
+      "collocations": [
+        "assess the situation",
+        "current situation",
+        "handle a situation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "situational",
+          "meaning_vi": "thuộc tình huống"
+        }
+      ],
+      "usage_note": "in a situation = trong một tình huống; situation không nhất thiết là vị trí vật lý.",
+      "example": "The airline is monitoring the situation at the airport.",
+      "example_translation": "Hãng hàng không đang theo dõi tình hình tại sân bay."
+    }
+  },
+  {
+    "row": 354,
+    "word": "substantially",
+    "pos": "adv.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đáng kể; về cơ bản",
+      "explanation": "Chỉ mức thay đổi lớn hoặc sự tương đồng về bản chất.",
+      "collocations": [
+        "substantially lower",
+        "substantially improve",
+        "substantially different"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "substantial",
+          "meaning_vi": "đáng kể"
+        }
+      ],
+      "usage_note": "substantially bổ nghĩa tính từ, trạng từ hoặc động từ; substantial là tính từ.",
+      "example": "The new timetable substantially reduced waiting times.",
+      "example_translation": "Lịch trình mới giảm đáng kể thời gian chờ."
+    }
+  },
+  {
+    "row": 355,
+    "word": "system",
+    "pos": "n.",
+    "topic": "Airlines",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hệ thống",
+      "explanation": "Các bộ phận hoặc quy trình phối hợp để thực hiện chức năng.",
+      "collocations": [
+        "booking system",
+        "baggage handling system",
+        "reservation system"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "systematic",
+          "meaning_vi": "có hệ thống"
+        },
+        {
+          "pos": "adverb",
+          "word": "systematically",
+          "meaning_vi": "một cách có hệ thống"
+        }
+      ],
+      "usage_note": "system of + N; systematic = có hệ thống, không đồng nghĩa systemic trong mọi trường hợp.",
+      "example": "The airline upgraded its booking system.",
+      "example_translation": "Hãng hàng không nâng cấp hệ thống đặt vé."
+    }
+  },
+  {
+    "row": 356,
+    "word": "accurately",
+    "pos": "adv.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Một cách chính xác",
+      "explanation": "Theo cách đúng với thông tin hoặc số liệu thực tế.",
+      "collocations": [
+        "record accurately",
+        "measure accurately",
+        "label packages accurately"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "accurate",
+          "meaning_vi": "chính xác"
+        },
+        {
+          "pos": "noun",
+          "word": "accuracy",
+          "meaning_vi": "độ chính xác"
+        }
+      ],
+      "usage_note": "accurately bổ nghĩa động từ; accurate là tính từ.",
+      "example": "Please record the package dimensions accurately.",
+      "example_translation": "Vui lòng ghi chính xác kích thước kiện hàng."
+    }
+  },
+  {
+    "row": 358,
+    "word": "fulfill",
+    "pos": "v.",
+    "topic": "Shipping",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fulfil",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thực hiện, đáp ứng, hoàn thành",
+      "explanation": "Thực hiện lời hứa, nghĩa vụ hoặc xử lý yêu cầu.",
+      "collocations": [
+        "fulfill an order",
+        "fulfill a promise",
+        "fulfill a requirement"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "fulfillment",
+          "meaning_vi": "sự hoàn thành, thực hiện"
+        }
+      ],
+      "usage_note": "fulfill (Anh-Mỹ), fulfil (Anh-Anh); fulfill an order = thực hiện đơn hàng, không chỉ nhận đơn.",
+      "example": "The warehouse fulfilled all orders before the deadline.",
+      "example_translation": "Kho đã hoàn thành việc xử lý mọi đơn hàng trước hạn."
+    }
+  },
+  {
+    "row": 359,
+    "word": "catalog",
+    "pos": "v.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lập danh mục, ghi vào danh mục",
+      "explanation": "Sắp xếp và ghi lại thông tin theo một danh sách có tổ chức.",
+      "collocations": [
+        "catalog items",
+        "catalog products",
+        "catalog the collection"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "catalog",
+          "meaning_vi": "danh mục"
+        }
+      ],
+      "usage_note": "catalog (Anh-Mỹ), catalogue (Anh-Anh); cả hai dùng làm danh từ hoặc động từ.",
+      "example": "Staff cataloged the incoming goods before storing them.",
+      "example_translation": "Nhân viên lập danh mục hàng mới nhập trước khi lưu kho."
+    }
+  },
+  {
+    "row": 360,
+    "word": "integral",
+    "pos": "adj.",
+    "topic": "Shipping",
+    "source": "https://dictionary.cambridge.org/dictionary/english/integral",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Thiết yếu, không thể tách rời",
+      "explanation": "Là bộ phận cần thiết của một tổng thể.",
+      "collocations": [
+        "integral part",
+        "integral component",
+        "integral to the process"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "be integral to + N; an integral part of + N.",
+      "example": "Accurate labeling is an integral part of the shipping process.",
+      "example_translation": "Dán nhãn chính xác là phần thiết yếu của quy trình giao hàng."
+    }
+  },
+  {
+    "row": 361,
+    "word": "minimize",
+    "pos": "v.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Giảm thiểu",
+      "explanation": "Làm cho mức độ, số lượng hoặc tác động nhỏ nhất có thể.",
+      "collocations": [
+        "minimize costs",
+        "minimize delays",
+        "minimize the risk of damage"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "minimization",
+          "meaning_vi": "sự giảm thiểu"
+        }
+      ],
+      "usage_note": "minimize + N; không cần thêm tối đa vào nghĩa giảm thiểu.",
+      "example": "Protective packaging helps minimize the risk of damage.",
+      "example_translation": "Bao bì bảo vệ giúp giảm thiểu nguy cơ hư hỏng."
+    }
+  },
+  {
+    "row": 362,
+    "word": "inventory",
+    "pos": "n.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Hàng tồn kho; danh mục kiểm kê",
+      "explanation": "Hàng hóa, vật tư được lưu giữ hoặc danh sách ghi nhận chúng.",
+      "collocations": [
+        "manage inventory",
+        "inventory levels",
+        "take inventory"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "take inventory = kiểm kê; inventory không chỉ hoạt động kiểm kê.",
+      "example": "The warehouse keeps an accurate record of its inventory.",
+      "example_translation": "Kho lưu hồ sơ chính xác về hàng tồn kho."
+    }
+  },
+  {
+    "row": 363,
+    "word": "on hand",
+    "pos": "adj.",
+    "topic": "Shipping",
+    "source": "https://dictionary.cambridge.org/dictionary/english/on-hand",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có sẵn, sẵn để sử dụng",
+      "explanation": "Đang có tại nơi cần dùng hoặc sẵn sàng hỗ trợ.",
+      "collocations": [
+        "have supplies on hand",
+        "keep spare parts on hand",
+        "staff on hand"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "on hand là cụm diễn tả sự sẵn có, thường dùng sau động từ hoặc danh từ; không đồng nghĩa in hand trong mọi ngữ cảnh.",
+      "example": "We keep extra packing materials on hand.",
+      "example_translation": "Chúng tôi luôn có sẵn vật liệu đóng gói dự phòng."
+    }
+  },
+  {
+    "row": 364,
+    "word": "remember",
+    "pos": "v.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nhớ, ghi nhớ",
+      "explanation": "Giữ hoặc khôi phục thông tin trong trí nhớ.",
+      "collocations": [
+        "remember to label",
+        "remember sending",
+        "remember the tracking number"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "remember to V = nhớ phải làm; remember V-ing = nhớ đã làm.",
+      "example": "Remember to attach the shipping label before dispatch.",
+      "example_translation": "Hãy nhớ dán nhãn vận chuyển trước khi gửi hàng."
+    }
+  },
+  {
+    "row": 365,
+    "word": "ship",
+    "pos": "v.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Gửi hàng, vận chuyển hàng hóa",
+      "explanation": "Chuyển hàng đến người nhận bằng phương thức vận tải phù hợp.",
+      "collocations": [
+        "ship an order",
+        "ship goods overseas",
+        "ship to a customer"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "shipment",
+          "meaning_vi": "lô hàng; việc gửi hàng"
+        },
+        {
+          "pos": "noun",
+          "word": "shipping",
+          "meaning_vi": "việc vận chuyển"
+        }
+      ],
+      "usage_note": "ship không chỉ vận chuyển bằng tàu biển; ship something to + nơi/người nhận.",
+      "example": "The supplier shipped the replacement parts yesterday.",
+      "example_translation": "Nhà cung cấp gửi các linh kiện thay thế hôm qua."
+    }
+  },
+  {
+    "row": 366,
+    "word": "sufficiently",
+    "pos": "adv.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đủ mức, một cách đủ",
+      "explanation": "Đạt mức cần thiết cho một mục đích.",
+      "collocations": [
+        "sufficiently secure",
+        "sufficiently large",
+        "sufficiently detailed"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "sufficient",
+          "meaning_vi": "đủ"
+        },
+        {
+          "pos": "adjective",
+          "word": "insufficient",
+          "meaning_vi": "không đủ"
+        }
+      ],
+      "usage_note": "sufficiently + tính từ/trạng từ; enough thường đứng sau tính từ.",
+      "example": "The boxes were sufficiently sturdy for transport.",
+      "example_translation": "Các thùng đủ chắc để vận chuyển."
+    }
+  },
+  {
+    "row": 367,
+    "word": "supply",
+    "pos": "n.",
+    "topic": "Shipping",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Nguồn cung, lượng dự trữ",
+      "explanation": "Lượng hàng hóa hoặc vật tư có thể sử dụng.",
+      "collocations": [
+        "a steady supply",
+        "supply of materials",
+        "office supplies"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "supply",
+          "meaning_vi": "cung cấp"
+        },
+        {
+          "pos": "noun",
+          "word": "supplier",
+          "meaning_vi": "nhà cung cấp"
+        }
+      ],
+      "usage_note": "a supply of + N; supplies số nhiều thường là vật tư; supply and demand = cung và cầu.",
+      "example": "The warehouse has a sufficient supply of cartons.",
+      "example_translation": "Kho có đủ lượng thùng carton dự trữ."
+    }
+  },
+  {
+    "row": 417,
+    "word": "agent",
+    "pos": "n.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Người đại diện; đại lý",
+      "explanation": "Người hoặc tổ chức thực hiện công việc thay mặt một bên khác.",
+      "collocations": [
+        "travel agent",
+        "ticket agent",
+        "booking agent"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "agency",
+          "meaning_vi": "đại lý, cơ quan"
+        }
+      ],
+      "usage_note": "agent là người hoặc đơn vị đại diện; agency thường chỉ tổ chức.",
+      "example": "Our travel agent arranged the airport transfer.",
+      "example_translation": "Đại lý du lịch của chúng tôi thu xếp dịch vụ đưa đón sân bay."
+    }
+  },
+  {
+    "row": 418,
+    "word": "announcement",
+    "pos": "n.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Thông báo",
+      "explanation": "Thông tin được công bố để nhiều người biết.",
+      "collocations": [
+        "make an announcement",
+        "departure announcement",
+        "public announcement"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "announce",
+          "meaning_vi": "thông báo"
+        },
+        {
+          "pos": "noun",
+          "word": "announcer",
+          "meaning_vi": "người thông báo"
+        }
+      ],
+      "usage_note": "announcement about + chủ đề; announce + N/that-clause.",
+      "example": "An announcement informed passengers of the gate change.",
+      "example_translation": "Một thông báo cho hành khách biết về việc đổi cửa ra máy bay."
+    }
+  },
+  {
+    "row": 419,
+    "word": "beverage",
+    "pos": "n.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đồ uống",
+      "explanation": "Chất lỏng dùng để uống, thường gặp trong dịch vụ ăn uống.",
+      "collocations": [
+        "hot beverages",
+        "complimentary beverages",
+        "beverage service"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "beverage là danh từ đếm được; không chỉ đồ uống có cồn.",
+      "example": "Complimentary beverages are available in the lounge.",
+      "example_translation": "Đồ uống miễn phí có sẵn tại phòng chờ."
+    }
+  },
+  {
+    "row": 420,
+    "word": "blanket",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Bao phủ",
+      "explanation": "Phủ một lớp lên toàn bộ hoặc phần lớn bề mặt.",
+      "collocations": [
+        "blanket the road with snow",
+        "be blanketed in fog",
+        "blanket the area"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "blanket",
+          "meaning_vi": "chăn"
+        }
+      ],
+      "usage_note": "blanket + O hoặc be blanketed in/with + N; danh từ blanket là chăn.",
+      "example": "Dense fog blanketed the airport.",
+      "example_translation": "Sương mù dày đặc bao phủ sân bay."
+    }
+  },
+  {
+    "row": 421,
+    "word": "board",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Lên phương tiện",
+      "explanation": "Đi lên máy bay, tàu hoặc xe để bắt đầu hành trình.",
+      "collocations": [
+        "board a plane",
+        "board a train",
+        "board at gate 12"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "boarding",
+          "meaning_vi": "việc lên phương tiện"
+        }
+      ],
+      "usage_note": "board + phương tiện trực tiếp, không thêm on; get on + phương tiện là cấu trúc khác.",
+      "example": "Passengers may now board the aircraft.",
+      "example_translation": "Hành khách hiện có thể lên máy bay."
+    }
+  },
+  {
+    "row": 422,
+    "word": "claim",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/claim",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Nhận, yêu cầu quyền lợi; khẳng định",
+      "explanation": "Trong du lịch, nhận hành lý hoặc yêu cầu bồi thường theo quyền lợi.",
+      "collocations": [
+        "claim baggage",
+        "claim compensation",
+        "claim a refund"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "claim",
+          "meaning_vi": "yêu cầu, tuyên bố"
+        },
+        {
+          "pos": "noun",
+          "word": "claimant",
+          "meaning_vi": "người yêu cầu"
+        }
+      ],
+      "usage_note": "claim + N; claim to + V hoặc claim that + mệnh đề mang nghĩa khẳng định.",
+      "example": "Passengers can claim their baggage after arrival.",
+      "example_translation": "Hành khách có thể nhận hành lý sau khi đến nơi."
+    }
+  },
+  {
+    "row": 424,
+    "word": "depart",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Khởi hành, rời đi",
+      "explanation": "Rời một địa điểm để bắt đầu chuyến đi.",
+      "collocations": [
+        "depart from a station",
+        "depart for a destination",
+        "depart on time"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "departure",
+          "meaning_vi": "sự khởi hành"
+        }
+      ],
+      "usage_note": "depart from + nơi đi; depart for + nơi đến. terminal = nhà ga hành khách.",
+      "example": "The flight departs from Terminal 2 at noon.",
+      "example_translation": "Chuyến bay khởi hành từ nhà ga số 2 vào buổi trưa."
+    }
+  },
+  {
+    "row": 425,
+    "word": "embarkation",
+    "pos": "n.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/embarkation",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Việc lên tàu hoặc phương tiện để khởi hành",
+      "explanation": "Quá trình hành khách lên phương tiện, thường dùng trong hàng hải và văn bản trang trọng.",
+      "collocations": [
+        "embarkation procedures",
+        "embarkation point",
+        "before embarkation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "embark",
+          "meaning_vi": "lên tàu, bắt đầu"
+        },
+        {
+          "pos": "noun",
+          "word": "disembarkation",
+          "meaning_vi": "việc xuống tàu"
+        }
+      ],
+      "usage_note": "embarkation khác boarding ở sắc thái trang trọng; embark on a journey = bắt đầu hành trình.",
+      "example": "Staff check passengers' documents before embarkation.",
+      "example_translation": "Nhân viên kiểm tra giấy tờ của hành khách trước khi lên tàu."
+    }
+  },
+  {
+    "row": 426,
+    "word": "itinerary",
+    "pos": "n.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/itinerary",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Lịch trình chuyến đi",
+      "explanation": "Kế hoạch các địa điểm, thời gian và hoạt động trong chuyến đi.",
+      "collocations": [
+        "travel itinerary",
+        "change an itinerary",
+        "detailed itinerary"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "itinerary không chỉ đường đi (route), mà có thể bao gồm lịch và hoạt động.",
+      "example": "The revised itinerary includes two additional stops.",
+      "example_translation": "Lịch trình đã sửa bao gồm thêm hai điểm dừng."
+    }
+  },
+  {
+    "row": 427,
+    "word": "prohibit",
+    "pos": "v.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/prohibit",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Cấm, ngăn cấm",
+      "explanation": "Không cho phép thực hiện một hành động theo quy định.",
+      "collocations": [
+        "prohibit smoking",
+        "prohibit passengers from entering",
+        "be prohibited from using"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "prohibition",
+          "meaning_vi": "sự cấm"
+        },
+        {
+          "pos": "adjective",
+          "word": "prohibited",
+          "meaning_vi": "bị cấm"
+        }
+      ],
+      "usage_note": "prohibit + N/V-ing; prohibit someone from V-ing; không dùng prohibit someone to V.",
+      "example": "The rules prohibit passengers from entering the restricted area.",
+      "example_translation": "Quy định cấm hành khách vào khu vực hạn chế."
+    }
+  },
+  {
+    "row": 428,
+    "word": "valid",
+    "pos": "adj.",
+    "topic": "General Travel",
+    "source": "https://dictionary.cambridge.org/dictionary/english/valid",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Có hiệu lực, hợp lệ",
+      "explanation": "Được chấp nhận theo quy định hoặc còn trong thời hạn sử dụng.",
+      "collocations": [
+        "valid passport",
+        "valid ticket",
+        "valid until Friday"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "validity",
+          "meaning_vi": "hiệu lực"
+        },
+        {
+          "pos": "adjective",
+          "word": "invalid",
+          "meaning_vi": "không hợp lệ"
+        }
+      ],
+      "usage_note": "valid for + khoảng thời gian/phạm vi; valid until + mốc thời gian.",
+      "example": "This rail pass is valid for seven days.",
+      "example_translation": "Thẻ đi tàu này có hiệu lực trong bảy ngày."
+    }
+  },
+  {
+    "row": 467,
+    "word": "train",
+    "pos": "n.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tàu hỏa",
+      "explanation": "Phương tiện chạy trên đường ray để chở khách hoặc hàng hóa.",
+      "collocations": [
+        "catch a train",
+        "take a train",
+        "by train"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "by train không có mạo từ; take the train nói về phương tiện cụ thể hoặc cách đi.",
+      "example": "We took the train to the conference.",
+      "example_translation": "Chúng tôi đi tàu hỏa tới hội nghị."
+    }
+  },
+  {
+    "row": 468,
+    "word": "comprehensive",
+    "pos": "adj.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Toàn diện, bao quát",
+      "explanation": "Bao gồm hầu hết hoặc toàn bộ các phần quan trọng.",
+      "collocations": [
+        "comprehensive guide",
+        "comprehensive insurance",
+        "comprehensive review"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "comprehensive khác comprehensible (dễ hiểu).",
+      "example": "The agency provides a comprehensive guide to rail travel.",
+      "example_translation": "Đại lý cung cấp hướng dẫn toàn diện về đi lại bằng tàu hỏa."
+    }
+  },
+  {
+    "row": 469,
+    "word": "deluxe",
+    "pos": "adj.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Cao cấp, sang trọng",
+      "explanation": "Có chất lượng hoặc tiện nghi cao hơn loại tiêu chuẩn.",
+      "collocations": [
+        "deluxe room",
+        "deluxe accommodation",
+        "deluxe package"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "deluxe thường dùng trong tên hạng dịch vụ; không suy ra tiêu chuẩn cụ thể nếu chưa có mô tả.",
+      "example": "The package includes a deluxe hotel room.",
+      "example_translation": "Gói dịch vụ bao gồm một phòng khách sạn cao cấp."
+    }
+  },
+  {
+    "row": 470,
+    "word": "directory",
+    "pos": "n.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Danh bạ, danh mục tra cứu",
+      "explanation": "Danh sách có tổ chức để tìm thông tin về người, địa điểm hoặc dịch vụ.",
+      "collocations": [
+        "business directory",
+        "station directory",
+        "online directory"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "directory of + N; không nhất thiết là danh bạ điện thoại.",
+      "example": "The station directory lists available services.",
+      "example_translation": "Danh mục tại nhà ga liệt kê các dịch vụ hiện có."
+    }
+  },
+  {
+    "row": 471,
+    "word": "duration",
+    "pos": "n.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Khoảng thời gian kéo dài",
+      "explanation": "Độ dài thời gian của một hoạt động hoặc sự kiện.",
+      "collocations": [
+        "duration of the journey",
+        "for the duration of",
+        "estimated duration"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "duration of + N; for the duration of = trong suốt thời gian diễn ra.",
+      "example": "The estimated duration of the journey is three hours.",
+      "example_translation": "Thời gian dự kiến của chuyến đi là ba giờ."
+    }
+  },
+  {
+    "row": 472,
+    "word": "entitle",
+    "pos": "v.",
+    "topic": "Trains",
+    "source": "https://dictionary.cambridge.org/dictionary/english/entitle",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Trao quyền, cho hưởng quyền lợi",
+      "explanation": "Làm cho một người có quyền nhận hoặc thực hiện điều gì.",
+      "collocations": [
+        "entitle passengers to a refund",
+        "entitle someone to travel",
+        "be entitled to compensation"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "entitlement",
+          "meaning_vi": "quyền lợi"
+        }
+      ],
+      "usage_note": "entitle someone to something; entitle someone to do something. Bị động: be entitled to + N hoặc to-infinitive.",
+      "example": "This ticket entitles passengers to unlimited travel for one day.",
+      "example_translation": "Vé này cho phép hành khách đi lại không giới hạn trong một ngày."
+    }
+  },
+  {
+    "row": 473,
+    "word": "fare",
+    "pos": "n.",
+    "topic": "Trains",
+    "source": "https://dictionary.cambridge.org/dictionary/english/fare",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Tiền vé, cước đi lại",
+      "explanation": "Khoản tiền trả cho một chuyến đi bằng phương tiện vận tải.",
+      "collocations": [
+        "train fare",
+        "air fare",
+        "reduced fare"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "fare là giá tiền; ticket là vé hoặc chứng từ quyền đi lại.",
+      "example": "The train fare includes a seat reservation.",
+      "example_translation": "Giá vé tàu bao gồm việc đặt chỗ ngồi."
+    }
+  },
+  {
+    "row": 474,
+    "word": "offset",
+    "pos": "v.",
+    "topic": "Trains",
+    "source": "https://dictionary.cambridge.org/dictionary/english/offset",
+    "evidence": "dictionary-search-result-retrieved",
+    "patch": {
+      "meaning": "Bù trừ, làm giảm tác động",
+      "explanation": "Dùng một yếu tố để làm giảm hoặc triệt tiêu ảnh hưởng của yếu tố khác.",
+      "collocations": [
+        "offset costs",
+        "offset losses",
+        "offset savings"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "offset",
+          "meaning_vi": "khoản bù trừ"
+        }
+      ],
+      "usage_note": "offset A with/by B; quá khứ và phân từ thường vẫn là offset. Chi phí có thể triệt tiêu khoản tiết kiệm.",
+      "example": "The extra hotel costs offset the savings on train fares.",
+      "example_translation": "Chi phí khách sạn phát sinh triệt tiêu khoản tiết kiệm từ tiền vé tàu."
+    }
+  },
+  {
+    "row": 475,
+    "word": "operate",
+    "pos": "v.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Vận hành; hoạt động",
+      "explanation": "Điều khiển một hệ thống hoặc thực hiện hoạt động theo chức năng.",
+      "collocations": [
+        "operate a service",
+        "operate equipment",
+        "trains operate daily"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "operation",
+          "meaning_vi": "sự vận hành"
+        },
+        {
+          "pos": "noun",
+          "word": "operator",
+          "meaning_vi": "đơn vị hoặc người vận hành"
+        },
+        {
+          "pos": "adjective",
+          "word": "operational",
+          "meaning_vi": "đang hoạt động"
+        }
+      ],
+      "usage_note": "operate + O khi điều hành; phương tiện/dịch vụ + operate khi hoạt động.",
+      "example": "The rail company operates a daily service to the airport.",
+      "example_translation": "Công ty đường sắt vận hành dịch vụ hằng ngày tới sân bay."
+    }
+  },
+  {
+    "row": 476,
+    "word": "punctually",
+    "pos": "adv.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Đúng giờ",
+      "explanation": "Tại thời điểm đã được ấn định, không đến muộn.",
+      "collocations": [
+        "arrive punctually",
+        "depart punctually",
+        "start punctually"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "punctual",
+          "meaning_vi": "đúng giờ"
+        },
+        {
+          "pos": "noun",
+          "word": "punctuality",
+          "meaning_vi": "tính đúng giờ"
+        }
+      ],
+      "usage_note": "punctually bổ nghĩa động từ; punctual là tính từ.",
+      "example": "The train departed punctually at nine.",
+      "example_translation": "Tàu khởi hành đúng chín giờ."
+    }
+  },
+  {
+    "row": 477,
+    "word": "relatively",
+    "pos": "adv.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Tương đối, xét trong tương quan",
+      "explanation": "Chỉ mức độ được đánh giá khi so với một chuẩn hoặc đối tượng khác.",
+      "collocations": [
+        "relatively quiet",
+        "relatively inexpensive",
+        "relatively short"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "relative",
+          "meaning_vi": "tương đối"
+        }
+      ],
+      "usage_note": "relatively + tính từ/trạng từ; không nhất thiết đồng nghĩa hơi trong mọi trường hợp.",
+      "example": "The station is relatively quiet in the afternoon.",
+      "example_translation": "Nhà ga tương đối yên tĩnh vào buổi chiều."
+    }
+  },
+  {
+    "row": 478,
+    "word": "remainder",
+    "pos": "n.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Phần còn lại",
+      "explanation": "Phần chưa sử dụng hoặc còn tồn tại sau khi tách một phần khác.",
+      "collocations": [
+        "the remainder of the journey",
+        "pay the remainder",
+        "the remainder of the year"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "verb",
+          "word": "remain",
+          "meaning_vi": "còn lại"
+        },
+        {
+          "pos": "adjective",
+          "word": "remaining",
+          "meaning_vi": "còn lại"
+        }
+      ],
+      "usage_note": "the remainder of + N; remain là động từ. Không tự bổ sung nguyên nhân không có trong câu.",
+      "example": "Passengers continued the remainder of the journey by bus.",
+      "example_translation": "Hành khách tiếp tục phần hành trình còn lại bằng xe buýt."
+    }
+  },
+  {
+    "row": 479,
+    "word": "remote",
+    "pos": "adj.",
+    "topic": "Trains",
+    "source": null,
+    "evidence": "editorial-review-reference-pending",
+    "patch": {
+      "meaning": "Xa xôi; từ xa",
+      "explanation": "Ở xa trung tâm hoặc được thực hiện từ khoảng cách xa.",
+      "collocations": [
+        "remote location",
+        "remote village",
+        "remote access"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adverb",
+          "word": "remotely",
+          "meaning_vi": "từ xa"
+        }
+      ],
+      "usage_note": "remote area = khu vực xa xôi; remote work = làm việc từ xa.",
+      "example": "The train stops at several remote villages.",
+      "example_translation": "Tàu dừng tại một số làng xa xôi."
+    }
+  }
+]

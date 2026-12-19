@@ -1,0 +1,14 @@
+# V04A — FSRS audit and safety patch (2026-12-13)
+
+Scope: dev working tree; read scheduler, actions, UI, RPC migration, existing tests. No parameter change, DB mutation, migration, commit, push or deploy.
+
+## Confirmed findings
+- P0: dbCardToFSRSCard hardcodes learning_steps=0 and review_cards/RPC lack persisted learning_steps. Controlled installed ts-fsrs probe (request_retention=.9, fuzz=false; 2026-12-13T00:00Z): new Good -> Learning step 1 due 00:10; Good at due preserving step -> Review step 0 due Dec 15 00:10; reset step -> Learning step 1 due Dec 13 00:20. Need migration with explicit legacy backfill policy, round-trip tests, RPC and row types. Not fixed yet.
+- P1: automatic future-card fallback in due query, removed. Upcoming date now returned when no due cards in topic.
+- P1: explicit studyAll used same scheduling mutation. Fixed client path: local one-pass self-assessment only, no rating server action, no requeue, no next-due forecast; practice header/setup/summary explicitly distinguish it. All four preview buttons show unchanged schedule. Same-topic selection preserves current mode. Direct authenticated rating action remains callable; server-side session/version guard is pending. New cards remain part of due scope; separate new-card workflow pending.
+- P1: legacy RPC two-second no-op returns success without committed state; action now rejects this response and asks reload rather than presenting speculative due or tracking analytics. Underlying concurrency/idempotency issues remain: NULL expected last_review not CAS checked; stale UI and request replay need server-side version/request ID. No migration applied.
+- P1: immediate in-session short-term requeue may allow early rating; no authoritative due-time gate. Pending.
+- P1: quiz, hint, and speaking ratings do not consistently distinguish independent recall; pending V04C. Do not interpret completion as mastery.
+- Existing scoped owner reads and service_role RPC atomic update+append remain unchanged. Actual DB contract not newly verified.
+
+Design preflight: preserve existing review shell, labels distinguish scheduled vs local practice; one primary action, no new dependencies. QA: 12/12 core/actions, 3/3 focused Chromium fixtures 360/768/1280 including no mutation call in practice, 5/5 review filter sync after correcting stale summary text expectation (initial 4/5 timed out on obsolete wording). TypeScript, scoped strict ESLint, git diff check passed before final assertion update. Full regression/live authenticated E2E/DB migration tests not run. No release acceptance. V04A audit complete; P0 remediation and full V04B-E pending.

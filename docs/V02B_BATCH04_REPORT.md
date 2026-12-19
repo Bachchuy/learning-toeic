@@ -1,0 +1,10 @@
+# V02B — Batch 04 financial vocabulary (2026-12-12)
+
+## Scope and results
+55 previously flagged rows edited in Essential 600: Taxes 10, Accounting 12, Banking 11, Investment 13, Financial Statements 9. All five topics now have zero known generic synonym signatures. Cumulative 148/548 signature cohort corrected (27.01%); 400 remain. 615 Essential rows and 3233 aggregate rows preserved. No changes to row order, headword, POS label, topic, IPA or media identifiers. These are editorial corrections, not comprehensive independent linguistic signoff.
+
+## Evidence and editorial changes
+V02B_BATCH04.json contains exact row/POS/topic identity, patch, evidence status and actual retrieved reference URL where available. 22 rows have relevant Cambridge Dictionary search results retrieved; 33 were editorially revised and remain reference-pending (null source). Retrieval of a relevant result does not independently verify every collocation or derived form. 55 original sentence/translation pairs written. No synonym lists padded: intentionally empty for this batch; add sense-matched synonyms only after separate review. Corrections include GBP 500 mistranslation as 500 million, agreement with assets, reconcile tense, detail verb vs noun, turnover vs profit, return may be negative, borrow vs lend, deduct A from B, take out a loan vs withdraw money. No source-text definitions copied.
+
+## Acceptance
+Job-105 final (batch 03): TypeScript, strict ESLint, 39/39 unit tests and diff check PASS. Batch 04: 7 unit suites, 42/42 PASS; git diff --check PASS (line-ending notices only). Regression asserts all 145 distinct V02B ledger row IDs, original row counts, known signature clearance in five financial topics, paired example/translation and explicit evidence distinction. Full TypeScript and lint on latest batch checked separately. No new UI changes, DB writes, push, commit or deploy. Rights, 212 missing IPA, legacy imported cards and all reference-pending rows remain open. Do not equate reduced signature count with total corpus certification.

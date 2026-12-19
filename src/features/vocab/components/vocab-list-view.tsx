@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useTransition, useMemo, useCallback, useRef, useEffect } from "react";
-import { IT_REVIEW_COOKIE, includesItVocab } from "@/core/review-scope";
+import { IT_REVIEW_COOKIE, includesItVocab, normalizeReviewTopic } from "@/core/review-scope";
+import {isScheduledDue,reviewWorkload} from "@/core/review-workload";
+import {ReviewWorkloadPanel} from "@/features/review/components/review-workload-panel";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { VocabEntry, Notebook } from "@/features/vocab/types";
@@ -11,6 +13,7 @@ import {
   resolveDualDetails,
   type PosCategory,
 } from "@/core/vocab";
+import { learningMetadata } from "@/core/vocab-content-quality";
 import { resolvePhonetic } from "@/core/phonetic";
 import { entriesInNotebook, entriesInTopic, notebookReviewUrl } from "../lib/notebook-scope";
 import {
@@ -79,7 +82,7 @@ export function VocabListView({
 }: VocabListViewProps) {
   const router = useRouter();
   // State quản lý tab nội tuyến (Inline Tab View)
-  const [activeMainTab, setActiveMainTab] = useState<"my-vocab" | "standard-decks">("my-vocab");
+  const [activeMainTab, setActiveMainTab] = useState<"today" | "my-vocab" | "standard-decks">("today");
   // TASK 1: State quản lý điều hướng 3 Tầng: Sổ (books) -> Các Chủ điểm của Sổ (topics) -> Danh sách từ vựng (words)
   const [navigationStep, setNavigationStep] = useState<"books" | "topics" | "words">("books");
   const [selectedBookId, setSelectedBookId] = useState<string | null>(null);
@@ -167,11 +170,8 @@ export function VocabListView({
   }, [entries, includeItVocab, isItEntry]);
 
   // Đếm số lượng thẻ đến hạn thực tế (theo FSRS active entries)
-  const dueCount = useMemo(() => {
-    return fsrsActiveEntries.filter(
-      (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
-    ).length;
-  }, [fsrsActiveEntries, currentTime]);
+  const workload=useMemo(()=>reviewWorkload(fsrsActiveEntries.flatMap(e=>e.card?[e.card]:[]),currentTime),[fsrsActiveEntries,currentTime]);
+  const dueCount=workload.dueCount;
 
   // Tổng số thẻ trong toàn bộ kho thẻ chuẩn
   const totalCuratedCards = useMemo(() => {
@@ -198,7 +198,7 @@ export function VocabListView({
           (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
         ).length;
         const deckDue = deckEntries.filter(
-          (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
+          (e) => isScheduledDue(e.card,currentTime)
         ).length;
         const isImported = importedCount > 0;
 
@@ -243,7 +243,7 @@ export function VocabListView({
       (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
     ).length;
     const deckDue = deckEntries.filter(
-      (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
+      (e) => isScheduledDue(e.card,currentTime)
     ).length;
     const isImported = importedCount > 0;
 
@@ -288,7 +288,7 @@ export function VocabListView({
       const customEntries = entries.filter((e) => e.notebook_id === custom.id);
       const topicsMap = new Map<string, number>();
       for (const e of customEntries) {
-        const t = e.metadata?.topic?.trim();
+        const t = normalizeReviewTopic(e.metadata?.topic);
         if (t) topicsMap.set(t, (topicsMap.get(t) || 0) + 1);
       }
       const topics = Array.from(topicsMap.keys());
@@ -296,7 +296,7 @@ export function VocabListView({
         (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
       ).length;
       const deckDue = customEntries.filter(
-        (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
+        (e) => isScheduledDue(e.card,currentTime)
       ).length;
 
       return {
@@ -334,7 +334,7 @@ export function VocabListView({
         (e) => (e.card?.reps ?? 0) > 0 || (e.card?.state ?? 0) > 0
       ).length;
       const dueCount = topicEntries.filter(
-        (e) => e.card?.due && new Date(e.card.due).getTime() <= currentTime
+        (e) => isScheduledDue(e.card,currentTime)
       ).length;
 
       return {
@@ -382,8 +382,7 @@ export function VocabListView({
     return entries.filter(
       (e) =>
         e.notebook_id === notebookId &&
-        e.card?.due &&
-        new Date(e.card.due).getTime() <= currentTime
+        isScheduledDue(e.card,currentTime)
     ).length;
   };
 
@@ -397,14 +396,14 @@ export function VocabListView({
       } else if (selectedNotebookFilter !== null && item.notebook_id !== selectedNotebookFilter) {
         return false;
       }
-      if (selectedTopicFilter !== null && item.metadata?.topic?.trim() !== selectedTopicFilter) {
+      if (selectedTopicFilter !== null && normalizeReviewTopic(item.metadata?.topic) !== normalizeReviewTopic(selectedTopicFilter)) {
         return false;
       }
 
 
       // 1. Lọc theo tab Đến hạn / Tất cả
       if (filterTab === "due") {
-        if (!item.card?.due || new Date(item.card.due).getTime() > currentTime) {
+        if (!isScheduledDue(item.card,currentTime)) {
           return false;
         }
       }
@@ -637,18 +636,47 @@ export function VocabListView({
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">Sổ từ vựng</h1>
-          <p className="mt-2 text-sm leading-relaxed text-[#475569]">Lưu từ, khám phá theo chủ điểm và ôn đúng lịch.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" onClick={() => setIsCreateModalOpen(true)} className="text-sm">
-            <Plus className="size-4" aria-hidden="true" /> Thêm từ mới
-          </Button>
-          <Button variant="secondary" onClick={() => setIsNotebookManagerOpen(true)} className="text-sm">
-            <FolderPlus className="size-4" aria-hidden="true" /> Quản lý sổ
-          </Button>
+          <p className="mt-2 text-sm leading-relaxed text-[#475569]">Học từ mới, ôn đúng lịch và sử dụng từ trong ngữ cảnh.</p>
         </div>
       </header>
-
+      <div className="grid grid-cols-3 gap-1 rounded-xl border border-border-default bg-bg-muted p-1" role="group" aria-label="Khu học từ vựng">
+        {([{id:"today",label:"Học hôm nay"},{id:"standard-decks",label:"Khám phá"},{id:"my-vocab",label:"Sổ của tôi"}] as const).map(tab=>(
+          <button key={tab.id} type="button" aria-pressed={activeMainTab===tab.id} onClick={()=>{setActiveMainTab(tab.id);if(tab.id!=="my-vocab")handleSearchChange("");}} className={`min-h-11 rounded-lg px-1.5 py-2 text-xs font-semibold sm:text-sm transition-colors ${activeMainTab===tab.id?"bg-white text-primary shadow-xs":"text-text-secondary hover:bg-white/70"}`}>{tab.label}</button>
+        ))}
+      </div>
+            {/* Search Input */}
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8190A6]" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => {
+                  handleSearchChange(e.target.value);
+                  if (e.target.value.trim()) {
+                    setActiveMainTab("my-vocab");
+                    setNavigationStep("words");
+                    setSelectedBookId(null);
+                    setSelectedNotebookFilter(null);
+                    setSelectedTopicFilter(null);
+                    if (!searchQuery.trim()) { setSelectedPosFilter("all"); setFilterTab("all"); }
+                  }
+                }}
+                aria-label="Tìm từ trong sổ"
+                placeholder="Tìm từ, nghĩa hoặc cụm từ đã lưu..."
+                className="w-full h-11 pl-10 pr-12 rounded-lg border border-[#8190A6] text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 bg-white "
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  aria-label="Xóa nội dung tìm kiếm"
+                  onClick={() => handleSearchChange("")}
+                  className="absolute right-1 top-1/2 -translate-y-1/2 min-h-11 min-w-11 flex items-center justify-center text-[#475569] hover:text-[#0F172A] cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
+      {activeMainTab === "today" && (<>
       <Card variant="question" className="p-4 sm:p-5">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
           <div className="space-y-2">
@@ -656,13 +684,13 @@ export function VocabListView({
               <Flame className="size-4" aria-hidden="true" /> Lịch ôn từ vựng
             </div>
             <h2 className="text-xl font-bold tracking-tight text-[#0F172A] sm:text-2xl">
-              {dueCount > 0 ? `${dueCount} thẻ đến hạn` : fsrsActiveEntries.length === 0 ? "Bắt đầu sổ từ của bạn" : "Không có thẻ đến hạn lúc này"}
+              {dueCount > 0 ? `${dueCount} thẻ đến hạn` : workload.newCount > 0 ? `${workload.newCount} thẻ mới chờ học` : fsrsActiveEntries.length === 0 ? "Bắt đầu sổ từ của bạn" : "Không có thẻ đến hạn lúc này"}
             </h2>
             <p className="text-sm leading-relaxed text-[#475569]">
               {entries.length} từ đã lưu · {fsrsActiveEntries.filter(e => e.card).length} thẻ trong phạm vi ôn {includeItVocab ? "gồm IT" : "không gồm sổ IT"}.
             </p>
             <p className="text-xs leading-relaxed text-[#475569]">
-              {dueCount > 0 ? "Ôn một phiên ngắn để củng cố trí nhớ." : fsrsActiveEntries.length === 0 ? "Chọn bộ thẻ hoặc thêm từ mới để bắt đầu." : "Bạn có thể ôn tự do hoặc khám phá từ mới."}
+              {dueCount > 0 ? "Ôn một phiên ngắn để củng cố trí nhớ." : workload.newCount > 0 ? "Học từ mới trước khi khởi tạo lịch ôn." : fsrsActiveEntries.length === 0 ? "Chọn bộ thẻ hoặc thêm từ mới để bắt đầu." : "Bạn có thể ôn tự do hoặc khám phá từ mới."}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -670,6 +698,10 @@ export function VocabListView({
               <Link href={`/review?limit=${Math.min(15, dueCount)}${includeItVocab ? "" : "&excludeDeck=it-vocab"}`}
                 className={buttonVariants({variant:"primary",size:"cta",className:"w-full sm:w-auto"})}>
                 Ôn {Math.min(15, dueCount)} thẻ <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            ) : workload.newCount > 0 ? (
+              <Link href="/vocab/guided" className={buttonVariants({variant:"primary",size:"cta",className:"w-full sm:w-auto"})}>
+                Học từ mới <ArrowRight className="size-4" aria-hidden="true"/>
               </Link>
             ) : fsrsActiveEntries.length === 0 ? (
               <Button variant="primary" size="cta" onClick={() => setActiveMainTab("standard-decks")} className="w-full sm:w-auto">
@@ -681,16 +713,43 @@ export function VocabListView({
                 Ôn tự do <ArrowRight className="size-4" aria-hidden="true"/>
               </Link>
             )}
-            <Link href="/review?studyAll=true&limit=15" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-[#2563EB] underline underline-offset-2">Chọn phạm vi ôn</Link>
+            {dueCount===0&&workload.newCount>0&&<Link href={`/review?newOnly=true&limit=10${includeItVocab?"":"&excludeDeck=it-vocab"}`} className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-primary underline underline-offset-2">Đã học từ? Khởi tạo lịch ôn</Link>}
+            {dueCount > 0 && <Link href={`/review?studyAll=true&limit=15${includeItVocab ? "" : "&excludeDeck=it-vocab"}`} className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-[#2563EB] underline underline-offset-2">Ôn tự do</Link>}
           </div>
         </div>
       </Card>
 
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border-default pb-2">
-        <Link href="/vocab/visual" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4"><Sparkles className="size-4" aria-hidden="true"/> Học bằng hình · Mở Visual Studio <ArrowRight className="size-4" aria-hidden="true"/></Link>
-        <span className="text-xs text-text-secondary">Khám phá, ghép hình và nhớ từ</span>
-      </div>
+
+      {(dueCount>0||workload.newCount===0)&&<Link href="/vocab/guided" className="flex min-h-16 items-center gap-3 rounded-xl border border-border-default border-l-4 border-l-primary bg-white p-4 hover:border-primary">
+        <BookOpenText className="size-6 shrink-0 text-primary" aria-hidden="true"/>
+        <span className="min-w-0 flex-1"><span className="block font-bold">Học từ mới có hướng dẫn</span><span className="block text-sm text-text-secondary">Hiểu từ trong ngữ cảnh, nhớ nghĩa rồi tự gõ lại.</span></span>
+        <ArrowRight className="size-5 shrink-0 text-primary" aria-hidden="true"/>
+      </Link>}
+      <section aria-label="Vận dụng từ vựng" className="space-y-3 rounded-xl border border-border-default bg-white p-4 sm:p-5">
+        <div><p className="text-xs font-bold uppercase tracking-wide text-primary">Luyện tập tự do</p><h2 className="text-lg font-bold">Vận dụng từ vựng</h2><p className="text-sm text-text-secondary">Chọn kỹ năng cần luyện · không đổi lịch FSRS.</p></div>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {[
+            {href:"/vocab/contextual",title:"Điền từ trong ngữ cảnh",desc:"Nhớ lại từ trong câu"},
+            {href:"/vocab/collocations",title:"Luyện cụm từ thường gặp",desc:"Khôi phục cách kết hợp từ"},
+            {href:"/vocab/confusables",title:"Phân biệt từ dễ nhầm",desc:"Chọn từ đúng nghĩa và cấu trúc"},
+            {href:"/vocab/reading",title:"Luyện từ qua văn bản",desc:"Đọc hiểu và tìm bằng chứng"},
+          ].map(item=><Link key={item.href} href={item.href} className="flex min-h-16 items-center justify-between gap-3 rounded-lg border border-border-default p-3 hover:border-primary"><span className="min-w-0"><span className="block text-sm font-semibold">{item.title}</span><span className="block text-xs text-text-secondary">{item.desc}</span></span><ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true"/></Link>)}
+        </div>
+      </section>
+      <details className="rounded-xl border border-border-default bg-white p-4"><summary className="min-h-11 cursor-pointer py-2 text-sm font-semibold">Xem khối lượng và lịch ôn 7 ngày · {workload.newCount} thẻ mới</summary><div className="pt-2"><ReviewWorkloadPanel workload={workload} newHref={`/review?newOnly=true&limit=10${includeItVocab?"":"&excludeDeck=it-vocab"}`}/></div></details>
+      <section aria-label="Khám phá và quản lý từ vựng" className="grid gap-3 sm:grid-cols-3">
+        <button type="button" onClick={()=>setActiveMainTab("standard-decks")} className="rounded-xl border border-border-default bg-white p-4 text-left space-y-2 hover:border-primary">
+          <Layers className="size-5 text-primary" aria-hidden="true"/><span className="block font-semibold">Khám phá từ mới</span><span className="block text-sm text-text-secondary">Chọn bộ từ và chủ điểm phù hợp.</span>
+        </button>
+        <button type="button" onClick={()=>setActiveMainTab("my-vocab")} className="rounded-xl border border-border-default bg-white p-4 text-left space-y-2 hover:border-primary">
+          <Library className="size-5 text-primary" aria-hidden="true"/><span className="block font-semibold">Mở sổ từ đã lưu</span><span className="block text-sm text-text-secondary">{entries.length} từ đã lưu · xem và quản lý sổ.</span>
+        </button>
+        <Link href="/vocab/visual" className="rounded-xl border border-border-default bg-white p-4 space-y-2 hover:border-primary">
+          <Sparkles className="size-5 text-primary" aria-hidden="true"/><span className="block font-semibold">Học bằng hình</span><span className="block text-sm text-text-secondary">Khám phá, ghép hình và nhớ từ.</span>
+        </Link>
+      </section>
+      </>)}
 
       {deckImportError && (
         <div
@@ -709,62 +768,11 @@ export function VocabListView({
       )}
 
       {/* ========================================================= */}
-      {/* TASK 2: Tab View Nội Tuyến (Inline Tabs: Sổ từ của tôi & Thư Viện Bộ Thẻ) */}
-      {/* ========================================================= */}
-      <div className="border-b border-[#E2E8F0] pt-2">
-        <div className="grid grid-cols-2 gap-2" role="group" aria-label="Phân loại sổ từ">
-          <button
-            type="button"
-            aria-pressed={activeMainTab === "my-vocab"}
-            onClick={() => setActiveMainTab("my-vocab")}
-            className={`min-h-11 px-3 sm:px-5 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
-              activeMainTab === "my-vocab"
-                ? "border-[#2563EB] text-[#2563EB] bg-[#EFF6FF]"
-                : "border-transparent text-[#475569] hover:text-slate-900 hover:bg-slate-50"
-            }`}
-          >
-            <Library className="w-4 h-4" />
-            <span>Sổ của tôi</span>
-            <span
-              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
-                activeMainTab === "my-vocab"
-                  ? "bg-[#2563EB] text-white"
-                  : "bg-slate-200 text-slate-700"
-              }`}
-            >
-              {entries.length}
-            </span>
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={activeMainTab === "standard-decks"}
-            onClick={() => setActiveMainTab("standard-decks")}
-            className={`min-h-11 px-3 sm:px-5 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center gap-2 border-b-2 ${
-              activeMainTab === "standard-decks"
-                ? "border-[#2563EB] text-[#2563EB] bg-[#EFF6FF]"
-                : "border-transparent text-[#475569] hover:text-slate-900 hover:bg-slate-50"
-            }`}
-          >
-            <Layers className="w-4 h-4" />
-            <span>Thư viện</span>
-            <span
-              className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold ${
-                activeMainTab === "standard-decks"
-                  ? "bg-[#2563EB] text-white"
-                  : "bg-blue-100 text-blue-700"
-              }`}
-            >
-              {curatedDecks.length} bộ
-            </span>
-          </button>
-        </div>
-      </div>
-
-      {/* ========================================================= */}
       {/* VIEW 1: KHO BỘ THẺ TOEIC CHUẨN (INLINE 3-COL GRID VIEW)  */}
       {/* ========================================================= */}
-      {activeMainTab === "standard-decks" ? (
+      {activeMainTab === "standard-decks" ? (<>
+        <Link href="/vocab/guided" className="flex min-h-11 items-center gap-2 rounded-xl border border-border-default bg-white p-3 text-sm font-semibold text-primary"><BookOpenText className="size-5" aria-hidden="true"/> Học từ mới có hướng dẫn <ArrowRight className="ml-auto size-4" aria-hidden="true"/></Link>
+        <Link href="/vocab/visual" className="flex min-h-11 items-center gap-2 rounded-xl border border-border-default bg-white p-3 text-sm font-semibold text-primary"><Sparkles className="size-5" aria-hidden="true"/> Học bằng hình <ArrowRight className="ml-auto size-4" aria-hidden="true"/></Link>
         <VocabCuratedDecksTab
           curatedDecks={curatedDecks}
           totalCuratedCards={totalCuratedCards}
@@ -784,41 +792,21 @@ export function VocabListView({
             setActiveMainTab("my-vocab");
           }}
         />
-      ) : (
+      </>) : activeMainTab === "my-vocab" ? (
         /* ========================================================= */
         /* VIEW 2: SỔ TỪ VỰNG CỦA TÔI (MÔ HÌNH KỆ SỔ 2 CẤP)          */
         /* ========================================================= */
         <div className="space-y-5">
           {/* A. Thanh công cụ phía trên (Top Control Bar) */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-            {/* Search Input */}
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#8190A6]" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => {
-                  handleSearchChange(e.target.value);
-                  if (e.target.value.trim()) {
-                    setNavigationStep("words");
-                  }
-                }}
-                aria-label="Tìm từ trong sổ"
-                placeholder="Tìm từ, nghĩa, từ loại..."
-                className="w-full h-11 pl-10 pr-9 rounded-lg border border-[#8190A6] text-base sm:text-sm text-[#0F172A] focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 bg-white "
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label="Xóa nội dung tìm kiếm"
-                  onClick={() => handleSearchChange("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#8190A6] hover:text-[#0F172A] p-1 cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-
+        {!searchQuery.trim() && <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={() => setIsCreateModalOpen(true)} className="text-sm">
+            <Plus className="size-4" aria-hidden="true" /> Thêm từ mới
+          </Button>
+          <Button variant="secondary" onClick={() => setIsNotebookManagerOpen(true)} className="text-sm">
+            <FolderPlus className="size-4" aria-hidden="true" /> Quản lý sổ
+          </Button>
+        </div>}
             {/* Segmented Control Chuyển đổi giữa Kệ Sổ và Tất Cả Từ Vựng */}
             <div className="inline-flex flex-wrap rounded-lg border border-border-default p-0.5 bg-bg-page self-start sm:self-auto items-center shrink-0">
               <button
@@ -968,7 +956,7 @@ export function VocabListView({
                               ) : isNotStarted ? (
                                 <span className="font-bold text-[#2563EB] flex items-center gap-1 font-mono">
                                   <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                                  Mới nạp · {book.deckDue} thẻ chờ học
+                                  Mới nạp · {book.importedCount} từ đã lưu
                                 </span>
                               ) : book.deckDue > 0 ? (
                                 <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -1261,7 +1249,7 @@ export function VocabListView({
                           ) : itBook.reviewedCount === 0 ? (
                             <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
                               <Sparkles className="w-3.5 h-3.5 text-[#4338CA]" />
-                              Mới nạp · {itBook.deckDue} thẻ chờ học
+                              Mới nạp · {itBook.importedCount} từ đã lưu
                             </span>
                           ) : itBook.deckDue > 0 ? (
                             <span className="font-bold text-[#4338CA] flex items-center gap-1 font-mono">
@@ -1647,7 +1635,7 @@ export function VocabListView({
               const isEditing = editingId === item.id;
               const isDeleting = confirmDeleteId === item.id;
               const isDue =
-                item.card?.due && new Date(item.card.due).getTime() <= currentTime;
+                isScheduledDue(item.card,currentTime);
               const posInfo = getPosBadgeInfo(item.part_of_speech, item.meaning, item.word);
               const dualDetails = resolveDualDetails(
                 item.word,
@@ -1655,6 +1643,7 @@ export function VocabListView({
                 item.meaning,
                 item.context_sentence
               );
+              const displayMetadata = learningMetadata(item.metadata);
               const phonetic = resolvePhonetic(
                 item.word,
                 item.phonetic || item.metadata?.phonetic
@@ -1889,7 +1878,7 @@ export function VocabListView({
                     )}
 
                     {/* Preview Mẹo & Bí kíp TOEIC Part 5 & 7 */}
-                    {item.metadata?.usage_note && (
+                    {displayMetadata?.usage_note && (
                       <div
                         onClick={() => setSelectedDetailEntry(item)}
                         className="px-2.5 py-1.5 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-[11px] text-[#B45309] cursor-pointer hover:bg-[#FEF3C7] transition-colors flex items-center justify-between gap-2"
@@ -1897,11 +1886,11 @@ export function VocabListView({
                       >
                         <div className="flex items-center gap-1.5 truncate">
                           <span className="shrink-0 text-[#B45309] font-bold">Mẹo TOEIC:</span>
-                          <span className="truncate">{item.metadata.usage_note}</span>
+                          <span className="truncate">{displayMetadata.usage_note}</span>
                         </div>
-                        {item.metadata.word_family && item.metadata.word_family.length > 0 && (
+                        {displayMetadata.word_family && displayMetadata.word_family.length > 0 && (
                           <span className="shrink-0 text-[10px] font-mono font-medium text-[#B45309] bg-white px-1.5 py-0.5 rounded border border-[#FDE68A]">
-                            {item.metadata.word_family.length} dạng từ
+                            {displayMetadata.word_family.length} dạng từ
                           </span>
                         )}
                       </div>
@@ -2153,7 +2142,7 @@ export function VocabListView({
             </div>
           )}
         </div>
-      )}
+      ) : null}
 
       {/* Modal Xem chi tiết từ vựng FSRS */}
       <VocabDetailModal

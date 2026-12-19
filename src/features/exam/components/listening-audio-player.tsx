@@ -180,6 +180,7 @@ export function ListeningAudioPlayer({
   const playbackRunIdRef = useRef(0);
   const fallbackChunkIndexRef = useRef(0);
   const isFallbackPausedRef = useRef(false);
+  const isUsingFallbackRef = useRef(false);
   const speedRef = useRef<(typeof SPEED_OPTIONS)[number]>(1);
 
   const fallbackChunks = useMemo(
@@ -198,6 +199,7 @@ export function ListeningAudioPlayer({
   const stopPlayback = () => {
     playbackRunIdRef.current += 1;
     isFallbackPausedRef.current = false;
+    isUsingFallbackRef.current = false;
     if (audioRef.current) {
       audioRef.current.onended = null;
       audioRef.current.onerror = null;
@@ -237,6 +239,7 @@ export function ListeningAudioPlayer({
     speedRef.current = rate as (typeof SPEED_OPTIONS)[number];
     const runId = ++playbackRunIdRef.current;
     isFallbackPausedRef.current = false;
+    isUsingFallbackRef.current = true;
     setAudioNotice(null);
     setStatus("playing");
 
@@ -253,11 +256,13 @@ export function ListeningAudioPlayer({
       onComplete: () => {
         fallbackChunkIndexRef.current = 0;
         isFallbackPausedRef.current = false;
+        isUsingFallbackRef.current = false;
         setSegmentIndex(0);
         setStatus("idle");
       },
       onError: () => {
         isFallbackPausedRef.current = false;
+        isUsingFallbackRef.current = false;
         setStatus("idle");
         setAudioNotice(
           "Không thể phát âm thanh trên thiết bị này. Bạn có thể mở Transcript hỗ trợ tự học."
@@ -266,17 +271,37 @@ export function ListeningAudioPlayer({
     });
   };
 
+  const fallbackFromSegment = (startIdx: number, rate: number) => {
+    const firstChunkForSegment = Math.max(
+      0,
+      fallbackChunks.findIndex((c) => c.segmentIndex >= startIdx)
+    );
+    startFallbackFromChunk(firstChunkForSegment, rate);
+  };
+
   const speakFromIndex = (startIdx: number, rate: number) => {
     if (typeof window === "undefined") return;
     speedRef.current = rate as (typeof SPEED_OPTIONS)[number];
+    isUsingFallbackRef.current = false;
 
-    if (localOnly && (!("speechSynthesis" in window) || !window.speechSynthesis.getVoices().some(v=>v.localService && /^en(?:-|$)/i.test(v.lang)))) {
+    const hasSpeech = "speechSynthesis" in window && segments.length > 0;
+    const rawVoices = hasSpeech ? window.speechSynthesis.getVoices() : [];
+    const candidateVoices = localOnly ? rawVoices.filter((v) => v.localService) : rawVoices;
+    const preferredVoice =
+      candidateVoices.find((v) => v.localService && v.lang.toLowerCase().startsWith("en-us")) ??
+      candidateVoices.find((v) => v.localService && /^en(?:-|$)/i.test(v.lang)) ??
+      candidateVoices.find((v) => v.lang.toLowerCase().startsWith("en-us")) ??
+      candidateVoices.find((v) => /^en(?:-|$)/i.test(v.lang));
+
+    if (localOnly && (!hasSpeech || !preferredVoice)) {
       setStatus("idle");
       setAudioNotice("Chưa có giọng tiếng Anh cục bộ. Hãy cài hoặc tải giọng đọc trong hệ điều hành rồi thử lại.");
       return;
     }
-    if ("speechSynthesis" in window && segments.length > 0) {
-      window.speechSynthesis.cancel();
+    if (hasSpeech && preferredVoice) {
+      if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+        window.speechSynthesis.cancel();
+      }
       const runId = ++playbackRunIdRef.current;
 
       const playStep = (idx: number) => {
@@ -290,29 +315,30 @@ export function ListeningAudioPlayer({
         const seg = segments[idx];
         setSegmentIndex(idx);
         const utterance = new SpeechSynthesisUtterance(seg.text);
-        utterance.lang = "en-US";
+        utterance.lang = preferredVoice.lang || "en-US";
+        utterance.voice = preferredVoice;
         utterance.rate = speedRef.current;
         utterance.pitch = resolveSpeakerPitch(seg.speaker);
 
-        const voices = window.speechSynthesis.getVoices().filter(v=>!localOnly||v.localService);
-        const enUsVoice = voices.find(v=>v.lang.toLowerCase().startsWith("en-us"))
-          ?? (localOnly ? voices.find(v=>/^en(?:-|$)/i.test(v.lang)) : undefined);
-        if(localOnly && !enUsVoice) {
-          setStatus("idle");
-          setAudioNotice("Giọng tiếng Anh cục bộ không còn khả dụng.");
-          return;
-        }
-        if (enUsVoice) {
-          utterance.voice = enUsVoice;
-          if (localOnly) utterance.lang = enUsVoice.lang;
-        }
-
+        let didStart = false;
+        const startedAt = Date.now();
+        utterance.onstart = () => {
+          didStart = true;
+        };
         utterance.onend = () => {
           if (playbackRunIdRef.current !== runId) return;
+          if (!didStart && Date.now() - startedAt < 250 && !localOnly && fallbackChunks.length > 0) {
+            fallbackFromSegment(idx, speedRef.current);
+            return;
+          }
           playStep(idx + 1);
         };
         utterance.onerror = () => {
           if (playbackRunIdRef.current !== runId) return;
+          if (!localOnly && fallbackChunks.length > 0) {
+            fallbackFromSegment(idx, speedRef.current);
+            return;
+          }
           setStatus("idle");
           setAudioNotice(
             "Trình duyệt không phát được giọng đọc tự động. Bạn có thể mở Transcript hỗ trợ tự học bên dưới."
@@ -330,11 +356,7 @@ export function ListeningAudioPlayer({
 
     if (localOnly) return;
     // Fallback qua /api/audio/tts: phát tuần tự toàn bộ các đoạn <= 180 ký tự
-    const firstChunkForSegment = Math.max(
-      0,
-      fallbackChunks.findIndex((c) => c.segmentIndex >= startIdx)
-    );
-    startFallbackFromChunk(firstChunkForSegment, rate);
+    fallbackFromSegment(startIdx, rate);
   };
 
   const handlePlayOrPause = () => {
@@ -366,7 +388,10 @@ export function ListeningAudioPlayer({
 
     if (status === "playing") {
       playbackRunIdRef.current += 1;
-      if (hasSpeechSynthesis) {
+      if (isUsingFallbackRef.current && audioRef.current) {
+        audioRef.current.pause();
+        isFallbackPausedRef.current = true;
+      } else if (hasSpeechSynthesis) {
         window.speechSynthesis.cancel();
       } else if (audioRef.current) {
         audioRef.current.pause();
@@ -376,7 +401,7 @@ export function ListeningAudioPlayer({
       return;
     }
 
-    if (!hasSpeechSynthesis && status === "paused") {
+    if ((isUsingFallbackRef.current || !hasSpeechSynthesis) && status === "paused") {
       const audio = audioRef.current;
       if (
         isFallbackPausedRef.current &&
@@ -446,6 +471,7 @@ export function ListeningAudioPlayer({
     }
     if (
       !audioUrl &&
+      !isUsingFallbackRef.current &&
       status === "playing" &&
       typeof window !== "undefined" &&
       "speechSynthesis" in window

@@ -2,6 +2,11 @@
 export const IT_REVIEW_COOKIE = "include_it_vocab_in_fsrs";
 export const IT_NOTEBOOK_NAME = "Từ vựng Tiếng Anh IT & Công Nghệ";
 
+/** Match SQL review_topic: trim ASCII whitespace only; missing/non-string => Chung. */
+export function normalizeReviewTopic(value:unknown):string {
+  return typeof value==="string" ? value.replace(/^[ \t\n\r\f\v]+|[ \t\n\r\f\v]+$/g,"")||"Chung" : "Chung";
+}
+
 export function includesItVocab(value: string | undefined): boolean {
   return value === "true";
 }

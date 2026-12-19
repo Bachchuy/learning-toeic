@@ -18,6 +18,7 @@ import {
   bundleBrowserHarness,
   launchTestChromium,
 } from "../../../../tests/helpers/chromium-react-harness";
+import { captureQaEnabled } from "../../../../tests/helpers/qa-capture";
 
 const require = createRequire(import.meta.url);
 
@@ -307,7 +308,7 @@ describe("Part 5 PracticeRunner wrong-answer feedback, fallback & keyboard discl
   let browser: Browser;
   let bundledScript: string;
   let compiledCss: string;
-  const screenshotDir = process.env.CAPTURE_PART5_SCREENSHOTS_DIR || "";
+  const screenshotDir = captureQaEnabled() ? process.env.CAPTURE_PART5_SCREENSHOTS_DIR || "" : "";
 
   beforeAll(async () => {
     const entryCode = `

@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {buildLearningRoadmap} from "@/core/roadmap";
 import {buildDailyLearningPlan} from "@/core/daily-learning";
 import {buildActivityDays} from "@/core/learning-analytics";
@@ -40,7 +41,15 @@ describe("Focused Learning P0/P1 shell and Dashboard",()=>{
    await p.route("http://dashboard.test/brand/**",route=>route.fulfill({contentType:"image/png",body:fs.readFileSync(path.join("public",new URL(route.request().url()).pathname))}));
    await p.goto("http://dashboard.test/");await p.addStyleTag({content:css});await p.addScriptTag({content:script});
    const nav=p.getByRole("navigation",{name:width<1024?"Điều hướng di động":"Các khu học tập"});
-   await nav.waitFor();expect(await nav.getByRole("link").count()).toBe(6);
+   await nav.waitFor();expect(await nav.getByRole("link").count()).toBe(4);
+    const study=nav.getByRole("link",{name:"Học",exact:true});
+    expect(await study.getAttribute("href")).toBe("/study");
+    const stats=nav.getByRole("link",{name:"Tiến độ",exact:true});
+    expect(await stats.isVisible()).toBe(true);expect(await stats.getAttribute("href")).toBe("/stats");
+     const profile=width<1024?p.locator("header").getByRole("link",{name:/Hồ sơ/}):p.getByRole("link",{name:"Hồ sơ",exact:true});
+     expect(await profile.getAttribute("href")).toBe("/profile");
+    for(const link of await nav.getByRole("link").all()){const rect=await link.boundingBox();expect(rect!.width).toBeGreaterThanOrEqual(44);expect(rect!.height).toBeGreaterThanOrEqual(44);}
+    expect(await study.locator("span").evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
    expect(await nav.getByRole("link").first().getAttribute("href")).toBe("/");
    expect(await nav.locator('[aria-current="page"]').count()).toBe(1);
    const noOverflow=async()=>expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);
@@ -62,9 +71,18 @@ describe("Focused Learning P0/P1 shell and Dashboard",()=>{
     const a=await new AxeBuilder({page:p}).include("#main-content").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
     expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
     await other.click();await analysis.click();
-    if(i===0||i===1){const dir=path.resolve("docs/qa/focused-dashboard");fs.mkdirSync(dir,{recursive:true});await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(dir,`dashboard-${i}-${width}.jpg`),type:"jpeg",quality:60});}
+    if((i===0||i===1)&&captureQaEnabled()){const dir=path.resolve("docs/qa/focused-dashboard");fs.mkdirSync(dir,{recursive:true});await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:path.join(dir,`dashboard-${i}-${width}.jpg`),type:"jpeg",quality:60});}
    }
-   expect(errors).toEqual([]);
+   for(const route of ["/practice/new","/listening","/reading/fixture"]){
+     await p.evaluate(route=>{history.replaceState(null,"",route);(window as unknown as {mountDashboard:(i:number)=>void}).mountDashboard(0);},route);
+     await expect.poll(()=>study.getAttribute("aria-current")).toBe("page");
+     expect(await nav.locator('[aria-current="page"]').count()).toBe(1);await noOverflow();
+    }
+    await p.evaluate(()=>{history.replaceState(null,"","/stats");(window as unknown as {mountDashboard:(i:number)=>void}).mountDashboard(1);});
+    await expect.poll(()=>stats.getAttribute("aria-current")).toBe("page");
+    await p.evaluate(()=>{history.replaceState(null,"","/practice/fixture");(window as unknown as {mountDashboard:(i:number)=>void}).mountDashboard(0);});
+    await expect.poll(()=>nav.count()).toBe(0);
+    expect(errors).toEqual([]);
   }finally{await ctx.close()}
  },90000);
 });

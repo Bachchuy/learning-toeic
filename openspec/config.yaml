@@ -1,0 +1,35 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Write artifacts in Vietnamese; retain OpenSpec structural headings and SHALL/MUST keywords in English.
+  Read docs/INDEX.md, PROJECT_CONTEXT.md, AGENTS.md (if present), docs/09-ai-workflow.md and relevant decisions before planning.
+  Existing product scope and approved PD/ADR remain authoritative; OpenSpec records incremental changes, not a replacement or competing specification.
+  Preserve authentication/session, answer secrecy, RLS, validation, data integrity and existing business invariants. Respect Taste Gate for UI and content provenance for learning data.
+  Keep changes small; protect dirty worktrees. No commit, push, merge, migration or deployment without applicable user authorization.
+
+rules:
+  proposal:
+    - State objective, current baseline, constraints, measurable acceptance criteria and explicit non-goals.
+    - Before choosing a material solution, research existing methods and internal reuse; compare evidence, alternatives, failure modes, cost and fit. Record sources and reasons for reuse, adaptation or new work. Reuse relevant verified research.
+  design:
+    - Inspect actual code and affected call sites; record assumptions, trade-offs, security and regression risks, approved decisions, rollback and permitted file scope.
+    - Prefer the simplest suitable solution; distinguish verified facts, inference and untested hypotheses.
+  specs:
+    - Define observable scenarios for normal, edge, failure and regression behavior; align with existing PD/ADR and identify conflicts before implementation.
+  tasks:
+    - Each material step must include its verification method and acceptance criterion; keep tasks proportionate to risk.
+    - Require explicit approval before implementation of substantive changes; plan typecheck, tests, lint/build and pgTAP or real-flow tests as applicable.
+    - Include independent review for high-risk changes, comparison against baseline, and evidence of unresolved limitations.
+
+operations:
+  apply:
+    guidance:
+      - Confirm approved scope, inspect Git status and do not overwrite unrelated changes; stop if approval or required evidence is missing.
+      - After each material step check method, actual result, counterexamples, regressions, value and resource cost; correct or roll back if not satisfactory.
+      - Never weaken tests, assertions, validation or safety constraints to pass. Record exact commands, results and untested cases; no success claim based only on checked boxes.
+      - Keep implementation evidence with the change and obey the project's technical and UI gates.
+  archive:
+    guidance:
+      - Require completed verification, relevant independent acceptance and user approval for substantive changes; do not archive incomplete or unverified work as successful.
+      - Reconcile delta specs with approved PD/ADR and update existing authoritative docs when needed; report remaining risks, blocked tests and rollback path.

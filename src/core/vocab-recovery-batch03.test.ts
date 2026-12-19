@@ -1,0 +1,37 @@
+import {describe,it,expect} from "vitest";
+import batch from "../../docs/V02B_BATCH03.json";
+import first from "../../docs/V02B_BATCH01.json";
+import second from "../../docs/V02B_BATCH02.json";
+import {CURATED_DECKS} from "@/data/curated-decks";
+import {hasTemplateEnrichment,learningMetadata} from "./vocab-content-quality";
+describe("V02B batch 03 recovery",()=>{
+ const items=CURATED_DECKS.find(d=>d.id==="essential-600")!.items;
+ it("preserves exact sense identities and all authored corrections",()=>{
+  expect(batch).toHaveLength(42);
+  expect(new Set([...first,...second,...batch].map(r=>r.row)).size).toBe(90);
+  for(const r of batch){
+   const item=items[r.row];
+   expect(item,r.word).toMatchObject({word:r.word,part_of_speech:r.pos,topic:r.topic,...r.patch});
+   expect(hasTemplateEnrichment({synonyms:item.synonyms})).toBe(false);
+   expect(learningMetadata({synonyms:item.synonyms,word_family:item.word_families,collocations:item.collocations,usage_note:item.usage_note})?.collocations).toEqual(item.collocations);
+  }
+ });
+ it("preserves row counts and clears known signatures in the four selected topics",()=>{
+  expect(items).toHaveLength(615);
+  expect(CURATED_DECKS.reduce((n,d)=>n+d.items.length,0)).toBe(3233);
+  const flagged=items.filter(x=>hasTemplateEnrichment({synonyms:x.synonyms}));
+  expect(flagged.length).toBeLessThanOrEqual(455);
+  expect(flagged.filter(x=>["Health","Office Technology","Ordering Supplies","Marketing"].includes(x.topic))).toEqual([]);
+ });
+ it("keeps replacement examples paired and reference coverage explicit",()=>{
+  expect(batch.filter(r=>r.evidence==="dictionary-search-result-retrieved")).toHaveLength(42);
+  expect(batch.every(r=>r.source.startsWith("https://"))).toBe(true);
+  const replaced=batch.filter(r=>r.patch.example);
+  expect(replaced).toHaveLength(18);
+  for(const r of replaced){
+   expect(items[r.row].example).toBe(r.patch.example);
+   expect(items[r.row].example_translation).toBe(r.patch.example_translation);
+   expect(r.patch.example_translation?.trim()).toBeTruthy();
+  }
+ });
+});

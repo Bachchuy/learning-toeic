@@ -11,6 +11,7 @@ import {
   bundleBrowserHarness,
   launchTestChromium,
 } from "./helpers/chromium-react-harness";
+import { captureQaEnabled } from "./helpers/qa-capture";
 import {
   getGrammarLessonByCode,
   buildLessonMicroModules,
@@ -107,9 +108,9 @@ createRoot(document.getElementById("root")!).render(<App/>);`,
             )
           ).toBe(true);
         const output = path.resolve("docs/qa/tenses-review");
-        fs.mkdirSync(output, { recursive: true });
         const capture = async (name: string) => {
-          if (!process.env.TENSE_SCREENSHOTS) return;
+          if (!process.env.TENSE_SCREENSHOTS || !captureQaEnabled()) return;
+          fs.mkdirSync(output, { recursive: true });
           await p.evaluate(() => window.scrollTo(0, 0));
           await p.screenshot({
             path: path.join(output, `${name}-${width}.jpg`),

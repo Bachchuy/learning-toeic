@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { FeedbackModal } from "@/features/feedback/components/feedback-modal";
-import { MessageSquarePlus } from "lucide-react";
+import { MessageSquarePlus, ChartNoAxesColumnIncreasing, UserRound } from "lucide-react";
 
 interface NavItem {
   name: string;
@@ -35,8 +35,8 @@ const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
-    name: "Lý thuyết",
-    href: "/learn",
+    name: "Học",
+    href: "/study",
     icon: (active) => (
       <svg
         className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
@@ -56,26 +56,6 @@ const NAV_ITEMS: NavItem[] = [
           strokeLinejoin="round"
           strokeWidth={active ? 2.5 : 2}
           d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: "Thi thử",
-    href: "/exam",
-    icon: (active) => (
-      <svg
-        className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={active ? 2.5 : 2}
-          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
         />
       </svg>
     ),
@@ -101,50 +81,26 @@ const NAV_ITEMS: NavItem[] = [
     ),
   },
   {
-    name: "Thống kê",
+    name: "Tiến độ",
     href: "/stats",
-    icon: (active) => (
-      <svg
-        className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={active ? 2.5 : 2}
-          d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: "Tôi",
-    href: "/profile",
-    icon: (active) => (
-      <svg
-        className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`}
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={active ? 2.5 : 2}
-          d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-        />
-      </svg>
-    ),
+    icon: (active) => <ChartNoAxesColumnIncreasing className={`w-5 h-5 ${active ? "text-[#2563EB]" : "text-[#475569]"}`} strokeWidth={active ? 2.5 : 2} aria-hidden="true" />,
   },
 ];
+
+function isNavActive(href: string, pathname: string) {
+  if (href === "/") return pathname === "/";
+  if (href === "/study") {
+    return ["/study", "/learn", "/practice", "/reading", "/listening", "/exam"].some(
+      (base) => pathname === base || pathname.startsWith(base + "/"),
+    );
+  }
+  return pathname === href || pathname.startsWith(href + "/");
+}
 
 export function AppNav({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const isProfileActive = isNavActive("/profile", pathname);
   const area = pathname.startsWith("/learn") ? "grammar"
     : pathname.startsWith("/vocab") || pathname === "/review" ? "vocabulary"
     : pathname.startsWith("/listening") ? "listening"
@@ -190,10 +146,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
           {/* Navigation Items */}
           <nav className="space-y-1" aria-label="Các khu học tập">
             {NAV_ITEMS.map((item) => {
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+              const active = isNavActive(item.href, pathname);
 
               return (
                 <Link
@@ -224,8 +177,8 @@ export function AppNav({ children }: { children: React.ReactNode }) {
 
         {/* Bottom App Info + Feedback Trigger (pb-11 tránh đè lên floating badge góc trái dưới) */}
         <div className="space-y-3 shrink-0 pb-11">
-          <div className="pb-3 border-b border-[#E2E8F0] px-2 text-xs text-[#475569] flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
+          <div className="pb-3 border-b border-[#E2E8F0] px-2 text-xs text-[#475569] space-y-1">
+            <div className="flex items-center gap-2 whitespace-nowrap">
               <Link href="/terms" className="hover:text-[#0F172A] hover:underline">
                 Điều khoản
               </Link>
@@ -234,9 +187,17 @@ export function AppNav({ children }: { children: React.ReactNode }) {
                 Bảo mật
               </Link>
             </div>
-            <span className="text-[11px] font-mono text-[#475569]">ETS 2026</span>
+            <div className="text-[11px] font-mono text-[#475569]">ETS 2026</div>
           </div>
 
+          <Link
+            href="/profile"
+            aria-current={isProfileActive ? "page" : undefined}
+            className={`w-full min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isProfileActive ? "bg-[var(--color-primary-subtle)] text-[var(--color-primary-default)]" : "text-[#475569] hover:bg-[#F1F5F9] hover:text-[#0F172A]"}`}
+          >
+            <UserRound className="w-4 h-4" aria-hidden="true" />
+            <span>Hồ sơ</span>
+          </Link>
           <button
             type="button"
             onClick={() => setIsFeedbackOpen(true)}
@@ -251,6 +212,8 @@ export function AppNav({ children }: { children: React.ReactNode }) {
       {/* Mobile Top Header (h-13 / 52px) - hiện trên mobile/tablet (<1024px) */}
       <header className="learning-mobile-header lg:hidden sticky top-0 z-30 bg-white border-b border-[#E2E8F0] px-4 h-13 flex items-center justify-between shrink-0">
         <BrandLogo variant="horizontal" size="sm" href="/" priority />
+        <div className="flex items-center gap-1">
+          <Link href="/profile" aria-current={isProfileActive ? "page" : undefined} className={`flex min-h-11 items-center gap-1 px-2 rounded-lg text-xs font-medium ${isProfileActive ? "bg-[var(--color-primary-subtle)] text-[var(--color-primary-default)]" : "text-[#475569]"}`}><UserRound className="w-4 h-4" aria-hidden="true"/><span>Hồ sơ</span></Link>
         <button
           type="button"
           onClick={() => setIsFeedbackOpen(true)}
@@ -260,6 +223,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
           <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
           <span>Góp ý</span>
         </button>
+        </div>
       </header>
 
       {/* Main Content Area */}
@@ -275,13 +239,10 @@ export function AppNav({ children }: { children: React.ReactNode }) {
           ======================================================== */}
       <nav
         aria-label="Điều hướng di động"
-        className="learning-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-6 items-center z-40 px-1 shadow-sm"
+        className="learning-mobile-nav lg:hidden fixed bottom-0 left-0 right-0 h-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pb-[env(safe-area-inset-bottom,0px)] bg-white border-t border-[#E2E8F0] grid grid-cols-4 items-center z-40 px-2 shadow-sm"
       >
         {NAV_ITEMS.map((item) => {
-          const active =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href);
+          const active = isNavActive(item.href, pathname);
 
           return (
             <Link
@@ -296,7 +257,7 @@ export function AppNav({ children }: { children: React.ReactNode }) {
               <div className="flex items-center justify-center h-6">
                 {item.icon(active)}
               </div>
-              <span className="mt-0.5 truncate max-w-full px-0.5">{item.name}</span>
+              <span className="mt-0.5 max-w-full px-0.5 text-center leading-tight">{item.name}</span>
             </Link>
           );
         })}

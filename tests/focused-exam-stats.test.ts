@@ -8,6 +8,7 @@ import AxeBuilder from "@axe-core/playwright";
 import * as tailwindcss from "tailwindcss";
 import {Scanner} from "@tailwindcss/oxide";
 import {bundleBrowserHarness,launchTestChromium} from "./helpers/chromium-react-harness";
+import {captureQaEnabled} from "./helpers/qa-capture";
 import {buildActivityDays} from "@/core/learning-analytics";
 import {ROADMAP_STEPS} from "@/core/roadmap";
 const require=createRequire(import.meta.url);
@@ -32,7 +33,7 @@ window.submissions=[];const root=createRoot(document.getElementById("root")!);wi
  const page=await ctx.newPage(),errors:string[]=[];page.on("pageerror",e=>errors.push(e.message));
  await page.setContent('<html lang="vi"><head><title>P5</title></head><body><div id="root"></div></body></html>');await page.addStyleTag({content:css});await page.addScriptTag({content:script});
  const mount=async(i:number)=>page.evaluate(i=>(window as unknown as {mount:(i:number)=>void}).mount(i),i);
- const audit=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page}).include("#root").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);const dir=path.resolve("docs/qa/focused-exam-stats");fs.mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dir,`${name}-${width}.jpg`),type:"jpeg",quality:60});};
+ const audit=async(name:string)=>{expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page}).include("#root").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),name).toEqual([]);if(captureQaEnabled()){const dir=path.resolve("docs/qa/focused-exam-stats");fs.mkdirSync(dir,{recursive:true});await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(dir,`${name}-${width}.jpg`),type:"jpeg",quality:60});}};
  await page.getByRole("heading",{name:"Thống kê học tập"}).waitFor();
  const detail=page.getByRole("region",{name:"Chi tiết chủ điểm"});
  expect(await detail.getByRole("link",{name:"Xem lý thuyết"}).getAttribute("href")).toBe("/learn/"+topics[0].tagCode);

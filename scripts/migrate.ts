@@ -1,59 +1,13 @@
-import { execSync } from "child_process";
-import * as fs from "fs";
-import * as path from "path";
-
-// 1. Đọc biến môi trường từ .env.local nếu chưa có
-const envPath = path.resolve(process.cwd(), ".env.local");
-if (fs.existsSync(envPath)) {
-  const envConfig = fs.readFileSync(envPath, "utf-8");
-  for (const line of envConfig.split("\n")) {
-    const trimmed = line.trim();
-    if (trimmed && !trimmed.startsWith("#") && trimmed.includes("=")) {
-      const [key, ...values] = trimmed.split("=");
-      if (!process.env[key.trim()]) {
-        process.env[key.trim()] = values.join("=").trim();
-      }
-    }
-  }
-}
-
-// 2. Xác định Database URL: Ưu tiên tham số dòng lệnh --url, sau đó đến biến DATABASE_URL
-let dbUrl = process.env.DATABASE_URL;
-
-for (const arg of process.argv.slice(2)) {
-  if (arg.startsWith("--url=")) {
-    dbUrl = arg.slice(6).trim();
-  }
-}
-
-if (!dbUrl) {
-  console.error("❌ LỖI: Không tìm thấy chuỗi kết nối DATABASE_URL!");
-  console.error("👉 Vui lòng điền DATABASE_URL vào file .env.local");
-  console.error("   Hoặc truyền trực tiếp: npm run db:migrate -- --url=\"postgresql://...\"");
-  process.exit(1);
-}
-
-// Ẩn mật khẩu khi log ra màn hình
-const maskedUrl = dbUrl.replace(/:([^:@]+)@/, ":****@");
-
-console.log("==================================================================");
-console.log("🐘 BẮT ĐẦU TỰ ĐỘNG HÓA MIGRATION SCHEMA CHO DATABASE");
-console.log(`🎯 Đích: ${maskedUrl}`);
-console.log("📁 Thư mục nguồn: supabase/migrations/*.sql");
-console.log("==================================================================\n");
-
-try {
-  // Thực thi lệnh supabase db push với URL chỉ định
-  const command = `npx supabase db push --db-url "${dbUrl}" --include-all --yes`;
-  
-  execSync(command, {
-    stdio: "inherit",
-    env: { ...process.env },
-  });
-
-  console.log("\n✅ HOÀN TẤT THÀNH CÔNG!");
-  console.log("✨ Toàn bộ bảng, RLS policies, trigger và hàm RPC đã được áp dụng tự động.");
-} catch (error) {
-  console.error("\n❌ LỖI TRONG QUÁ TRÌNH MIGRATION:", error);
-  process.exit(1);
+import {spawnSync} from "node:child_process";
+import {planLocalMigration} from "../src/core/migration-target";
+try{
+ const plan=planLocalMigration(process.argv.slice(2),process.env.MIGRATION_DATABASE_URL);
+ // No npx auto-install, shell interpolation, raw child output or inherited database/CLI target overrides.
+ const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>! /^(PG|SUPABASE_|DATABASE_URL|MIGRATION_DATABASE_URL)/i.test(k)));
+ const result=spawnSync("supabase",plan.cliArgs,{shell:false,stdio:"ignore",env,timeout:120000});
+ if(result.status!==0||result.error)throw new Error("Local dry-run did not complete. Check installed Supabase executable and local database. No apply attempted.");
+ console.log("Local dry-run completed for "+plan.target+". No migrations applied. Release apply is locked.");
+}catch(error){
+ console.error(error instanceof Error?error.message:"Migration blocked.");
+ process.exitCode=1;
 }

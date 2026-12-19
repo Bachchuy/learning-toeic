@@ -1,0 +1,7 @@
+# V02B batch 10 — Property & Departments (2026-12-13)
+
+Source recovery: local nlm CLI 0.15.8 (notebooklm-mcp-cli) successfully queried the notebook Ngữ pháp tiếng Anh cơ bản, restricted to 600 Words for TOEIC.pdf, source b2430a9f-299e-4c08-95ac-050a9bd7dfb7. Query conversation 48e53e5e-0dcd-4693-89f2-5993416477cc. NotebookLM returned Lesson 26, pp. 161–165, all 12 property words with source references 5–9. It reported Museums unavailable in the selected source, apparently ending at lesson 30. Raw extraction returned image references, not independently readable text. The source query is evidence, not a human review or direct page-image inspection.
+
+Applied ten authored Vietnamese definitions, notes, collocations and word families through the existing guarded apply script. All existing example pairs, media, IPA, row identities preserved. Held rows 165 (inconsiderately: lack of consideration vs carelessness) and 166 (lobby: entrance hall vs corridor) because their existing example translations need explicit correction; do not silently overwrite. The separate Museums draft remains on HOLD. Cambridge search returned entries for all twelve Museums words but direct opens failed for six attempted; no full page verification asserted.
+
+Audit after apply: 438/548 template rows corrected (79.93%); 110 remain; 212 IPA missing; 615 Essential and 3233 total rows preserved. No user cards, DB, push or deployment. Technical test status recorded separately after actual execution.

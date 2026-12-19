@@ -106,10 +106,8 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-### 4. Khởi tạo Cơ sở Dữ liệu & Dữ liệu Mẫu (Local / Staging)
-```bash
-npm run db:setup
-```
+### 4. Kiểm tra migration (chỉ local)
+`db:setup` đã khóa để tránh tự động ghi dữ liệu vào nhầm môi trường. Cài Supabase CLI riêng; đặt `MIGRATION_DATABASE_URL` trong shell cho CSDL local cách ly, rồi chạy `npm run db:migrate -- --target=127.0.0.1:54322/postgres` (thay cổng và tên DB cho khớp). Lệnh chỉ dry-run, không tự đọc `.env.local`, không apply hoặc seed. Không dùng tunnel tới production. Apply/seed cần quy trình release riêng và xác minh đích.
 
 ### 5. Khởi chạy ứng dụng ở chế độ phát triển
 ```bash

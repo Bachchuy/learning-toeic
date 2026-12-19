@@ -36,14 +36,14 @@ export function VocabCuratedDecksTab({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#F8FAFC] p-4 rounded-xl border border-[#E2E8F0]">
         <div className="space-y-0.5">
           <h2 className="text-base font-bold text-slate-900">
-            Kho Bộ Thẻ Biên Soạn Theo Chuẩn Đề Thi Thật
+            Thư viện từ vựng theo chủ đề
           </h2>
           <p className="text-xs text-[#475569]">
             Chọn bộ thẻ để nạp trực tiếp vào sổ cá nhân và kích hoạt lịch ôn ngắt quãng FSRS ngay lập tức.
           </p>
         </div>
         <div className="text-xs font-mono font-semibold text-slate-600 bg-white px-3 py-1.5 rounded-lg border border-[#E2E8F0] shrink-0 self-start sm:self-auto">
-          Tổng cộng 4 bộ thẻ · {totalCuratedCards} từ vựng
+          Tổng cộng {curatedDecks.length} bộ thẻ · {totalCuratedCards} từ vựng
         </div>
       </div>
 

@@ -25,6 +25,7 @@ interface ReviewSetupModalProps {
   currentTopic?: string;
   currentLimit?: number;
   currentStudyAll?: boolean;
+  currentNewOnly?:boolean;
   currentExcludeDeck?: string;
 }
 
@@ -37,6 +38,7 @@ export function ReviewSetupModal({
   currentTopic,
   currentLimit = 15,
   currentStudyAll = false,
+  currentNewOnly=false,
   currentExcludeDeck,
 }: ReviewSetupModalProps) {
   const router = useRouter();
@@ -46,8 +48,9 @@ export function ReviewSetupModal({
   const [selectedTopic, setSelectedTopic] = useState<string | undefined>(currentTopic);
   const [selectedLimit, setSelectedLimit] = useState<number>(currentLimit);
   const [studyAll, setStudyAll] = useState<boolean>(currentStudyAll);
+  const [newOnly,setNewOnly]=useState(currentNewOnly);
   const [searchTopicQuery, setSearchTopicQuery] = useState("");
-  const syncSignature = `${isOpen}|${currentNotebookId ?? ""}|${currentTopic ?? ""}|${currentLimit}|${currentStudyAll}`;
+  const syncSignature = `${isOpen}|${currentNotebookId ?? ""}|${currentTopic ?? ""}|${currentLimit}|${currentStudyAll}|${currentNewOnly}`;
   const [prevSyncSignature, setPrevSyncSignature] = useState(syncSignature);
   if (prevSyncSignature !== syncSignature) {
     setPrevSyncSignature(syncSignature);
@@ -55,6 +58,7 @@ export function ReviewSetupModal({
     setSelectedTopic(currentTopic);
     setSelectedLimit(currentLimit);
     setStudyAll(currentStudyAll);
+    setNewOnly(currentNewOnly);
   }
 
   const filteredTopics = useMemo(() => {
@@ -71,6 +75,7 @@ export function ReviewSetupModal({
       topic: selectedTopic,
       limit: selectedLimit > 0 ? selectedLimit : 100,
       studyAll,
+      newOnly:!studyAll&&newOnly,
       excludeDeck: selectedNotebookId ? undefined : currentExcludeDeck,
     });
 
@@ -137,6 +142,7 @@ export function ReviewSetupModal({
               ))}
             </div>
 
+            <label className="flex min-h-11 items-center gap-2 rounded-lg border border-border-default p-3 text-sm"><input type="checkbox" checked={newOnly&&!studyAll} disabled={studyAll} onChange={e=>setNewOnly(e.target.checked)}/> Chỉ thẻ mới (khởi tạo lịch, tối đa 20 thẻ)</label>
             {/* Công tắc Ôn tập tự do (Study All / Cram Mode) */}
             <div className="pt-1">
               <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
@@ -148,7 +154,7 @@ export function ReviewSetupModal({
                     Ôn tập tự do (Gộp cả thẻ chưa đến hạn FSRS)
                   </label>
                   <p className="text-[11px] text-[#475569]">
-                    Cho phép ôn lại toàn bộ thẻ đã thuộc mà không cần chờ đến ngày hẹn FSRS kế tiếp
+                    Luyện cả thẻ chưa đến hạn; không lưu lượt ôn và không thay đổi lịch FSRS.
                   </p>
                 </div>
                 <button
@@ -279,7 +285,7 @@ export function ReviewSetupModal({
                         {t.name}
                       </div>
                       <div className="text-[10px] text-slate-500 font-mono flex items-center gap-1.5">
-                        <span>{t.totalCount} từ</span>
+                        <span>{t.totalCount} từ</span>{!!t.newCount&&<span>· {t.newCount} mới</span>}
                         {t.dueCount > 0 && (
                           <span className="text-rose-600 font-bold">
                             · {t.dueCount} đến hạn

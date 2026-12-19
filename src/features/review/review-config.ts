@@ -3,6 +3,7 @@ export interface ReviewSessionConfig {
   topic?: string;
   limit: number;
   studyAll: boolean;
+  newOnly?: boolean;
   excludeDeck?: string;
 }
 
@@ -16,7 +17,7 @@ export function buildReviewFilterKey(config: ReviewSessionConfig): string {
     config.notebookId ?? "",
     config.topic ?? "",
     String(config.limit),
-    config.studyAll ? "all" : "due",
+    config.studyAll ? "all" : config.newOnly ? "new" : "due",
     config.excludeDeck ?? "",
   ].join("|");
 }
@@ -27,8 +28,9 @@ export function buildReviewUrl(config: ReviewSessionConfig): string {
   if (config.topic) params.set("topic", config.topic);
   const safeLimit =
     config.limit > 0 ? Math.min(100, Math.max(1, Math.trunc(config.limit))) : 100;
-  params.set("limit", String(safeLimit));
+  params.set("limit", String(config.newOnly&&!config.studyAll?Math.min(20,safeLimit):safeLimit));
   if (config.studyAll) params.set("studyAll", "true");
+  else if(config.newOnly)params.set("newOnly","true");
   if (config.excludeDeck) params.set("excludeDeck", config.excludeDeck);
   return `/review?${params.toString()}`;
 }

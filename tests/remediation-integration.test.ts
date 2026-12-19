@@ -335,59 +335,57 @@ describe("Remediation Verification & Regression Test Suite", () => {
     });
 
     it("3. Chấm thẻ bằng rating không hợp lệ (rating = 5) bị từ chối ngay trong RPC", async () => {
-      const { data, error } = await adminClient.rpc("record_card_review_atomic", {
+      const { data, error } = await adminClient.rpc("record_card_review_v2", {
         p_card_id: testCard.id,
         p_user_id: testUserId,
+        p_expected_reps: testCard.reps,
+        p_new_learning_steps: 1,
         p_new_state: 1,
         p_new_stability: 2.5,
         p_new_difficulty: 5.0,
-        p_new_due: new Date().toISOString(),
+        p_new_due: new Date(Date.now()+600000).toISOString(),
         p_new_last_review: new Date().toISOString(),
         p_new_reps: 1,
         p_new_lapses: 0,
         p_rating: 5, // KHÔNG HỢP LỆ
-        p_state_before: testCard.state,
-        p_stability_before: testCard.stability,
-        p_difficulty_before: testCard.difficulty,
-        p_reviewed_at: new Date().toISOString(),
       });
 
       expect(error).toBeNull();
       expect(data.success).toBe(false);
-      expect(data.error).toBe("INVALID_RATING");
+      expect(data.error).toBe("INVALID_REVIEW");
     });
 
-    it("4. User A thao tác vào thẻ của User B bị RPC từ chối (FORBIDDEN)", async () => {
+    it("4. User A thao tác vào thẻ của User B bị RPC từ chối (NOT_FOUND)", async () => {
       const hackerUserId = "99999999-9999-9999-9999-999999999999";
-      const { data, error } = await adminClient.rpc("record_card_review_atomic", {
+      const { data, error } = await adminClient.rpc("record_card_review_v2", {
         p_card_id: testCard.id,
         p_user_id: hackerUserId, // Không phải chủ sở hữu thẻ
+        p_expected_reps: testCard.reps,
+        p_new_learning_steps: 1,
         p_new_state: 1,
         p_new_stability: 2.5,
         p_new_difficulty: 5.0,
-        p_new_due: new Date().toISOString(),
+        p_new_due: new Date(Date.now()+600000).toISOString(),
         p_new_last_review: new Date().toISOString(),
         p_new_reps: 1,
         p_new_lapses: 0,
         p_rating: 3,
-        p_state_before: testCard.state,
-        p_stability_before: testCard.stability,
-        p_difficulty_before: testCard.difficulty,
-        p_reviewed_at: new Date().toISOString(),
       });
 
       expect(error).toBeNull();
       expect(data.success).toBe(false);
-      expect(data.error).toBe("FORBIDDEN");
+      expect(data.error).toBe("NOT_FOUND");
     });
 
     it("5. Giao dịch nguyên tử: Cập nhật review_cards và ghi card_reviews thành công đồng thời", async () => {
       const now = new Date();
       const nextDue = new Date(now.getTime() + 86400000);
 
-      const { data, error } = await adminClient.rpc("record_card_review_atomic", {
+      const { data, error } = await adminClient.rpc("record_card_review_v2", {
         p_card_id: testCard.id,
         p_user_id: testUserId,
+        p_expected_reps: testCard.reps,
+        p_new_learning_steps: 0,
         p_new_state: 2,
         p_new_stability: 4.8,
         p_new_difficulty: 4.2,
@@ -396,10 +394,6 @@ describe("Remediation Verification & Regression Test Suite", () => {
         p_new_reps: testCard.reps + 1,
         p_new_lapses: testCard.lapses,
         p_rating: 3,
-        p_state_before: testCard.state,
-        p_stability_before: testCard.stability,
-        p_difficulty_before: testCard.difficulty,
-        p_reviewed_at: now.toISOString(),
       });
 
       expect(error).toBeNull();

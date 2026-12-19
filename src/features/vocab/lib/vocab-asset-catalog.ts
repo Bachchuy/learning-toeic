@@ -114,6 +114,57 @@ export const VOCAB_ASSETS: readonly VocabAsset[] = [
 const normalize=(s:string)=>s.normalize("NFC").trim().toLowerCase();
 const key=(word:string,meaning:string)=>JSON.stringify([normalize(word),normalize(meaning)]);
 const bySense=new Map(VOCAB_ASSETS.map(asset=>[key(asset.word,asset.meaning),asset]));
+// V04E: exact reviewed aliases from the recovered Essential deck. Preserve older saved-card keys.
+// These illustrations depict a valid sense, not necessarily every sense in a multi-sense gloss.
+const recoveredEssentialAliases:Readonly<Record<string,string>>={
+  "garment": "Một món quần áo, sản phẩm may mặc",
+  "stationery": "Văn phòng phẩm",
+  "museum": "Bảo tàng",
+  "deadline": "Hạn chót",
+  "ingredient": "Nguyên liệu, thành phần",
+  "lobby": "Sảnh, khu vực chờ",
+  "movie": "Bộ phim",
+  "agenda": "Chương trình nghị sự",
+  "courier": "Người hoặc dịch vụ chuyển phát",
+  "delivery": "Việc giao hàng; hàng được giao",
+  "inventory": "Hàng tồn kho; danh mục kiểm kê",
+  "itinerary": "Lịch trình chuyến đi",
+  "shopping": "Việc mua sắm",
+  "checkout": "Quầy thanh toán; bước thanh toán",
+  "merchandise": "Hàng hóa để bán",
+  "discount": "Khoản giảm giá",
+  "fare": "Tiền vé, cước đi lại",
+  "reservation": "Sự đặt chỗ trước, chỗ đã đặt",
+  "signature": "Chữ ký",
+  "salary": "Tiền lương cố định",
+  "refund": "[n] Khoản tiền hoàn lại · [v] Hoàn tiền",
+  "defect": "Khuyết tật, lỗi sản phẩm",
+  "wrinkle": "Nếp nhăn, vết nhăn",
+  "mentor": "Người cố vấn, người hướng dẫn",
+  "training": "Sự đào tạo, huấn luyện",
+  "schedule": "Lịch trình, lịch biểu",
+  "budget": "Ngân sách",
+  "candidate": "Ứng viên; thí sinh",
+  "collaboration": "Sự hợp tác, cộng tác",
+  "supervisor": "Người giám sát, cấp trên trực tiếp",
+  "license": "Giấy phép",
+  "penalty": "Hình phạt; khoản tiền phạt",
+  "expiration": "Sự hết hạn",
+  "debt": "Nợ; khoản nợ",
+  "expense": "Chi phí, khoản chi",
+  "down payment": "Khoản tiền trả trước ban đầu",
+  "transaction": "Giao dịch",
+  "portfolio": "Danh mục đầu tư; tập hợp sản phẩm công việc"
+};
+for(const asset of VOCAB_ASSETS){
+  const alias=recoveredEssentialAliases[asset.word];
+  if(asset.sources.includes("essential")&&typeof alias==="string"){
+    const aliasKey=key(asset.word,alias);
+    const existing=bySense.get(aliasKey);
+    if(existing&&existing.scene!==asset.scene)throw new Error("Conflicting vocabulary illustration alias: "+asset.word+" / "+asset.meaning);
+    if(!existing)bySense.set(aliasKey,asset);
+  }
+}
 export function resolveVocabScene(word:string,meaning:string):VocabAsset|undefined {
   return bySense.get(key(word,meaning));
 }

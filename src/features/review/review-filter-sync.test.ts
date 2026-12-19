@@ -499,7 +499,7 @@ describe("Review session config sync & real React 19 / Chromium navigation tests
       const { page } = completeSession;
       await sessionRateTwoCards(completeSession);
       await page.getByText("Hoàn thành phiên ôn tập!").waitFor({ state: "visible" });
-      await page.getByText(/2 lượt ôn luyện/).waitFor({ state: "visible" });
+      await page.getByText(/2 lượt ôn theo lịch FSRS/).waitFor({ state: "visible" });
 
       await page.locator("header").getByRole("button", { name: /Tùy chỉnh/ }).click();
       const modal = page.locator("div.fixed");

@@ -1,0 +1,2398 @@
+{
+  "source": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+  "sha256": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+  "rows": [
+    {
+      "row": 110,
+      "word": "museum",
+      "senses": [
+        [
+          "noun",
+          "03800563",
+          "a depository for collecting and displaying objects having scientific or historical or artistic value"
+        ]
+      ]
+    },
+    {
+      "row": 111,
+      "word": "acquire",
+      "senses": [
+        [
+          "verb",
+          "02210855",
+          "come into the possession of something concrete or abstract; \"She got a lot of paintings from her uncle\"; \"They acquired a new pet\"; \"Get your results the next day\"; \"Get permission to take a few days off from work\""
+        ],
+        [
+          "verb",
+          "00524682",
+          "take on a certain form, attribute, or aspect; \"His voice took on a sad tone\"; \"The story took a new turn\"; \"he adopted an air of superiority\"; \"She assumed strange manners\"; \"The gods assume human or animal form in these fables\""
+        ],
+        [
+          "verb",
+          "00094460",
+          "come to have or undergo a change of (physical features and attributes); \"He grew a beard\"; \"The patient developed abdominal pains\"; \"I got funny spots all over my body\"; \"Well-developed breasts\""
+        ],
+        [
+          "verb",
+          "02695378",
+          "locate (a moving entity) by means of a tracking system such as radar"
+        ],
+        [
+          "verb",
+          "02288295",
+          "win something through one's efforts; \"I acquired a passing knowledge of Chinese\"; \"Gain an understanding of international finance\""
+        ],
+        [
+          "verb",
+          "00597915",
+          "gain knowledge or skills; \"She learned dancing from her sister\"; \"I learned Sanskrit\"; \"Children acquire language at an amazing rate\""
+        ],
+        [
+          "verb",
+          "00545557",
+          "gain through experience; \"I acquired a strong aversion to television\"; \"Children must develop a sense of right and wrong\"; \"Dave developed leadership qualities in his new position\"; \"develop a passion for painting\""
+        ]
+      ]
+    },
+    {
+      "row": 112,
+      "word": "admire",
+      "senses": [
+        [
+          "verb",
+          "01827858",
+          "feel admiration for"
+        ],
+        [
+          "verb",
+          "02164694",
+          "look at with admiration"
+        ]
+      ]
+    },
+    {
+      "row": 113,
+      "word": "collection",
+      "senses": [
+        [
+          "noun",
+          "07951464",
+          "several things grouped together or considered as a whole"
+        ],
+        [
+          "noun",
+          "06591442",
+          "a publication containing a variety of works"
+        ],
+        [
+          "noun",
+          "06513764",
+          "request for a sum of money; \"an appeal to raise money for starving children\""
+        ],
+        [
+          "noun",
+          "01014066",
+          "the act of gathering something together"
+        ]
+      ]
+    },
+    {
+      "row": 114,
+      "word": "criticism",
+      "senses": [
+        [
+          "noun",
+          "06710546",
+          "disapproval expressed by pointing out faults or shortcomings; \"the senator received severe criticism from his opponent\""
+        ],
+        [
+          "noun",
+          "05734018",
+          "a serious examination and judgment of something; \"constructive criticism is always appreciated\""
+        ],
+        [
+          "noun",
+          "06374587",
+          "a written evaluation of a work of literature"
+        ]
+      ]
+    },
+    {
+      "row": 115,
+      "word": "express",
+      "senses": [
+        [
+          "noun",
+          "06265475",
+          "mail that is distributed by a rapid and efficient system"
+        ],
+        [
+          "noun",
+          "03306385",
+          "public transport consisting of a fast train or bus that makes only a few scheduled stops; \"he caught the express to New York\""
+        ],
+        [
+          "noun",
+          "01106460",
+          "rapid transport of goods"
+        ],
+        [
+          "verb",
+          "00943837",
+          "give expression to; \"She showed her disappointment\""
+        ],
+        [
+          "verb",
+          "00940384",
+          "articulate; either verbally or with a cry, shout, or noise; \"She expressed her anger\"; \"He uttered a curse\""
+        ],
+        [
+          "verb",
+          "01061017",
+          "serve as a means for expressing something; \"The painting of Mary carries motherly love\"; \"His voice carried a lot of anger\""
+        ],
+        [
+          "verb",
+          "01061481",
+          "indicate through a symbol, formula, etc.; \"Can you express this distance in kilometers?\""
+        ],
+        [
+          "verb",
+          "02144460",
+          "manifest the effects of (a gene or genetic trait); \"Many of the laboratory animals express the trait\""
+        ],
+        [
+          "verb",
+          "01351754",
+          "obtain from a substance, as by mechanical action; \"Italians express coffee rather than filter it\""
+        ],
+        [
+          "verb",
+          "01031756",
+          "send by rapid transport or special messenger service; \"She expressed the letter to Florida\""
+        ],
+        [
+          "adj",
+          "00941148",
+          "not tacit or implied; \"her express wish\""
+        ],
+        [
+          "adj",
+          "00977699",
+          "without unnecessary stops; \"an express train\"; \"an express shipment\""
+        ],
+        [
+          "adv",
+          "00334790",
+          "by express; \"please send the letter express\""
+        ]
+      ]
+    },
+    {
+      "row": 116,
+      "word": "fashion",
+      "senses": [
+        [
+          "noun",
+          "04928903",
+          "how something is done or how it happens; \"her dignified manner\"; \"his rapid manner of talking\"; \"their nomadic mode of existence\"; \"in the characteristic New York style\"; \"a lonely way of life\"; \"in an abrasive fashion\""
+        ],
+        [
+          "noun",
+          "00415226",
+          "characteristic or habitual practice"
+        ],
+        [
+          "noun",
+          "05750657",
+          "the latest and most admired style in clothes and cosmetics and behavior"
+        ],
+        [
+          "noun",
+          "03323593",
+          "consumer goods (especially clothing) in the current mode"
+        ],
+        [
+          "verb",
+          "01658188",
+          "make out of components (often in an improvising manner); \"She fashioned a tent out of a sheet and a few sticks\""
+        ]
+      ]
+    },
+    {
+      "row": 117,
+      "word": "leisure",
+      "senses": [
+        [
+          "noun",
+          "15137676",
+          "time available for ease and relaxation; \"his job left him little leisure\""
+        ],
+        [
+          "noun",
+          "01065286",
+          "freedom to choose a pastime or enjoyable activity; \"he lacked the leisure for golf\""
+        ]
+      ]
+    },
+    {
+      "row": 118,
+      "word": "respond",
+      "senses": [
+        [
+          "verb",
+          "00717358",
+          "show a response or a reaction to something"
+        ],
+        [
+          "verb",
+          "00815686",
+          "react verbally; \"She didn't want to answer\"; \"answer the question\"; \"We answered that we would accept the invitation\""
+        ],
+        [
+          "verb",
+          "00718737",
+          "respond favorably or as hoped; \"The cancer responded to the aggressive therapy\""
+        ]
+      ]
+    },
+    {
+      "row": 120,
+      "word": "significant",
+      "senses": [
+        [
+          "adj",
+          "02161432",
+          "important in effect or meaning; \"a significant change in tax laws\"; \"a significant change in the Constitution\"; \"a significant contribution\"; \"significant details\"; \"statistically significant\""
+        ],
+        [
+          "adj",
+          "00625055",
+          "fairly large; \"won by a substantial margin\""
+        ],
+        [
+          "adj",
+          "02165655",
+          "too closely correlated to be attributed to chance and therefore indicating a systematic relation; \"the interaction effect is significant at the .01 level\"; \"no significant difference was found\""
+        ],
+        [
+          "adj",
+          "01497387",
+          "rich in significance or implication; \"a meaning look\""
+        ]
+      ]
+    },
+    {
+      "row": 121,
+      "word": "specialize",
+      "senses": [
+        [
+          "verb",
+          "00437449",
+          "become more focus on an area of activity or field of study; \"She specializes in Near Eastern history\""
+        ],
+        [
+          "verb",
+          "01021973",
+          "be specific about; \"Could you please specify your criticism of my paper?\""
+        ],
+        [
+          "verb",
+          "00437732",
+          "suit to a special purpose; \"specialize one's research\"; \"this kind of beak has become specialized in certain Galapagos finches\""
+        ],
+        [
+          "verb",
+          "02446164",
+          "devote oneself to a special area of work; \"She specializes in honey bees\"; \"This baker specializes in French bread\""
+        ],
+        [
+          "verb",
+          "00119266",
+          "evolve so as to lead to a new species or develop in a way most suited to the environment"
+        ]
+      ]
+    },
+    {
+      "row": 122,
+      "word": "spectrum",
+      "senses": [
+        [
+          "noun",
+          "11420831",
+          "an ordered array of the components of an emission or wave"
+        ],
+        [
+          "noun",
+          "05128219",
+          "a broad range of related objects or values or qualities or ideas or activities"
+        ]
+      ]
+    },
+    {
+      "row": 183,
+      "word": "movie",
+      "senses": [
+        [
+          "noun",
+          "06613686",
+          "a form of entertainment that enacts a story by sound and a sequence of images giving the illusion of continuous movement; \"they went to a movie every Saturday night\"; \"the film was shot on location\""
+        ]
+      ]
+    },
+    {
+      "row": 184,
+      "word": "attainment",
+      "senses": [
+        [
+          "noun",
+          "00062806",
+          "the act of achieving an aim; \"the attainment of independence\""
+        ],
+        [
+          "noun",
+          "00048656",
+          "arrival at a new stage; \"his attainment of puberty was delayed by malnutrition\""
+        ],
+        [
+          "noun",
+          "05637558",
+          "an ability that has been acquired by training"
+        ]
+      ]
+    },
+    {
+      "row": 185,
+      "word": "combine",
+      "senses": [
+        [
+          "noun",
+          "03075634",
+          "harvester that heads and threshes and cleans grain while moving across the field"
+        ],
+        [
+          "noun",
+          "08236621",
+          "a consortium of independent organizations formed to limit competition by controlling the production and distribution of a product or service; \"they set up the trust in the hope of gaining a monopoly\""
+        ],
+        [
+          "noun",
+          "07373803",
+          "an occurrence that results in things being united"
+        ],
+        [
+          "verb",
+          "02631163",
+          "have or possess in combination; \"she unites charm with a good business sense\""
+        ],
+        [
+          "verb",
+          "00193486",
+          "put or add together; \"combine resources\""
+        ],
+        [
+          "verb",
+          "01461328",
+          "combine so as to form a whole; mix; \"compound the ingredients\""
+        ],
+        [
+          "verb",
+          "02309008",
+          "add together from different sources; \"combine resources\""
+        ],
+        [
+          "verb",
+          "02377938",
+          "join for a common purpose or in a common action; \"These forces combined with others\""
+        ],
+        [
+          "verb",
+          "01385170",
+          "gather in a mass, sum, or whole"
+        ],
+        [
+          "verb",
+          "00394813",
+          "mix together different elements; \"The colors blend well\""
+        ]
+      ]
+    },
+    {
+      "row": 186,
+      "word": "continue",
+      "senses": [
+        [
+          "verb",
+          "02684924",
+          "continue a certain state, condition, or activity; \"Keep on working!\"; \"We continued to work into the night\"; \"Keep smiling\"; \"We went on working until well past midnight\""
+        ],
+        [
+          "verb",
+          "00781000",
+          "continue talking; \"I know it's hard,\" he continued, \"but there is no choice\"; \"carry on--pretend we are not in the room\""
+        ],
+        [
+          "verb",
+          "02679899",
+          "keep or maintain in unaltered condition; cause to remain or last; \"preserve the peace in the family\"; \"continue the family tradition\"; \"Carry on the old traditions\""
+        ],
+        [
+          "verb",
+          "01995549",
+          "move ahead; travel onward in time or space; \"We proceeded towards Washington\"; \"She continued in the direction of the hills\"; \"We are moving ahead in time now\""
+        ],
+        [
+          "verb",
+          "02410175",
+          "allow to remain in a place or position or maintain a property or feature; \"We cannot continue several servants any longer\"; \"She retains a lawyer\"; \"The family's fortune waned and they could not keep their household staff\"; \"Our grant has run out and we cannot keep you on\"; \"We kept the work going as long as we could\"; \"She retained her composure\"; \"this garment retains its shape even after many washings\""
+        ],
+        [
+          "verb",
+          "02747922",
+          "do something repeatedly and showing no intention to stop; \"We continued our research into the cause of the illness\"; \"The landlord persists in asking us to move\""
+        ],
+        [
+          "verb",
+          "02747709",
+          "continue after an interruption; \"The demonstration continued after a break for lunch\""
+        ],
+        [
+          "verb",
+          "02727462",
+          "continue in a place, position, or situation; \"After graduation, she stayed on in Cambridge as a student adviser\"; \"Stay with me, please\"; \"despite student protests, he remained Dean for another year\"; \"She continued as deputy mayor for another year\""
+        ],
+        [
+          "verb",
+          "02687916",
+          "span an interval of distance, space or time; \"The war extended over five years\"; \"The period covered the turn of the century\"; \"My land extends over the hills on the horizon\"; \"This farm covers some 200 acres\"; \"The Archipelago continues for another 500 miles\""
+        ],
+        [
+          "verb",
+          "00118523",
+          "exist over a prolonged period of time; \"The bad weather continued for two more weeks\""
+        ]
+      ]
+    },
+    {
+      "row": 187,
+      "word": "description",
+      "senses": [
+        [
+          "noun",
+          "06724763",
+          "a statement that represents something in words"
+        ],
+        [
+          "noun",
+          "07201365",
+          "the act of describing something"
+        ],
+        [
+          "noun",
+          "05840076",
+          "sort or variety; \"every description of book was there\""
+        ]
+      ]
+    },
+    {
+      "row": 188,
+      "word": "disperse",
+      "senses": [
+        [
+          "verb",
+          "01376245",
+          "distribute loosely; \"He scattered gun powder under the wagon\""
+        ],
+        [
+          "verb",
+          "02030424",
+          "to cause to separate and go in different directions; \"She waved her hand and scattered the crowds\""
+        ],
+        [
+          "verb",
+          "00330565",
+          "cause to separate; \"break up kidney stones\"; \"disperse particles\""
+        ],
+        [
+          "verb",
+          "02028994",
+          "move away from each other; \"The crowds dispersed\"; \"The children scattered in all directions when the teacher approached\";"
+        ],
+        [
+          "verb",
+          "01616608",
+          "separate (light) into spectral rays; \"the prosm disperses light\""
+        ],
+        [
+          "verb",
+          "00968211",
+          "cause to become widely known; \"spread information\"; \"circulate a rumor\"; \"broadcast the news\""
+        ]
+      ]
+    },
+    {
+      "row": 189,
+      "word": "entertainment",
+      "senses": [
+        [
+          "noun",
+          "00429048",
+          "an activity that is diverting and that holds the attention"
+        ]
+      ]
+    },
+    {
+      "row": 190,
+      "word": "influence",
+      "senses": [
+        [
+          "noun",
+          "05194151",
+          "a power to affect persons or events especially power based on prestige etc; \"used her parents' influence to get the job\""
+        ],
+        [
+          "noun",
+          "00157081",
+          "causing something without any direct or apparent effort"
+        ],
+        [
+          "noun",
+          "05692910",
+          "a cognitive factor that tends to have an effect on what you do; \"her wishes had a great influence on his thinking\""
+        ],
+        [
+          "noun",
+          "11414608",
+          "the effect of one thing (or person) on another; \"the influence of mechanical action\""
+        ],
+        [
+          "noun",
+          "10461747",
+          "one having power to influence another; \"she was the most important influence in my life\"; \"he was a bad influence on the children\""
+        ],
+        [
+          "verb",
+          "02536557",
+          "have and exert influence or effect; \"The artist's work influenced the young painter\"; \"She worked on her friends to support the political candidate\""
+        ],
+        [
+          "verb",
+          "00701040",
+          "shape or influence; give direction to; \"experience often determines ability\"; \"mold public opinion\""
+        ],
+        [
+          "verb",
+          "00776523",
+          "induce into action by using one's charm; \"She charmed him into giving her all his money\""
+        ]
+      ]
+    },
+    {
+      "row": 191,
+      "word": "range",
+      "senses": [
+        [
+          "noun",
+          "05125377",
+          "an area in which something acts or operates or has power or control: \"the range of a supersonic jet\"; \"a piano has a greater range than the human voice\"; \"the ambit of municipal legislation\"; \"within the compass of this article\"; \"within the scope of an investigation\"; \"outside the reach of the law\"; \"in the political orbit of a world power\""
+        ],
+        [
+          "noun",
+          "08628921",
+          "the limits within which something can be effective; \"range of motion\"; \"he was beyond the reach of their fire\""
+        ],
+        [
+          "noun",
+          "08629199",
+          "a large tract of grassy open land on which livestock can graze; \"they used to drive the cattle across the open range every spring\"; \"he dreamed of a home on the range\""
+        ],
+        [
+          "noun",
+          "09403734",
+          "a series of hills or mountains; \"the valley was between two ranges of hills\"; \"the plains lay just beyond the mountain range\""
+        ],
+        [
+          "noun",
+          "04053218",
+          "a place for shooting (firing or driving) projectiles of various kinds; \"the army maintains a missile range in the desert\"; \"any good golf club will have a range where you can practice\""
+        ],
+        [
+          "noun",
+          "08399586",
+          "a variety of different things or activities; \"he answered a range of questions\"; \"he was impressed by the range and diversity of the collection\""
+        ],
+        [
+          "noun",
+          "08000304",
+          "(mathematics) the set of values of the dependent variable for which a function is defined; \"the image of f(x) = x^2 is the set of all non-negative real numbers if the domain of the function is the set of all real numbers\""
+        ],
+        [
+          "noun",
+          "05623628",
+          "the limit of capability; \"within the compass of education\""
+        ],
+        [
+          "noun",
+          "04330340",
+          "a kitchen appliance used for cooking food; \"dinner was already on the stove\""
+        ],
+        [
+          "verb",
+          "02727039",
+          "change or be different within limits; \"Estimates for the losses in the earthquake range as high as $2 billion\"; \"Interest rates run from 5 to 10 percent\"; \"The instruments ranged from tuba to cymbals\"; \"My students range from very bright to dull\""
+        ],
+        [
+          "verb",
+          "01881180",
+          "move about aimlessly or without any destination, often in search of food or employment; \"The gypsies roamed the woods\"; \"roving vagabonds\"; \"the wandering Jew\"; \"The cattle roam across the prairie\"; \"the laborers drift from one town to the next\"; \"They rolled from town to town\""
+        ],
+        [
+          "verb",
+          "02741149",
+          "have a range; be capable of projecting over a certain distance, as of a gun; \"This gun ranges over two miles\""
+        ],
+        [
+          "verb",
+          "02690384",
+          "range or extend over; occupy a certain area; \"The plants straddle the entire state\""
+        ],
+        [
+          "verb",
+          "01474209",
+          "lay out orderly or logically in a line or as if in a line; \"lay out the clothes\"; \"lay out the arguments\""
+        ],
+        [
+          "verb",
+          "01576165",
+          "feed as in a meadow or pasture; \"the herd was grazing\""
+        ],
+        [
+          "verb",
+          "01204439",
+          "let eat; \"range the animals in the prairie\""
+        ],
+        [
+          "verb",
+          "00658052",
+          "assign a rank or rating to; \"how would you rank these students?\"; \"The restaurant is rated highly in the food guide\""
+        ]
+      ]
+    },
+    {
+      "row": 192,
+      "word": "release",
+      "senses": [
+        [
+          "noun",
+          "04073208",
+          "merchandise issued for sale or public showing (especially a record or film); \"a new release from the London Symphony Orchestra\""
+        ],
+        [
+          "noun",
+          "00095502",
+          "the act of liberating someone or something"
+        ],
+        [
+          "noun",
+          "13549672",
+          "a process that liberates or discharges something; \"there was a sudden release of oxygen\"; \"the release of iodine from the thyroid gland\""
+        ],
+        [
+          "noun",
+          "06747484",
+          "an announcement distributed to members of the press in order to supplement or replace an oral presentation"
+        ],
+        [
+          "noun",
+          "00216174",
+          "the termination of someone's employment (leaving them free to depart)"
+        ],
+        [
+          "noun",
+          "07333649",
+          "euphemistic expressions for death; \"thousands mourned his passing\""
+        ],
+        [
+          "noun",
+          "06552814",
+          "a legal document evidencing the discharge of a debt or obligation"
+        ],
+        [
+          "noun",
+          "04073425",
+          "a device that when pressed will release part of a mechanism"
+        ],
+        [
+          "noun",
+          "01264447",
+          "activity that frees or expresses creative energy or emotion; \"she had no other outlet for her feelings\"; \"he gave vent to his anger\""
+        ],
+        [
+          "noun",
+          "00329619",
+          "the act of allowing a fluid to escape"
+        ],
+        [
+          "noun",
+          "00213694",
+          "a formal written statement of relinquishment"
+        ],
+        [
+          "noun",
+          "00210940",
+          "(music) the act or manner of terminating a musical phrase or tone"
+        ],
+        [
+          "verb",
+          "01474550",
+          "release, as from one's grip; \"Let go of the door handle, please!\"; \"relinquish your grip on the rope--you won't fall\""
+        ],
+        [
+          "verb",
+          "02421374",
+          "grant freedom to; free from confinement"
+        ],
+        [
+          "verb",
+          "01436518",
+          "let (something) fall or spill from a container; \"turn the flour onto a plate\""
+        ],
+        [
+          "verb",
+          "00967625",
+          "prepare and issue for public distribution or sale; \"publish a magazine or newspaper\""
+        ],
+        [
+          "verb",
+          "00104868",
+          "eliminate (a substance); \"combustion products are exhausted in the engine\"; \"the plant releases a gas\""
+        ],
+        [
+          "verb",
+          "00069295",
+          "generate and separate from cells or bodily fluids; \"secrete digestive juices\"; \"release a hormone into the blood stream\""
+        ],
+        [
+          "verb",
+          "02494047",
+          "make (information) available for publication; \"release the list with the names of the prisoners\""
+        ],
+        [
+          "verb",
+          "02316304",
+          "part with a possession or right; \"I am relinquishing my bedroom to the long-term house guest\"; \"resign a claim to the throne\""
+        ],
+        [
+          "verb",
+          "01757994",
+          "release (gas or energy) as a result of a chemical reaction or physical decomposition"
+        ],
+        [
+          "verb",
+          "00269682",
+          "make (assets) available; \"release the holdings in the dictator's bank account\""
+        ]
+      ]
+    },
+    {
+      "row": 193,
+      "word": "representation",
+      "senses": [
+        [
+          "noun",
+          "05926676",
+          "a presentation to the mind in the form of an idea or image"
+        ],
+        [
+          "noun",
+          "04076846",
+          "a creation that is a visual or tangible rendering of someone or something"
+        ],
+        [
+          "noun",
+          "01217499",
+          "the act of representing; standing in for someone or some group and speaking with authority in their behalf"
+        ],
+        [
+          "noun",
+          "14000403",
+          "the state of serving as an official and authorized delegate or agent"
+        ],
+        [
+          "noun",
+          "08337108",
+          "a body of legislators that serve in behalf of some constituency; \"a Congressional vacancy occurred in the representation from California\""
+        ],
+        [
+          "noun",
+          "07203388",
+          "a factual statement made by one party in order to induce another party to enter into a contract; \"the sales contract contains several representations by the vendor\""
+        ],
+        [
+          "noun",
+          "06893885",
+          "a performance of a play"
+        ],
+        [
+          "noun",
+          "06739782",
+          "a statement of facts and reasons made in appealing or protesting; \"certain representations were made concerning police brutality\""
+        ],
+        [
+          "noun",
+          "05187711",
+          "the right of being represented by delegates who have a voice in some legislative body"
+        ],
+        [
+          "noun",
+          "00898518",
+          "an activity that stands as an equivalent of something or results in an equivalent"
+        ]
+      ]
+    },
+    {
+      "row": 194,
+      "word": "separately",
+      "senses": [
+        [
+          "adv",
+          "00207668",
+          "apart from others; \"taken individually, the rooms were, in fact, square\"; \"the fine points are treated singly\""
+        ]
+      ]
+    },
+    {
+      "row": 195,
+      "word": "successive",
+      "senses": [
+        [
+          "adj",
+          "01667729",
+          "in regular succession without gaps; \"serial concerts\""
+        ]
+      ]
+    },
+    {
+      "row": 281,
+      "word": "media",
+      "senses": []
+    },
+    {
+      "row": 282,
+      "word": "assignment",
+      "senses": [
+        [
+          "noun",
+          "00730247",
+          "a duty that you are assigned to perform (especially in the armed forces); \"hazardous duty\""
+        ],
+        [
+          "noun",
+          "06545528",
+          "the instrument by which a claim or right or interest or property is transferred from one person to another"
+        ],
+        [
+          "noun",
+          "00164345",
+          "the act of distributing something to designated places or persons; \"the first task is the assignment of an address to each datum\""
+        ],
+        [
+          "noun",
+          "13254237",
+          "(law) a transfer of property by deed of conveyance"
+        ],
+        [
+          "noun",
+          "00796586",
+          "an undertaking that you have been assigned to do (as by an instructor)"
+        ],
+        [
+          "noun",
+          "00163779",
+          "the act of putting a person into a non-elective position; \"the appointment had to be approved by the whole committee\""
+        ]
+      ]
+    },
+    {
+      "row": 283,
+      "word": "choose",
+      "senses": [
+        [
+          "verb",
+          "00674607",
+          "pick out, select, or choose from a number of alternatives; \"Take any one of these cards\"; \"Choose a good husband for your daughter\"; \"She selected a pair of shoes from among the dozen the salesgirl had shown her\""
+        ],
+        [
+          "verb",
+          "00679389",
+          "select as an alternative over another; \"I always choose the fish over the meat courses in this restaurant\"; \"She opted for the job on the East coast\""
+        ],
+        [
+          "verb",
+          "00679937",
+          "see fit or proper to act in a certain way; decide to act in a certain way; \"She chose not to attend classes and now she failed the exam\""
+        ]
+      ]
+    },
+    {
+      "row": 284,
+      "word": "constantly",
+      "senses": [
+        [
+          "adv",
+          "00020476",
+          "without variation or change, in every case; \"constantly kind and gracious\"; \"he always arrives on time\""
+        ],
+        [
+          "adv",
+          "00020280",
+          "without interruption; \"the world is constantly changing\""
+        ]
+      ]
+    },
+    {
+      "row": 285,
+      "word": "constitute",
+      "senses": [
+        [
+          "verb",
+          "02620587",
+          "form or compose; \"This money is my only income\"; \"The stone wall was the backdrop for the performance\"; \"These constitute my entire belonging\"; \"The children made up the chorus\"; \"This sum represents my entire income for a year\"; \"These few men comprise his entire army\""
+        ],
+        [
+          "verb",
+          "02396205",
+          "create and charge with a task or function; \"nominate a committee\""
+        ],
+        [
+          "verb",
+          "02621395",
+          "to compose or represent:\"This wall forms the background of the stage setting\"; \"The branches made a roof\"; \"This makes a fine introduction\""
+        ],
+        [
+          "verb",
+          "01647229",
+          "set up or lay the groundwork for; \"establish a new department\""
+        ]
+      ]
+    },
+    {
+      "row": 286,
+      "word": "decision",
+      "senses": [
+        [
+          "noun",
+          "00162632",
+          "the act of making up your mind about something; \"the burden of decision was his\"; \"he drew his conclusions quickly\""
+        ],
+        [
+          "noun",
+          "05838176",
+          "a position or opinion or judgment reached after consideration; \"a decision unfavorable to the opposition\"; \"his conclusion took the evidence into account\"; \"satisfied with the panel's determination\""
+        ],
+        [
+          "noun",
+          "07293678",
+          "(boxing) a victory won on points when no knockout has occurred; \"had little trouble in taking a unanimous decision over his opponent\""
+        ],
+        [
+          "noun",
+          "07293546",
+          "the outcome of a game or contest; \"the team dropped three decisions in a row\""
+        ],
+        [
+          "noun",
+          "04863969",
+          "the trait of resoluteness as evidenced by firmness of character or purpose; \"a man of unusual decisiveness\""
+        ]
+      ]
+    },
+    {
+      "row": 287,
+      "word": "disseminate",
+      "senses": [
+        [
+          "verb",
+          "00968211",
+          "cause to become widely known; \"spread information\"; \"circulate a rumor\"; \"broadcast the news\""
+        ]
+      ]
+    },
+    {
+      "row": 288,
+      "word": "impact",
+      "senses": [
+        [
+          "noun",
+          "07338552",
+          "the striking of one body against another"
+        ],
+        [
+          "noun",
+          "11414411",
+          "a forceful consequence; a strong effect; \"the book had an important impact on my thinking\"; \"the book packs a wallop\""
+        ],
+        [
+          "noun",
+          "00157957",
+          "influencing strongly; \"they resented the impingement of American values on European culture\""
+        ],
+        [
+          "noun",
+          "01172252",
+          "the violent interaction of individuals or groups entering into combat; \"the armies met in the shock of battle\""
+        ],
+        [
+          "verb",
+          "01343482",
+          "press or wedge together; pack together"
+        ],
+        [
+          "verb",
+          "00137313",
+          "have an effect upon; \"Will the new rules affect me?\""
+        ]
+      ]
+    },
+    {
+      "row": 289,
+      "word": "in-depth",
+      "senses": []
+    },
+    {
+      "row": 290,
+      "word": "investigate",
+      "senses": [
+        [
+          "verb",
+          "00789138",
+          "investigate scientifically; \"Let's investigate the syntax of Chinese\""
+        ],
+        [
+          "verb",
+          "00785962",
+          "conduct an inquiry or investigation of; \"The district attorney's office investigated reports of possible irregularities\"; \"inquire into the disappearance of the rich old lady\""
+        ]
+      ]
+    },
+    {
+      "row": 291,
+      "word": "link",
+      "senses": [
+        [
+          "noun",
+          "13792692",
+          "the means of connection between things linked in series"
+        ],
+        [
+          "noun",
+          "03673971",
+          "a fastener that serves to join or connect; \"the walls are held together with metal links placed in the wet mortar during construction\""
+        ],
+        [
+          "noun",
+          "14419164",
+          "the state of being connected; \"the connection between church and state is inescapable\""
+        ],
+        [
+          "noun",
+          "13870805",
+          "a connecting shape"
+        ],
+        [
+          "noun",
+          "13654777",
+          "a unit of length equal to 1/100 of a chain"
+        ],
+        [
+          "noun",
+          "06586471",
+          "(computing) an instruction that connects one part of a program or an element on a list to another program or list"
+        ],
+        [
+          "noun",
+          "06261260",
+          "a channel for communication between groups; \"he provided a liaison with the guerrillas\""
+        ],
+        [
+          "noun",
+          "04042795",
+          "a two-way radio communication system (usually microwave); part of a more extensive telecommunication network"
+        ],
+        [
+          "noun",
+          "03674270",
+          "an interconnecting circuit between two or more locations for the purpose of transmitting and receiving data"
+        ],
+        [
+          "verb",
+          "00713167",
+          "make a logical or causal connection; \"I cannot connect these two pieces of evidence in my mind\"; \"colligate these facts\"; \"I cannot relate these events at all\""
+        ],
+        [
+          "verb",
+          "01354673",
+          "connect, fasten, or put together two or more pieces; \"Can you connect the two loudspeakers?\"; \"Tie the ropes together\"; \"Link arms\""
+        ],
+        [
+          "verb",
+          "02622234",
+          "be or become joined or united or linked; \"The two streets connect to become a highway\"; \"Our paths joined\"; \"The travelers linked up again at the airport\""
+        ],
+        [
+          "verb",
+          "01492052",
+          "link with or as with a yoke; \"yoke the oxen together\""
+        ]
+      ]
+    },
+    {
+      "row": 292,
+      "word": "subscribe",
+      "senses": [
+        [
+          "verb",
+          "02299110",
+          "offer to buy, as of stocks and shares; \"The broker subscribed 500 shares\""
+        ],
+        [
+          "verb",
+          "00996485",
+          "mark with one's signature; write one's name (on); \"She signed the letter and sent it off\"; \"Please sign here\""
+        ],
+        [
+          "verb",
+          "00806314",
+          "adopt as a belief; \"I subscribe to your view on abortion\""
+        ],
+        [
+          "verb",
+          "02299269",
+          "pay (an amount of money) as a contribution to a charity or service, especially at regular intervals; \"I pledged $10 a month to my favorite radio station\""
+        ],
+        [
+          "verb",
+          "02209745",
+          "receive or obtain regularly; \"We take the Times every day\""
+        ]
+      ]
+    },
+    {
+      "row": 293,
+      "word": "thorough",
+      "senses": [
+        [
+          "adj",
+          "00311505",
+          "painstakingly careful and accurate; \"our accountant is thorough\"; \"thorough research\""
+        ],
+        [
+          "adj",
+          "00522463",
+          "performed comprehensively and completely; \"an exhaustive study\"; \"made a thorough search\"; \"thoroughgoing research\""
+        ]
+      ]
+    },
+    {
+      "row": 368,
+      "word": "action",
+      "senses": [
+        [
+          "noun",
+          "00037396",
+          "something done (usually as opposed to something said); \"there were stories of murders and other unnatural actions\""
+        ],
+        [
+          "noun",
+          "14006945",
+          "the state of being active; \"his sphere of activity\"; \"he is out of action\""
+        ],
+        [
+          "noun",
+          "00952963",
+          "a military engagement; \"he saw action in Korea\""
+        ],
+        [
+          "noun",
+          "13518963",
+          "a process existing in or produced by nature (rather than by the intent of human beings); \"the action of natural forces\"; \"volcanic activity\""
+        ],
+        [
+          "noun",
+          "06373513",
+          "the series of events that form a plot; \"his novels always have a lot of action\""
+        ],
+        [
+          "noun",
+          "04835950",
+          "the trait of being active and energetic and forceful; \"a man of action\""
+        ],
+        [
+          "noun",
+          "02677718",
+          "the operating part that transmits power to a mechanism; \"the piano had a very stiff action\""
+        ],
+        [
+          "noun",
+          "01181902",
+          "a judicial proceeding brought by one party against another; one party prosecutes another for a wrong done or for protection of a right or for prevention of a wrong"
+        ],
+        [
+          "noun",
+          "01182312",
+          "an act by a government body or supranational organization; \"recent federal action undermined the segregationist position\"; \"the United Nations must have the power to propose and organize action without being hobbled by irrelevant issues\"; \"the Union action of emancipating Southern slaves\""
+        ],
+        [
+          "noun",
+          "00576451",
+          "the most important or interesting work or activity in a specific area or field; \"the action is no longer in technology stocks but in municipal bonds\"; \"gawkers always try to get as close to the action as possible\""
+        ],
+        [
+          "verb",
+          "02582042",
+          "institute legal proceedings against; file a suit against; \"He was warned that the district attorney would process him\"; \"She actioned the company for discrimination\""
+        ],
+        [
+          "verb",
+          "01640855",
+          "put in effect; \"carry out a task\"; \"execute the decision of the people\"; \"He actioned the operation\""
+        ]
+      ]
+    },
+    {
+      "row": 370,
+      "word": "audience",
+      "senses": [
+        [
+          "noun",
+          "08221897",
+          "a gathering of spectators or listeners at a (usually public) performance; \"the audience applauded\"; \"someone in the audience began to cough\""
+        ],
+        [
+          "noun",
+          "08222293",
+          "the part of the general public interested in a source of information or entertainment; \"every artist needs an audience\"; \"the broadcast reached an audience of millions\""
+        ],
+        [
+          "noun",
+          "14484778",
+          "an opportunity to state your case and be heard; \"they condemned him without a hearing\"; \"he saw that he had lost his audience\""
+        ],
+        [
+          "noun",
+          "07143624",
+          "a conference (usually with someone important); \"he had a consultation with the judge\"; \"he requested an audience with the king\""
+        ]
+      ]
+    },
+    {
+      "row": 371,
+      "word": "creative",
+      "senses": [
+        [
+          "adj",
+          "00643250",
+          "having the ability or power to create; \"a creative imagination\""
+        ],
+        [
+          "adj",
+          "00585202",
+          "promoting construction or creation; \"creative work\""
+        ]
+      ]
+    },
+    {
+      "row": 372,
+      "word": "dialogue",
+      "senses": [
+        [
+          "noun",
+          "07136206",
+          "a conversation between two persons"
+        ],
+        [
+          "noun",
+          "07010541",
+          "the lines spoken by characters in drama or fiction"
+        ],
+        [
+          "noun",
+          "06366391",
+          "a literary composition in the form of a conversation between two people; \"he has read Plato's Dialogues in the original Greek\""
+        ],
+        [
+          "noun",
+          "07148192",
+          "a discussion intended to produce an agreement; \"the buyout negotiation lasted several days\"; \"they disagreed but kept an open dialogue\"; \"talks between Israelis and Palestinians\""
+        ]
+      ]
+    },
+    {
+      "row": 373,
+      "word": "element",
+      "senses": [
+        [
+          "noun",
+          "05868954",
+          "an abstract part of something; \"jealousy was a component of his character\"; \"two constituents of a musical composition are melody and harmony\"; \"the grammatical elements of a sentence\"; \"a key factor in her success\"; \"humor: an effective ingredient of a speech\""
+        ],
+        [
+          "noun",
+          "03081021",
+          "an artifact that is one of the individual parts of which a composite entity is made up; especially a part that can be separated from or attached to a system; \"spare components for cars\"; \"a component or constituent element of a system\""
+        ],
+        [
+          "noun",
+          "14622893",
+          "any of the more than 100 known substances (of which 92 occur naturally) that cannot be separated into simpler substances and that singly or in combination constitute all matter"
+        ],
+        [
+          "noun",
+          "08568579",
+          "the most favorable environment for a plant or animal; \"water is the element of fishes\""
+        ],
+        [
+          "noun",
+          "14840755",
+          "one of four substances thought in ancient and medieval cosmology to constitute the physical universe; \"the alchemists believed that there were four elements\""
+        ],
+        [
+          "noun",
+          "13934465",
+          "the situation in which you are happiest and most effective; \"in your element\""
+        ],
+        [
+          "noun",
+          "13877408",
+          "a straight line that generates a cylinder or cone"
+        ]
+      ]
+    },
+    {
+      "row": 374,
+      "word": "experience",
+      "senses": [
+        [
+          "noun",
+          "05758059",
+          "the accumulation of knowledge or skill that results from direct participation in events or activities; \"a man of experience\"; \"experience is the best teacher\""
+        ],
+        [
+          "noun",
+          "05984584",
+          "the content of direct observation or participation in an event; \"he had a religious experience\"; \"he recalled the experience vividly\""
+        ],
+        [
+          "noun",
+          "07285403",
+          "an event as apprehended; \"a surprising experience\"; \"that painful experience certainly got our attention\""
+        ],
+        [
+          "verb",
+          "02110220",
+          "go or live through; \"We had many trials to go through\"; \"he saw action in Viet Nam\""
+        ],
+        [
+          "verb",
+          "00596644",
+          "have firsthand knowledge of states, situations, emotions, or sensations; \"I know the feeling!\"; \"have you ever known hunger?\"; \"I have lived a kind of hell when I was a drug addict\"; \"The holocaust survivors have lived a nightmare\"; \"I lived through two divorces\""
+        ],
+        [
+          "verb",
+          "02108026",
+          "go through (mental or physical states or experiences); \"get an idea\"; \"experience vertigo\"; \"get nauseous\"; \"receive injuries\"; \"have a feeling\""
+        ],
+        [
+          "verb",
+          "01771535",
+          "undergo an emotional sensation or be in a particular state of mind; \"She felt resentful\"; \"He felt regret\""
+        ],
+        [
+          "verb",
+          "00121046",
+          "undergo; \"The stocks had a fast run-up\""
+        ]
+      ]
+    },
+    {
+      "row": 375,
+      "word": "occur",
+      "senses": [
+        [
+          "verb",
+          "00339934",
+          "come to pass; \"What is happening?\"; \"The meeting took place off without an incidence\"; \"Nothing occurred that seemed important\""
+        ],
+        [
+          "verb",
+          "00723349",
+          "come to one's mind; suggest itself; \"It occurred to me that we should hire another secretary\"; \"A great idea then came to her\""
+        ],
+        [
+          "verb",
+          "02612368",
+          "to be found to exist; \"sexism occurs in many workplaces\"; \"precious stones occur in a large area in Brazil\""
+        ]
+      ]
+    },
+    {
+      "row": 376,
+      "word": "perform",
+      "senses": [
+        [
+          "verb",
+          "01712704",
+          "carry out or perform an action; \"John did the painting, the weeding, and he cleaned out the gutters\"; \"the skater executed a triple pirouette\"; \"she did a little dance\""
+        ],
+        [
+          "verb",
+          "02374764",
+          "perform a function; \"Who will perform the wedding?\""
+        ],
+        [
+          "verb",
+          "01714208",
+          "give a performance (of something); \"Horowitz is performing at Carnegie Hall tonight\"; \"We performed a popular Gilbert and Sullivan opera\""
+        ],
+        [
+          "verb",
+          "02561995",
+          "get (something) done; \"I did my job\""
+        ]
+      ]
+    },
+    {
+      "row": 377,
+      "word": "rehearse",
+      "senses": [
+        [
+          "verb",
+          "01723224",
+          "engage in a rehearsal (of)"
+        ]
+      ]
+    },
+    {
+      "row": 378,
+      "word": "review",
+      "senses": [
+        [
+          "noun",
+          "05747582",
+          "a new appraisal or evaluation"
+        ],
+        [
+          "noun",
+          "06410391",
+          "an essay or article that gives a critical evaluation (as of a book or play)"
+        ],
+        [
+          "noun",
+          "00143251",
+          "a subsequent examination of a patient for the purpose of monitoring earlier treatment"
+        ],
+        [
+          "noun",
+          "13411533",
+          "(accounting) a service (less exhaustive than an audit) that provides some assurance to interested parties as to the reliability of financial data"
+        ],
+        [
+          "noun",
+          "07019866",
+          "a variety show with topical sketches and songs and dancing and comedians"
+        ],
+        [
+          "noun",
+          "06597758",
+          "a periodical that publishes critical essays on current affairs or literature or art"
+        ],
+        [
+          "noun",
+          "06469377",
+          "a summary at the end that repeats the substance of a longer discussion"
+        ],
+        [
+          "noun",
+          "01197258",
+          "(law) a judicial reexamination of the proceedings of a court (especially by an appellate court)"
+        ],
+        [
+          "noun",
+          "00897811",
+          "practice intended to polish performance or refresh the memory"
+        ],
+        [
+          "noun",
+          "00879271",
+          "a formal or official examination; \"the platoon stood ready for review\"; \"we had to wait for the inspection before we could use the elevator\""
+        ],
+        [
+          "verb",
+          "00696189",
+          "look at again; examine again; \"let's review your situation\""
+        ],
+        [
+          "verb",
+          "00855512",
+          "appraise critically; \"She reviews books for the New York Times\"; \"Please critique this performance\""
+        ],
+        [
+          "verb",
+          "00696700",
+          "hold a review (of troops)"
+        ],
+        [
+          "verb",
+          "00696852",
+          "refresh one's memory; \"I reviewed the material before the test\""
+        ],
+        [
+          "verb",
+          "00696414",
+          "look back upon (a period of time, sequence of events); remember; \"she reviewed her achievements with pride\""
+        ]
+      ]
+    },
+    {
+      "row": 379,
+      "word": "sell out",
+      "senses": [
+        [
+          "verb",
+          "02247584",
+          "get rid of all one's merchandise"
+        ],
+        [
+          "verb",
+          "00936763",
+          "give information that compromises others"
+        ]
+      ]
+    },
+    {
+      "row": 392,
+      "word": "event",
+      "senses": [
+        [
+          "noun",
+          "00029378",
+          "something that happens at a given place and time"
+        ],
+        [
+          "noun",
+          "13943400",
+          "a special set of circumstances; \"in that event, the first possibility is excluded\"; \"it may rain in which case the picnic will be canceled\""
+        ],
+        [
+          "noun",
+          "11453860",
+          "a phenomenon located at a single point in space-time; the fundamental observational entity in relativity theory"
+        ],
+        [
+          "noun",
+          "11410625",
+          "a phenomenon that follows and is caused by some previous phenomenon; \"the magnetic effect was greater when the rod was lengthwise\"; \"his decision had depressing consequences for business\"; \"he acted very wise after the event\""
+        ]
+      ]
+    },
+    {
+      "row": 393,
+      "word": "assist",
+      "senses": [
+        [
+          "noun",
+          "01207609",
+          "the activity of contributing to the fulfillment of a need or furtherance of an effort or purpose; \"he gave me an assist with the housework\"; \"could not walk without assistance\"; \"rescue party went to their aid\"; \"offered his help in unloading\""
+        ],
+        [
+          "noun",
+          "00558008",
+          "(sports) the act of enabling another player to make a good play"
+        ],
+        [
+          "verb",
+          "02547586",
+          "give help or assistance; be of service; \"Everyone helped out during the earthquake\"; \"Can you help me carry this table?\"; \"She never helps around the house\""
+        ],
+        [
+          "verb",
+          "02414710",
+          "act as an assistant in a subordinate or supportive function"
+        ],
+        [
+          "verb",
+          "02540670",
+          "work for or be a servant to; \"May I serve you?\"; \"She attends the old lady in the wheelchair\"; \"Can you wait on our table, please?\"; \"Is a salesperson assisting you?\"; \"The minister served the King for many years\""
+        ]
+      ]
+    },
+    {
+      "row": 394,
+      "word": "coordinate",
+      "senses": [
+        [
+          "noun",
+          "06010930",
+          "a number that identifies a position relative to an axis"
+        ],
+        [
+          "verb",
+          "00404642",
+          "bring order and organization to; \"Can you help me organize my files?\""
+        ],
+        [
+          "verb",
+          "02437905",
+          "bring into common action, movement, or condition; \"coordinate the painters, masons, and plumbers\"; \"coordinate his actions with that of his colleagues\"; \"coordinate our efforts\""
+        ],
+        [
+          "verb",
+          "02438228",
+          "be co-ordinated; \"These activities coordinate well\""
+        ],
+        [
+          "verb",
+          "00466053",
+          "bring (components or parts) into proper or desirable coordination correlation; \"align the wheels of my car\"; \"ordinate similar parts\""
+        ],
+        [
+          "adj",
+          "00890874",
+          "of equal importance, rank, or degree"
+        ]
+      ]
+    },
+    {
+      "row": 395,
+      "word": "dimension",
+      "senses": [
+        [
+          "noun",
+          "05093581",
+          "the magnitude of something in a particular direction (especially length or width or height)"
+        ],
+        [
+          "noun",
+          "05849040",
+          "a construct whereby objects or individuals can be distinguished; \"self-confidence is not an endearing property\""
+        ],
+        [
+          "noun",
+          "06011446",
+          "one of three Cartesian coordinates that determine a position in space"
+        ],
+        [
+          "noun",
+          "05091194",
+          "magnitude or extent; \"a building of vast proportions\""
+        ],
+        [
+          "verb",
+          "00922142",
+          "indicate the dimensions on; \"These techniques permit us to dimension the human heart\""
+        ],
+        [
+          "verb",
+          "00143065",
+          "shape or form to required dimensions"
+        ]
+      ]
+    },
+    {
+      "row": 396,
+      "word": "exact",
+      "senses": [
+        [
+          "verb",
+          "01017826",
+          "claim as due or just; \"The bank demanded payment of the loan\""
+        ],
+        [
+          "verb",
+          "00756076",
+          "take as an undesirable consequence of some event or state of affairs; \"the accident claimed three lives\"; \"The hard work took its toll on her\""
+        ],
+        [
+          "adj",
+          "00914421",
+          "marked by strict and particular and complete accordance with fact; \"an exact mind\"; \"an exact copy\"; \"hit the exact center of the target\""
+        ],
+        [
+          "adj",
+          "00631798",
+          "(of ideas, images, representations, expressions) characterized by perfect conformity to fact or truth ; strictly correct; \"a precise image\"; \"a precise measurement\""
+        ]
+      ]
+    },
+    {
+      "row": 397,
+      "word": "general",
+      "senses": [
+        [
+          "noun",
+          "10123844",
+          "a general officer of the highest rank"
+        ],
+        [
+          "noun",
+          "10125561",
+          "the head of a religious order or congregation"
+        ],
+        [
+          "noun",
+          "05818388",
+          "a fact about the whole (as opposed to particular); \"he discussed the general but neglected the particular\""
+        ],
+        [
+          "verb",
+          "00752193",
+          "command as a general; \"We are generaled by an incompetent!\""
+        ],
+        [
+          "adj",
+          "01101391",
+          "applying to all or most members of a category or group; \"the general public\"; \"general assistance\"; \"a general rule\"; \"in general terms\"; \"comprehensible to the general reader\""
+        ],
+        [
+          "adj",
+          "00783840",
+          "not specialized or limited to one class of things; \"general studies\"; \"general knowledge\""
+        ],
+        [
+          "adj",
+          "00487198",
+          "prevailing among and common to the general public; \"the general discontent\""
+        ],
+        [
+          "adj",
+          "01426077",
+          "affecting the entire body; \"a general anesthetic\"; \"general symptoms\""
+        ],
+        [
+          "adj",
+          "01839663",
+          "somewhat indefinite; \"bearing a general resemblance to the original\"; \"a general description of the merchandise\""
+        ],
+        [
+          "adj",
+          "00527188",
+          "of worldwide scope or applicability; \"an issue of cosmopolitan import\"; \"the shrewdest political and ecumenical comment of our time\"- Christopher Morley; \"universal experience\""
+        ]
+      ]
+    },
+    {
+      "row": 398,
+      "word": "ideally",
+      "senses": [
+        [
+          "adv",
+          "00195428",
+          "in an ideal manner; \"ideally, this will remove all problems\""
+        ]
+      ]
+    },
+    {
+      "row": 399,
+      "word": "lead time",
+      "senses": [
+        [
+          "noun",
+          "15289524",
+          "the time interval between the initiation and the completion of a production process; \"the lead times for many publications can vary tremendously\"; \"planning is an area where lead time can be reduced\""
+        ]
+      ]
+    },
+    {
+      "row": 400,
+      "word": "plan",
+      "senses": [
+        [
+          "noun",
+          "05898568",
+          "a series of steps to be carried out or goals to be accomplished; \"they drew up a six-step plan\"; \"they discussed plans for a new bond issue\""
+        ],
+        [
+          "noun",
+          "05728678",
+          "an arrangement scheme; \"the awkward design of the keyboard made operation difficult\"; \"it was an excellent design for living\"; \"a plan for seating guests\""
+        ],
+        [
+          "noun",
+          "03954199",
+          "scale drawing of a structure; \"the plans for City Hall were on file\""
+        ],
+        [
+          "verb",
+          "00705227",
+          "have the will and intention to carry out some action; \"He plans to be in graduate school next year\"; \"The rebels had planned turmoil and confusion\""
+        ],
+        [
+          "verb",
+          "00704690",
+          "make plans for something; \"He is planning a trip with his family\""
+        ],
+        [
+          "verb",
+          "01638368",
+          "make or work out a plan for; devise; \"They contrived to murder their boss\"; \"design a new sales strategy\"; \"plan an attack\""
+        ],
+        [
+          "verb",
+          "01639714",
+          "make a design of; plan out in systematic, often graphic form; \"design a better mousetrap\"; \"plan the new wing of the museum\""
+        ]
+      ]
+    },
+    {
+      "row": 401,
+      "word": "proximity",
+      "senses": [
+        [
+          "noun",
+          "05085867",
+          "the property of being close together"
+        ],
+        [
+          "noun",
+          "08642517",
+          "the region close around a person or thing"
+        ],
+        [
+          "noun",
+          "06250771",
+          "a Gestalt principle of organization holding that (other things being equal) objects or events that are near to one another (in space or time) are perceived as belonging together as a unit"
+        ]
+      ]
+    },
+    {
+      "row": 402,
+      "word": "regulate",
+      "senses": [
+        [
+          "verb",
+          "00299341",
+          "fix or adjust the time, amount, degree, or rate of; \"regulate the temperature\"; \"modulate the pitch\""
+        ],
+        [
+          "verb",
+          "02511551",
+          "bring into conformity with rules or principles or usage; impose regulations; \"We cannot regulate the way people dress\"; \"This town likes to regulate\""
+        ],
+        [
+          "verb",
+          "00701040",
+          "shape or influence; give direction to; \"experience often determines ability\"; \"mold public opinion\""
+        ],
+        [
+          "verb",
+          "00234988",
+          "check the emission of (sound)"
+        ]
+      ]
+    },
+    {
+      "row": 403,
+      "word": "site",
+      "senses": [
+        [
+          "noun",
+          "08651247",
+          "the piece of land on which something is located (or is to be located); \"a good site for the school\""
+        ],
+        [
+          "noun",
+          "08622950",
+          "physical position in relation to the surroundings; \"the sites are determined by highly specific sequences of nucleotides\""
+        ],
+        [
+          "noun",
+          "06359193",
+          "a computer connected to the internet that maintains a series of web pages on the World Wide Web; \"the Israeli web site was damaged by hostile hackers\""
+        ],
+        [
+          "verb",
+          "02333689",
+          "assign a location to; \"The company located some of their agents in Los Angeles\""
+        ]
+      ]
+    },
+    {
+      "row": 404,
+      "word": "stage",
+      "senses": [
+        [
+          "noun",
+          "15290337",
+          "any distinct time period in a sequence of events; \"we are in a transitional stage in which many former ideas must be revised or rejected\""
+        ],
+        [
+          "noun",
+          "13939892",
+          "a specific identifiable position in a continuum or series or especially in a process; \"a remarkable degree of frankness\"; \"at what stage are the social sciences?\""
+        ],
+        [
+          "noun",
+          "04296562",
+          "a large platform on which people can stand and can be seen by an audience; \"he clambered up onto the stage and got the actors to help him into the box\""
+        ],
+        [
+          "noun",
+          "07006712",
+          "the theater as a profession (usually `the stage'); \"an early movie simply showed a long kiss by two actors of the contemporary stage\""
+        ],
+        [
+          "noun",
+          "04297098",
+          "a large coach-and-four formerly used to carry passengers and mail on regular routes between towns; \"we went out of town together by stage about ten or twelve miles\""
+        ],
+        [
+          "noun",
+          "00306900",
+          "a section or portion of a journey or course; \"then we embarked on the second stage of our Caribbean cruise\""
+        ],
+        [
+          "noun",
+          "08646566",
+          "any scene regarded as a setting for exhibiting or doing something; \"All the world's a stage\"--Shakespeare; \"it set the stage for peaceful negotiations\""
+        ],
+        [
+          "noun",
+          "04296949",
+          "a small platform on a microscope where the specimen is mounted for examination"
+        ],
+        [
+          "verb",
+          "01711445",
+          "perform (a play), especially on a stage; \"we are going to stage `Othello'\""
+        ],
+        [
+          "verb",
+          "01648126",
+          "plan, organize, and carry out (an event); \"the neighboring tribe staged an invasion\""
+        ]
+      ]
+    },
+    {
+      "row": 454,
+      "word": "music",
+      "senses": [
+        [
+          "noun",
+          "07020895",
+          "an artistic form of auditory communication incorporating instrumental or vocal tones in a structured and continuous manner"
+        ],
+        [
+          "noun",
+          "05718556",
+          "any agreeable (pleasing and harmonious) sounds; \"he fell asleep to the music of the wind chimes\""
+        ],
+        [
+          "noun",
+          "00543233",
+          "musical activity (singing or whistling etc.); \"his music was his central interest\""
+        ],
+        [
+          "noun",
+          "05718935",
+          "(music) the sounds produced by singers or musical instruments (or reproductions of such sounds)"
+        ],
+        [
+          "noun",
+          "01162529",
+          "punishment for one's actions; \"you have to face the music\"; \"take your medicine\""
+        ]
+      ]
+    },
+    {
+      "row": 456,
+      "word": "broaden",
+      "senses": [
+        [
+          "verb",
+          "00317569",
+          "make broader; \"broaden the road\""
+        ],
+        [
+          "verb",
+          "00540235",
+          "extend in scope or range or area; \"The law was extended to all citizens\"; \"widen the range of applications\"; \"broaden your horizon\"; \"Extend your backyard\""
+        ],
+        [
+          "verb",
+          "00436404",
+          "vary in order to spread risk or to expand; \"The company diversified\""
+        ],
+        [
+          "verb",
+          "00317468",
+          "become broader; \"The road broadened\""
+        ]
+      ]
+    },
+    {
+      "row": 457,
+      "word": "category",
+      "senses": [
+        [
+          "noun",
+          "07997703",
+          "a collection of things sharing a common attribute; \"there are two classes of detergents\""
+        ],
+        [
+          "noun",
+          "05838765",
+          "a general concept that marks divisions or coordinations in a conceptual scheme"
+        ]
+      ]
+    },
+    {
+      "row": 458,
+      "word": "disparate",
+      "senses": [
+        [
+          "adj",
+          "02066836",
+          "fundamentally different or distinct in quality or kind; \"such disparate attractions as grand opera and game fishing\"; \"disparate ideas\""
+        ],
+        [
+          "adj",
+          "01199476",
+          "including markedly dissimilar elements; \"a disparate aggregate of creeds and songs and prayers\""
+        ]
+      ]
+    },
+    {
+      "row": 459,
+      "word": "divide",
+      "senses": [
+        [
+          "noun",
+          "13982692",
+          "a serious disagreement between two groups of people (typically producing tension or hostility)"
+        ],
+        [
+          "noun",
+          "08679369",
+          "a ridge of land that separates two adjacent river systems"
+        ],
+        [
+          "verb",
+          "02467662",
+          "separate into parts or portions; \"divide the cake into three equal parts\"; \"The British carved up the Ottoman Empire after World War I\""
+        ],
+        [
+          "verb",
+          "00642098",
+          "perform a division; \"Can you divide 49 by seven?\""
+        ],
+        [
+          "verb",
+          "02621853",
+          "act as a barrier between; stand between; \"The mountain range divides the two countries\""
+        ],
+        [
+          "verb",
+          "01557774",
+          "come apart; \"The two pieces that we had glued separated\""
+        ],
+        [
+          "verb",
+          "02031158",
+          "make a division or separation"
+        ],
+        [
+          "verb",
+          "01556921",
+          "force, take, or pull apart; \"He separated the fighting children\"; \"Moses parted the Red Sea\""
+        ]
+      ]
+    },
+    {
+      "row": 460,
+      "word": "favor",
+      "senses": [
+        [
+          "noun",
+          "01226941",
+          "an act of gracious kindness"
+        ],
+        [
+          "noun",
+          "05156319",
+          "an advantage to the benefit of someone or something; \"the outcome was in his favor\""
+        ],
+        [
+          "noun",
+          "06200617",
+          "an inclination to approve; \"that style is in favor this season\""
+        ],
+        [
+          "noun",
+          "07500414",
+          "a feeling of favorable regard"
+        ],
+        [
+          "noun",
+          "03894762",
+          "souvenir consisting of a small gift given to a guest at a party"
+        ],
+        [
+          "verb",
+          "02400037",
+          "promote over another; \"he favors his second daughter\""
+        ],
+        [
+          "verb",
+          "00692143",
+          "consider as the favorite; \"The local team was favored\""
+        ],
+        [
+          "verb",
+          "02464725",
+          "treat gently or carefully"
+        ],
+        [
+          "verb",
+          "02453692",
+          "bestow a privilege upon"
+        ]
+      ]
+    },
+    {
+      "row": 461,
+      "word": "instinct",
+      "senses": [
+        [
+          "noun",
+          "05622723",
+          "inborn pattern of behavior often responsive to specific stimuli; \"the spawning instinct in salmon\"; \"altruistic instincts in social animals\""
+        ],
+        [
+          "adj",
+          "01085442",
+          "(followed by `with')deeply filled or permeated; \"imbued with the spirit of the Reformation\"; \"words instinct with love\"; \"it is replete with misery\""
+        ]
+      ]
+    },
+    {
+      "row": 462,
+      "word": "prefer",
+      "senses": [
+        [
+          "verb",
+          "01826498",
+          "like better; value more highly; \"Some people prefer camping to staying in hotels\"; \"We prefer sleeping outside\""
+        ],
+        [
+          "verb",
+          "00679389",
+          "select as an alternative over another; \"I always choose the fish over the meat courses in this restaurant\"; \"She opted for the job on the East coast\""
+        ],
+        [
+          "verb",
+          "02400037",
+          "promote over another; \"he favors his second daughter\""
+        ],
+        [
+          "verb",
+          "02400251",
+          "give preference to one creditor over another"
+        ]
+      ]
+    },
+    {
+      "row": 463,
+      "word": "reason",
+      "senses": [
+        [
+          "noun",
+          "09178999",
+          "a rational motive for a belief or action; \"the reason that war was declared\"; \"the grounds for their declaration\""
+        ],
+        [
+          "noun",
+          "06739990",
+          "an explanation of the cause of some phenomenon; \"the reason a steady state was never reached was that the back pressure built up too slowly\""
+        ],
+        [
+          "noun",
+          "05651680",
+          "the capacity for rational thought or inference or discrimination; \"we are told that man is endowed with reason and capable of distinguishing good from evil\""
+        ],
+        [
+          "noun",
+          "14379829",
+          "the state of having good sense and sound judgment; \"his rationality may have been impaired\"; \"he had to rely less on reason than on rousing their emotions\""
+        ],
+        [
+          "noun",
+          "06740402",
+          "a justification for something existing or happening; \"he had no cause to complain\"; \"they had good reason to rejoice\""
+        ],
+        [
+          "noun",
+          "05819149",
+          "a fact that logically justifies some premise or conclusion; \"there is reason to believe he is lying\""
+        ],
+        [
+          "verb",
+          "00634472",
+          "decide by reasoning; draw or come to a conclusion; \"We reasoned that it was cheaper to rent than to buy a house\""
+        ],
+        [
+          "verb",
+          "00772189",
+          "present reasons and arguments"
+        ],
+        [
+          "verb",
+          "00632627",
+          "think logically; \"The children must learn to reason\""
+        ]
+      ]
+    },
+    {
+      "row": 464,
+      "word": "relaxation",
+      "senses": [
+        [
+          "noun",
+          "13549488",
+          "(physiology) the gradual lengthening of inactive muscle or muscle fibers"
+        ],
+        [
+          "noun",
+          "13549311",
+          "(physics) the exponential return of a system to equilibrium after a disturbance"
+        ],
+        [
+          "noun",
+          "07515974",
+          "a feeling of refreshing tranquility and an absence of tension or worry; \"the easiness we feel when sleeping\""
+        ],
+        [
+          "noun",
+          "07443210",
+          "an occurrence of control or strength weakening; \"the relaxation of requirements\"; \"the loosening of his grip\"; \"the slackening of the wind\""
+        ],
+        [
+          "noun",
+          "01064148",
+          "freedom from activity (work or strain or responsibility); \"took his repose by the swimming pool\""
+        ],
+        [
+          "noun",
+          "00873798",
+          "a method of solving simultaneous equations by guessing a solution and then reducing the errors that result by successive approximations until all the errors are less than some specified amount"
+        ],
+        [
+          "noun",
+          "00355691",
+          "the act of making less strict"
+        ]
+      ]
+    },
+    {
+      "row": 465,
+      "word": "taste",
+      "senses": [
+        [
+          "noun",
+          "05715283",
+          "the sensation that results when taste buds in the tongue and throat convey information about the chemical composition of a soluble stimulus; \"the candy left him with a bad taste\"; \"the melon had a delicious taste\""
+        ],
+        [
+          "noun",
+          "07498210",
+          "a strong liking; \"my own preference is for good literature\"; \"the Irish have a penchant for blarney\""
+        ],
+        [
+          "noun",
+          "05749619",
+          "delicate discrimination (especially of aesthetic values); \"arrogance and lack of taste contributed to his rapid success\"; \"to ask at that particular time was the ultimate in bad taste\""
+        ],
+        [
+          "noun",
+          "07288024",
+          "a brief experience of something; \"he got a taste of life on the wild side\"; \"she enjoyed her brief taste of independence\""
+        ],
+        [
+          "noun",
+          "07578879",
+          "a small amount eaten or drunk; \"take a taste--you'll like it\""
+        ],
+        [
+          "noun",
+          "05658226",
+          "the faculty of distinguishing sweet, sour, bitter, and salty properties in the mouth; \"his cold deprived him of his sense of taste\""
+        ],
+        [
+          "noun",
+          "00882702",
+          "a kind of sensing; distinguishing substances by means of the taste buds; \"a wine tasting\""
+        ],
+        [
+          "verb",
+          "02194286",
+          "have flavor; taste of something"
+        ],
+        [
+          "verb",
+          "02191546",
+          "perceive by the sense of taste; \"Can you taste the garlic?\""
+        ],
+        [
+          "verb",
+          "01195299",
+          "take a sample of; \"Try these new crackers\"; \"Sample the regional dishes\""
+        ],
+        [
+          "verb",
+          "02194495",
+          "have a distinctive or characteristic taste; \"This tastes of nutmeg\""
+        ],
+        [
+          "verb",
+          "02192992",
+          "distinguish flavors; \"We tasted wines last night\""
+        ],
+        [
+          "verb",
+          "00597061",
+          "experience briefly; \"The ex-slave tasted freedom shortly before she died\""
+        ]
+      ]
+    },
+    {
+      "row": 466,
+      "word": "urge",
+      "senses": [
+        [
+          "noun",
+          "09180431",
+          "an instinctive motive; \"profound religious impulses\""
+        ],
+        [
+          "noun",
+          "07490451",
+          "a strong restless desire; \"why this urge to travel?\""
+        ],
+        [
+          "verb",
+          "00765649",
+          "force or impel in an indicated direction; \"I urged him to finish his studies\""
+        ],
+        [
+          "verb",
+          "00875141",
+          "push for something; \"The travel agent recommended strongly that we not travel on Thanksgiving Day\""
+        ],
+        [
+          "verb",
+          "00858781",
+          "spur on or encourage especially by cheers and shouts; \"The crowd cheered the demonstrating strikers\""
+        ]
+      ]
+    }
+  ]
+}

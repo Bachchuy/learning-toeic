@@ -153,9 +153,11 @@ export function ProfileView({ initialProfile }: ProfileViewProps) {
               <User className="w-5 h-5 text-[#2563EB]" />
               Thông tin học viên
             </CardTitle>
-            <Badge variant="neutral" showIcon={false} className="text-xs font-mono">
-              <Shield className="w-3 h-3 mr-1 text-[#475569]" />
-              {profile.role === "admin" ? "Quản trị viên" : "Học viên"}
+            <Badge variant="neutral" showIcon={false} className="shrink-0 whitespace-nowrap text-xs font-mono">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap">
+                <Shield className="w-3 h-3 shrink-0 text-[#475569]" aria-hidden="true" />
+                {profile.role === "admin" ? "Quản trị viên" : "Học viên"}
+              </span>
             </Badge>
           </div>
           <CardDescription className="text-xs text-[#475569]">

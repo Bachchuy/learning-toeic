@@ -254,17 +254,17 @@ export function SpeakingModeCard({
           </div>
         )}
 
-        <p className="text-xs leading-relaxed text-[#475569]">Nhận dạng giọng nói chỉ kiểm tra từ nghe được, không đo độ chính xác âm vị hay trọng âm. Hãy tự đánh giá mức độ nhớ trước khi chấm FSRS.</p>
+        <p className="text-xs leading-relaxed text-[#475569]">Nhận dạng giọng nói chỉ kiểm tra từ nghe được, không đo độ chính xác âm vị hay trọng âm. Đây chỉ là luyện nghe và nói, không ghi lịch FSRS.</p>
         {/* Nút Primary duy nhất: Tiếp tục */}
         <button
           type="button"
           onClick={() => onCardCompleted(3)}
           className="w-full h-12 rounded-xl text-xs sm:text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
         >
-          <span>Đã nhớ · Tốt</span>
+          <span>Hoàn thành lượt luyện</span>
           <ArrowRight className="w-4 h-4" />
         </button>
-        <button type="button" onClick={() => onCardCompleted(1)} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white text-sm font-medium text-[#475569]">Chưa nhớ · Ôn lại</button>
+        <button type="button" onClick={() => onCardCompleted(1)} className="w-full min-h-11 rounded-lg border border-[#8190A6] bg-white text-sm font-medium text-[#475569]">Cần luyện thêm</button>
       </div>
     </div>
   );

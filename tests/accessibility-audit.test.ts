@@ -172,7 +172,7 @@ describe("Milestone M12: Accessibility (WCAG 2.1 AA) & Keyboard Audit", () => {
       const navPath = path.join(srcDir, "components/layout/app-nav.tsx");
       const content = fs.readFileSync(navPath, "utf-8");
 
-      expect(content).toContain("grid-cols-6");
+      expect(content).toContain("grid-cols-4");
       expect(content).toContain("min-w-0");
       expect(content).not.toContain("min-w-[64px]");
     });

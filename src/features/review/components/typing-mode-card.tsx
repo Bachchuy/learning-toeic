@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import type { ReviewCardItem } from "../types";
+import { typedEvidence, allowedRecallRatings, evidenceLabel, type RecallEvidence, type ReviewRating } from "@/core/review-evidence";
 import {
   evaluateSpellingInput,
   generateHintDisplay,
@@ -21,7 +22,9 @@ import {
 
 interface TypingModeCardProps {
   card: ReviewCardItem;
-  onCardCompleted: (rating: 1 | 2 | 3 | 4) => void;
+  onCardCompleted: (rating: ReviewRating, evidence: RecallEvidence) => void;
+  practiceOnly?: boolean;
+  priorExposure?: boolean;
   autoPlayAudio?: boolean;
   audioSpeed?: number;
 }
@@ -30,84 +33,42 @@ export function TypingModeCard({
   card,
   onCardCompleted,
   autoPlayAudio = false,
+  practiceOnly = false,
+  priorExposure = false,
 }: TypingModeCardProps) {
   const [inputValue, setInputValue] = useState("");
   const [hintLevel, setHintLevel] = useState(0);
   const [hasChecked, setHasChecked] = useState(false);
   const [isExactMatch, setIsExactMatch] = useState(false);
+  const [firstFailure, setFirstFailure] = useState(false);
   const [warningMessage, setWarningMessage] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const posInfo = getPosBadgeInfo(card.part_of_speech, card.meaning, card.word);
   const phonetic = resolvePhonetic(card.word, card.phonetic || card.metadata?.phonetic);
 
-  // Phím tắt bàn phím khi đã kiểm tra đáp án: 1, 2, 3, 4 hoặc Space/Enter chọn Tốt [3]
+  const evidence=typedEvidence(isExactMatch,hintLevel>0||priorExposure,firstFailure);
+  const allowed=useMemo(()=>practiceOnly?[1,2,3,4]:allowedRecallRatings(evidence),[practiceOnly,evidence]);
+  // Keyboard uses exactly the same evidence gate as the visible buttons.
   useEffect(() => {
     if (!hasChecked) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLButtonElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLAnchorElement
       ) {
         return;
       }
 
-      if (e.key === "1") {
-        e.preventDefault();
-        onCardCompleted(1);
-      } else if (e.key === "2") {
-        e.preventDefault();
-        onCardCompleted(2);
-      } else if (e.key === "3" || e.key === " " || e.key === "Enter") {
-        e.preventDefault();
-        onCardCompleted(3);
-      } else if (e.key === "4") {
-        e.preventDefault();
-        onCardCompleted(4);
-      }
+      if(e.repeat||document.querySelector('[role="dialog"]'))return;
+      const rating=Number(e.key) as ReviewRating;
+      if([1,2,3,4].includes(rating)&&allowed.includes(rating)){e.preventDefault();onCardCompleted(rating,evidence);}
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [hasChecked, onCardCompleted]);
-
-  // Tạo câu đục lỗ bằng dấu sao che từ
-  const renderClozeAsterisks = (sentence?: string, targetWord?: string) => {
-    if (!sentence || !targetWord) return null;
-    const cleanWord = targetWord.trim();
-    const escapedWord = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`\\b${escapedWord}\\b`, "gi");
-
-    const parts = sentence.split(regex);
-    const asterisks = "*".repeat(cleanWord.length);
-
-    if (parts.length > 1) {
-      return (
-        <span>
-          {parts.map((part, idx) => (
-            <span key={idx}>
-              {part}
-              {idx < parts.length - 1 && (
-                <strong className="text-rose-600 font-mono tracking-wider font-bold">
-                  {asterisks}
-                </strong>
-              )}
-            </span>
-          ))}
-        </span>
-      );
-    }
-
-    return (
-      <span>
-        {sentence}{" "}
-        <strong className="text-rose-600 font-mono tracking-wider font-bold">
-          ({asterisks})
-        </strong>
-      </span>
-    );
-  };
+  }, [hasChecked, onCardCompleted, allowed, evidence]);
 
   // Xử lý bấm nút Gợi ý
   const handleRequestHint = () => {
@@ -131,11 +92,13 @@ export function TypingModeCard({
       if (autoPlayAudio) {
         playPronunciation(card.word, card.audio_url || card.metadata?.audio_url);
       }
-    } else if (evaluation.isClose) {
+    } else if (evaluation.isClose && practiceOnly) {
+      setFirstFailure(true);
       setWarningMessage(
         `Gần đúng rồi! Bạn gõ "${inputValue.trim()}", chỉ sai 1 ký tự so với từ ${card.word.length} chữ cái.`
       );
     } else {
+      setFirstFailure(true);
       setIsExactMatch(false);
       setHasChecked(true);
       setWarningMessage(`Chưa chính xác. Đáp án đúng là "${card.word}".`);
@@ -178,40 +141,12 @@ export function TypingModeCard({
         </div>
       </div>
 
-      {/* 2. Định nghĩa Tiếng Anh & Ngữ cảnh đục lỗ */}
-      <div className="space-y-1.5 text-center max-w-lg mx-auto">
-        {card.metadata?.detailed_explanation && (
-          <div className="space-y-0.5">
-            <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">
-              Định nghĩa Tiếng Anh
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 leading-snug font-medium line-clamp-3">
-              {card.metadata.detailed_explanation}
-            </p>
-          </div>
-        )}
-
-        {card.context_sentence && (
-          <div className="pt-1.5 border-t border-slate-100 space-y-0.5">
-            <div className="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">
-              Ví dụ
-            </div>
-            <p className="text-xs sm:text-sm text-slate-900 italic font-medium leading-snug">
-              &ldquo;{renderClozeAsterisks(card.context_sentence, card.word)}&rdquo;
-            </p>
-            {card.context_translation && (
-              <p className="text-[11px] text-slate-500">
-                {card.context_translation}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
+      <p className="text-center text-sm text-text-secondary">Tự nhớ từ tiếng Anh theo nghĩa và từ loại. Câu ví dụ chỉ hiện sau khi kiểm tra.</p>
 
       {/* 3. Ô Gợi ý số ký tự (Viền nét đứt) */}
       <div className="flex flex-col items-center justify-center gap-1.5 pt-0.5">
         <div className="px-4 py-1.5 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/80 font-mono text-base font-bold tracking-[0.25em] text-slate-700 select-none">
-          {hintDisplay}
+          {hintLevel>0?hintDisplay:"Chưa dùng gợi ý"}
         </div>
 
         {/* Nút Gợi ý */}
@@ -276,6 +211,7 @@ export function TypingModeCard({
               <span>Kiểm tra đáp án</span>
               <span className="text-[11px] font-mono opacity-80">(Phím Enter)</span>
             </button>
+            <button type="button" onClick={()=>{setFirstFailure(true);setHasChecked(true);setIsExactMatch(false);}} className="min-h-11 w-full text-sm font-semibold text-text-secondary">Chưa nhớ · xem đáp án</button>
           </div>
         ) : (
           /* Trạng thái đã kiểm tra: Đúng hoặc Sai */
@@ -284,7 +220,7 @@ export function TypingModeCard({
               <div className="p-2.5 sm:p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center space-y-1">
                 <div className="flex items-center justify-center gap-1.5 text-emerald-700 font-bold text-xs">
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>Chính xác tuyệt đối!</span>
+                  <span>{evidenceLabel(evidence)}</span>
                 </div>
                 <div className="flex items-center justify-center gap-2">
                   <span className="text-xl sm:text-2xl font-extrabold text-slate-900">
@@ -338,6 +274,9 @@ export function TypingModeCard({
               </div>
             )}
 
+            {card.metadata?.detailed_explanation&&<p className="rounded-lg bg-bg-muted p-3 text-sm">{card.metadata.detailed_explanation}</p>}
+            {card.context_sentence&&<div className="rounded-lg bg-bg-muted p-3 text-sm"><p lang="en">{card.context_sentence}</p>{card.context_translation&&<p className="text-text-secondary">{card.context_translation}</p>}</div>}
+            {!practiceOnly&&<p className="text-sm text-text-secondary">{evidenceLabel(evidence)}. {allowed.length===1?"Chỉ chọn Lại để lên lịch học lại; không coi việc xem đáp án là đã nhớ.":"Tự đánh giá độ khó trước khi ghi lịch."}</p>}
             {/* Các nút chuyển tiếp hoặc đánh giá FSRS (hỗ trợ phím tắt 1, 2, 3, 4, Enter, Space) */}
             <div className="pt-0.5 space-y-1.5">
               <div className="text-[11px] font-mono text-slate-500 text-center">
@@ -346,28 +285,32 @@ export function TypingModeCard({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 <button
                   type="button"
-                  onClick={() => onCardCompleted(1)}
+                  disabled={!allowed.includes(1)}
+                  onClick={() => onCardCompleted(1,evidence)}
                   className="h-11 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-800 hover:bg-rose-100 transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-98"
                 >
                   <span className="font-mono opacity-70">[1]</span> Lại
                 </button>
                 <button
                   type="button"
-                  onClick={() => onCardCompleted(2)}
+                  disabled={!allowed.includes(2)}
+                  onClick={() => onCardCompleted(2,evidence)}
                   className="h-11 rounded-xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-98"
                 >
                   <span className="font-mono opacity-70">[2]</span> Khó
                 </button>
                 <button
                   type="button"
-                  onClick={() => onCardCompleted(3)}
+                  disabled={!allowed.includes(3)}
+                  onClick={() => onCardCompleted(3,evidence)}
                   className="h-11 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-colors flex items-center justify-center gap-1 cursor-pointer shadow-xs active:scale-98"
                 >
                   <span className="font-mono opacity-90">[3]</span> Tốt
                 </button>
                 <button
                   type="button"
-                  onClick={() => onCardCompleted(4)}
+                  disabled={!allowed.includes(4)}
+                  onClick={() => onCardCompleted(4,evidence)}
                   className="h-11 rounded-xl text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800 hover:bg-blue-100 transition-colors flex items-center justify-center gap-1 cursor-pointer active:scale-98"
                 >
                   <span className="font-mono opacity-70">[4]</span> Dễ

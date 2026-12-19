@@ -1,0 +1,342 @@
+{
+  "status": "HOLD_NOTEBOOKLM_AND_EXAMPLE_PRESERVATION",
+  "note": "Candidate only; do not apply until required source and existing example pairs are checked. Original example replacements are proposals, not approved changes.",
+  "rows": [
+    {
+      "row": 110,
+      "word": "museum",
+      "pos": "n.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/museum",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Bảo tàng",
+        "explanation": "Nơi lưu giữ và trưng bày hiện vật để công chúng tìm hiểu.",
+        "collocations": [
+          "visit a museum",
+          "museum admission",
+          "museum exhibit"
+        ],
+        "synonyms": [],
+        "word_families": [],
+        "usage_note": "museum là danh từ đếm được; dùng a museum khi nói một bảo tàng chưa xác định.",
+        "example": "The museum offers free admission on Sundays.",
+        "example_translation": "Bảo tàng miễn phí vé vào cửa vào Chủ nhật."
+      }
+    },
+    {
+      "row": 111,
+      "word": "acquire",
+      "pos": "v.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/acquire",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Có được; mua hoặc tiếp nhận",
+        "explanation": "Có được tài sản, hiện vật hoặc kỹ năng qua mua, tiếp nhận hoặc học tập.",
+        "collocations": [
+          "acquire a painting",
+          "acquire new skills",
+          "acquire property"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "acquisition",
+            "meaning_vi": "sự mua hoặc tiếp nhận"
+          }
+        ],
+        "usage_note": "acquire + tân ngữ; acquisition là danh từ.",
+        "example": "The museum acquired two paintings from a private collector.",
+        "example_translation": "Bảo tàng mua được hai bức tranh từ một nhà sưu tập tư nhân."
+      }
+    },
+    {
+      "row": 112,
+      "word": "admire",
+      "pos": "v.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/admire",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Ngưỡng mộ; thưởng ngoạn",
+        "explanation": "Có sự kính trọng đối với người hoặc đánh giá cao vẻ đẹp, phẩm chất của vật.",
+        "collocations": [
+          "admire a painting",
+          "admire someone's work",
+          "admire someone for their courage"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "admiration",
+            "meaning_vi": "sự ngưỡng mộ"
+          },
+          {
+            "pos": "adjective",
+            "word": "admirable",
+            "meaning_vi": "đáng ngưỡng mộ"
+          }
+        ],
+        "usage_note": "admire + O; admire someone for + N/V-ing.",
+        "example": "Visitors admired the restored sculpture.",
+        "example_translation": "Khách tham quan thưởng ngoạn bức tượng đã được phục chế."
+      }
+    },
+    {
+      "row": 113,
+      "word": "collection",
+      "pos": "n.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/collection",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Bộ sưu tập; sự thu gom",
+        "explanation": "Nhóm hiện vật được tập hợp hoặc hoạt động thu thập.",
+        "collocations": [
+          "art collection",
+          "permanent collection",
+          "collection of photographs"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "verb",
+            "word": "collect",
+            "meaning_vi": "thu thập"
+          },
+          {
+            "pos": "noun",
+            "word": "collector",
+            "meaning_vi": "nhà sưu tập"
+          }
+        ],
+        "usage_note": "a collection of + danh từ số nhiều; collection cũng có nghĩa thu gom.",
+        "example": "The gallery added five photographs to its permanent collection.",
+        "example_translation": "Phòng trưng bày bổ sung năm bức ảnh vào bộ sưu tập thường trực."
+      }
+    },
+    {
+      "row": 114,
+      "word": "criticism",
+      "pos": "n.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/criticism",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Sự phê bình; lời chỉ trích",
+        "explanation": "Nhận xét đánh giá, thường mang tính không tán thành; trong nghệ thuật có thể là phân tích tác phẩm.",
+        "collocations": [
+          "constructive criticism",
+          "face criticism",
+          "criticism of the exhibition"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "verb",
+            "word": "criticize",
+            "meaning_vi": "phê bình"
+          },
+          {
+            "pos": "noun",
+            "word": "critic",
+            "meaning_vi": "nhà phê bình"
+          }
+        ],
+        "usage_note": "criticism of + đối tượng; critical có nhiều nghĩa, không chỉ là chỉ trích.",
+        "example": "The exhibition faced criticism for its limited opening hours.",
+        "example_translation": "Triển lãm bị chỉ trích vì giờ mở cửa hạn chế."
+      }
+    },
+    {
+      "row": 115,
+      "word": "express",
+      "pos": "v.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/express",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Bày tỏ; diễn đạt",
+        "explanation": "Thể hiện ý kiến, cảm xúc hoặc ý tưởng bằng lời nói hoặc hành động.",
+        "collocations": [
+          "express an opinion",
+          "express concern",
+          "express appreciation"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "expression",
+            "meaning_vi": "sự biểu đạt"
+          }
+        ],
+        "usage_note": "express + tân ngữ; express delivery là nghĩa khác và không phải động từ này.",
+        "example": "Visitors expressed concern about the lack of seating.",
+        "example_translation": "Khách tham quan bày tỏ lo ngại về việc thiếu chỗ ngồi."
+      }
+    },
+    {
+      "row": 117,
+      "word": "leisure",
+      "pos": "n.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/leisure",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Thời gian rảnh rỗi",
+        "explanation": "Khoảng thời gian không phải làm việc hoặc thực hiện nghĩa vụ thường ngày.",
+        "collocations": [
+          "leisure activities",
+          "leisure time",
+          "at your leisure"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "adjective",
+            "word": "leisurely",
+            "meaning_vi": "thong thả"
+          }
+        ],
+        "usage_note": "leisure thường không đếm được; at your leisure = khi thuận tiện.",
+        "example": "The city provides cultural activities for residents in their leisure time.",
+        "example_translation": "Thành phố tổ chức các hoạt động văn hóa cho cư dân trong thời gian rảnh."
+      }
+    },
+    {
+      "row": 118,
+      "word": "respond",
+      "pos": "v.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/respond",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Phản hồi; đáp lại",
+        "explanation": "Trả lời hoặc có phản ứng trước một câu hỏi, tình huống hoặc yêu cầu.",
+        "collocations": [
+          "respond to an inquiry",
+          "respond promptly",
+          "respond to feedback"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "response",
+            "meaning_vi": "sự phản hồi"
+          },
+          {
+            "pos": "adjective",
+            "word": "responsive",
+            "meaning_vi": "phản hồi nhanh; nhạy bén"
+          }
+        ],
+        "usage_note": "respond to + N; response to + N.",
+        "example": "Museum staff responded promptly to the visitor's inquiry.",
+        "example_translation": "Nhân viên bảo tàng nhanh chóng trả lời câu hỏi của khách."
+      }
+    },
+    {
+      "row": 120,
+      "word": "significant",
+      "pos": "adj.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/significant",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Quan trọng; đáng kể",
+        "explanation": "Có tầm quan trọng hoặc mức độ đủ lớn để đáng chú ý.",
+        "collocations": [
+          "significant increase",
+          "significant contribution",
+          "significant change"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "significance",
+            "meaning_vi": "tầm quan trọng"
+          },
+          {
+            "pos": "adverb",
+            "word": "significantly",
+            "meaning_vi": "một cách đáng kể"
+          }
+        ],
+        "usage_note": "significant không nhất thiết là large; có thể nhấn mạnh tầm quan trọng.",
+        "example": "The renovation led to a significant increase in visitor numbers.",
+        "example_translation": "Việc cải tạo dẫn đến mức tăng đáng kể về số lượng khách."
+      }
+    },
+    {
+      "row": 121,
+      "word": "specialize",
+      "pos": "v.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/specialize",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Chuyên về",
+        "explanation": "Tập trung chuyên môn hoặc hoạt động vào một lĩnh vực cụ thể.",
+        "collocations": [
+          "specialize in restoration",
+          "specialize in modern art",
+          "specialize in preserving textiles"
+        ],
+        "synonyms": [],
+        "word_families": [
+          {
+            "pos": "noun",
+            "word": "specialization",
+            "meaning_vi": "sự chuyên môn hóa"
+          },
+          {
+            "pos": "noun",
+            "word": "specialist",
+            "meaning_vi": "chuyên gia"
+          }
+        ],
+        "usage_note": "specialize in + N/V-ing; Anh-Anh cũng viết specialise.",
+        "example": "The conservator specializes in restoring historic textiles.",
+        "example_translation": "Chuyên viên bảo tồn chuyên phục chế hàng dệt lịch sử."
+      }
+    },
+    {
+      "row": 122,
+      "word": "spectrum",
+      "pos": "n.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/spectrum",
+      "evidence": "dictionary-search-result-retrieved",
+      "patch": {
+        "meaning": "Dải; phạm vi đa dạng",
+        "explanation": "Tập hợp các mức độ hoặc loại khác nhau trải trên một phạm vi.",
+        "collocations": [
+          "a broad spectrum of interests",
+          "a wide spectrum of styles",
+          "the visible spectrum"
+        ],
+        "synonyms": [],
+        "word_families": [],
+        "usage_note": "a spectrum of + danh từ; nghĩa vật lý khác với nghĩa phạm vi trừu tượng.",
+        "example": "The exhibition presents a broad spectrum of artistic styles.",
+        "example_translation": "Triển lãm giới thiệu nhiều phong cách nghệ thuật đa dạng."
+      }
+    }
+  ],
+  "identityIssues": [
+    {
+      "row": 116,
+      "word": "fashion",
+      "pos": "adj.",
+      "topic": "Museums",
+      "source": "https://dictionary.cambridge.org/dictionary/english/fashion",
+      "issue": "Current meaning is noun; fashion as noun modifier does not make it an adjective. Do not mutate identity without approved migration. Compare fashionable."
+    }
+  ]
+}

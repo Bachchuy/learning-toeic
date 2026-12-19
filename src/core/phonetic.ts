@@ -447,7 +447,8 @@ export function resolvePhonetic(
       if (tokenIpa) {
         resolvedTokens.push(tokenIpa);
       } else {
-        resolvedTokens.push(token);
+        // Never label a mixture of spelling and IPA as a full transcription.
+        return "";
       }
     }
 

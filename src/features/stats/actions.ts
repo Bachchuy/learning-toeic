@@ -71,6 +71,7 @@ export interface DashboardSummaryResult {
   practiceAvailability: Record<string, number> | null;
   dueCardsCount: number;
   totalReviewCardsCount?: number;
+  newReviewCardsCount?:number|null;
   recommendedTopic: TopicMasteryItem | null;
   topAttentionTopics: TopicMasteryItem[];
   totalQuestionsAnswered: number;
@@ -223,7 +224,7 @@ export async function getReviewAnalyticsAction():Promise<ReviewAnalyticsResult>{
   const cutoff=new Date(now.getTime()+7*86400000).toISOString();
   const base=()=>supabase.from("review_cards").select("id",{count:"exact",head:true}).eq("user_id",user.id);
   const [total,due,upcoming]=await Promise.all([
-    base(),base().lte("due",now.toISOString()),base().gt("due",now.toISOString()).lte("due",cutoff),
+    base(),base().neq("state",0).lte("due",now.toISOString()),base().neq("state",0).gt("due",now.toISOString()).lte("due",cutoff),
   ]);
   if(total.error||due.error||upcoming.error||total.count===null||due.count===null||upcoming.count===null)
     return {total:null,dueNow:null,nextSevenDays:null,error:"Không thể tải đầy đủ lịch ôn."};
@@ -307,6 +308,7 @@ export async function getDashboardSummaryAction(): Promise<DashboardSummaryResul
     activity,
     dueCardsRes,
     totalReviewCardsRes,
+    newReviewCardsRes,
     reviewedTodayRes,
     streak,
     targetScore,
@@ -315,11 +317,12 @@ export async function getDashboardSummaryAction(): Promise<DashboardSummaryResul
     getSkillMasteryStatsAction(),
     getDailyActivityStatsAction(),
     user
-      ? scopedCardCount().lte("due", nowIso)
+      ? scopedCardCount().neq("state",0).lte("due", nowIso)
       : Promise.resolve({ count: 0, error: null }),
     user
       ? scopedCardCount()
       : Promise.resolve({ count: 0, error: null }),
+    user ? scopedCardCount().eq("state",0) : Promise.resolve({count:0,error:null}),
     user
       ? supabase
           .from("card_reviews")
@@ -389,6 +392,7 @@ export async function getDashboardSummaryAction(): Promise<DashboardSummaryResul
     practiceAvailability,
     dueCardsCount,
     totalReviewCardsCount,
+    newReviewCardsCount:itNotebook.error||newReviewCardsRes.error?null:newReviewCardsRes.count,
     recommendedTopic: masteryStats.weakestTopic,
     topAttentionTopics,
     totalQuestionsAnswered: masteryStats.totalAttempts,

@@ -1,0 +1,169 @@
+[
+  {
+    "row": 165,
+    "word": "inconsiderately",
+    "pos": "adv.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, pp. 161–163",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Một cách thiếu ý tứ, không quan tâm đến người khác",
+      "explanation": "Hành động không để ý đến sự bất tiện hoặc cảm xúc của người khác.",
+      "collocations": [
+        "act inconsiderately",
+        "behave inconsiderately",
+        "inconsiderately schedule a meeting"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "adjective",
+          "word": "inconsiderate",
+          "meaning_vi": "thiếu ý tứ"
+        },
+        {
+          "pos": "noun",
+          "word": "inconsiderateness",
+          "meaning_vi": "sự thiếu ý tứ"
+        }
+      ],
+      "usage_note": "Không đồng nghĩa carelessly (bất cẩn).",
+      "example_translation": "Người quản lý thiếu ý tứ khi xếp lịch họp vào cuối chiều thứ Sáu.",
+      "example": "The manager inconsiderately scheduled the meeting for late Friday afternoon."
+    },
+    "original_example_translation": "Người giám đốc sơ suất lên lịch họp vào cuối buổi chiều thứ Sáu."
+  },
+  {
+    "row": 166,
+    "word": "lobby",
+    "pos": "n.",
+    "topic": "Property & Departments",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 26, p. 161",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Sảnh, khu vực chờ",
+      "explanation": "Khu vực gần lối vào của một tòa nhà, thường dùng để tiếp đón hoặc chờ.",
+      "collocations": [
+        "hotel lobby",
+        "busy lobby",
+        "building lobby"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "lobby là sảnh; corridor là hành lang.",
+      "example_translation": "Khu vực lễ tân được chuyển từ sảnh tòa nhà lên tầng ba.",
+      "example": "The reception area was moved from the lobby of the building to the third floor."
+    },
+    "original_example_translation": "Khu vực tiếp tân đã được chuyển từ hành lang của tòa nhà lên tầng ba."
+  },
+  {
+    "row": 225,
+    "word": "get in touch",
+    "pos": "v.",
+    "topic": "Conference",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 5, pp. 25–30",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Liên lạc, liên hệ",
+      "explanation": "Thiết lập liên lạc với một người hoặc tổ chức.",
+      "collocations": [
+        "get in touch with a manager",
+        "get in touch with a colleague",
+        "get in touch by email"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "get in touch with + người; keep in touch = giữ liên lạc.",
+      "example_translation": "Ngay khi đến khách sạn, chúng tôi sẽ liên hệ với quản lý về những vị khách đến bất ngờ.",
+      "example": "As soon as we arrive at the hotel, we will get in touch with the manager about the unexpected guests."
+    },
+    "original_example_translation": "Ngay khi chúng tôi đến khách sạn, chúng tôi sẽ liên hệ với giám đốc về những vị khách không mời mà đến."
+  },
+  {
+    "row": 271,
+    "word": "bring up",
+    "pos": "phr. v.",
+    "topic": "Board Meeting & Committees",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 27, p. 167",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Nêu ra, đề cập đến; hiển thị",
+      "explanation": "Đưa một vấn đề ra thảo luận; trong ngữ cảnh giao diện, mở hoặc hiển thị nội dung.",
+      "collocations": [
+        "bring up an issue",
+        "bring up a topic",
+        "bring up a concern"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "Trong cuộc họp: bring up a topic. Ví dụ cũ dùng nghĩa hiển thị menu, không phải nêu vấn đề.",
+      "example_translation": "Bạn có thể mở lại menu chính được không?",
+      "example": "Can you bring up the main menu again?"
+    },
+    "original_example_translation": "Bạn có thể đưa lại thực đơn cho tôi xem được không ?"
+  },
+  {
+    "row": 442,
+    "word": "charge",
+    "pos": "v.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–120",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Tính phí, thu tiền",
+      "explanation": "Yêu cầu thanh toán một khoản tiền cho hàng hóa hoặc dịch vụ.",
+      "collocations": [
+        "charge a fee",
+        "charge for repairs",
+        "charge a customer"
+      ],
+      "synonyms": [],
+      "word_families": [],
+      "usage_note": "charge someone an amount for something; charge cũng là danh từ chỉ khoản phí.",
+      "example_translation": "Họ tính bao nhiêu tiền cho việc sửa chữa?",
+      "example": "What did they charge for the repairs?"
+    },
+    "original_example_translation": "Họ đã tính phí gì cho việc sửa chữa?"
+  },
+  {
+    "row": 448,
+    "word": "impose",
+    "pos": "v.",
+    "topic": "Invoice",
+    "source": "https://notebooklm.google.com/notebook/d258e7e8-1b3b-4eed-aa28-945e601fb83e",
+    "source_id": "b2430a9f-299e-4c08-95ac-050a9bd7dfb7",
+    "source_locator": "Lesson 19, pp. 115–117",
+    "evidence": "notebooklm-source-query-retrieved",
+    "patch": {
+      "meaning": "Áp đặt, áp dụng bắt buộc",
+      "explanation": "Buộc người khác tuân theo quy định hoặc chịu một khoản phí.",
+      "collocations": [
+        "impose a surcharge",
+        "impose a fine",
+        "impose a tax"
+      ],
+      "synonyms": [],
+      "word_families": [
+        {
+          "pos": "noun",
+          "word": "imposition",
+          "meaning_vi": "sự áp đặt"
+        }
+      ],
+      "usage_note": "impose X on Y = áp X lên Y; chủ ngữ là bên áp đặt, không phải bên chịu phí.",
+      "example_translation": "Công ty sẽ áp phụ phí đối với mọi mặt hàng bị trả lại.",
+      "example": "The company will impose a surcharge for any items returned."
+    },
+    "original_example_translation": "Công ty phải chịu một khoản phí tổn thêm với bất kỳ sản phẩm nào bị trả lại."
+  }
+]
