@@ -1,5 +1,5 @@
 import {describe, it, expect} from "vitest";
-import batch from "../../docs/V02B_BATCH01.json";
+import batch from "../../docs/data/vocab-recovery/V02B_BATCH01.json";
 import {CURATED_DECKS} from "@/data/curated-decks";
 import {hasTemplateEnrichment, learningMetadata} from "./vocab-content-quality";
 

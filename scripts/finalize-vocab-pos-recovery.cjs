@@ -1,7 +1,7 @@
 const fs=require("node:fs"),path=require("node:path");
 const root=path.join(__dirname,".."),p=path.join(root,"src/data/curated-decks/essential-600-words.json");
-const ledger=path.join(root,"docs/V02B_BATCH14.json");
-const prior=path.join(root,"docs/V02B_BATCH13.json");
+const ledger=path.join(root,"docs/data/vocab-recovery/V02B_BATCH14.json");
+const prior=path.join(root,"docs/data/vocab-recovery/V02B_BATCH13.json");
 const raw=fs.readFileSync(p,"utf8"),items=JSON.parse(raw),batch13=JSON.parse(fs.readFileSync(prior,"utf8"));
 const defs=[
 {row:116,word:"fashion",pos:"adj.",topic:"Museums",corrected_pos:"n.",source:"https://dictionary.cambridge.org/dictionary/english/fashion",patch:{meaning:"Thời trang, mốt; phong cách",explanation:"Xu hướng hoặc phong cách được ưa chuộng trong một thời kỳ.",collocations:["in fashion","out of fashion","fashion industry"],synonyms:[],word_families:[{pos:"adjective",word:"fashionable",meaning_vi:"hợp thời trang"}],usage_note:"fashion là danh từ trong nghĩa này; fashionable là tính từ. out of fashion = lỗi thời."}},

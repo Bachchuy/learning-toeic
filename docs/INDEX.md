@@ -294,46 +294,46 @@ Môi trường / local / staging / production / .env.example
 
 ```
 Kiểm toán WP-00 ngày 10/12/2026 (baseline mới, QA-01 và đề xuất cải tiến)
-  └─► WP00_BASELINE_2026-12-10.md
+  └─► workpackages/WP00_BASELINE_2026-12-10.md
 
 WP-05 — Grammar Learning UX, design gate và bằng chứng kiểm thử
-  └─► WP05_GRAMMAR_UX.md
+  └─► workpackages/WP05_GRAMMAR_UX.md
 
 WP-06 — Reading & Exam UX, design gate và bằng chứng kiểm thử
-  └─► WP06_READING_EXAM_UX.md
+  └─► workpackages/WP06_READING_EXAM_UX.md
 
 WP-07 — Adaptive Learning Intelligence, chính sách đề xuất và kiểm thử
-  └─► WP07_ADAPTIVE_LEARNING.md
+  └─► workpackages/WP07_ADAPTIVE_LEARNING.md
 
 WP-08 — Learning Analytics, định nghĩa chỉ số và bằng chứng kiểm thử
-  └─► WP08_LEARNING_ANALYTICS.md
+  └─► workpackages/WP08_LEARNING_ANALYTICS.md
 
 WP-09 — Listening Studio, kho bài mẫu và bằng chứng kiểm thử
-  └─► WP09_LISTENING_STUDIO.md
+  └─► workpackages/WP09_LISTENING_STUDIO.md
 
 WP-10 — Guided Tutor, gợi mở và đối chiếu lời giải
-  └─► WP10_GUIDED_TUTOR.md
+  └─► workpackages/WP10_GUIDED_TUTOR.md
 
 WP-11 — Release & Compliance: tổng nghiệm thu, release gates và quyền học liệu
-  └─► WP11_RELEASE_COMPLIANCE.md
+  └─► workpackages/WP11_RELEASE_COMPLIANCE.md
   └─► CONTENT_RIGHTS_REGISTER.md
 
 RC-02 / RC-03 — vòng đời dữ liệu, kiểm thử phát hành local và benchmark
-  └─► RC02_PRIVACY_LIFECYCLE.md
-  └─► RC03_LOCAL_RELEASE_GATE.md
+  └─► workpackages/RC02_PRIVACY_LIFECYCLE.md
+  └─► workpackages/RC03_LOCAL_RELEASE_GATE.md
 
 RC1 — Colorful Learning Studio · Figma reference + visual refinement
-  └─► RC_UI_COLOR_MOTION.md
+  └─► workpackages/RC_UI_COLOR_MOTION.md
 
 Focused Learning System — approved master plan and P0/P1 evidence
-  └─► FOCUSED_LEARNING_SYSTEM.md
-  └─► RC07_FOCUSED_STUDY.md
+  └─► workpackages/FOCUSED_LEARNING_SYSTEM.md
+  └─► workpackages/RC07_FOCUSED_STUDY.md
 
 Kế hoạch phục hồi sau kiểm toán (APPROVED — Batch 0 → Batch 8 & chỉ mục bằng chứng)
   └─► RECOVERY_PLAN.md
 
 Báo cáo tổng hợp toàn trình từ ngày đầu đến hiện tại (Audit → Batch 8)
-  └─► PROGRESS_REPORT_2026-11-19.md
+  └─► workpackages/PROGRESS_REPORT_2026-11-19.md
 
 Lộ trình M0-M13 / milestone / giờ ước tính / lỗi hay gặp
   └─► 07-roadmap.md  §7
@@ -461,22 +461,22 @@ task-execution     Quy trình làm việc chuẩn SOP 5 bước (Analyze → Pla
 *INDEX tạo: 25/10/2026 · Cập nhật khi có quyết định mới trong `03-decisions/`*
 
 Visual Learning V2 — visual-first grammar workspace
-  └─► VISUAL_LEARNING_V2.md
+  └─► workpackages/VISUAL_LEARNING_V2.md
 
 Visual Learning V3 — multimodal study pass
-  └─► VISUAL_LEARNING_V3.md
+  └─► workpackages/VISUAL_LEARNING_V3.md
 
 Visual Asset Factory — original vocabulary illustrations
-  └─► VISUAL_ASSET_FACTORY.md
+  └─► workpackages/VISUAL_ASSET_FACTORY.md
 
 Visual Learning Engine — VL-01–04
-  └─► VISUAL_LEARNING_ENGINE.md
+  └─► workpackages/VISUAL_LEARNING_ENGINE.md
 
 Visual Learning Experience V2 — scene, grammar and guided journey
-  └─► VISUAL_LEARNING_EXPERIENCE_V2.md
+  └─► workpackages/VISUAL_LEARNING_EXPERIENCE_V2.md
 
 Grammar Golden Reference — Word Form đã duyệt, chuẩn tương tác và nghiệm thu
-  └─► GRAMMAR_GOLDEN_REFERENCE.md
+  └─► workpackages/GRAMMAR_GOLDEN_REFERENCE.md
 
 Tenses Golden Reference — kiểm toán T0 và lộ trình cải tiến
-  └─► TENSES_GOLDEN_REFERENCE_PLAN.md
+  └─► workpackages/TENSES_GOLDEN_REFERENCE_PLAN.md

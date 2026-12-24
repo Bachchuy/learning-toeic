@@ -6,7 +6,7 @@
 
 - `src/` và test hiện tại là bằng chứng về cấu trúc mã trong working tree; route-feature bên dưới dựa trên App Router và import đang có, không khẳng định route nào đã được nghiệm thu production.
 - Với yêu cầu nghiệp vụ/quyết định: bắt đầu từ [`docs/INDEX.md`](INDEX.md), [`PROJECT_CONTEXT.md`](../PROJECT_CONTEXT.md), `docs/03-decisions/`, và spec liên quan.
-- Với trạng thái release và quyền học liệu: xem [`docs/WP11_RELEASE_COMPLIANCE.md`](WP11_RELEASE_COMPLIANCE.md) và [`docs/CONTENT_RIGHTS_REGISTER.md`](CONTENT_RIGHTS_REGISTER.md). Báo cáo đó là trạng thái được ghi nhận, không tự chứng minh production hiện tại.
+- Với trạng thái release và quyền học liệu: xem [`docs/workpackages/WP11_RELEASE_COMPLIANCE.md`](workpackages/WP11_RELEASE_COMPLIANCE.md) và [`docs/CONTENT_RIGHTS_REGISTER.md`](CONTENT_RIGHTS_REGISTER.md). Báo cáo đó là trạng thái được ghi nhận, không tự chứng minh production hiện tại.
 - Các thư mục `docs/qa/` là evidence/capture/log theo đợt. Không dùng ảnh/log riêng lẻ làm căn cứ rằng tính năng hiện tại đã pass; đọc báo cáo chiến dịch gần nhất và kiểm tra test/runtime hiện tại.
 
 ## Lối vào sản phẩm: route → feature

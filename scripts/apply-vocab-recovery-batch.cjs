@@ -5,7 +5,7 @@ const name=process.argv[2];
 if(!/^V02B_BATCH\d{2}\.json$/.test(name??""))throw Error("Expected V02B_BATCHnn.json");
 const p=path.join(root,"src/data/curated-decks/essential-600-words.json");
 const raw=fs.readFileSync(p,"utf8"),items=JSON.parse(raw);
-const batch=JSON.parse(fs.readFileSync(path.join(root,"docs",name),"utf8"));
+const batch=JSON.parse(fs.readFileSync(path.join(root,"docs/data/vocab-recovery",name),"utf8"));
 const templates=new Set(["factor|element|aspect|component","handle|manage|perform|execute","suitable|standard|proper|effective"]);
 const allowed=new Set(["meaning","explanation","example","example_translation","word_families","collocations","synonyms","usage_note"]);
 const seen=new Set(),render=x=>JSON.stringify(x,null,2).split("\n").map(l=>"  "+l).join("\n");let s=raw;

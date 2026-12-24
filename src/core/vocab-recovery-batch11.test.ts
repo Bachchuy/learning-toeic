@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import batch from "../../docs/V02B_BATCH11.json";
-import previous from "../../docs/V02B_BATCH10.json";
+import batch from "../../docs/data/vocab-recovery/V02B_BATCH11.json";
+import previous from "../../docs/data/vocab-recovery/V02B_BATCH10.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
 import { hasTemplateEnrichment, learningMetadata } from "./vocab-content-quality";
 

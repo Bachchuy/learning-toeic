@@ -4,7 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 URL="https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict"
 LICENSE="https://raw.githubusercontent.com/cmusphinx/cmudict/master/LICENSE"
 P=ROOT/"src/data/curated-decks/it-vocab.json"
-DOC=ROOT/"docs"
+DOC=ROOT/"docs/data/vocab-recovery"
 temp=ROOT/"scripts/v02c-cmu-temp.dict"
 raw=temp.read_bytes() if temp.exists() else urllib.request.urlopen(URL,timeout=30).read()
 d=collections.defaultdict(list)

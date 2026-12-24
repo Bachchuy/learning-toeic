@@ -79,15 +79,15 @@ Dùng bản PDF do chủ dự án cung cấp, Raymond Murphy, *English Grammar i
 
 | Màn hình | Trước 360 | Sau 360 | Sau 768 | Trước 1280 | Sau 1280 |
 |---|---|---|---|---|---|
-| Thời lượng và số lượng | [Trước 360](tenses-review/before-pres_perf_cont_vs_pres_perf-intro-360.jpg) | [Sau 360](tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-360.jpg) | [Sau 768](tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-768.jpg) | [Trước 1280](tenses-review/before-pres_perf_cont_vs_pres_perf-intro-1280.jpg) | [Sau 1280](tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-1280.jpg) |
-| Sự kiện xen vào | [Trước 360](tenses-review/before-sequence-4-360.jpg) | [Sau 360](tenses-review/preview-sequence-4-360.jpg) | [Sau 768](tenses-review/preview-sequence-4-768.jpg) | [Trước 1280](tenses-review/before-sequence-4-1280.jpg) | [Sau 1280](tenses-review/preview-sequence-4-1280.jpg) |
-| Khoảng đã khép | [Trước 360](tenses-review/before-trap-2-360.jpg) | [Sau 360](tenses-review/preview-trap-2-360.jpg) | [Sau 768](tenses-review/preview-trap-2-768.jpg) | [Trước 1280](tenses-review/before-trap-2-1280.jpg) | [Sau 1280](tenses-review/preview-trap-2-1280.jpg) |
+| Thời lượng và số lượng | [Trước 360](../tenses-review/before-pres_perf_cont_vs_pres_perf-intro-360.jpg) | [Sau 360](../tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-360.jpg) | [Sau 768](../tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-768.jpg) | [Trước 1280](../tenses-review/before-pres_perf_cont_vs_pres_perf-intro-1280.jpg) | [Sau 1280](../tenses-review/preview-pres_perf_cont_vs_pres_perf-intro-1280.jpg) |
+| Sự kiện xen vào | [Trước 360](../tenses-review/before-sequence-4-360.jpg) | [Sau 360](../tenses-review/preview-sequence-4-360.jpg) | [Sau 768](../tenses-review/preview-sequence-4-768.jpg) | [Trước 1280](../tenses-review/before-sequence-4-1280.jpg) | [Sau 1280](../tenses-review/preview-sequence-4-1280.jpg) |
+| Khoảng đã khép | [Trước 360](../tenses-review/before-trap-2-360.jpg) | [Sau 360](../tenses-review/preview-trap-2-360.jpg) | [Sau 768](../tenses-review/preview-trap-2-768.jpg) | [Trước 1280](../tenses-review/before-trap-2-1280.jpg) | [Sau 1280](../tenses-review/preview-trap-2-1280.jpg) |
 
-![Đối chiếu tương lai hoàn thành ở 1280px](tenses-review/preview-future_cont_vs_future_perf-intro-1280.jpg)
+![Đối chiếu tương lai hoàn thành ở 1280px](../tenses-review/preview-future_cont_vs_future_perf-intro-1280.jpg)
 
 | Chọn khoảng thời gian | Mở liên kết nghi vấn cũ |
 |---|---|
-| ![Hai giờ tính từ 8 giờ](tenses-review/preview-duration-360.jpg) | ![Dạng nghi vấn quá khứ đơn](tenses-review/preview-past_simple-question-360.jpg) |
+| ![Hai giờ tính từ 8 giờ](../tenses-review/preview-duration-360.jpg) | ![Dạng nghi vấn quá khứ đơn](../tenses-review/preview-past_simple-question-360.jpg) |
 
 ## Chất lượng và giới hạn
 
@@ -110,7 +110,7 @@ Sau khi giảm khoảng cách trên các màn Tenses mới, ở 360 × 740 phầ
 - `src/features/learn/components/` gồm `inline-english.tsx`, `lesson-detail-cards.tsx`, `lesson-exercise-card.tsx`, `lesson-guided-flow.tsx`, `lesson-theory-sections.tsx`, `present-continuous-notes.tsx`, `present-simple-study.tsx`, `tense-answer.tsx`, `tense-matrix.tsx`, `tense-situations.tsx`, `tense-visual.tsx`. Thay đổi ở mẫu Hiện tại đơn chỉ cấp chỗ hiển thị trục cho chế độ tra cứu.
 - `src/features/learn/lib/` gồm `lesson-flow.ts`, `lesson-tutor.ts`, `playground.ts`.
 - `tests/` gồm `semantic-highlights.test.ts`, `tense-matrix.test.ts`, `tenses-journey.test.ts`, `tutor-curriculum.test.ts`.
-- `scripts/preview-tenses.ts`, `docs/TENSES_GOLDEN_REFERENCE_PLAN.md` và 18 ảnh minh chứng trong `docs/tenses-review/`.
+- `scripts/preview-tenses.ts`, `docs/workpackages/TENSES_GOLDEN_REFERENCE_PLAN.md` và 18 ảnh minh chứng trong `docs/tenses-review/`.
 
 Các thay đổi có sẵn ở `e2e/authenticated-golden-paths.spec.ts`, `grammar-formula.tsx`, `tests/focused-study.test.ts`, `presentSimpleTeaching.ts` và `tests/present-simple-teaching.test.ts` nằm ngoài danh sách sửa của đợt này. Giữ nguyên dữ liệu và tiêu đề dùng chung của các chủ điểm khác, API, xác thực, schema và cách lưu tiến độ.
 

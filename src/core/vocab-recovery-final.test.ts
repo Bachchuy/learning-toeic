@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import batch12 from "../../docs/V02B_BATCH12.json";
-import batch13 from "../../docs/V02B_BATCH13.json";
-import batch14 from "../../docs/V02B_BATCH14.json";
+import batch12 from "../../docs/data/vocab-recovery/V02B_BATCH12.json";
+import batch13 from "../../docs/data/vocab-recovery/V02B_BATCH13.json";
+import batch14 from "../../docs/data/vocab-recovery/V02B_BATCH14.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
 import { hasTemplateEnrichment } from "./vocab-content-quality";
 
