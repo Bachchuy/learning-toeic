@@ -92,7 +92,7 @@
 - **Pure Core:** Added [src/core/examListening.ts](../src/core/examListening.ts) (`flattenListeningContent`, `evaluateListeningExam` with Part 2 `0..2` bounds + F2 anti-oracle + `estimateListeningScore`, `getListeningProficiencyLevel`) & [src/core/examListening.test.ts](../src/core/examListening.test.ts) (`4` tests).
 - **Server Actions & Route:** Updated [src/features/exam/types.ts](../src/features/exam/types.ts) & [src/features/exam/actions.ts](../src/features/exam/actions.ts) with `getListeningExamAction` (DB-only per `MD-06`), `submitListeningExamAction`, and `examMode` (`"reading" | "listening" | "full"`) in `getExamHistoryAction`; added [src/app/exam/[slug]/listening/page.tsx](../src/app/exam/[slug]/listening/page.tsx).
 - **Listening UI:** Added [listening-audio-player.tsx](../src/features/exam/components/listening-audio-player.tsx) (`audioUrl` + `en-US` Web Speech speaker differentiation + `0.85x/1x/1.15x` + `/api/audio/tts` fallback), [listening-exam-simulator.tsx](../src/features/exam/components/listening-exam-simulator.tsx) (45m timer, Part 1–4 navigator, optional self-study transcript toggle OFF by default), and [listening-result-view.tsx](../src/features/exam/components/listening-result-view.tsx); updated [exam-list-view.tsx](../src/features/exam/components/exam-list-view.tsx) with Listening CTA & Listening/Reading history badges.
-- **Full Progress Report (Day 1 to Present):** [docs/PROGRESS_REPORT_2026-11-19.md](../docs/PROGRESS_REPORT_2026-11-19.md).
+- **Full Progress Report (Day 1 to Present):** [docs/workpackages/PROGRESS_REPORT_2026-11-19.md](../docs/workpackages/PROGRESS_REPORT_2026-11-19.md).
 
 ### Batch 8 Đợt D — Vocab 3-State FSRS Progress, Free Review (`studyAll=true`), Precision Swiss UI/UX & Customization Linkage (`READY_FOR_REVIEW`)
 - **Fixed `/vocab` False `"Đã ôn xong"` (`100%`) Bug & Added 1-Click Auto-Import:**
@@ -132,7 +132,7 @@ Checks re-run strictly after all code and documentation edits:
 - `npm run lint`: **PASS** (exit 0, 0 errors, 0 warnings)
 - `npm run test` (`RUN_LIVE_DB_TESTS=0`): **PASS** (exit 0, offline mode — **38/38 files**, **290 passed | 16 skipped (306)**; 16 live DB tests in `tests/remediation-integration.test.ts` safely skipped offline by `Batch 0` guard; includes real React 19 + real headless Chromium suites in `src/features/exam/components/listening-audio-player.test.ts` and `src/features/review/review-filter-sync.test.ts`)
 - `git diff --check`: **PASS** (exit 0 — 0 unstaged whitespace defects)
-- `git diff --cached --check`: **EXIT 2** (staged **documentation whitespace only** — pre-existing two-space Markdown hard line breaks in `.ai/HANDOFF.md`, `PROJECT_CONTEXT.md`, `docs/PROGRESS_REPORT_2026-11-19.md`, `docs/RECOVERY_PLAN.md` plus trailing blank line at EOF in 14 historical `docs/*.md` files; **0 functional code defects**)
+- `git diff --cached --check`: **EXIT 2** (staged **documentation whitespace only** — pre-existing two-space Markdown hard line breaks in `.ai/HANDOFF.md`, `PROJECT_CONTEXT.md`, `docs/workpackages/PROGRESS_REPORT_2026-11-19.md`, `docs/RECOVERY_PLAN.md` plus trailing blank line at EOF in 14 historical `docs/*.md` files; **0 functional code defects**)
 - `npm run build`: **NOT RUN** in these targeted remediation waves (passed in preceding Batch 8 wave)
 - `npm audit --omit=dev` (verified prior wave): **PASS** (`found 0 vulnerabilities`, exit 0)
 
@@ -251,7 +251,7 @@ Checks re-run strictly after all code and documentation edits:
 ### Known Limitations & How to Verify on GitHub
 - **Unrecoverable deleted DB history:** Any user profiles/attempts from the previously deleted Supabase project cannot be recovered.
 - **GitHub Actions pending push & Secrets:** Neither `.github/workflows/ci.yml` nor the scheduled `.github/workflows/refine-explanations.yml` can execute on GitHub until committed/pushed and GitHub Repository Secrets (`GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, or `ENV_LOCAL`) are updated to match `etcpholhbhtpttbuackx` and the new Gemini key.
-- **Local secrets & raw dataset hygiene:** `.env.local` and `toeic_test_raw.json` are gitignored and must never be committed.
+- **Local secrets & raw dataset hygiene:** `.env.local` and `data/raw/toeic_test_raw.json` are gitignored and must never be committed.
 - **How to verify:** Push commits, inspect the `Typecheck & Tests` job in GitHub Actions to verify Playwright Chromium tests pass, and trigger `Refine Question Explanations (Gemini AI)` via `workflow_dispatch` with a small `limit` (e.g., `5`) before relying on the daily `07:30 VN` (`30 0 * * *` UTC) cron.
 
 ---

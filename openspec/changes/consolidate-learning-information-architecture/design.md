@@ -2,7 +2,7 @@
 
 ## Context
 
-Xem `proposal.md` về động lực và `specs/learning-navigation/spec.md` về hợp đồng hành vi. Quan sát hiện tại: `src/app` có route riêng cho `/learn`, `/practice`, `/reading`, `/listening`, `/exam`, `/vocab`, `/review`, `/stats`; `src/features` đã chia theo miền (trong đó `learn` và `vocab` có nhiều file); `AppNav` đang có thay đổi chưa commit cho 6 mục mobile. Tài liệu thiết kế được chỉ mục trong `docs/INDEX.md` quy định mobile bottom nav 4 tab. `docs/V01_VOCABULARY_HUB.md` ghi nhận hub từ vựng đã có Today/Explore/My Words và giữ route FSRS; `docs/V06C_UX_GATE.md` mô tả các khu thực hành liên quan cùng kết quả UX gate. Không coi những báo cáo lịch sử này là bằng chứng cho trạng thái runtime hiện tại.
+Xem `proposal.md` về động lực và `specs/learning-navigation/spec.md` về hợp đồng hành vi. Quan sát hiện tại: `src/app` có route riêng cho `/learn`, `/practice`, `/reading`, `/listening`, `/exam`, `/vocab`, `/review`, `/stats`; `src/features` đã chia theo miền (trong đó `learn` và `vocab` có nhiều file); `AppNav` đang có thay đổi chưa commit cho 6 mục mobile. Tài liệu thiết kế được chỉ mục trong `docs/INDEX.md` quy định mobile bottom nav 4 tab. `docs/workpackages/V01_VOCABULARY_HUB.md` ghi nhận hub từ vựng đã có Today/Explore/My Words và giữ route FSRS; `docs/workpackages/V06C_UX_GATE.md` mô tả các khu thực hành liên quan cùng kết quả UX gate. Không coi những báo cáo lịch sử này là bằng chứng cho trạng thái runtime hiện tại.
 
 Ràng buộc: bảo toàn mọi thay đổi trong working tree; không sửa/xóa tài liệu và code chưa theo dõi ngoài phạm vi đã thống nhất; giữ route/query hiện tại, auth, zero-answer-leak, RLS, validation, ARM/FSRS, core thuần, tokens và 1 primary action/màn. Không đổi schema, API, dependency hoặc dữ liệu học liệu.
 

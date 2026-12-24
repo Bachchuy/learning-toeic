@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import ledger from "../../docs/V02C_IPA_LEDGER.json";
+import ledger from "../../docs/data/vocab-recovery/V02C_IPA_LEDGER.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
 import { resolvePhonetic } from "./phonetic";
 

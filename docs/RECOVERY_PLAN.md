@@ -1,7 +1,7 @@
 # RECOVERY_PLAN.md — Approved Post-Audit Recovery Plan & Evidence Index
 
 > **Layer:** Layer 2 (Active Execution Plan).  
-> **Approval Status:** Recovery plan **APPROVED** (2026-11-19) incorporating all 7 adversarial review corrections (`MD-01..MD-07`). **Current Execution Status:** **Batches 0–8 (Đợt A, Đợt B, Đợt C)** + **F1** migrations (`20261119000001`, `20261119000002`) + **F5** Dashboard UI/UX Refresh all `READY_FOR_REVIEW`; báo cáo tổng kết từ đầu tại [PROGRESS_REPORT_2026-11-19.md](PROGRESS_REPORT_2026-11-19.md).  
+> **Approval Status:** Recovery plan **APPROVED** (2026-11-19) incorporating all 7 adversarial review corrections (`MD-01..MD-07`). **Current Execution Status:** **Batches 0–8 (Đợt A, Đợt B, Đợt C)** + **F1** migrations (`20261119000001`, `20261119000002`) + **F5** Dashboard UI/UX Refresh all `READY_FOR_REVIEW`; báo cáo tổng kết từ đầu tại [PROGRESS_REPORT_2026-11-19.md](workpackages/PROGRESS_REPORT_2026-11-19.md).  
 > **Base Commit:** `main` @ `adc8b7e`.  
 > **Usage Rule:** Read [PROJECT_CONTEXT.md](../PROJECT_CONTEXT.md) first, then read **only the active batch** below before loading related specs and source files.
 

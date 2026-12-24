@@ -8,6 +8,9 @@ export default defineConfig({
     // Application tests only; agent plugins have their own test runners.
     include: ["src/**/*.{test,spec}.{ts,tsx}", "tests/**/*.{test,spec}.{ts,tsx}"],
     exclude: ["e2e/**", "node_modules/**"],
+    // Cap parallel Chromium browser suites to prevent worker/afterAll starvation.
+    maxWorkers: 4,
+    hookTimeout: 30000,
   },
   resolve: {
     alias: {

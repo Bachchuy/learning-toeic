@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "skills/**",
     "archive/**",
     "scripts/**",
+    // Local scratch (legacy one-off scripts, screenshots): not product code.
+    "_scratch/**",
   ]),
 ]);
 
