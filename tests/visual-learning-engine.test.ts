@@ -70,8 +70,8 @@ describe("Visual Learning Engine browser",()=>{
       await page.setContent('<html lang="vi"><head><title>Visual Learning Engine</title></head><body><div id="root"></div></body></html>');
       await page.addStyleTag({content:css});await page.addScriptTag({content:script});
       await page.getByRole("button",{name:"Bắt đầu luyện"}).waitFor();
-      expect(await page.getByLabel("Bối cảnh").locator('option[value="technology"]').count()).toBe(0);
-      await page.getByLabel("Bối cảnh").selectOption("services");
+      expect(await page.getByLabel("Bối cảnh",{exact:true}).locator('option[value="technology"]').count()).toBe(0);
+      await page.getByLabel("Bối cảnh",{exact:true}).selectOption("services");
       await page.getByRole("button",{name:"Bắt đầu luyện"}).click();
       const pool=visualPool("services",false);
       for(let i=0;i<pool.length;i++){
@@ -91,7 +91,7 @@ describe("Visual Learning Engine browser",()=>{
       expect(await page.getByText("1/"+pool.length,{exact:true}).count()).toBe(1);
       const modes=page.getByRole("group",{name:"Chế độ học"});
       await modes.getByRole("button",{name:/Khám phá bối cảnh/}).click();
-      await page.getByLabel("Bối cảnh").selectOption("all");
+      await page.getByLabel("Bối cảnh",{exact:true}).selectOption("all");
       const first=page.getByRole("button",{name:/Mở từ/}).first();
       await first.click();
       await page.getByRole("button",{expanded:true}).getByText("train",{exact:true}).waitFor();
@@ -99,7 +99,7 @@ describe("Visual Learning Engine browser",()=>{
       await page.getByRole("button",{name:"Tiếp",exact:true}).click();
       await page.getByText("2/13",{exact:true}).waitFor();
       await modes.getByRole("button",{name:/Nhìn hình nhớ từ/}).click();
-      await page.getByLabel("Bối cảnh").selectOption("services");
+      await page.getByLabel("Bối cảnh",{exact:true}).selectOption("services");
       await page.getByRole("button",{name:"Bắt đầu luyện"}).click();
       const svg=page.getByRole("img").first();
       await svg.waitFor();

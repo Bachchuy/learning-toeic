@@ -75,7 +75,7 @@ createRoot(document.getElementById("root")!).render(<App/>);`,[shim]);browser=aw
      }
     }
    }
-   fs.writeFileSync(path.join(out,"metrics-"+width+".json"),JSON.stringify(checks,null,2));
+   fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,"metrics-"+width+".json"),JSON.stringify(checks,null,2));
    expect(checks.filter(m=>m.overflow>1||m.docOverflow>1||m.footerBottom-m.viewport>1)).toEqual([]);
    console.log("P05 sampled "+checks.length+" screens at "+width+"px; min pane "+Math.min(...checks.map(m=>m.height))+"px; max pane overflow "+Math.max(...checks.map(m=>m.overflow))+"px; max document overflow "+Math.max(...checks.map(m=>m.docOverflow))+"px; max footer clipping "+Math.max(...checks.map(m=>m.footerBottom-m.viewport))+"px");
    expect(errors).toEqual([]);
