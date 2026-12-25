@@ -329,6 +329,9 @@ Focused Learning System — approved master plan and P0/P1 evidence
   └─► workpackages/FOCUSED_LEARNING_SYSTEM.md
   └─► workpackages/RC07_FOCUSED_STUDY.md
 
+V06D — UX Polish & Integration Gate (Phase 2: V06C rooms, exam copy, a11y)
+  └─► workpackages/V06D_UX_INTEGRATION_GATE.md
+
 Kế hoạch phục hồi sau kiểm toán (APPROVED — Batch 0 → Batch 8 & chỉ mục bằng chứng)
   └─► RECOVERY_PLAN.md
 

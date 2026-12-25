@@ -34,6 +34,7 @@ describe("V05D reading",()=>{
  const audit=async()=>{expect(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true);const a=await new AxeBuilder({page:p}).include("main").withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();expect(a.violations.map(v=>v.id)).toEqual([]);};
  const capture=async(name:string)=>{if(!captureQaEnabled())return;const dir=path.resolve("docs/qa/contextual-reading");fs.mkdirSync(dir,{recursive:true});await p.screenshot({path:path.join(dir,name+"-"+width+".jpg"),type:"jpeg",quality:70});};
  await p.getByRole("heading",{name:"A revised delivery date"}).waitFor();
+ if(width===360){const question=await p.getByRole("heading",{name:/Câu 1\//}).boundingBox();expect(question).not.toBeNull();expect(question!.y).toBeLessThan(900);}
  expect(await p.getByRole("article",{name:"Văn bản"}).isVisible()).toBe(true);
  expect(await p.getByRole("button",{name:"Kiểm tra",exact:true}).isDisabled()).toBe(true);
  expect(await p.getByText("Bằng chứng trong văn bản",{exact:true}).count()).toBe(0);
