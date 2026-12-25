@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import ledger from "../../docs/data/vocab-recovery/V02C_IPA_LEDGER.json";
+import ledger from "../../../../docs/data/vocab-recovery/V02C_IPA_LEDGER.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
-import { resolvePhonetic } from "./phonetic";
+import { resolvePhonetic } from "../../phonetic";
 
 describe("V02C sentence IPA recovery",()=>{
  const items=CURATED_DECKS.find(d=>d.id==="it-vocab")!.items;

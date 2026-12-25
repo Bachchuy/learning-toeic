@@ -1,9 +1,9 @@
 import {describe,it,expect} from "vitest";
-import batch from "../../docs/data/vocab-recovery/V02B_BATCH03.json";
-import first from "../../docs/data/vocab-recovery/V02B_BATCH01.json";
-import second from "../../docs/data/vocab-recovery/V02B_BATCH02.json";
+import batch from "../../../../docs/data/vocab-recovery/V02B_BATCH03.json";
+import first from "../../../../docs/data/vocab-recovery/V02B_BATCH01.json";
+import second from "../../../../docs/data/vocab-recovery/V02B_BATCH02.json";
 import {CURATED_DECKS} from "@/data/curated-decks";
-import {hasTemplateEnrichment,learningMetadata} from "./vocab-content-quality";
+import {hasTemplateEnrichment,learningMetadata} from "../../vocab-content-quality";
 describe("V02B batch 03 recovery",()=>{
  const items=CURATED_DECKS.find(d=>d.id==="essential-600")!.items;
  it("preserves exact sense identities and all authored corrections",()=>{
