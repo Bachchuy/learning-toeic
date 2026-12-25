@@ -42,3 +42,72 @@ jobs:
         env:
           NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+
+  db-rehearsal:
+    name: DB Migration & pgTAP Rehearsal
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Start ephemeral Supabase
+        run: supabase start
+
+      - name: Reset database and apply all migrations
+        run: supabase db reset --no-seed
+
+      - name: Run all pgTAP suites
+        run: supabase test db
+
+      - name: Smoke-test normalized review topic migration
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/review-topic-smoke.sql" <<'SQL'
+          BEGIN;
+          DO $$
+          DECLARE
+            fixture_user uuid := 'f0000000-0000-4000-8000-000000000001';
+          BEGIN
+            IF NOT EXISTS (
+              SELECT 1 FROM pg_indexes
+              WHERE schemaname = 'public'
+                AND indexname = 'idx_vocab_entries_user_review_topic'
+            ) THEN
+              RAISE EXCEPTION 'normalized review topic index is missing';
+            END IF;
+
+            INSERT INTO auth.users(instance_id,id,aud,role,email,encrypted_password,created_at,updated_at,raw_user_meta_data)
+            VALUES (
+              '00000000-0000-0000-0000-000000000000', fixture_user,
+              'authenticated', 'authenticated', 'review-topic-ci@example.invalid', 'hash',
+              now(), now(), '{}'
+            );
+
+            INSERT INTO public.vocab_entries(user_id,word,lemma,meaning,metadata)
+            VALUES
+              (fixture_user, 'smoke-empty', 'smoke-empty', 'fixture', '{}'::jsonb),
+              (fixture_user, 'smoke-blank', 'smoke-blank', 'fixture', '{"topic":"   "}'::jsonb),
+              (fixture_user, 'smoke-trim', 'smoke-trim', 'fixture', '{"topic":" Finance "}'::jsonb);
+
+            IF (SELECT count(*) FROM public.vocab_entries WHERE user_id = fixture_user AND review_topic = 'Chung') <> 2 THEN
+              RAISE EXCEPTION 'empty/blank topic did not normalize to Chung';
+            END IF;
+            IF NOT EXISTS (
+              SELECT 1 FROM public.vocab_entries
+              WHERE user_id = fixture_user AND word = 'smoke-trim' AND review_topic = 'Finance'
+            ) THEN
+              RAISE EXCEPTION 'Finance topic did not trim to Finance';
+            END IF;
+          END $$;
+          ROLLBACK;
+          SQL
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -v ON_ERROR_STOP=1 -f "$RUNNER_TEMP/review-topic-smoke.sql"
+
+      - name: Stop ephemeral Supabase
+        if: always()
+        run: supabase stop --no-backup

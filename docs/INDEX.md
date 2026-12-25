@@ -318,6 +318,12 @@ WP-11 — Release & Compliance: tổng nghiệm thu, release gates và quyền h
   └─► workpackages/WP11_RELEASE_COMPLIANCE.md
   └─► CONTENT_RIGHTS_REGISTER.md
 
+Phase 3 — ephemeral CI Postgres rehearsal & zero-downtime migration runbook
+  └─► workpackages/PHASE3_MIGRATION_RUNBOOK.md
+
+Phase 4 — public release gate & owner-accepted risk record
+  └─► workpackages/PHASE4_PUBLIC_RELEASE_GATE.md
+
 RC-02 / RC-03 — vòng đời dữ liệu, kiểm thử phát hành local và benchmark
   └─► workpackages/RC02_PRIVACY_LIFECYCLE.md
   └─► workpackages/RC03_LOCAL_RELEASE_GATE.md

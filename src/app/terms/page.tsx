@@ -42,7 +42,7 @@ export default function TermsPage() {
               Điều khoản sử dụng — Tôi Yêu Em Íc
             </h1>
             <p className="text-xs font-mono text-[#475569]">
-              Cập nhật nội dung kỹ thuật: 11/12/2026
+              Cập nhật nội dung kỹ thuật: 25/12/2026
             </p>
           </header>
 
@@ -55,8 +55,10 @@ export default function TermsPage() {
               tảng tự học và luyện thi TOEIC thích ứng cá nhân hóa (ngữ pháp
               Part 5, đọc hiểu Part 6/7, thi thử Reading/Listening và ghi nhớ từ
               vựng ngắt quãng FSRS). Listening Studio và gia sư theo quy tắc là
-              tính năng thử nghiệm. Nội dung cần được xác minh quyền sử dụng
-              trước khi phân phối; mục đích học tập không thay thế giấy phép.
+              tính năng thử nghiệm. Đây là dự án học tập độc lập; nội dung bên
+              thứ ba chưa mặc nhiên được cấp phép chỉ vì mục đích học tập. Chủ
+              sở hữu quyền có thể liên hệ để yêu cầu xem xét và gỡ bỏ hoặc thay
+              thế nội dung bị khiếu nại phù hợp.
             </p>
           </section>
 

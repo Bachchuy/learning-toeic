@@ -31,4 +31,13 @@ asset ID/path; content type; source URL/reference; author/rightsholder; creation
 See `docs/workpackages/V06B_CONTENT_PROVENANCE_GATE.md`: structural audit confirms 3,233 rows with preserved ordered headwords/topics, 548 Essential editorial changes and 212 IT IPA-only changes. WordNet and CMUdict evidence/licenses retained for their respective source contributions; no blanket clearance of curated decks. V05A/B inherit deck HOLD; V05C/D original pilot content pending independent review. No change to the prior rights decision.
 
 ## Release decision
-No distribution of unverified assets in a public beta; if rights are unavailable, build an explicitly approved original/licensed corpus and ensure unapproved assets are excluded from served data, seed scripts, static bundles and distributed repository copies. Do not assume disabling a UI link alone excludes an asset. Owner to decide scope and obtain appropriate legal advice. No assets were deleted or changed in this pass.
+
+### Owner-Accepted Risk Waiver — 2026-12-25 (Option B)
+
+The owner elected to proceed with a public release that retains all **3,233 curated deck rows** and their existing `audio_url` links. This is an owner-accepted risk decision, **not** a finding that the decks, example sentences, translations, definitions, recordings, external audio URLs, or other third-party assets are licensed, cleared, or legally safe to redistribute. The asset-family statuses above remain **HOLD / UNVERIFIED**; no blanket rights clearance is claimed.
+
+The owner acknowledges potential copyright, DMCA/takedown, trademark, third-party terms, and audio hotlink/dependency risks, and commits to promptly review a credible rightsholder complaint and take down or replace the affected material as appropriate. Preserve this waiver as a product-owner risk acceptance, not legal advice or permission from any rightsholder. Obtain qualified legal advice where needed.
+
+The application identifies itself as an independent TOEIC study project, disclaims official ETS affiliation, and describes practice scores as reference-only. These notices reduce confusion but do not establish rights to third-party content.
+
+No curated rows or `audio_url` values were changed or removed as part of recording this decision. Public distribution under this waiver is an explicit owner choice despite unresolved rights evidence; maintain an operational path to review reports and remove or replace disputed assets promptly.
