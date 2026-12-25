@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import batch12 from "../../docs/data/vocab-recovery/V02B_BATCH12.json";
-import batch13 from "../../docs/data/vocab-recovery/V02B_BATCH13.json";
-import batch14 from "../../docs/data/vocab-recovery/V02B_BATCH14.json";
+import batch12 from "../../../../docs/data/vocab-recovery/V02B_BATCH12.json";
+import batch13 from "../../../../docs/data/vocab-recovery/V02B_BATCH13.json";
+import batch14 from "../../../../docs/data/vocab-recovery/V02B_BATCH14.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
-import { hasTemplateEnrichment } from "./vocab-content-quality";
+import { hasTemplateEnrichment } from "../../vocab-content-quality";
 
 describe("V02B final known-template cleanup",()=>{
  const items=CURATED_DECKS.find(d=>d.id==="essential-600")!.items;

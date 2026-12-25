@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import batch from "../../docs/data/vocab-recovery/V02B_BATCH11.json";
-import previous from "../../docs/data/vocab-recovery/V02B_BATCH10.json";
+import batch from "../../../../docs/data/vocab-recovery/V02B_BATCH11.json";
+import previous from "../../../../docs/data/vocab-recovery/V02B_BATCH10.json";
 import { CURATED_DECKS } from "@/data/curated-decks";
-import { hasTemplateEnrichment, learningMetadata } from "./vocab-content-quality";
+import { hasTemplateEnrichment, learningMetadata } from "../../vocab-content-quality";
 
 describe("V02B batch 11 source-grounded business vocabulary", () => {
   const items = CURATED_DECKS.find(d=>d.id==="essential-600")!.items;
