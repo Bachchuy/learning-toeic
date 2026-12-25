@@ -104,7 +104,7 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
               Chưa có đề thi thử nào khả dụng
             </p>
             <p className="text-xs text-[#475569] max-w-md mx-auto leading-relaxed">
-              Hệ thống đang cập nhật kho đề thi ETS TOEIC 2024. Bạn có thể chuyển sang mục Luyện tập để ôn tập theo từng chủ điểm.
+              Hệ thống đang cập nhật bộ đề thi thử. Bạn có thể chuyển sang mục Luyện tập để ôn theo từng chủ điểm.
             </p>
           </Card>
         ) : (
@@ -118,13 +118,13 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-[#EFF6FF] text-[#2563EB]">
-                        ETS TEST #{index + 1}
+                        Đề {index + 1}
                       </span>
                       <span className="text-xs text-[#475569]">Target {exam.target_score}+</span>
                     </div>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#047857] bg-[#ECFDF5] px-2 py-0.5 rounded-full">
                       <CheckCircle2 className="w-3 h-3" />
-                      <span>Đã thẩm định</span>
+                      Tự biên soạn
                     </span>
                   </div>
 
@@ -133,7 +133,7 @@ export function ExamListView({ exams, history = [] }: ExamListViewProps) {
                   </h3>
 
                   <p className="text-xs text-[#475569] leading-relaxed">
-                    {exam.description || "Đề thi thử chuẩn cấu trúc đề thi thật ETS TOEIC 2024. Phù hợp đánh giá trình độ và rèn luyện kỹ năng quản lý thời gian."}
+                    {exam.description || "Đề thi thử tự biên soạn theo cấu trúc Reading/Listening, dùng để luyện tập và tham khảo; không phải đề ETS chính thức và điểm không được ETS chứng nhận."}
                   </p>
 
                   {/* Specs */}

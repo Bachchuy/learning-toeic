@@ -40,7 +40,7 @@ window.submissions=[];const root=createRoot(document.getElementById("root")!);wi
  await audit("stats");
  const map=page.getByText("Xem bản đồ 16 chủ điểm",{exact:true});await map.press("Enter");const buttons=page.getByRole("group",{name:"Chọn chủ điểm phân tích"}).getByRole("button");expect(await buttons.count()).toBe(16);await buttons.nth(1).click();expect(await detail.innerText()).toContain("Cần thêm 5 lượt");await audit("stats-map");
  await mount(4);await page.getByText("Chưa xác định điểm yếu.",{exact:false}).waitFor();await audit("stats-empty");
- await mount(1);await page.getByRole("heading",{name:"Thi thử TOEIC",exact:true}).waitFor();expect(await page.getByRole("link",{name:/Thi Reading/}).getAttribute("href")).toBe("/exam/fixture");expect(await page.getByRole("link",{name:/Thi Listening/}).getAttribute("href")).toBe("/exam/fixture/listening");await audit("catalogue");
+ await mount(1);await page.getByRole("heading",{name:"Thi thử TOEIC",exact:true}).waitFor();expect(await page.getByText("Đề 1",{exact:true}).isVisible()).toBe(true);expect(await page.getByText("Đã thẩm định",{exact:true}).count()).toBe(0);expect(await page.getByText("Tự biên soạn",{exact:true}).isVisible()).toBe(true);expect(await page.getByRole("link",{name:/Thi Reading/}).getAttribute("href")).toBe("/exam/fixture");expect(await page.getByRole("link",{name:/Thi Listening/}).getAttribute("href")).toBe("/exam/fixture/listening");await audit("catalogue");
  for(const i of [2,3]){
  await mount(i);await page.getByRole("button",{name:"Nộp bài",exact:true}).waitFor();
  const palette=page.getByRole("button",{name:/Bảng câu hỏi ·/});
